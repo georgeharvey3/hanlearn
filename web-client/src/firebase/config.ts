@@ -2,7 +2,6 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { getFunctions, connectFunctionsEmulator } from 'firebase/functions';
-import { type FirebasePerformance, getPerformance } from 'firebase/performance';
 import { type Analytics, getAnalytics } from 'firebase/analytics';
 
 const firebaseConfig = {
@@ -21,16 +20,10 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const functions = getFunctions(app);
 
-// Firebase Performance and Analytics — production only (no emulators available)
-export let perf: FirebasePerformance | null = null;
+// Firebase Analytics — production only (no emulator available)
 export let analytics: Analytics | null = null;
 
 if (!import.meta.env.DEV) {
-  try {
-    perf = getPerformance(app);
-  } catch (e) {
-    console.warn('Firebase Performance failed to initialize:', e);
-  }
   try {
     analytics = getAnalytics(app);
   } catch (e) {

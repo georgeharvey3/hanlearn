@@ -59,7 +59,9 @@ jobs:
           {
             echo "SENTRY_DSN=${{ secrets.FUNCTIONS_SENTRY_DSN }}"
             echo "SENTRY_ENVIRONMENT=production"
-            echo "SENTRY_RELEASE=${{ github.sha }}"
+            # The first 12 characters, as the client bundle has them
+            # (web-client/vite.config.ts), so that both layers send one release.
+            echo "SENTRY_RELEASE=${GITHUB_SHA::12}"
           } > functions/.env
 
       - uses: google-github-actions/auth@v2

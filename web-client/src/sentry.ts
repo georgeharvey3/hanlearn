@@ -1,10 +1,14 @@
 import * as Sentry from '@sentry/react';
+import { BUILD_ID } from './utils/appVersion';
 
 const dsn = import.meta.env.VITE_SENTRY_DSN;
 
 if (!import.meta.env.DEV && dsn) {
   Sentry.init({
     dsn,
+    // The commit the build stamps into the bundle. The Cloud Functions send the
+    // same value, so Sentry can compare one release with another.
+    release: BUILD_ID,
     environment: import.meta.env.VITE_SENTRY_ENV || 'production',
     integrations: [
       Sentry.browserTracingIntegration(),
@@ -12,7 +16,8 @@ if (!import.meta.env.DEV && dsn) {
         maskAllText: true,
       }),
     ],
-    tracesSampleRate: 0.1,
+    // Every trace: with one main learner, a sample is too small to compare releases.
+    tracesSampleRate: 1.0,
     replaysSessionSampleRate: 0.0,
     replaysOnErrorSampleRate: 1.0,
   });
