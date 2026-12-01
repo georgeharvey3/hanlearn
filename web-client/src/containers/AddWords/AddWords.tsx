@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { connect, ConnectedProps } from 'react-redux';
-import { Redirect, useHistory } from 'react-router-dom';
+import { Redirect, useHistory, useLocation } from 'react-router-dom';
 import {
   Box,
   ButtonBase,
@@ -13,6 +13,8 @@ import {
 import MoreHorizRoundedIcon from '@mui/icons-material/MoreHorizRounded';
 
 import SearchField from '../../components/AddWords/SearchField';
+import HandwritingPad from '../../components/AddWords/HandwritingPad';
+import { PAD_HEIGHT } from '../../components/AddWords/padSize';
 import ListChips, { Chip } from '../../components/AddWords/ListChips';
 import WordRow from '../../components/AddWords/WordRow';
 import SearchResults, { EntryState, SearchStatus } from '../../components/AddWords/SearchResults';
@@ -44,6 +46,8 @@ import {
 import { premadePath } from '../../components/Navigation/navLinks';
 import { ALL_LISTS_ID, DEFAULT_LIST_ID } from '../../utils/activeList';
 import { searchKind } from '../../utils/searchQuery';
+import { addWordsSearch, readAddWordsView } from '../../utils/addWordsUrl';
+import { useRestoredScroll } from './useRestoredScroll';
 import { getSearchMode, SearchMode, setSearchMode } from '../../utils/searchMode';
 import {
   customWordMeaningSchema,
@@ -55,6 +59,9 @@ type DialogKind = 'new' | 'rename' | 'delete' | 'lists' | 'deleteWord';
 
 // The pause after typing before the dictionary is asked. Enter asks at once.
 const SEARCH_DELAY_MS = 400;
+
+// The longest query the field takes: its maxLength.
+const MAX_QUERY = 100;
 
 const mapStateToProps = (state: RootState) => ({
   words: state.addWords.words,
@@ -109,6 +116,7 @@ const AddWords: React.FC<Props> = ({
   onDeleteList,
 }) => {
   const history = useHistory();
+  const location = useLocation();
   const theme = useTheme();
   const desktop = useMediaQuery(theme.breakpoints.up('sm'), { noSsr: true });
   const stickyTop = useStickyTop();
@@ -121,10 +129,22 @@ const AddWords: React.FC<Props> = ({
   // query again at once in the new mode.
   const modeRef = useRef(mode);
 
-  const [query, setQueryText] = useState('');
-  const [status, setStatus] = useState<SearchStatus>('idle');
-  const [results, setResults] = useState<Word[]>([]);
-  const [openId, setOpenId] = useState<number | null>(null);
+  // The search and the open row live in the URL too, so back from the word
+  // page gives them back. A kept answer draws the results on the first render,
+  // so the scroll position can come back at once.
+  const [initial] = useState(() => {
+    const view = readAddWordsView(location.search);
+    const kept = searchKind(view.query)
+      ? wordService.cachedSearchWord(view.query, charSet, mode)
+      : undefined;
+    return { ...view, kept };
+  });
+  const [query, setQueryText] = useState(initial.query);
+  const [status, setStatus] = useState<SearchStatus>(
+    !searchKind(initial.query) ? 'idle' : initial.kept ? 'done' : 'searching',
+  );
+  const [results, setResults] = useState<Word[]>(initial.kept ?? []);
+  const [openId, setOpenId] = useState<number | null>(initial.open);
   // The kind of dialog stays set while it closes, so its title and fields do
   // not change during the exit transition.
   const [dialogKind, setDialogKind] = useState<DialogKind>('new');
@@ -180,6 +200,19 @@ const AddWords: React.FC<Props> = ({
     [charSet],
   );
 
+  // A search from the URL that is not kept asks the dictionary again. The
+  // effect syncs with the dictionary, an outside system, on mount only.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (searchKind(initial.query) && !initial.kept) runSearch(initial.query);
+  }, [initial, runSearch]);
+
+  const search = addWordsSearch({ query, open: openId });
+  useEffect(() => {
+    if (history.location.search === search) return;
+    history.replace({ pathname: history.location.pathname, search, state: history.location.state });
+  }, [history, search]);
+
   const setQuery = useCallback(
     (text: string) => {
       setQueryText(text);
@@ -206,6 +239,50 @@ const AddWords: React.FC<Props> = ({
       if (searchKind(query) === 'latin') runSearch(query);
     },
     [query, runSearch],
+  );
+
+  // The handwriting pad (#476). It always gives hanzi, so it sets the search
+  // mode to Chinese while it is open, and gives back the mode it found.
+  const [padOpen, setPadOpen] = useState(false);
+  const modeBeforePad = useRef<SearchMode | null>(null);
+
+  const openPad = useCallback(() => {
+    modeBeforePad.current = modeRef.current;
+    if (modeRef.current !== 'chinese') switchMode('chinese');
+    setPadOpen(true);
+    // On a phone the field must not show the keyboard under the pad. A focused
+    // field keeps its keyboard when its inputMode changes, so it blurs now and
+    // takes the focus back after the render that sets inputMode to none.
+    const input = document.getElementById('addInput');
+    if (!desktop) input?.blur();
+    requestAnimationFrame(() => input?.focus());
+  }, [switchMode, desktop]);
+
+  const closePad = useCallback(() => {
+    setPadOpen(false);
+    const before = modeBeforePad.current;
+    modeBeforePad.current = null;
+    if (before && before !== modeRef.current) switchMode(before);
+  }, [switchMode]);
+
+  // The keyboard button: the field asks for the keyboard again. A phone shows
+  // it only on a new focus, so the field blurs, then takes the focus back.
+  const padToKeyboard = useCallback(() => {
+    closePad();
+    requestAnimationFrame(() => {
+      const input = document.getElementById('addInput');
+      input?.blur();
+      input?.focus();
+    });
+  }, [closePad]);
+
+  // A candidate or a backspace of the pad searches at once, with no pause.
+  const setPadQuery = useCallback(
+    (text: string) => {
+      setQueryText(text);
+      runSearch(text);
+    },
+    [runSearch],
   );
 
   const clearSearch = useCallback(() => {
@@ -269,11 +346,18 @@ const AddWords: React.FC<Props> = ({
     return [{ id: ALL_LISTS_ID, name: copy.wordBank.allLists, count: all }, ...own];
   }, [lists, listStats, activeListId, words.length, loading, totalWords]);
 
+  const searching = query.trim().length > 0;
+  // Each visit loads the words again, and the list shows grey rows while it
+  // loads. The scroll position comes back after that load, not before it.
+  const [loadSeen, setLoadSeen] = useState(loading);
+  if (loading && !loadSeen) setLoadSeen(true);
+  const listReady = loadSeen && !loading;
+  useRestoredScroll(search, searching ? status !== 'searching' : listReady);
+
   // Wait for auth to initialize before redirecting.
   if (!authInitialized) return <Spinner />;
   if (userId === null) return <Redirect to="/" />;
 
-  const searching = query.trim().length > 0;
   const kind = searchKind(query);
   // A Latin search with no entry says No match; the own-word form is for hanzi.
   const noEntry = status === 'done' && results.length === 0;
@@ -414,6 +498,15 @@ const AddWords: React.FC<Props> = ({
     );
   }
 
+  const pad = (
+    <HandwritingPad
+      docked={desktop}
+      onCandidate={(char) => Array.from(query).length < MAX_QUERY && setPadQuery(query + char)}
+      onDeleteChar={() => setPadQuery(Array.from(query).slice(0, -1).join(''))}
+      onKeyboard={padToKeyboard}
+    />
+  );
+
   return (
     <Box
       sx={{
@@ -453,11 +546,19 @@ const AddWords: React.FC<Props> = ({
           query={query}
           busy={status === 'searching'}
           mode={mode}
-          onMode={switchMode}
+          onMode={(next) => {
+            // The learner's own choice stays when the pad closes.
+            modeBeforePad.current = null;
+            switchMode(next);
+          }}
           onChange={setQuery}
           onSubmit={() => runSearch(query)}
           onClear={clearSearch}
+          padOpen={padOpen}
+          onPen={() => (padOpen ? closePad() : openPad())}
+          noKeyboard={padOpen && !desktop}
         />
+        {padOpen && desktop && pad}
         {!searching && !firstLoad && (
           <ListChips
             chips={chips}
@@ -552,6 +653,16 @@ const AddWords: React.FC<Props> = ({
           closeDialog();
         }}
       />
+      {padOpen && !desktop && (
+        <>
+          {/* Room at the foot of the page, so the pad covers no word. */}
+          <Box
+            aria-hidden="true"
+            sx={{ height: `calc(${PAD_HEIGHT}px + env(safe-area-inset-bottom))` }}
+          />
+          {pad}
+        </>
+      )}
     </Box>
   );
 };
