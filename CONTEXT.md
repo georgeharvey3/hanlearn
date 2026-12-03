@@ -529,7 +529,7 @@ An **atom** is a part that the meaning tree does not split. A tap on an atom
 shows its own story, not its strokes.
 
 The **role** of a part is what the part does in its parent: meaning part, sound
-part, picture, empty part or unexplained part.
+part, shape part, empty part or unexplained part.
 
 An **empty part** has no meaning and no sound by design, for example a
 simplification mark (又 in 汉).

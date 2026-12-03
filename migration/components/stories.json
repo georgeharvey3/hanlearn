@@ -1,5 +1,5 @@
 {
-  "about": "The story of a character origin, one line for each character, in our own words (#613). A Claude Code session writes each line from the Wiktionary glyph origin of the character (source/wiktionary-glyphs.json), as for loans.json, and never copies its text. A line here comes before the Make Me a Hanzi story, so it can correct a folk story. The build needs a line for each character of origin-gaps.md with the gap 'no story', and fails on a line that no meaning tree uses. Hedged and contested origins get no line.",
+  "about": "The story of a character origin, one line for each character, in our own words (#613). A Claude Code session writes each line from the Wiktionary glyph origin of the character (source/wiktionary-glyphs.json), as for loans.json, and never copies its text. A line here comes before the Make Me a Hanzi story, so it can correct a folk story. Each character of origin-gaps.md with the gap 'no story' wants a line. The build fails on a line that no meaning tree uses. A hedged origin gets no line.",
   "stories": {
     "宀": "A house seen from the side: a roof over walls",
     "十": "Ten: first one upright line, later with a dot, then a cross bar",

@@ -246,11 +246,11 @@ export const copy = {
       },
       ideographic: {
         label: 'Ideographic',
-        explain: 'Its parts or marks show an idea, not a sound.',
+        explain: 'Its parts combine to show an idea.',
       },
       pictophonetic: {
         label: 'Pictophonetic',
-        explain: 'One part hints at the meaning, one part gives the sound.',
+        explain: 'A meaning hint joined to a sound hint.',
       },
       loan: {
         label: 'Phonetic loan',
@@ -258,7 +258,7 @@ export const copy = {
       },
       stroke: {
         label: 'Stroke',
-        explain: 'One stroke of the brush.',
+        explain: 'A single stroke.',
       },
       contested: {
         label: 'Origin disputed',

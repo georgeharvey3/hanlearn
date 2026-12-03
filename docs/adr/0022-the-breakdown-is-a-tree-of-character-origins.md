@@ -15,8 +15,8 @@ and their labels gave false origins: 木 as "ten + person".
 The breakdown now shows only character origins. A part splits only when its own
 character origin names its parts. Every other part is an atom, and the app shows
 its story, not its strokes. Wiktionary decides the type of a character origin
-over Make Me a Hanzi, because its glyph origins cite scholarship and Make Me a
-Hanzi gives folk stories. The breakdown files hold Wiktionary facts and our own
+over Make Me a Hanzi. Its glyph origins cite scholarship, and Make Me a Hanzi
+gives folk stories. The breakdown files hold Wiktionary facts and our own
 words, not Wiktionary prose.
 
 ## Consequences
