@@ -8,6 +8,9 @@ import { copy } from '../../../copy';
 import { colors } from '../../../theme';
 import { toneMarks } from '../../../utils/pinyinMarks';
 import { hanziSx } from '../Study/parts';
+// PROTOTYPE (breakdown details)
+import { FocusHeader, useFocusState } from '../../Characters/BreakdownFocus.prototype';
+import { TypeChip } from '../../Characters/BreakdownDetails.prototype';
 
 interface CharacterGlossRowProps {
   char: string;
@@ -19,62 +22,92 @@ interface CharacterGlossRowProps {
 
 const CharacterGlossRow: React.FC<CharacterGlossRowProps> = ({ char, gloss, last, children }) => {
   const meaning = glossLine(gloss);
+  const [focusInfo, FocusProvider] = useFocusState();
 
   return (
-    <Box
-      data-testid={`character-gloss-${char}`}
-      sx={{
-        px: 1.75,
-        py: 1.25,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 1,
-        borderBottom: last ? 'none' : `1px solid ${colors.divider}`,
-      }}
-    >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75 }}>
-        <Box lang="zh" sx={hanziSx(30)}>
-          {char}
-        </Box>
-        {/* minWidth 0 lets the text column shrink below its longest line, and
+    <FocusProvider>
+      <Box
+        data-testid={`character-gloss-${char}`}
+        sx={{
+          px: 1.75,
+          py: 1.25,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 1,
+          borderBottom: last ? 'none' : `1px solid ${colors.divider}`,
+          position: 'relative',
+        }}
+      >
+        {focusInfo && (
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 10,
+              right: 14,
+              maxWidth: 100,
+              display: 'flex',
+              justifyContent: 'flex-end',
+            }}
+          >
+            <TypeChip
+              origin={focusInfo.origin}
+              part={focusInfo.path.length > 0 ? focusInfo.focus : undefined}
+              strokes={focusInfo.strokes}
+            />
+          </Box>
+        )}
+        {/* Room for the type chip in the corner. */}
+        <Box sx={{ pr: focusInfo ? 13 : 0 }}>
+          {focusInfo && focusInfo.path.length > 0 ? (
+            <FocusHeader info={focusInfo} />
+          ) : (
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75 }}>
+              <Box lang="zh" sx={hanziSx(30)}>
+                {char}
+              </Box>
+              {/* minWidth 0 lets the text column shrink below its longest line, and
             overflowWrap breaks a meaning such as 'sharp/favorable/advantage',
             which has no spaces to wrap at, instead of spilling past the card. */}
-        <Box
-          sx={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 0.25,
-            minWidth: 0,
-            overflowWrap: 'anywhere',
-          }}
-        >
-          {gloss === undefined ? (
-            <CircularProgress size={16} aria-label={copy.test.definitionLoading(char)} />
-          ) : (
-            <>
-              {gloss.pinyins.length > 0 && (
-                <Box
-                  lang="zh-Latn"
-                  sx={{ fontSize: 15, fontWeight: 600, color: colors.primaryDark }}
-                >
-                  {gloss.pinyins.map(toneMarks).join(' / ')}
-                </Box>
-              )}
               <Box
                 sx={{
-                  fontSize: 14,
-                  color: gloss.failed ? colors.disabledText : colors.textSecondary,
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 0.25,
+                  minWidth: 0,
+                  overflowWrap: 'anywhere',
                 }}
               >
-                {meaning}
+                {gloss === undefined ? (
+                  <CircularProgress size={16} aria-label={copy.test.definitionLoading(char)} />
+                ) : (
+                  <>
+                    {gloss.pinyins.length > 0 && (
+                      <Box
+                        lang="zh-Latn"
+                        sx={{ fontSize: 15, fontWeight: 600, color: colors.primaryDark }}
+                      >
+                        {gloss.pinyins.map(toneMarks).join(' / ')}
+                      </Box>
+                    )}
+                    <Box
+                      sx={{
+                        fontSize: 14,
+                        color: gloss.failed ? colors.disabledText : colors.textSecondary,
+                      }}
+                    >
+                      {meaning}
+                    </Box>
+                    {focusInfo && focusInfo.render(focusInfo)}
+                  </>
+                )}
               </Box>
-            </>
+            </Box>
           )}
         </Box>
+        {children}
       </Box>
-      {children}
-    </Box>
+    </FocusProvider>
   );
 };
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { Breakdown, breakdownOf } from '../../services/breakdownService';
+import { readsMeaningTrees } from '../../services/meaningTreeSource.prototype';
 import { reportError } from '../../services/errorReporting';
 import { loadCharData } from '../../utils/charDataLoader';
 
@@ -31,7 +32,10 @@ export const useBreakdown = (char: string): [BreakdownLoad, () => void] => {
     let cancelled = false;
     breakdownOf(char)
       .then(async (breakdown) => {
-        const strokes = breakdown.p ? await strokesOf(char) : [];
+        // PROTOTYPE (#610): an atom of the meaning tree draws its character too.
+        // A variant draws the strokes of its standard form, which its parts index.
+        const drawn = breakdown.v ?? char;
+        const strokes = breakdown.p || readsMeaningTrees() ? await strokesOf(drawn) : [];
         if (!cancelled) setLoad({ status: 'done', breakdown, strokes });
       })
       .catch((error) => {

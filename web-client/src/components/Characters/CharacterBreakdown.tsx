@@ -3,12 +3,18 @@ import { Box, ButtonBase, CircularProgress } from '@mui/material';
 
 import { copy } from '../../copy';
 import { BreakdownPart } from '../../services/breakdownService';
+import { readsMeaningTrees } from '../../services/meaningTreeSource.prototype';
 import { colors, fonts, partInk } from '../../theme';
 import { useBreakdown } from './useBreakdown';
 import ReportPartButton from './ReportPartButton';
 import OriginLine from './OriginLine';
 
 import { CHAR_SIZE } from './size';
+// PROTOTYPE (breakdown details): remove with BreakdownDetails.prototype.tsx.
+import { AtomA, variants as protoVariants } from './BreakdownDetails.prototype';
+import { useVariant } from '../PrototypeSwitcher/PrototypeSwitcher';
+import MeaningTreeBreakdown from './MeaningTree.prototype';
+export const PROTO_KEYS = ['M', 'now', 'A', 'B', 'C'] as const;
 
 /**
  * The width, in the 1024-unit stroke space, of the invisible line around each
@@ -49,7 +55,6 @@ const PartLine: React.FC<{ char: string; parent: string; part: BreakdownPart }> 
         {part.y}
       </Box>
     )}
-    {!part.p && <Box sx={{ color: colors.textSecondary }}>{copy.test.smallestPart}</Box>}
     <ReportPartButton report={{ char, parent, part: part.c, strokes: part.s, label: part.l }} />
   </Box>
 );
@@ -93,7 +98,11 @@ const pathOfStroke = (top: BreakdownPart, path: Path, stroke: number): Path | nu
 const CharacterBreakdown: React.FC<{ char: string }> = ({ char }) => {
   const [load, retry] = useBreakdown(char);
   const [path, setPath] = useState<Path>([]);
+  const protoVariant = useVariant(PROTO_KEYS, 'A');
   const note = { fontSize: 13, color: colors.textSecondary };
+
+  // PROTOTYPE (meaning tree, #610)
+  if (protoVariant === 'M') return <MeaningTreeBreakdown char={char} />;
 
   if (load.status === 'loading') {
     return <CircularProgress size={14} aria-label={copy.test.componentsLoading(char)} />;
@@ -112,10 +121,33 @@ const CharacterBreakdown: React.FC<{ char: string }> = ({ char }) => {
     );
   }
 
+  // A variant shows the parts and the strokes of its standard form.
+  const variantNote = load.breakdown.v ? (
+    <Box sx={note} data-testid="variant-note">
+      {copy.test.variantOf(load.breakdown.v)}
+    </Box>
+  ) : null;
+
   if (!load.breakdown.p || load.breakdown.p.length === 0) {
+    // PROTOTYPE (#610): an atom of the meaning tree shows its character, and
+    // variant A's type chip and story.
+    if (protoVariant === 'A' && readsMeaningTrees()) {
+      return (
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.25 }}>
+          {variantNote}
+          <Strokes size={CHAR_SIZE}>
+            {load.strokes.map((d, stroke) => (
+              <path key={stroke} d={d} fill={colors.text} />
+            ))}
+          </Strokes>
+          <AtomA char={load.breakdown.v ?? char} strokes={load.strokes} />
+        </Box>
+      );
+    }
     // A character of one stroke has no parts, and can still have an origin.
     return (
       <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.25 }}>
+        {variantNote}
         <Box sx={note}>{copy.test.noComponents}</Box>
         {load.breakdown.o && <OriginLine origin={load.breakdown.o} parts={[]} />}
       </Box>
@@ -123,7 +155,14 @@ const CharacterBreakdown: React.FC<{ char: string }> = ({ char }) => {
   }
 
   const { strokes } = load;
-  const top: BreakdownPart = { c: char, s: strokes.map((_, i) => i), l: null, p: load.breakdown.p };
+  // The character that the strokes and the parts belong to: the standard form of a variant.
+  const drawn = load.breakdown.v ?? char;
+  const top: BreakdownPart = {
+    c: drawn,
+    s: strokes.map((_, i) => i),
+    l: null,
+    p: load.breakdown.p,
+  };
   const focus = nodeAt(top, path);
   // The level whose parts the chips show: the focus when it splits, or else
   // the part above it, so the chips of its siblings stay.
@@ -155,6 +194,7 @@ const CharacterBreakdown: React.FC<{ char: string }> = ({ char }) => {
       data-testid={`breakdown-${char}`}
       sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.25 }}
     >
+      {variantNote}
       <Strokes size={CHAR_SIZE}>
         {strokes.map((d, stroke) => (
           <path
@@ -187,45 +227,68 @@ const CharacterBreakdown: React.FC<{ char: string }> = ({ char }) => {
           }),
         )}
       </Strokes>
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 1 }}>
-        {parts.map((part, index) => (
-          <ButtonBase
-            key={`${levelPath.join('.')}-${index}`}
-            aria-label={part.c ?? copy.test.noPartName}
-            aria-pressed={leaf === index}
-            onClick={() => setPath([...levelPath, index])}
-            sx={{
-              width: 44,
-              height: 44,
-              borderRadius: 1,
-              border: `2px solid ${leaf === index ? inkOf(index) : colors.divider}`,
-              bgcolor: colors.card,
-            }}
-          >
-            <Strokes size={32}>
-              {part.s.map((stroke) => (
-                <path key={stroke} d={strokes[stroke]} fill={inkOf(index)} />
-              ))}
-            </Strokes>
-          </ButtonBase>
-        ))}
-      </Box>
-      {load.breakdown.o && <OriginLine origin={load.breakdown.o} parts={top.p!} />}
-      {/* The key starts the report of each part unsent. */}
-      {parent && (
-        <PartLine key={path.join('.')} char={char} parent={parent.c ?? char} part={focus} />
-      )}
-      {parent && (
-        <Box sx={{ display: 'flex', gap: 2 }}>
-          <ButtonBase onClick={() => setPath(path.slice(0, -1))} sx={link}>
-            {copy.test.backTo(parent.c ?? copy.test.noPartName)}
-          </ButtonBase>
-          {path.length > 1 && (
-            <ButtonBase onClick={() => setPath([])} sx={link}>
-              {copy.test.startAgain}
-            </ButtonBase>
+      {protoVariant !== 'now' ? (
+        (() => {
+          const V = protoVariants[protoVariant];
+          const trail = path.map((_, d) => nodeAt(top, path.slice(0, d + 1)));
+          return (
+            <V
+              char={drawn}
+              strokes={strokes}
+              path={path}
+              setPath={setPath}
+              levelPath={levelPath}
+              level={level}
+              leaf={leaf}
+              focus={focus}
+              parent={parent}
+              trail={[top, ...trail]}
+            />
+          );
+        })()
+      ) : (
+        <>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 1 }}>
+            {parts.map((part, index) => (
+              <ButtonBase
+                key={`${levelPath.join('.')}-${index}`}
+                aria-label={part.c ?? copy.test.noPartName}
+                aria-pressed={leaf === index}
+                onClick={() => setPath([...levelPath, index])}
+                sx={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 1,
+                  border: `2px solid ${leaf === index ? inkOf(index) : colors.divider}`,
+                  bgcolor: colors.card,
+                }}
+              >
+                <Strokes size={32}>
+                  {part.s.map((stroke) => (
+                    <path key={stroke} d={strokes[stroke]} fill={inkOf(index)} />
+                  ))}
+                </Strokes>
+              </ButtonBase>
+            ))}
+          </Box>
+          {load.breakdown.o && <OriginLine origin={load.breakdown.o} parts={top.p!} />}
+          {/* The key starts the report of each part unsent. */}
+          {parent && (
+            <PartLine key={path.join('.')} char={drawn} parent={parent.c ?? drawn} part={focus} />
           )}
-        </Box>
+          {parent && (
+            <Box sx={{ display: 'flex', gap: 2 }}>
+              <ButtonBase onClick={() => setPath(path.slice(0, -1))} sx={link}>
+                {copy.test.backTo(parent.c ?? copy.test.noPartName)}
+              </ButtonBase>
+              {path.length > 1 && (
+                <ButtonBase onClick={() => setPath([])} sx={link}>
+                  {copy.test.startAgain}
+                </ButtonBase>
+              )}
+            </Box>
+          )}
+        </>
       )}
     </Box>
   );

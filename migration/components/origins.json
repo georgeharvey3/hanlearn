@@ -3,7 +3,7 @@
     "了": { "type": "pictographic", "hint": "A child swaddled in blankets; compare 子" },
     "举": { "type": "ideographic", "hint": "Simplified form of 舉" },
     "义": { "type": "pictophonetic", "phonetic": "乂" },
-    "俩": { "type": "ideographic", "hint": "A couple 两; 两 also provides the pronunciation" },
+    "俩": { "type": "pictophonetic", "phonetic": "两", "semantic": "亻", "hint": "person" },
     "养": { "type": "pictophonetic", "phonetic": "羊" },
     "務": { "type": "pictophonetic", "phonetic": "敄", "semantic": "矛", "hint": "affairs" },
     "厅": { "type": "pictophonetic", "phonetic": "丁", "semantic": "厂", "hint": "building" },
