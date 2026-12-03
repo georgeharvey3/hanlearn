@@ -514,10 +514,30 @@ text, as the learner sees it with the sound off.
 The **origin** of a character tells how its form came to carry its meaning. A
 **story origin** is one sentence: "A person 亻 leaning against a tree 木". A
 **meaning-and-sound origin** names the part that gives the meaning and the part
-that gives the sound: "Meaning: 女 woman · Sound: 马 mǎ". The origin shows under
-the component breakdown. It gives the meaning away, so it stays under the cover
-of a word that is due soon. An origin is not a hint: **hint** is the name of the
-session aid only.
+that gives the sound: 女 gives the meaning of 妈, and 马 gives its sound. The
+origin gives the meaning away, so it stays under the cover of a word that is due
+soon. An origin is not a hint: **hint** is the name of the session aid only.
+
+**Character origin** is the name to use where a sentence origin can also be
+meant.
+
+The **meaning tree** of a character is the tree of its character origins. A part
+splits only when its own character origin names its parts. The component
+breakdown shows the meaning tree.
+
+An **atom** is a part that the meaning tree does not split. A tap on an atom
+shows its own story, not its strokes.
+
+The **role** of a part is what the part does in its parent: meaning part, sound
+part, shape part, empty part or unexplained part.
+
+An **empty part** has no meaning and no sound by design, for example a
+simplification mark (又 in 汉).
+
+An **unexplained part** is a group of strokes that the data does not explain.
+
+The **stroke index** is the full tree of strokes that the build uses to find the
+strokes of each part. The app never shows it.
 
 ## Alternative answer
 

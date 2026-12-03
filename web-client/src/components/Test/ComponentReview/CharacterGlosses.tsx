@@ -8,9 +8,8 @@ import { copy } from '../../../copy';
 import { colors } from '../../../theme';
 import { toneMarks } from '../../../utils/pinyinMarks';
 import { hanziSx } from '../Study/parts';
-// PROTOTYPE (breakdown details)
-import { FocusHeader, useFocusState } from '../../Characters/BreakdownFocus.prototype';
-import { TypeChip } from '../../Characters/BreakdownDetails.prototype';
+import { FocusHeader, useFocusState } from '../../Characters/BreakdownFocus';
+import { TypeChip } from '../../Characters/BreakdownDetails';
 
 interface CharacterGlossRowProps {
   char: string;

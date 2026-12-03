@@ -12,12 +12,14 @@
  *   ../web-client/public/premade-lists/ (the catalogue of premade lists, and
  *     hsk-index.json, the HSK index of the Dashboard)
  *   ../web-client/public/sentences/ (the example sentences, see #465)
- *   ../web-client/public/breakdowns/ (the component breakdowns, see #528)
- *   ../web-client/public/meaning-tree/ (the meaning trees that the app shows, see #610)
+ *   ../web-client/public/breakdowns/ (the component breakdowns: the meaning
+ *     tree of each character, see #528 and #610)
  *   ../web-client/public/handwriting/ (the templates of the handwriting pad, see #476)
  *   sentences/coverage.md (the coverage report, on a local run only)
  *   components/wiktionary-differences.md (the parts that differ from
  *     Wiktionary, see #563, on a local run only)
+ *   components/origin-gaps.md (the gaps of the origin data, see #613, on a
+ *     local run only)
  *   dictionary/emptied-entries.md (the entries that the clean of #488 empties)
  */
 
@@ -33,11 +35,11 @@ const {
   compareWithWiktionary,
   parseMakeMeAHanzi,
 } = require('./componentBreakdown');
+const { originGapsReport } = require('./meaningTree');
 const { cleanDictionary, isUnclean } = require('./cleanMeaning');
 const { endsOf } = require('./strokeMedians');
 const { templatesOf } = require('./handwritingTemplates');
 const { variantsOf } = require('./breakdownVariants');
-const { writeMeaningTrees } = require('./meaningTree.prototype');
 
 /**
  * The HSK 3.0 bands of the catalogue, from drkameleon/complete-hsk-vocabulary
@@ -314,6 +316,10 @@ function buildComponentBreakdowns(catalogue, outputDir) {
     definitions: readJson(COMPONENTS_DIR, 'definitions.json').definitions,
     labels: readJson(COMPONENTS_DIR, 'labels.json'),
     origins: readJson(COMPONENTS_DIR, 'origins.json').origins,
+    glyphs: readJson(sourceDir, 'wiktionary-glyphs.json').glyphs,
+    loans: readJson(COMPONENTS_DIR, 'loans.json'),
+    stories: readJson(COMPONENTS_DIR, 'stories.json').stories,
+    medians: readJson(sourceDir, 'stroke-medians.json').medians,
   });
   if (result.unresolved.length) {
     throw new Error(
@@ -335,8 +341,14 @@ function buildComponentBreakdowns(catalogue, outputDir) {
   }
   if (result.unused.length) {
     throw new Error(
-      'migration/components/labels.json labels parts that are in no breakdown: ' +
+      'migration/components/labels.json labels parts that are in no meaning tree: ' +
         result.unused.join(' '),
+    );
+  }
+  if (result.unusedStories.length) {
+    throw new Error(
+      'migration/components/stories.json gives a story that no meaning tree uses: ' +
+        result.unusedStories.join(' '),
     );
   }
   if (result.unknownOrigins.length) {
@@ -387,55 +399,23 @@ function buildComponentBreakdowns(catalogue, outputDir) {
   console.log('AnimCJK texts in use with another operand count: ' + result.irregular.length);
   console.log('Parts with no label in any source: ' + result.unlabelled.join(' '));
   console.log('Parts that still use the fallback label: ' + result.fallback.length);
-  writeWiktionaryDifferences(Object.values(result.files));
-  writeOriginMismatches(result.originMismatches);
+  writeWiktionaryDifferences(Object.values(result.index));
+  writeOriginGaps(result.gaps);
 }
 
-/** The report of the origins that do not fit their breakdown (#572). */
-const ORIGIN_MISMATCHES_PATH = path.join(COMPONENTS_DIR, 'origin-mismatches.md');
+/** The report of the gaps of the origin data (#613). */
+const ORIGIN_GAPS_PATH = path.join(COMPONENTS_DIR, 'origin-gaps.md');
 
 /**
- * Write the origins that do not fit their breakdown. A mismatch never fails
- * the build: a person reads the report, then adds an override to
- * origins.json or accepts the source. A local run writes the report. CI only
- * prints the count.
+ * Write the gaps of the origin data. A gap never fails the build: the tree
+ * shows an honest fallback ("Not explained", or a part with no story). A
+ * local run writes the report. CI only prints the count.
  */
-function writeOriginMismatches(mismatches) {
-  console.log('Origins that do not fit their breakdown: ' + mismatches.length);
+function writeOriginGaps(gaps) {
+  console.log('Gaps of the origin data: ' + gaps.length);
   if (process.env.CI) return;
-  const rows = (side) =>
-    mismatches.filter((m) => m.side === side).map((m) => `| ${m.char} | ${m.part} |`);
-  const table = (side) => ['| Character | Part |', '| --- | --- |', ...rows(side)];
-  const report = [
-    '# Origin mismatches',
-    '',
-    '`npm run build:dict` writes this file. Do not edit it.',
-    '',
-    'The tables list each origin that does not fit the component breakdown of',
-    'its character. For each row, add an override to `origins.json`, or accept',
-    'the source. The origin line shows a part that does not fit in plain text.',
-    '',
-    '## Story',
-    '',
-    'The story names a character that is no part of the breakdown.',
-    '',
-    ...table('story'),
-    '',
-    '## Meaning',
-    '',
-    'The stroke match finds no part for the meaning part that the data names.',
-    '',
-    ...table('meaning'),
-    '',
-    '## Sound',
-    '',
-    'The stroke match finds no part for the sound part that the data names.',
-    '',
-    ...table('sound'),
-    '',
-  ].join('\n');
-  fs.writeFileSync(ORIGIN_MISMATCHES_PATH, report);
-  console.log('Wrote the mismatches to: ' + ORIGIN_MISMATCHES_PATH);
+  fs.writeFileSync(ORIGIN_GAPS_PATH, originGapsReport(gaps));
+  console.log('Wrote the gaps to: ' + ORIGIN_GAPS_PATH);
 }
 
 /** The report of the parts whose own parts differ from Wiktionary (#563). */
@@ -558,17 +538,21 @@ const breakdownAttributionText = (animcjk, makeMeAHanzi) => [
   'The component breakdown files in this directory are derived from the',
   'dictionary files of AnimCJK (https://github.com/parsimonhi/animCJK) and from',
   'dictionary.txt of Make Me a Hanzi (https://github.com/skishore/makemeahanzi).',
-  'HanLearn modified the data: each file holds the tree of the parts of one',
-  'character, the strokes of each part, a label, and the origin of the',
-  'character. Some parts come from migration/components/definitions.json of',
-  'HanLearn. The labels come from migration/components/labels.json of HanLearn,',
-  'then from the definitions of Make Me a Hanzi and AnimCJK. The origins come',
-  'from the etymology of Make Me a Hanzi, and from',
-  'migration/components/origins.json of HanLearn.',
+  'HanLearn modified the data: each file holds the meaning tree of one',
+  'character: the parts of its origin, the strokes of each part, a label, the',
+  'role of each part and its story. Some parts come from',
+  'migration/components/definitions.json of HanLearn. The labels come from',
+  'migration/components/labels.json of HanLearn, then from the definitions of',
+  'Make Me a Hanzi and AnimCJK. The stories come from the etymology of Make Me',
+  'a Hanzi, and from migration/components/stories.json, loans.json and',
+  'origins.json of HanLearn, in our own words.',
   '',
-  'HanLearn checks the parts against the compositions of Wiktionary',
-  '(https://en.wiktionary.org), CC BY-SA 4.0, through Wiktextract',
-  '(https://kaikki.org). These files hold no Wiktionary data.',
+  'Sources: the type of each origin, its parts, the traditional forms and the',
+  'replaced parts come from the glyph origins of the English Wiktionary',
+  '(https://en.wiktionary.org), by the Wiktionary contributors, through',
+  'Wiktextract (https://kaikki.org) and the Wiktionary API. HanLearn also',
+  'checks the parts against the Wiktionary compositions. These files hold no',
+  'Wiktionary text.',
   '',
   'You can redistribute and/or modify these files under the terms of the GNU',
   'Lesser General Public License, version 3 or later (LICENSE.txt), which adds',
@@ -812,9 +796,6 @@ function buildDictionary() {
   console.log('Writing the component breakdowns...');
   buildComponentBreakdowns(catalogue, path.join(outputDir, 'breakdowns'));
 
-  console.log('Writing the meaning trees...');
-  const trees = writeMeaningTrees(path.join(outputDir, 'breakdowns'), path.join(outputDir, 'meaning-tree'));
-  console.log('Wrote ' + trees.stats.chars + ' meaning trees to: ' + path.join(outputDir, 'meaning-tree'));
 
   console.log('Writing the handwriting templates...');
   writeHandwritingTemplates(words, ranks, path.join(outputDir, 'handwriting'));

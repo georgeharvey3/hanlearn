@@ -1,8 +1,8 @@
 /**
- * PROTOTYPE, throw away. Variant A of the breakdown details puts the tapped
- * part in the host's header, in place of the text of the character, with a
- * breadcrumb back. The host provides the context and draws FocusHeader; a host
- * with no context gets the card under the chips.
+ * The part card of the breakdown details goes in the header of its host, in
+ * place of the text of the character, with a breadcrumb back. The host
+ * provides the context and draws FocusHeader; a host with no context gets the
+ * card under the chips.
  */
 import React, { createContext, useContext, useState } from 'react';
 import { Box, ButtonBase } from '@mui/material';
@@ -19,10 +19,8 @@ export interface FocusInfo {
   /** The stroke outlines of the top character. */
   strokes: string[];
   ink: string;
-  /** The role line, such as "Gives the sound mén". */
-  role: string | null;
   origin?: Origin;
-  /** The type chip, the story and the report button, drawn by the variant. */
+  /** The type chip, the story and the report button, drawn by the details. */
   render: (info: FocusInfo) => React.ReactNode;
 }
 
