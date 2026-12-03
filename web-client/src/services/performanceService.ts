@@ -1,7 +1,7 @@
-import { trace, type PerformanceTrace } from 'firebase/performance';
+import * as Sentry from '@sentry/react';
 import { logEvent } from 'firebase/analytics';
 import { onLCP, onINP, onCLS, type Metric } from 'web-vitals';
-import { perf, analytics } from '../firebase/config';
+import { analytics } from '../firebase/config';
 
 /**
  * Report a Web Vitals metric to Firebase Analytics.
@@ -32,35 +32,11 @@ export function initPerformanceMonitoring(): void {
 }
 
 /**
- * Start a custom Firebase Performance trace.
- * Returns null in development mode.
+ * Run an async function in a Sentry span, so the span is a child of the page
+ * trace. When Sentry is not initialised (development), the function runs
+ * without a recorded span. The callers and their test mocks depend on this
+ * one seam, not on the Sentry SDK.
  */
-export function startTrace(name: string): PerformanceTrace | null {
-  if (!perf) return null;
-  const t = trace(perf, name);
-  t.start();
-  return t;
-}
-
-/**
- * Stop a Firebase Performance trace.
- */
-export function stopTrace(t: PerformanceTrace | null): void {
-  if (t) t.stop();
-}
-
-/**
- * Run an async function wrapped in a Firebase Performance trace.
- * Safe to call in development — the function runs normally without tracing.
- */
-export async function traceAsync<T>(name: string, fn: () => Promise<T>): Promise<T> {
-  const t = startTrace(name);
-  try {
-    const result = await fn();
-    stopTrace(t);
-    return result;
-  } catch (error) {
-    stopTrace(t);
-    throw error;
-  }
+export function traceAsync<T>(name: string, fn: () => Promise<T>): Promise<T> {
+  return Sentry.startSpan({ name, op: 'function' }, fn);
 }

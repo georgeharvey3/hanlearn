@@ -81,10 +81,7 @@ const AI: Breakdown = {
       ],
     },
   ],
-  o: {
-    m: { c: '石', l: 'stone', s: [0, 1, 2, 3, 4] },
-    n: { c: '疑', y: 'yí', s: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] },
-  },
+  o: { k: 'pictophonetic' },
 };
 
 const strokesOf = (count: number) => ({
@@ -228,8 +225,9 @@ describe('ComponentReview', () => {
     expect(lines[0]).toHaveTextContent('arrow');
     expect(lines[0]).toHaveTextContent('shǐ');
     expect(lines[0]).not.toHaveTextContent('spoon');
-    expect(screen.getByRole('button', { name: '矢' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: '匕' })).toHaveAttribute('aria-pressed', 'false');
+    const yi = screen.getByTestId('breakdown-疑');
+    expect(within(yi).getByRole('button', { name: '矢' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(yi).getByRole('button', { name: '匕' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('shows the line of a part that splits', async () => {
@@ -239,39 +237,60 @@ describe('ComponentReview', () => {
 
     const line = screen.getByTestId('part-line');
     expect(line).toHaveTextContent('yí');
-    expect(line).not.toHaveTextContent('The smallest part here');
   });
 
-  it('shows the meaning-and-sound origin at once, each part in its ink', async () => {
+  it('shows the role of each part under its chip', async () => {
+    mockedBreakdownOf.mockResolvedValue({
+      c: '礙',
+      p: [
+        { ...AI.p![0], r: 'meaning' },
+        { ...AI.p![1], r: 'sound' },
+      ],
+    });
     renderWithProviders(<ComponentReview chars={['礙']} charSet="trad" open onToggle={vi.fn()} />);
 
-    const origin = await screen.findByTestId('origin');
-    expect(origin).toHaveTextContent(copy.test.origin);
-    expect(origin).toHaveTextContent(
-      `${copy.test.originMeaning}: 石 stone · ${copy.test.originSound}: 疑 yí`,
+    const chips = await screen.findAllByTestId('part-chip');
+    expect(chips[0]).toHaveTextContent(copy.test.roleMeaning);
+    expect(chips[1]).toHaveTextContent(copy.test.roleSound);
+  });
+
+  it('shows the story of a tapped atom, and no parts under it', async () => {
+    const stone = {
+      c: '石',
+      p: null,
+      o: { k: 'pictographic' as const, t: ['A rock under a cliff'] },
+    };
+    mockedBreakdownOf.mockImplementation(async (char: string) =>
+      char === '礙'
+        ? {
+            ...AI,
+            p: [
+              { ...AI.p![0], r: 'meaning' as const, o: stone.o },
+              { ...AI.p![1], r: 'sound' as const },
+            ],
+          }
+        : char === '石'
+          ? stone
+          : { c: char, p: null },
     );
-    const parts = within(origin).getAllByTestId('origin-part');
-    expect(parts.map((part) => part.textContent)).toEqual(['石', '疑']);
-    expect(parts[0]).toHaveStyle({ color: partInk[0] });
-    expect(parts[1]).toHaveStyle({ color: partInk[1] });
+    renderWithProviders(<ComponentReview chars={['礙']} charSet="trad" open onToggle={vi.fn()} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: '石' }));
+
+    expect(await screen.findByText('A rock under a cliff')).toBeInTheDocument();
+    expect(screen.getAllByTestId('part-chip')).toHaveLength(2);
   });
 
-  it('shows one side only, and a part that no stroke matches in plain text', async () => {
-    mockedBreakdownOf.mockResolvedValue({ ...AI, o: { n: { c: '矣', y: 'yǐ' } } });
+  it('shows the story of a character, each part of it in the ink of its part', async () => {
+    mockedBreakdownOf.mockResolvedValue({
+      ...AI,
+      o: { t: ['A ', { c: '石', s: [0, 1, 2, 3, 4] }, ' in the way'] },
+    });
     renderWithProviders(<ComponentReview chars={['礙']} charSet="trad" open onToggle={vi.fn()} />);
 
     const origin = await screen.findByTestId('origin');
-    expect(origin).toHaveTextContent(`${copy.test.originSound}: 矣 yǐ`);
-    expect(origin).not.toHaveTextContent(copy.test.originMeaning);
-    expect(within(origin).queryByTestId('origin-part')).not.toBeInTheDocument();
-  });
-
-  it('shows the origin of a character of one stroke under "No components"', async () => {
-    mockedBreakdownOf.mockResolvedValue({ c: '一', p: null, o: { t: ['The number 1'] } });
-    renderWithProviders(<ComponentReview chars={['一']} charSet="trad" open onToggle={vi.fn()} />);
-
-    expect(await screen.findByTestId('origin')).toHaveTextContent('The number 1');
-    expect(screen.getByText(copy.test.noComponents)).toBeInTheDocument();
+    expect(origin).toHaveTextContent(`${copy.test.origin}A 石 in the way`);
+    expect(within(origin).getByText('石')).toHaveStyle({ color: partInk[0] });
   });
 
   it('shows the line of a part tapped on the character itself', async () => {
@@ -302,10 +321,12 @@ describe('ComponentReview', () => {
     expect(screen.getByTestId('part-line')).toHaveTextContent('no name of its own');
   });
 
-  it('says so when a character does not split', async () => {
+  it('draws a character that does not split whole, with its story and no chips', async () => {
+    mockedBreakdownOf.mockResolvedValue({ c: '一', p: null, o: { t: ['The number 1'] } });
     renderWithProviders(<ComponentReview chars={['一']} charSet="trad" open onToggle={vi.fn()} />);
 
-    expect(await screen.findByText('No components')).toBeInTheDocument();
+    expect(await screen.findByTestId('origin')).toHaveTextContent('The number 1');
+    expect(screen.queryByTestId('part-chip')).not.toBeInTheDocument();
   });
 
   it('offers a retry when the stroke data does not load', async () => {
@@ -334,7 +355,7 @@ describe('ComponentReview', () => {
 
     await userEvent.click(within(ai).getByRole('button', { name: '疑' }));
 
-    expect(chipNames(ai)).toEqual(['匕', '矢', 'no name of its own', '疋', '‹ Back to 礙']);
+    expect(chipNames(ai)).toEqual(['匕', '矢', 'no name of its own', '疋']);
     expect(screen.getByTestId('part-line')).toHaveTextContent('to doubt');
     const faded = within(ai).getAllByTestId('stroke-faded');
     expect(faded).toHaveLength(5);
@@ -353,33 +374,21 @@ describe('ComponentReview', () => {
     expect(within(ai).getAllByTestId('stroke-faded')).toHaveLength(14);
   });
 
-  it('goes back one step, and starts again from the whole character', async () => {
+  it('goes back up the breadcrumb, one step or to the whole character', async () => {
     renderWithProviders(<ComponentReview chars={['礙']} charSet="trad" open onToggle={vi.fn()} />);
     const ai = await screen.findByTestId('breakdown-礙');
     await userEvent.click(within(ai).getByRole('button', { name: '疑' }));
     await userEvent.click(within(ai).getByRole('button', { name: '矢' }));
 
-    await userEvent.click(within(ai).getByRole('button', { name: '‹ Back to 疑' }));
+    await userEvent.click(screen.getByRole('button', { name: '疑' }));
     expect(screen.getByTestId('part-line')).toHaveTextContent('to doubt');
-    expect(chipNames(ai)).toContain('‹ Back to 礙');
+    expect(chipNames(ai)).toEqual(['匕', '矢', 'no name of its own', '疋']);
 
     await userEvent.click(within(ai).getByRole('button', { name: '矢' }));
-    await userEvent.click(within(ai).getByRole('button', { name: 'Start again' }));
+    await userEvent.click(screen.getByRole('button', { name: '礙' }));
     expect(chipNames(ai)).toEqual(['石', '疑']);
     expect(screen.queryByTestId('part-line')).not.toBeInTheDocument();
     expect(within(ai).queryAllByTestId('stroke-faded')).toHaveLength(0);
-  });
-
-  it('says so when a tapped part does not split any more', async () => {
-    renderWithProviders(<ComponentReview chars={['礙']} charSet="trad" open onToggle={vi.fn()} />);
-    const ai = await screen.findByTestId('breakdown-礙');
-    await userEvent.click(within(ai).getByRole('button', { name: '疑' }));
-
-    await userEvent.click(within(ai).getByRole('button', { name: '矢' }));
-
-    const line = screen.getByTestId('part-line');
-    expect(line).toHaveTextContent('arrow');
-    expect(line).toHaveTextContent('The smallest part here');
   });
 
   describe('the report of a wrong breakdown', () => {

@@ -7,9 +7,10 @@ import { colors, fonts, partInk } from '../../theme';
 import { loadCharData } from '../../utils/charDataLoader';
 import { Point, animationLength, strokeTimings } from '../../utils/strokeAnimation';
 import { reportError } from '../../services/errorReporting';
+import { breakdownOf } from '../../services/breakdownService';
 import { hanziSx } from '../Test/Study/parts';
 import CharacterBreakdown from './CharacterBreakdown';
-import OriginLine from './OriginLine';
+import { Story } from './BreakdownDetails';
 import { CHAR_SIZE } from './size';
 import { useBreakdown } from './useBreakdown';
 
@@ -130,8 +131,8 @@ const ViewSwitch: React.FC<{ label: string; on: boolean; onChange: (on: boolean)
  * in the reveal after a CM lapse, or the character in one ink. "Animate" draws
  * the strokes in order in the inks of that view, then shows the view at rest
  * again. The parts take no tap while the strokes draw. A character with no
- * breakdown has no switch: it is always in one ink. The origin shows in both
- * views (#569): under the parts, or in plain text under the one ink.
+ * breakdown has no switch: it is always in one ink. The story of an atom
+ * shows under its one ink.
  */
 const CharacterPanel: React.FC<{ char: string }> = ({ char }) => {
   const [load] = useBreakdown(char);
@@ -148,7 +149,14 @@ const CharacterPanel: React.FC<{ char: string }> = ({ char }) => {
   useEffect(() => {
     // The panel takes a key by its character, so a new character starts with no data.
     let cancelled = false;
+    // A variant with no stroke data of its own draws its standard form (爲 as 為).
     strokeDataOf(char)
+      .catch((error) =>
+        breakdownOf(char).then((breakdown) => {
+          if (!breakdown.v) throw error;
+          return strokeDataOf(breakdown.v);
+        }),
+      )
       .then((loaded) => {
         if (!cancelled) setData(loaded);
       })
@@ -221,8 +229,13 @@ const CharacterPanel: React.FC<{ char: string }> = ({ char }) => {
           </Box>
         )}
       </Box>
+      {!showParts && load.status === 'done' && load.breakdown.v && (
+        <Box sx={{ fontSize: 13, color: colors.textSecondary }}>
+          {copy.test.variantOf(load.breakdown.v)}
+        </Box>
+      )}
       {!showParts && load.status === 'done' && load.breakdown.o && (
-        <OriginLine origin={load.breakdown.o} parts={[]} />
+        <Story origin={load.breakdown.o} sx={{ fontSize: 13, color: colors.textSecondary }} />
       )}
       {parts && (
         <ViewSwitch label={copy.wordPage.composition} on={composition} onChange={setComposition} />

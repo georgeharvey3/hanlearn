@@ -20,8 +20,8 @@ const strokesOf = (char: string) =>
   );
 
 /**
- * The breakdown file of a character and its stroke outlines. A character that
- * does not split needs no strokes, so its strokes are not fetched.
+ * The breakdown file of a character and its stroke outlines. An atom draws
+ * its character whole, so it needs its strokes too.
  */
 export const useBreakdown = (char: string): [BreakdownLoad, () => void] => {
   const [load, setLoad] = useState<BreakdownLoad>({ status: 'loading' });
@@ -31,7 +31,8 @@ export const useBreakdown = (char: string): [BreakdownLoad, () => void] => {
     let cancelled = false;
     breakdownOf(char)
       .then(async (breakdown) => {
-        const strokes = breakdown.p ? await strokesOf(char) : [];
+        // A variant draws the strokes of its standard form, which its parts index.
+        const strokes = await strokesOf(breakdown.v ?? char);
         if (!cancelled) setLoad({ status: 'done', breakdown, strokes });
       })
       .catch((error) => {

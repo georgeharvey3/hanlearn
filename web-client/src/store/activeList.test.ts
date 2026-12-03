@@ -15,7 +15,6 @@ vi.mock('../firebase/config', () => ({
   auth: {},
   db: {},
   functions: {},
-  perf: null,
   analytics: null,
 }));
 vi.mock('../services/wordService');

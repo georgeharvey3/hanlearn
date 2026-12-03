@@ -1,1 +1,9 @@
+# core.hooksPath points at the main checkout, so this script also runs in
+# each git worktree, and a new worktree has no web-client packages. Without
+# them, lint-staged runs a bare ESLint that cannot load
+# web-client/eslint.config.mjs (ERR_MODULE_NOT_FOUND '@eslint/js').
+if [ ! -d web-client/node_modules ]; then
+  echo "pre-commit: installing web-client packages for this worktree"
+  npm --prefix web-client ci --no-audit --no-fund
+fi
 npx lint-staged
