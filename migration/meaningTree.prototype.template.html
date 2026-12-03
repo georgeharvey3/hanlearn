@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE · Meaning tree (#610)</title>
+<style>
+  :root { --ink:#1f2933; --muted:#6b7680; --line:#e3e6ea; --accent:#b5452f; --bg:#fafaf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; }
+  .muted { color: var(--muted); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 12px; min-width:130px; }
+  .stat b { display:block; font-size:20px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0; }
+  .tabs button, .chip, .btn { font: inherit; border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 10px; cursor:pointer; }
+  .tabs button.on { border-color: var(--accent); color: var(--accent); font-weight:600; }
+  .hz { font-family: "Noto Sans CJK SC", "PingFang SC", "Source Han Sans", sans-serif; }
+  .row { display:grid; grid-template-columns: 260px 1fr 1fr; gap:16px; align-items:start; }
+  @media (max-width: 860px) { .row { grid-template-columns: 1fr; } }
+  svg.big { width:240px; height:240px; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .tree { font-size: 14px; }
+  .tree ul { list-style:none; padding-left: 18px; margin: 2px 0; border-left: 1px dashed var(--line); }
+  .tree > ul { padding-left: 0; border-left: none; }
+  .node { cursor:pointer; padding:1px 4px; border-radius:4px; display:inline-flex; gap:6px; align-items:baseline; flex-wrap:wrap; }
+  .node:hover { background:#f2efe9; }
+  .node.sel { background:#fbe9e4; }
+  .role { font-size:11px; padding:0 6px; border-radius:10px; border:1px solid currentColor; }
+  .r-meaning { color:#2f6db5; } .r-sound { color:#b5452f; } .r-empty { color:#7a7a7a; } .r-unexplained { color:#9a6b00; }
+  .kind { font-size:11px; color: var(--muted); }
+  .gap { font-size:12px; color:#9a6b00; }
+  .detail { margin-top:10px; font-size:14px; }
+  .detail .story { margin-top:6px; }
+  .wikt { color:#6b5ca5; }
+  input.search { font: inherit; font-size:20px; width: 120px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; }
+  table { border-collapse: collapse; width:100%; font-size:13px; }
+  td, th { border-bottom:1px solid var(--line); padding:4px 6px; text-align:left; }
+  td a { cursor:pointer; color: var(--accent); }
+  .scenario { margin: 6px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Meaning tree prototype <span class="muted">· throwaway, issue #610</span></h1>
+  <p class="muted" style="max-width:780px">
+    The question: if the breakdown shows <b>true character origins only</b>, is it still useful?
+    A part splits only when its own origin names its parts; every other part is an <b>atom</b>.
+    Wiktionary decides the type over Make Me a Hanzi; a simplified character takes the origin of its
+    traditional form. Left: today's tree (shape splits to single strokes). Right: the meaning tree.
+    Stories marked <span class="wikt">⟨wikt⟩</span> are Wiktionary text that the real build would rewrite in our own words.
+  </p>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>Walkthroughs</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="scenario card" id="scenario"></div>
+
+  <h2>Character</h2>
+  <p>Any HSK character: <input class="search hz" id="search" maxlength="1" placeholder="字"> <span class="muted" id="miss"></span></p>
+  <div class="row">
+    <div>
+      <svg class="big" id="draw" viewBox="0 0 1024 1024"></svg>
+      <div class="detail" id="detail"></div>
+    </div>
+    <div class="card tree"><b>Now</b> <span class="muted" id="oldCount"></span><div id="old"></div></div>
+    <div class="card tree"><b>Meaning tree</b> <span class="muted" id="newCount"></span><div id="new"></div></div>
+  </div>
+
+  <h2>Gaps <span class="muted">(would go to origin-gaps.md; none fails the build)</span></h2>
+  <div class="tabs" id="gapTabs"></div>
+  <div class="card" style="max-height:420px; overflow:auto"><table id="gaps"></table></div>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const INKS = ['#2f6db5', '#b5452f', '#3c8c4a', '#8a4fb0', '#c7871f', '#2a9a9a'];
+const ROLE = { meaning: 'Meaning', sound: 'Sound', empty: 'No meaning or sound', unexplained: 'Not explained' };
+const KIND = { picture: 'picture', indicative: 'sign', compound: 'compound', loan: 'loan', contested: 'contested', unknown: 'no origin data', unexplained: 'not explained', empty: 'empty', fused: 'fused (parts no longer drawn)' };
+
+const SCENARIOS = [
+  ['木', 'A picture is an atom', 'Today 木 splits into 十 "ten" + 人 "person". In the meaning tree it is a leaf with its picture story.'],
+  ['好', 'Two pictures make a meaning', 'Woman + child. Each part is an atom: tap 女 and it goes no deeper.'],
+  ['他', 'Wiktionary over Make Me a Hanzi', 'Make Me a Hanzi tells a meaning story; Wiktionary says meaning 亻 + sound 也.'],
+  ['照', 'The tree recurses through origins', '照 = fire + sound 昭; 昭 = sun + sound 召; 召 = mouth + sound 刀 (where the data has it).'],
+  ['酒', 'A side form matches its full form', 'Wiktionary names 水; the drawn part is 氵. 酉 is a picture atom: no "bald + sun".'],
+  ['這', 'A wrong sound part is corrected', 'Make Me a Hanzi gives 辶 as the sound. Wiktionary: meaning 辶, sound 言.'],
+  ['鸡', 'Simplified: a replaced part is empty', '鷄 → 鸡 replaced 奚 with 又. 又 shows "No meaning or sound"; 鸟 keeps its role.'],
+  ['汉', 'Simplified with a redirect', 'Takes the origin of 漢. Watch what happens to 又.'],
+  ['学', 'A hedged origin is contested', 'Wiktionary says "Possibly…". The level is not explained rather than taking a side.'],
+  ['德', 'A named part not in the strokes', 'The sound part 惪 is drawn as 𢛳. The stroke match fails: a gap row.'],
+  ['鳥', 'No backwards split', 'Today 鳥 = 烏 + 一. As a picture it is one atom.'],
+  ['来', 'A loan', 'A picture of wheat, borrowed for its sound to mean "come".'],
+  ['中', 'A folk story replaced', 'Make Me a Hanzi: a line through a box. Wiktionary: a flagpole.'],
+  ['謝', 'A typical compound', 'Meaning 言 + sound 射, each an atom or compound of its own.'],
+];
+
+let state = { char: null, path: [], sel: null, gapType: null };
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'on') e.onclick = v; else if (k === 'cls') e.className = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+
+function renderStats() {
+  const s = DATA.stats;
+  const box = document.getElementById('stats');
+  const stat = (label, value) => el('div', { cls: 'stat' }, el('b', {}, String(value)), label);
+  box.append(
+    stat('HSK characters', s.chars),
+    stat('parts now', s.oldNodes),
+    stat('parts in meaning trees', s.newNodes),
+    ...Object.entries(s.topKind).sort((a, b) => b[1] - a[1]).map(([k, v]) => stat(`top level: ${KIND[k] ?? k}`, v)),
+    stat('unexplained pieces', s.unexplainedPieces),
+  );
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  SCENARIOS.forEach(([c, title]) => {
+    tabs.append(el('button', { cls: state.char === c ? 'on hz' : 'hz', on: () => show(c) }, `${c} · ${title}`));
+  });
+  const sc = SCENARIOS.find(([c]) => c === state.char);
+  document.getElementById('scenario').innerHTML = '';
+  document.getElementById('scenario').append(sc ? el('div', {}, el('b', {}, sc[1] + '. '), sc[2]) : el('span', { cls: 'muted' }, 'Free play: pick a walkthrough or type a character.'));
+}
+
+const nodeAt = (tree, path) => path.reduce((n, i) => n.parts[i], tree);
+
+function draw(entry) {
+  const svg = document.getElementById('draw');
+  svg.innerHTML = '';
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('transform', 'translate(0,900) scale(1,-1)');
+  const focus = nodeAt(entry.tree, state.path);
+  const inkOf = new Map();
+  (focus.parts ?? []).forEach((p, i) => p.s.forEach((s) => inkOf.set(s, p.role === 'unexplained' ? '#c9a54a' : p.role === 'empty' ? '#9a9a9a' : INKS[i % INKS.length])));
+  const inFocus = new Set(focus.s);
+  const selS = new Set(state.sel?.s ?? []);
+  entry.m.forEach((pts, i) => {
+    const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    const xy = [];
+    for (let k = 0; k < pts.length; k += 2) xy.push(`${pts[k]},${pts[k + 1]}`);
+    pl.setAttribute('points', xy.join(' '));
+    pl.setAttribute('fill', 'none');
+    pl.setAttribute('stroke-linecap', 'round');
+    pl.setAttribute('stroke-linejoin', 'round');
+    pl.setAttribute('stroke-width', selS.has(i) ? 78 : 60);
+    pl.setAttribute('stroke', !inFocus.has(i) ? '#e4e4e4' : inkOf.get(i) ?? '#1f2933');
+    g.append(pl);
+  });
+  svg.append(g);
+}
+
+function oldTree(parts) {
+  return el('ul', {}, parts.map((p) => el('li', {},
+    el('span', { cls: 'node' }, el('span', { cls: 'hz' }, p.c ?? '·'), el('span', { cls: 'muted' }, p.l ?? '')),
+    p.p ? oldTree(p.p) : null)));
+}
+
+function newTree(node, path) {
+  const li = (n, i) => {
+    const p = [...path, i];
+    const sel = state.sel === n;
+    return el('li', {},
+      el('span', { cls: 'node' + (sel ? ' sel' : ''), on: (e) => { e.stopPropagation(); select(n, p); } },
+        el('span', { cls: 'hz' }, n.c ?? '·'),
+        n.role ? el('span', { cls: `role r-${n.role}` }, ROLE[n.role]) : null,
+        el('span', {}, n.l ?? ''),
+        n.y ? el('span', { cls: 'muted' }, n.y) : null,
+        n.parts ? null : el('span', { cls: 'kind' }, KIND[n.kind] ?? n.kind),
+        n.replaces ? el('span', { cls: 'kind' }, `replaces ${n.replaces}`) : null,
+        n.named ? el('span', { cls: 'kind' }, `named ${n.named}`) : null,
+        (n.gaps ?? []).map((g) => el('span', { cls: 'gap' }, `⚠ ${g.type} ${g.part ?? ''} ${g.detail ?? ''}`))),
+      n.parts ? newTree(n, p) : null);
+  };
+  return el('ul', {}, node.parts.map(li));
+}
+
+function select(n, p) {
+  state.sel = n;
+  state.path = n.parts ? p : p.slice(0, -1);
+  render();
+}
+
+function detail(entry) {
+  const n = state.sel ?? entry.tree;
+  const box = document.getElementById('detail');
+  box.innerHTML = '';
+  const story = n.story ?? '';
+  box.append(
+    el('div', {}, el('span', { cls: 'hz', style: 'font-size:28px' }, n.c ?? '·'), ' ',
+      n.role ? el('span', { cls: `role r-${n.role}` }, ROLE[n.role]) : null, ' ',
+      el('b', {}, n.l ?? ''), ' ', n.y ? el('span', { cls: 'muted' }, n.y) : null),
+    el('div', { cls: 'kind' }, `origin: ${KIND[n.kind] ?? n.kind}` + (n.source ? ` · source: ${n.source}` : '') + (n.simplifiedFrom ? ` · simplified from ${n.simplifiedFrom}` : '')),
+    story ? el('div', { cls: 'story' + (story.startsWith('⟨wikt⟩') ? ' wikt' : '') }, story) : null,
+    n.note ? el('div', { cls: 'kind' }, `Wiktionary: ${n.note.slice(0, 200)}`) : null,
+    state.path.length ? el('div', { style: 'margin-top:8px' }, el('button', { cls: 'btn', on: () => { state.path = []; state.sel = null; render(); } }, 'Back to the whole character')) : null,
+  );
+}
+
+function render() {
+  renderTabs();
+  const entry = DATA.chars[state.char];
+  if (!entry) return;
+  draw(entry);
+  detail(entry);
+  const count = (ps, key) => ps.reduce((a, p) => a + 1 + count(p[key] ?? [], key), 0);
+  document.getElementById('old').innerHTML = '';
+  document.getElementById('old').append(entry.old.length ? oldTree(entry.old) : el('span', { cls: 'muted' }, 'no parts'));
+  document.getElementById('oldCount').textContent = `${count(entry.old, 'p')} parts`;
+  document.getElementById('new').innerHTML = '';
+  document.getElementById('new').append(entry.tree.parts ? newTree(entry.tree, []) : el('div', {}, el('span', { cls: 'kind' }, `atom: ${KIND[entry.tree.kind] ?? entry.tree.kind}`)));
+  document.getElementById('newCount').textContent = `${count(entry.tree.parts ?? [], 'parts')} parts`;
+}
+
+function show(c) {
+  if (!DATA.chars[c]) { document.getElementById('miss').textContent = `${c} is not an HSK character here`; return; }
+  document.getElementById('miss').textContent = '';
+  state = { ...state, char: c, path: [], sel: null };
+  document.getElementById('search').value = c;
+  render();
+}
+
+function renderGaps() {
+  const types = [...new Set(DATA.gaps.map((g) => g[2]))];
+  const tabs = document.getElementById('gapTabs');
+  tabs.innerHTML = '';
+  types.forEach((t) => tabs.append(el('button', { cls: state.gapType === t ? 'on' : '', on: () => { state.gapType = t; renderGaps(); } }, `${t} (${DATA.gaps.filter((g) => g[2] === t).length})`)));
+  const rows = DATA.gaps.filter((g) => !state.gapType || g[2] === state.gapType).slice(0, 400);
+  const table = document.getElementById('gaps');
+  table.innerHTML = '';
+  table.append(el('tr', {}, el('th', {}, 'Character'), el('th', {}, 'At part'), el('th', {}, 'Gap'), el('th', {}, 'Named part'), el('th', {}, 'Detail')));
+  rows.forEach(([c, at, t, part, d]) => table.append(el('tr', {},
+    el('td', { cls: 'hz' }, el('a', { on: () => { show(c); window.scrollTo(0, document.getElementById('search').offsetTop - 20); } }, c)),
+    el('td', { cls: 'hz' }, at ?? ''), el('td', {}, t), el('td', { cls: 'hz' }, part ?? ''), el('td', {}, d))));
+}
+
+document.getElementById('search').addEventListener('input', (e) => { const c = [...e.target.value][0]; if (c) show(c); });
+renderStats();
+state.gapType = DATA.gaps[0]?.[2] ?? null;
+renderGaps();
+show('木');
+</script>
+</body>
+</html>

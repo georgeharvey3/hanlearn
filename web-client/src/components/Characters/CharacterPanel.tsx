@@ -7,6 +7,7 @@ import { colors, fonts, partInk } from '../../theme';
 import { loadCharData } from '../../utils/charDataLoader';
 import { Point, animationLength, strokeTimings } from '../../utils/strokeAnimation';
 import { reportError } from '../../services/errorReporting';
+import { breakdownOf } from '../../services/breakdownService';
 import { hanziSx } from '../Test/Study/parts';
 import CharacterBreakdown from './CharacterBreakdown';
 import OriginLine from './OriginLine';
@@ -148,7 +149,14 @@ const CharacterPanel: React.FC<{ char: string }> = ({ char }) => {
   useEffect(() => {
     // The panel takes a key by its character, so a new character starts with no data.
     let cancelled = false;
+    // A variant with no stroke data of its own draws its standard form (爲 as 為).
     strokeDataOf(char)
+      .catch((error) =>
+        breakdownOf(char).then((breakdown) => {
+          if (!breakdown.v) throw error;
+          return strokeDataOf(breakdown.v);
+        }),
+      )
       .then((loaded) => {
         if (!cancelled) setData(loaded);
       })
@@ -221,6 +229,11 @@ const CharacterPanel: React.FC<{ char: string }> = ({ char }) => {
           </Box>
         )}
       </Box>
+      {!showParts && load.status === 'done' && load.breakdown.v && (
+        <Box sx={{ fontSize: 13, color: colors.textSecondary }}>
+          {copy.test.variantOf(load.breakdown.v)}
+        </Box>
+      )}
       {!showParts && load.status === 'done' && load.breakdown.o && (
         <OriginLine origin={load.breakdown.o} parts={[]} />
       )}

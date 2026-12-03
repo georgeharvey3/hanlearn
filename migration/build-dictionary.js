@@ -13,6 +13,7 @@
  *     hsk-index.json, the HSK index of the Dashboard)
  *   ../web-client/public/sentences/ (the example sentences, see #465)
  *   ../web-client/public/breakdowns/ (the component breakdowns, see #528)
+ *   ../web-client/public/meaning-tree/ (the meaning trees that the app shows, see #610)
  *   ../web-client/public/handwriting/ (the templates of the handwriting pad, see #476)
  *   sentences/coverage.md (the coverage report, on a local run only)
  *   components/wiktionary-differences.md (the parts that differ from
@@ -26,10 +27,17 @@ const path = require('path');
 const { ranksOf, resolveCatalogue } = require('./premadeCatalogue');
 const { checkHskIndex, hskIndexOf } = require('./hskIndex');
 const { buildExampleSentences, unfilledOf } = require('./exampleSentences');
-const { buildBreakdowns, compareWithWiktionary, parseMakeMeAHanzi } = require('./componentBreakdown');
+const {
+  breakdownFileName,
+  buildBreakdowns,
+  compareWithWiktionary,
+  parseMakeMeAHanzi,
+} = require('./componentBreakdown');
 const { cleanDictionary, isUnclean } = require('./cleanMeaning');
 const { endsOf } = require('./strokeMedians');
 const { templatesOf } = require('./handwritingTemplates');
+const { variantsOf } = require('./breakdownVariants');
+const { writeMeaningTrees } = require('./meaningTree.prototype');
 
 /**
  * The HSK 3.0 bands of the catalogue, from drkameleon/complete-hsk-vocabulary
@@ -355,6 +363,11 @@ function buildComponentBreakdowns(catalogue, outputDir) {
   );
   fs.copyFileSync(path.join(sourceDir, 'LGPL'), path.join(outputDir, 'LICENSE.txt'));
   fs.copyFileSync(path.join(sourceDir, 'GPL'), path.join(outputDir, 'GPL.txt'));
+
+  // A variant with no breakdown shows the breakdown of its standard form.
+  const variants = variantsOf(readCedict(), (char) => breakdownFileName(char) in result.files);
+  fs.writeFileSync(path.join(outputDir, 'variants.json'), JSON.stringify(variants));
+  console.log('Variants that show the breakdown of their standard form: ' + Object.keys(variants).length);
 
   const count = Object.keys(result.files).length;
   console.log(
@@ -798,6 +811,10 @@ function buildDictionary() {
 
   console.log('Writing the component breakdowns...');
   buildComponentBreakdowns(catalogue, path.join(outputDir, 'breakdowns'));
+
+  console.log('Writing the meaning trees...');
+  const trees = writeMeaningTrees(path.join(outputDir, 'breakdowns'), path.join(outputDir, 'meaning-tree'));
+  console.log('Wrote ' + trees.stats.chars + ' meaning trees to: ' + path.join(outputDir, 'meaning-tree'));
 
   console.log('Writing the handwriting templates...');
   writeHandwritingTemplates(words, ranks, path.join(outputDir, 'handwriting'));

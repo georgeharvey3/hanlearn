@@ -67,7 +67,6 @@ The story names a character that is no part of the breakdown.
 | 兌 | 丷 |
 | 全 | 入 |
 | 共 | 廾 |
-| 具 | 目 |
 | 典 | 冊 |
 | 兼 | 禾 |
 | 冈 | 岡 |
@@ -79,7 +78,6 @@ The story names a character that is no part of the breakdown.
 | 农 | 田 |
 | 农 | 辰 |
 | 几 | 丌 |
-| 出 | 屮 |
 | 击 | 擊 |
 | 別 | 另 |
 | 卉 | 艹 |
@@ -198,7 +196,6 @@ The story names a character that is no part of the breakdown.
 | 累 | 纍 |
 | 累 | 畾 |
 | 絕 | 刀 |
-| 縣 | 県 |
 | 罕 | ⺳ |
 | 罚 | 罰 |
 | 罚 | 詈 |

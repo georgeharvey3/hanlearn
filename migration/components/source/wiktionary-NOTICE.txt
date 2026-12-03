@@ -13,6 +13,17 @@ https://creativecommons.org/licenses/by-sa/4.0/
 The build reads the file only to compare the component breakdowns with it.
 It writes no Wiktionary data into the published breakdown files.
 
+wiktionary-glyphs.json holds the glyph origin of each HSK character and of
+its parts: the type codes of its {{liushu}} and {{Han compound}} templates,
+and the text of the "Glyph origin" and "Etymology" sections of the Chinese
+entry, as plain text. migration/fetch-glyph-origins.js reads it from
+Wiktextract, and migration/fetch-glyph-sections.js adds the "Glyph origin"
+sections that Wiktextract does not keep, from the Wiktionary API.
+
+The build writes this text into the meaning tree files of
+web-client/public/meaning-tree/, with their own ATTRIBUTION.txt and the
+CC BY-SA 4.0 licence (CC-BY-SA-4.0.txt) as LICENSE.txt.
+
 Wiktextract: Tatu Ylonen, "Wiktextract: Wiktionary as Machine-Readable
 Structured Data", Proceedings of the 13th Conference on Language Resources and
 Evaluation (LREC), pp. 1317-1325, Marseille, 2022.
