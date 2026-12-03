@@ -1,9 +1,12 @@
 /**
- * The component breakdown of a character (#527, #528): the tree of its parts,
- * the strokes of each part, a label for each part, and the origin of the
- * character (#569). buildBreakdowns is pure: it reads and writes no file.
- * build-dictionary.js reads the sources and writes one breakdown file for
- * each HSK character.
+ * The component breakdown of a character (#527, #528). breakdownOf gives the
+ * **stroke index**: the tree of its parts, the strokes of each part and a
+ * label for each part. buildBreakdowns turns the stroke index into the
+ * meaning trees of meaningTree.js (#610), which the breakdown files hold.
+ * buildBreakdowns is pure: it reads and writes no file. build-dictionary.js
+ * reads the sources and writes one breakdown file for each HSK character.
+ *
+ * The rules below are the rules of the stroke index.
  *
  * The build does not find a part by its shape, and it has no tolerance to
  * tune. It reads **definitions**. A definition gives one character, drawn
@@ -34,6 +37,8 @@
  *   buildBreakdowns.
  */
 
+const { buildMeaningTrees } = require('./meaningTree');
+
 /** The Ideographic Description Characters, with the number of their operands. */
 const OPERATORS = {
   '⿰': 2, '⿱': 2, '⿲': 3, '⿳': 3, '⿴': 2, '⿵': 2,
@@ -42,15 +47,6 @@ const OPERATORS = {
 
 /** The mark of an unnamed piece in a Make Me a Hanzi decomposition. */
 const UNNAMED = '？';
-
-/** The side of a meaning-and-sound origin that each etymology field gives, and its key in the file. */
-const SIDES = { semantic: { side: 'meaning', key: 'm' }, phonetic: { side: 'sound', key: 'n' } };
-
-/** The etymology types of Make Me a Hanzi that give a story origin. */
-const STORY_TYPES = new Set(['ideographic', 'pictographic']);
-
-/** A Han character, which a story can name as a part. */
-const HAN = /\p{Script=Han}/u;
 
 /**
  * The sources of a definition, in the order that a top character tries them.
@@ -461,7 +457,6 @@ function breakdownContext({
     strokeNames: new Map(),
     used: new Set(),
     origins: new Map(Object.entries(origins)),
-    originMismatches: [],
   };
   const add = (definition) => {
     if (!context.definitions.has(definition.char)) context.definitions.set(definition.char, []);
@@ -550,8 +545,8 @@ function topDefinition(context, char) {
 }
 
 /**
- * The breakdown of one character: `{ c, p, o? }`, where `p` is its parts, or
- * null for a character of one stroke, and `o` its origin: see originOf. Each
+ * The breakdown of one character in the stroke index: `{ c, p }`, where `p`
+ * is its parts, or null for a character of one stroke. Each
  * part is `{ c, s, l, y?, p? }`: the character (null for a piece with no
  * name), the indices of its strokes in the top character, its label (null
  * with no name), its pinyin and its own parts. Only a part of one stroke has
@@ -572,10 +567,7 @@ function breakdownOf(context, char) {
   const key = `${char}/${count}`;
   const map = top ? strokesFor(context, char, key, top.definition, top.map) : strokes;
   const p = splitOf(context, char, node, map, top?.definition.source ?? null, [key]);
-  const breakdown = { c: char, p };
-  const origin = originOf(context, char, p, map);
-  if (origin) breakdown.o = origin;
-  return breakdown;
+  return { c: char, p };
 }
 
 /**
@@ -729,174 +721,20 @@ function makePart(context, part, s) {
   return made;
 }
 
-/**
- * The sides of a meaning-and-sound etymology of `char`: the part that gives
- * its meaning and the part that gives its sound, as the etymology names them.
- * Each side is `{ char, side, key, strokes }`. `strokes` is the text of the
- * strokes that the Make Me a Hanzi entry gives the part, in the top
- * character, or null when the entry does not count the strokes of the
- * character or does not hold the part. `strokes[i]` is the stroke of the top
- * character for stroke `i` of the entry.
- */
-function sidesOf(context, char, strokes, etymology) {
-  const entry = context.entries.get(char);
-  const sets = new Map();
-  if (entry && entry.matches.length === strokes.length && entry.decomposition) {
-    const walk = (node, path) => {
-      const name = node.char ?? context.groupNames.get(node.ids);
-      if (name && path.length) {
-        const s = entry.matches.flatMap((match, i) =>
-          match && match.length >= path.length && path.every((p, k) => match[k] === p) ? [strokes[i]] : [],
-        );
-        if (!sets.has(name)) sets.set(name, s.sort(ascending).join(','));
-      }
-      (node.children ?? []).forEach((child, k) => walk(child, [...path, k]));
-    };
-    walk(parseIds(entry.decomposition), []);
-  }
-  return Object.entries(SIDES).flatMap(([field, { side, key }]) => {
-    const part = etymology[field];
-    return part ? [{ char: part, side, key, strokes: sets.get(part) ?? null }] : [];
-  });
-}
-
-/** The parts of a tree level by level: the top parts first, then their parts. */
-function* levelsOf(parts) {
-  let level = parts ?? [];
-  while (level.length) {
-    yield level.filter((part) => part.c !== null);
-    level = level.flatMap((part) => part.p ?? []);
-  }
-}
-
-/**
- * The part that a side names. The stroke match comes first: a top part that
- * is the character of the side or has its strokes, or a deeper part with its
- * strokes. So the 𧾷 of 跑 is the meaning part that the data calls 足, and
- * the 心 of 德 is found under 𢛳, which Make Me a Hanzi does not have as a
- * step. When the entry gives the side no strokes (塗 is 涂 over 土, so 氵 has
- * none), partNamed finds the side by its character. Null when no part
- * matches.
- */
-function sidePart(parts, side) {
-  let depth = 0;
-  for (const level of levelsOf(parts)) {
-    const hit = level.find(
-      (part) => (depth === 0 && part.c === side.char) || part.s.join(',') === side.strokes,
-    );
-    if (hit) return hit;
-    depth += 1;
-  }
-  return partNamed(parts, side.char);
-}
-
-/**
- * The forms that the text of an origin can name for a part that the drawing
- * shows in another glyph: the story of 亲 names 木, and 亲 draws 朩. The
- * first form of each group is the one that the text names. These groups
- * apply to the origin only. SAME_PART stays strict, so that the Wiktionary
- * comparison still lists a part that the breakdown names with a wrong form.
- */
-const ORIGIN_FORMS = ['木朩', '乂㐅', '玉王', '户戶', '疋𤴓𤴔', '厂𠂆', '亏亐', '止龰', '亼亽', '日曰'];
-const ORIGIN_FORM = new Map(ORIGIN_FORMS.flatMap((forms) => [...forms].map((form) => [form, [...forms][0]])));
-
-/** One name for each form of a part, as the text of an origin names it. */
-const originForm = (char) => {
-  const form = samePart(char);
-  return ORIGIN_FORM.get(form) ?? form;
-};
-
-/**
- * The part that a character of an origin names: the part nearest the top with
- * that character, or with another form of it (人 names 亻, 木 names 朩). On
- * one level, the same character comes before another form. Null when no part
- * matches.
- */
-function partNamed(parts, char) {
-  for (const level of levelsOf(parts)) {
-    const hit =
-      level.find((part) => part.c === char) ?? level.find((part) => originForm(part.c) === originForm(char));
-    if (hit) return hit;
-  }
-  return null;
-}
-
-/**
- * The text of a story as a list of segments: a text, or `{ c, s }` for a
- * character of the story that is a part, with the strokes of that part. A
- * character that is no part stays in the text, and `misses` takes it. The
- * build does not repair the text.
- */
-function storyOf(hint, top, parts, misses) {
-  const segments = [];
-  for (const c of hint) {
-    const part = HAN.test(c) ? partNamed(parts, c) : null;
-    if (part) segments.push({ c, s: part.s });
-    else {
-      if (HAN.test(c) && c !== top) misses.push(c);
-      if (typeof segments[segments.length - 1] === 'string') segments[segments.length - 1] += c;
-      else segments.push(c);
-    }
-  }
-  return segments;
-}
-
-/**
- * The origin of a top character (#569): how its form came to carry its
- * meaning. The etymology of its Make Me a Hanzi entry gives it. Gives null
- * when there is none, or one of:
- *
- * - a story origin, `{ t }`, for an ideographic or pictographic character:
- *   the segments of storyOf
- * - a meaning-and-sound origin, `{ m?, n? }`, for a pictophonetic character.
- *   `m` is the meaning part, `{ c, l?, s? }`, with the gloss of the entry.
- *   `n` is the sound part, `{ c, y?, s? }`, with its pinyin. `s` holds the
- *   strokes of the part that the stroke match finds (see sidePart), and `c`
- *   its character. With no such part, `c` is the character of the data and
- *   there is no `s`. A side that the entry does not name is not there
- *
- * `map` gives the stroke of the top character for each stroke of its entry.
- * The overrides of `context.origins` come before the etymology of the entry.
- * Each character of a story and each side that no part matches goes to
- * `context.originMismatches`.
- */
-function originOf(context, char, parts, map) {
-  const etymology = context.origins.has(char)
-    ? context.origins.get(char)
-    : context.entries.get(char)?.etymology;
-  if (!etymology) return null;
-  const mismatch = (side, part) => context.originMismatches.push({ char, side, part });
-  if (STORY_TYPES.has(etymology.type)) {
-    if (!etymology.hint) return null;
-    const misses = [];
-    const t = storyOf(etymology.hint, char, parts, misses);
-    for (const part of new Set(misses)) mismatch('story', part);
-    return { t };
-  }
-  if (etymology.type !== 'pictophonetic') return null;
-  const origin = {};
-  for (const side of sidesOf(context, char, map, etymology)) {
-    const part = sidePart(parts, side);
-    const made = { c: part?.c ?? side.char };
-    if (side.side === 'meaning') {
-      if (etymology.hint) made.l = etymology.hint;
-    } else {
-      const pinyin = part?.y ?? pinyinOf(context, side.char);
-      if (pinyin) made.y = pinyin;
-    }
-    if (part) made.s = part.s;
-    else mismatch(side.side, side.char);
-    origin[side.key] = made;
-  }
-  return Object.keys(origin).length ? origin : null;
-}
-
 /** The name of the breakdown file of a character: its code point in hex, "7919" for 礙. */
 const breakdownFileName = (char) => char.codePointAt(0).toString(16);
 
 /**
- * The breakdown file of each character of `chars` that has a definition.
- * Gives the files by name, and these lists for the build to print or stop on:
+ * The breakdown file of each character of `chars` that has a definition: its
+ * meaning tree (see meaningTree.js). Gives:
+ *
+ * - `files`: the breakdown files by name
+ * - `index`: the stroke index by name, the full tree of each character, which
+ *   finds the strokes of each part. The Wiktionary comparison reads it
+ * - `gaps`: the rows of origin-gaps.md, the characters that each one touches
+ *   first. No gap fails the build
+ *
+ * and these lists for the build to print or stop on:
  *
  * - `missing`: the characters with no definition in any source
  * - `unresolved`: the named parts of 2 or more strokes that no definition
@@ -912,31 +750,44 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  * - `unlabelled`: the part characters that no source gives a label
  * - `fallback`: the parts that the labels file does not label: they show the
  *   first sense of a dictionary, or no label
- * - `unused`: the labels of parts that are in no tree (a typo)
+ * - `unused`: the labels of the labels file, and its `shapes`, whose part is
+ *   in no meaning tree
  * - `unusedDefinitions`: the texts of the definitions file that no breakdown
  *   uses
  * - `selfNamed`: the parts that have the name of a character above them, as
  *   "top > part". A character never holds itself
  * - `unknownOrigins`: the characters of the origin overrides that have no
  *   breakdown file (a typo)
- * - `originMismatches`: `{ char, side, part }` for each origin that does not
- *   fit its breakdown. `side` is 'story' for a character of a story that is
- *   no part, or 'meaning' or 'sound' for a side that the stroke match does
- *   not find. `part` is the character that the data names
+ * - `unusedStories`: the characters of the stories file that no meaning tree
+ *   uses
+ *
+ * The meaning trees read `glyphs` (the Wiktionary glyph origins), `loans`,
+ * `stories` and `medians` too: see sourcesOf in meaningTree.js.
  */
-function buildBreakdowns({ chars, entries, strokeCounts, strokeEnds, animcjk, definitions, labels, origins }) {
+function buildBreakdowns({
+  chars,
+  entries,
+  strokeCounts,
+  strokeEnds,
+  animcjk,
+  definitions,
+  labels,
+  origins,
+  glyphs = {},
+  loans,
+  stories,
+  medians,
+}) {
   const context = breakdownContext({ entries, strokeCounts, strokeEnds, animcjk, definitions, labels, origins });
-  const files = {};
+  const index = {};
   const missing = [];
   const sources = {};
   const unlabelled = new Set();
   const fallback = new Set();
-  const seen = new Set();
   const selfNamed = new Set();
   const collect = (parts, above) => {
     for (const part of parts ?? []) {
       if (part.c !== null && above.includes(part.c)) selfNamed.add(`${above[0]} > ${part.c}`);
-      if (part.c !== null) seen.add(part.c);
       if (part.c !== null && part.l === null) unlabelled.add(part.c);
       if (part.c !== null && !context.labels[part.c] && !context.names[part.c]) fallback.add(part.c);
       collect(part.p, part.c === null ? above : [...above, part.c]);
@@ -950,11 +801,35 @@ function buildBreakdowns({ chars, entries, strokeCounts, strokeEnds, animcjk, de
     sources[char] = topDefinition(context, char)?.definition.source ?? null;
     const breakdown = breakdownOf(context, char);
     collect(breakdown.p, [char]);
-    files[breakdownFileName(char)] = breakdown;
+    index[breakdownFileName(char)] = breakdown;
   }
+  const trees = buildMeaningTrees({
+    index,
+    glyphs,
+    entries,
+    loans,
+    stories,
+    origins,
+    strokeCounts,
+    medians,
+  });
+  // The parts that a meaning tree shows: only their labels stay in the labels file.
+  const shown = new Set();
+  const show = (parts) => {
+    for (const part of parts ?? []) {
+      if (part.c !== null) shown.add(part.c);
+      show(part.p);
+    }
+  };
+  for (const file of Object.values(trees.files)) show(file.p);
+  for (const char of trees.readLabels) shown.add(char);
   const fileDefinitions = [...context.definitions.values()].flat().filter((d) => d.source === 'file');
   return {
-    files,
+    files: trees.files,
+    index,
+    trees: trees.trees,
+    gaps: trees.gaps,
+    unusedStories: trees.unusedStories,
     missing,
     sources,
     unresolved: [...context.unresolved].sort(),
@@ -963,13 +838,12 @@ function buildBreakdowns({ chars, entries, strokeCounts, strokeEnds, animcjk, de
     irregular: [...context.used].filter((d) => d.irregular).map((d) => `${d.source}: ${d.text}`).sort(),
     unlabelled: [...unlabelled].sort(),
     fallback: [...fallback].sort(),
-    unused: Object.keys(context.labels).filter((char) => !seen.has(char)).sort(),
+    unused: [...new Set([...Object.keys(context.labels), ...context.shapes])]
+      .filter((char) => !shown.has(char))
+      .sort(),
     unusedDefinitions: fileDefinitions.filter((d) => !context.used.has(d)).map((d) => d.text),
     selfNamed: [...selfNamed].sort(),
-    unknownOrigins: [...context.origins.keys()].filter((char) => !files[breakdownFileName(char)]).sort(),
-    originMismatches: [...context.originMismatches].sort(
-      (a, b) => (a.char < b.char ? -1 : a.char > b.char ? 1 : 0),
-    ),
+    unknownOrigins: [...context.origins.keys()].filter((char) => !index[breakdownFileName(char)]).sort(),
   };
 }
 

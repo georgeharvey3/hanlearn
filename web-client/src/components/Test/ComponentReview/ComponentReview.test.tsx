@@ -81,10 +81,7 @@ const AI: Breakdown = {
       ],
     },
   ],
-  o: {
-    m: { c: '石', l: 'stone', s: [0, 1, 2, 3, 4] },
-    n: { c: '疑', y: 'yí', s: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] },
-  },
+  o: { k: 'pictophonetic' },
 };
 
 const strokesOf = (count: number) => ({
@@ -253,8 +250,35 @@ describe('ComponentReview', () => {
     renderWithProviders(<ComponentReview chars={['礙']} charSet="trad" open onToggle={vi.fn()} />);
 
     const chips = await screen.findAllByTestId('part-chip');
-    expect(chips[0]).toHaveTextContent(copy.test.protoRoleMeaning);
-    expect(chips[1]).toHaveTextContent(copy.test.protoRoleSound);
+    expect(chips[0]).toHaveTextContent(copy.test.roleMeaning);
+    expect(chips[1]).toHaveTextContent(copy.test.roleSound);
+  });
+
+  it('shows the story of a tapped atom, and no parts under it', async () => {
+    const stone = {
+      c: '石',
+      p: null,
+      o: { k: 'pictographic' as const, t: ['A rock under a cliff'] },
+    };
+    mockedBreakdownOf.mockImplementation(async (char: string) =>
+      char === '礙'
+        ? {
+            ...AI,
+            p: [
+              { ...AI.p![0], r: 'meaning' as const, o: stone.o },
+              { ...AI.p![1], r: 'sound' as const },
+            ],
+          }
+        : char === '石'
+          ? stone
+          : { c: char, p: null },
+    );
+    renderWithProviders(<ComponentReview chars={['礙']} charSet="trad" open onToggle={vi.fn()} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: '石' }));
+
+    expect(await screen.findByText('A rock under a cliff')).toBeInTheDocument();
+    expect(screen.getAllByTestId('part-chip')).toHaveLength(2);
   });
 
   it('shows the story of a character, each part of it in the ink of its part', async () => {

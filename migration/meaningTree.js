@@ -1,22 +1,20 @@
-#!/usr/bin/env node
 /**
- * PROTOTYPE, throw away (#610). The meaning tree: a tree of character origins.
+ * The meaning tree: a tree of character origins (#610, #613). It reads and
+ * writes no file: buildBreakdowns gives it the stroke index and the sources.
  *
- * Question: does "true origins only" give a useful breakdown on the real HSK
- * characters? A part splits only when its own character origin names its
- * parts; every other part is an atom. Wiktionary decides the type over Make
- * Me a Hanzi. A simplified form takes the origin of its traditional form.
+ * A part splits only when its own character origin names its parts; every
+ * other part is an atom. Wiktionary decides the type of an origin over Make
+ * Me a Hanzi, and gives its parts. A simplified form takes the origin of its
+ * traditional form.
  *
- * The pure module is `meaningTreeOf` and its helpers: no file access. The CLI
- * at the bottom reads the real sources, builds every HSK character, and writes
- * migration/meaning-tree.prototype.html, one file to open in a browser.
+ * The files hold no Wiktionary prose. The story of a character comes from the
+ * stories file (our own words) when it has one, else from Make Me a Hanzi when
+ * its type agrees with Wiktionary. The stories file comes first, so that it
+ * can correct a folk story of Make Me a Hanzi.
  *
- * Usage: node migration/meaningTree.prototype.js
+ * The stroke index (the full tree of breakdownOf) only finds the strokes of
+ * each part. The breakdown files do not hold it.
  */
-
-// ---------------------------------------------------------------------------
-// The pure module
-// ---------------------------------------------------------------------------
 
 /** The forms of one part (a copy of SAME_PART and ORIGIN_FORMS in componentBreakdown.js). */
 const FORM_GROUPS = [
@@ -26,8 +24,8 @@ const FORM_GROUPS = [
   '歹歺', '月⺼', '雨⻗', '阝⻏⻖', '冂⺆', '小⺌⺍', '卜⺊', '彐⺕𫜹', '贝⻉', '车⻋', '长⻓',
   '门⻔', '页⻚', '风⻛', '飞⻜', '马⻢', '鱼⻥', '鸟⻦', '齐⻬', '齿⻮', '龙⻰', '龟⻳', '二𠄠',
   '木朩', '乂㐅', '玉王', '户戶', '厂𠂆', '亏亐', '止龰', '亼亽', '日曰', '邑阝', '阜阝',
-  // The abbreviated top of 尚 as a sound part (堂 常 掌 賞 當 党). A prototype
-  // group only: SAME_PART in componentBreakdown.js does not hold it.
+  // The abbreviated top of 尚 as a sound part (堂 常 掌 賞 當 党). A meaning
+  // tree group only: SAME_PART in componentBreakdown.js does not hold it.
   '尚龸',
 ];
 const FORM = new Map();
@@ -35,8 +33,6 @@ for (const g of FORM_GROUPS) for (const f of g) if (!FORM.has(f)) FORM.set(f, [.
 const formOf = (c) => (c ? FORM.get(c.normalize('NFKC')) ?? c.normalize('NFKC') : null);
 
 const HAN = /\p{Script=Han}/u;
-/** PROTOTYPE switch: look for an origin part inside named parts too. */
-const DEEP = true;
 const firstHan = (s) => [...s].find((c) => HAN.test(c)) ?? null;
 
 const KIND_OF_CODE = { p: 'picture', i: 'indicative', ic: 'compound', psc: 'compound', j: 'loan' };
@@ -68,6 +64,7 @@ function originOf(char, src, seen = new Set()) {
 
   // A simplified form takes the origin of its traditional form.
   const simp = g && parseSimplified(g);
+  if (g && simplificationGap(g, simp)) src.simplificationGaps?.push({ char, detail: g.text.split('\n')[0] });
   const redirect = g && g.liushu?.length === 0 && !g.text ? g.redirects?.[0] : undefined;
   const trad = simp?.from ?? redirect ?? src.loanTrad[char];
   // A variant takes the origin of the form it varies (强 of 強), with the
@@ -107,6 +104,8 @@ function originOf(char, src, seen = new Set()) {
       parts: simplify(base.parts),
       altParts: base.altParts?.map(simplify),
       simplifiedFrom: trad,
+      // The traditional origin has a sound part, even when the simplification took it away (鸡 of 鷄).
+      phonetic: base.phonetic || base.parts.some((p) => p.role === 'sound') || undefined,
       story: base.story,
       source: base.source ? `${base.source} via ${trad}` : `via ${trad}`,
     };
@@ -135,7 +134,7 @@ function originOf(char, src, seen = new Set()) {
           kind: 'compound',
           source: 'wiktionary',
           parts: named.map((c) => ({ c, role: 'meaning' })),
-          story: loan ?? storyOf(char, src, undefined, g),
+          ...storyOf(char, src, ['ic'], loan),
         };
     }
   }
@@ -143,13 +142,12 @@ function originOf(char, src, seen = new Set()) {
   if (g && g.liushu?.length) {
     const kinds = new Set(g.liushu.map((x) => KIND_OF_CODE[x]).filter((k) => k && k !== 'loan'));
     const line = g.text.split('\n')[0];
-    const code = g.liushu.find((x) => KIND_OF_CODE[x] && x !== 'j');
-    const story = loan ?? storyOf(char, src, code, g);
+    const story = storyOf(char, src, g.liushu, loan);
     if (kinds.size > 1 || (kinds.size === 1 && HEDGE.test(line.split(':')[0])))
-      return { kind: 'contested', source: 'wiktionary', parts: [], story, note: line };
-    if (kinds.size === 0) return { kind: 'loan', source: 'wiktionary', parts: [], story };
+      return { kind: 'contested', source: 'wiktionary', parts: [], story: story.story, note: line };
+    if (kinds.size === 0) return { kind: 'loan', source: 'wiktionary', parts: [], ...story };
     const kind = [...kinds][0];
-    if (kind !== 'compound') return { kind, source: 'wiktionary', parts: [], story };
+    if (kind !== 'compound') return { kind, source: 'wiktionary', parts: [], ...story };
     // An entry can give one reading per line (埋: "Originally written 薶, …:
     // 艸 + 貍", then "Later changed to 埋, …: 土 + 里"). The tree takes the
     // first reading whose parts are drawn.
@@ -158,14 +156,14 @@ function originOf(char, src, seen = new Set()) {
       .slice(0, 4)
       .map((l) => parseCompound(l, g.liushu.includes('psc')))
       .filter((r) => r.length > 1);
-    if (readings.length === 0) return { kind: 'contested', source: 'wiktionary', parts: [], story, note: line };
-    return { kind, source: 'wiktionary', parts: readings[0], altParts: readings.slice(1), story };
+    if (readings.length === 0) return { kind: 'contested', source: 'wiktionary', parts: [], story: story.story, note: line };
+    return { kind, source: 'wiktionary', parts: readings[0], altParts: readings.slice(1), ...story };
   }
 
   // Wiktionary is silent: Make Me a Hanzi.
   const e = mm?.etymology;
-  if (!e) return { kind: loan ? 'loan' : 'unknown', source: null, parts: [], story: loan };
-  if (e.type === 'pictographic') return { kind: 'picture', source: 'mmah', parts: [], story: e.hint };
+  if (!e) return { kind: loan ? 'loan' : 'unknown', source: null, parts: [], story: loan ?? ownStory(char, src) };
+  if (e.type === 'pictographic') return { kind: 'picture', source: 'mmah', parts: [], story: ownStory(char, src) ?? e.hint };
   if (e.type === 'pictophonetic') {
     const parts = [];
     if (e.semantic) parts.push({ c: e.semantic, role: 'meaning' });
@@ -176,7 +174,7 @@ function originOf(char, src, seen = new Set()) {
   // folk stories (乏: "a foot running into a wall 丿"; 冬: "a man walking on
   // ice"). The character is an atom with no story, until Wiktionary or our own
   // stories file gives one.
-  return { kind: 'unknown', source: e.type === 'ideographic' ? 'mmah' : null, parts: [], story: loan };
+  return { kind: 'unknown', source: e.type === 'ideographic' ? 'mmah' : null, parts: [], story: loan ?? ownStory(char, src) };
 }
 
 /**
@@ -246,52 +244,43 @@ function parseCompound(line, psc) {
   return parts.length > 1 ? parts : [];
 }
 
+/** The story of a character in the stories file, our own words, or undefined. */
+function ownStory(char, src) {
+  if (!src.stories || !Object.prototype.hasOwnProperty.call(src.stories, char)) return undefined;
+  src.usedStories?.add(char);
+  return src.stories[char];
+}
+
+/** The Make Me a Hanzi type that agrees with each Wiktionary type code. */
+const AGREES = { p: 'pictographic', i: 'ideographic', ic: 'ideographic' };
+
 /**
- * The story of a character, from its Wiktionary type code: Make Me a Hanzi when
- * its type agrees, else Wiktionary (to be rewritten). A meaning-and-sound
+ * The story of a character whose Wiktionary entry gives the type codes
+ * `codes`: `{ story }`, or `{ storyMissing }` when no source gives one. A loan
+ * tells its borrowing (the loans file). Then the stories file, then Make Me a
+ * Hanzi when its type agrees with one of the codes. A meaning-and-sound
  * compound has no story: its roles say it all.
  */
-function storyOf(char, src, code, glyph = src.glyphs[char]) {
-  // Wiktionary set the kind, so Wiktionary tells the story: a Make Me a Hanzi
-  // story of the same type can name other parts (音: "a tongue 立 … mouth 日"
-  // for a sign that Wiktionary reads as 言 with one stroke more).
-  if (code === 'psc') return undefined;
-  const g = glyph;
-  if (!g?.text) return undefined;
-  const line = g.text.split('\n')[0].replace(/\((?:OC|MC)[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-  // A lead-in line ("Two different theories:") is no story.
-  if (line.endsWith(':')) return undefined;
-  return `⟨wikt⟩ ${firstSentences(withoutTypeLabel(line), 160)}`;
+function storyOf(char, src, codes, loan) {
+  if (loan) return { story: loan };
+  const own = ownStory(char, src);
+  if (own) return { story: own };
+  if (codes.includes('psc')) return {};
+  const e = src.mmah.get(char)?.etymology;
+  if (e?.hint && codes.some((code) => AGREES[code] === e.type)) return { story: e.hint };
+  return { storyMissing: char };
 }
 
 /**
- * A story with no type label at its start: the chip shows the type.
- * "Ideogram (指事) – based on 言" gives "Based on 言"; "Pictogram (象形) of a
- * tree" gives "Pictogram of a tree", because the label is part of the sentence.
+ * A simplification note that does not parse: the entry says "Simplified
+ * from", but gives no form, or names the change in words, not as A → B
+ * (汉: "elimination of right component to 又").
  */
-function withoutTypeLabel(line) {
-  const m = /^([A-Za-z -]*?(?:pictogram|ideogram|compound))\s*\((?=[^)]*\p{Script=Han})[^)]*\)\s*/iu.exec(line);
-  if (!m) return line;
-  const rest = line.slice(m[0].length);
-  const after = /^[:–—―-]\s*/u.exec(rest);
-  if (!after) return `${m[1]} ${rest}`;
-  const story = rest.slice(after[0].length);
-  return story.charAt(0).toUpperCase() + story.slice(1);
-}
-
-/**
- * The whole sentences at the start of `line` that fit in `max` characters,
- * and at least the first one: a cut in a sentence reads as a broken story.
- */
-function firstSentences(line, max) {
-  // A full stop after one letter ("i.e.", "e.g.") ends no sentence.
-  const sentences = line.match(/(?:[^.。]|(?<=\b\p{L})\.(?!\s+\p{Lu}))+(?:[.。]+(?=\s|$)|$)\s*/gu) ?? [line];
-  let out = sentences[0];
-  for (const next of sentences.slice(1)) {
-    if ((out + next).trim().length > max) break;
-    out += next;
-  }
-  return out.trim();
+function simplificationGap(g, simp) {
+  if (!/^Simplified (?:from|form of)\b/u.test(g.text ?? '')) return false;
+  if (!simp) return true;
+  const note = /^Simplified (?:from|form of) \S\s*\(([^)]*)\)/u.exec(g.text)?.[1];
+  return !!note && Object.keys(simp.replaced).length === 0;
 }
 
 const stripTone = (p) => p.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -329,7 +318,8 @@ function findPart(node, c, taken, strokes, share = false) {
     const shared = n.s.filter((s) => taken.has(s)).length;
     const free = share ? shared <= 1 && shared < n.s.length : shared === 0;
     if (n.c && formOf(n.c) === want && free && (n.s.length > 1 || strokes === 1)) return n;
-    if (n.p && (n.c === null || DEEP)) queue.push(...n.p);
+    // An origin part can sit inside a named part too.
+    if (n.p) queue.push(...n.p);
   }
   return null;
 }
@@ -401,8 +391,10 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     note: origin.note,
     simplifiedFrom: origin.simplifiedFrom,
     // The origin has a sound part, even when a simplification took it away (汉).
-    phonetic: (origin.parts ?? []).some((p) => p.role === 'sound') || undefined,
-    gaps: [],
+    phonetic: origin.phonetic || (origin.parts ?? []).some((p) => p.role === 'sound') || undefined,
+    // Wiktionary and Make Me a Hanzi disagree on the type, and the stories
+    // file has no line: the part shows its role and no story.
+    gaps: origin.storyMissing && !origin.story ? [{ type: 'no story', part: origin.storyMissing, detail: '' }] : [],
   };
   if (path.includes(char)) return node;
   if (origin.kind === 'picture') {
@@ -528,7 +520,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     // describes an older form (疑: "originally 大 + 夂 + 丨"), or the modern
     // form fused its parts (金, 辶). A split that shows only some parts would
     // show coincidences, so the part is an atom that keeps its story.
-    node.gaps.push({ type: 'origin not in strokes', part: missing.map((p) => p.c).join(' '), detail: reading.map((p) => p.c).join(' + ') });
+    node.gaps.push({ type: 'no strokes', part: missing.map((p) => p.c).join(' '), detail: reading.map((p) => p.c).join(' + ') });
     node.kind = 'fused';
     node.fusedFrom = origin.kind;
     return withShapes(node, index, src, [...path, char]);
@@ -537,7 +529,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   if (named === 0 || (rest.length > named && !origin.simplifiedFrom)) {
     // The origin names only a small share of the strokes (沿: only 氵). A
     // split that is mostly "Not explained" teaches nothing: an atom.
-    node.gaps.push({ type: 'origin covers too little', part: '', detail: `${named}/${index.s.length} strokes` });
+    node.gaps.push({ type: 'too few strokes', part: '', detail: `${named}/${index.s.length} strokes` });
     node.kind = 'fused';
     node.fusedFrom = origin.kind;
     return withShapes(node, index, src, [...path, char]);
@@ -590,11 +582,15 @@ const SHAPE_KINDS = new Set(['fused', 'contested', 'unknown', 'unclear']);
  * A group with no name, or a named group with no label (𠤕 in 疑), opens into
  * its own parts, so 疑 shows 匕 矢 龴 疋.
  */
-function shapePartsOf(index) {
+function shapePartsOf(index, src) {
   const out = [];
   for (const p of index.p ?? []) {
-    if (p.p && (p.c === null || !p.l)) out.push(...shapePartsOf(p));
-    else out.push(p);
+    if (p.p && (p.c === null || !p.l)) out.push(...shapePartsOf(p, src));
+    else {
+      // The label decides that the group stays one part, so the labels file keeps it.
+      if (p.p && p.c) src.readLabels?.add(p.c);
+      out.push(p);
+    }
   }
   return out;
 }
@@ -612,7 +608,7 @@ function withShapes(node, index, src, path) {
   // A picture stays whole, even when its origin is disputed (東, 黑, 首):
   // any source that calls it a picture is enough.
   if (src.isPicture(node.c)) return node;
-  const shapes = shapePartsOf(index);
+  const shapes = shapePartsOf(index, src);
   if (shapes.length < 2) return node;
   // A shape is worth a name only when it is a character a learner can meet
   // alone (匕 矢 疋). The pieces that only the sources name (𫢉 "gold top",
@@ -633,31 +629,83 @@ function withShapes(node, index, src, path) {
   return node;
 }
 
+
 // ---------------------------------------------------------------------------
-// The build: real sources in, one meaning tree file for each breakdown file out
+// The build: the stroke index and the sources in, one breakdown file for each
+// character out
 // ---------------------------------------------------------------------------
+
+/** The type of an origin, as the breakdown file names it for the type chip. */
+const TYPE_OF_KIND = {
+  picture: 'pictographic',
+  indicative: 'ideographic',
+  loan: 'loan',
+  contested: 'contested',
+  unclear: 'unclear',
+};
+
+/** The type of the origin of one node, or undefined. */
+function typeOf(node) {
+  // A fused part keeps the type of its origin: 共 is an ideogrammic compound,
+  // though its modern form no longer shows the parts.
+  const kind = node.kind === 'fused' && node.fusedFrom ? node.fusedFrom : node.kind;
+  if (kind === 'compound') {
+    const sound = (node.parts ?? []).some((p) => p.role === 'sound' && p.c);
+    return sound || node.phonetic ? 'pictophonetic' : 'ideographic';
+  }
+  return TYPE_OF_KIND[kind];
+}
 
 /**
- * Writes one meaning tree file to `appDir` for each breakdown file of
- * `DIR`, with ATTRIBUTION.txt and LICENSE.txt. build-dictionary.js calls it
- * after the breakdowns. Gives the trees, the stats and the gap rows.
+ * One node of a meaning tree in the shape of the breakdown file:
+ * `{ c, s, l, y?, r?, k?, t?, w?, x?, p? }`. `r` is the role in the parent,
+ * `k` the type of the node's own origin and `t` its story.
  */
-function writeMeaningTrees(DIR, appDir) {
-  const fs = require('fs');
-  const path = require('path');
-  const SRC = path.join(__dirname, 'components', 'source');
+function partOfFile(node) {
+  const k = typeOf(node);
+  return {
+    c: node.c,
+    s: node.s,
+    l: node.l ?? null,
+    ...(node.y ? { y: node.y } : {}),
+    ...(node.role ? { r: node.role } : {}),
+    ...(k ? { k } : {}),
+    ...(node.story ? { t: node.story } : {}),
+    ...(node.writtenFor ? { w: node.writtenFor } : {}),
+    ...(node.changed ? { x: true } : {}),
+    ...(node.parts?.length ? { p: node.parts.map(partOfFile) } : {}),
+  };
+}
 
-  const glyphs = JSON.parse(fs.readFileSync(path.join(SRC, 'wiktionary-glyphs.json'), 'utf8')).glyphs;
-  const mmah = new Map();
-  for (const line of fs.readFileSync(path.join(SRC, 'dictionary.txt'), 'utf8').split('\n')) {
-    if (!line.trim()) continue;
-    const e = JSON.parse(line);
-    mmah.set(e.character, e);
-  }
-  const loansFile = JSON.parse(fs.readFileSync(path.join(__dirname, 'components', 'loans.json'), 'utf8'));
-  const medians = JSON.parse(fs.readFileSync(path.join(SRC, 'stroke-medians.json'), 'utf8')).medians;
-  const origins = JSON.parse(fs.readFileSync(path.join(__dirname, 'components', 'origins.json'), 'utf8')).origins;
+/** The breakdown file of a meaning tree: `{ c, p, k?, t? }`, `p` null for an atom. */
+function fileOf(tree) {
+  const k = typeOf(tree);
+  return {
+    c: tree.c,
+    p: tree.parts?.length ? tree.parts.map(partOfFile) : null,
+    ...(k ? { k } : {}),
+    ...(tree.story ? { t: tree.story } : {}),
+  };
+}
 
+/** The gap types of origin-gaps.md, in the order of its tables. */
+const GAP_TYPES = ['no strokes', 'too few strokes', 'sound far', 'no story', 'simplification'];
+
+/**
+ * The sources of the meaning trees, from the raw data:
+ *
+ * - `index`: the stroke index, the full tree of each character (`{ c, p }`
+ *   by file name, from breakdownOf)
+ * - `glyphs`: the glyph origins of Wiktionary (wiktionary-glyphs.json)
+ * - `entries`: the Make Me a Hanzi map of parseMakeMeAHanzi
+ * - `loans`: the loans file, `{ loans, simplified? }`
+ * - `stories`: the stories file, character to one line in our own words
+ * - `origins`: the overrides of origins.json
+ * - `strokeCounts`: the stroke count of each character
+ * - `medians`: optional, the median lines of the strokes, to mark a part that
+ *   its parent draws with other strokes
+ */
+function sourcesOf({ index, glyphs, entries, loans = {}, stories = {}, origins = {}, strokeCounts, medians = {} }) {
   const simpOf = {};
   for (const [c, g] of Object.entries(glyphs)) {
     if (!g) continue;
@@ -674,7 +722,7 @@ function writeMeaningTrees(DIR, appDir) {
     const of = /^(?:An? )?(?:\w+ )?variant (?:form )?of (\S)/iu.exec(g.text ?? '')?.[1];
     if (of && of !== c) (variantForms[of] ??= []).push(c);
   }
-  // The pinyin of the parts that only the breakdown files name (𢀖 jīng).
+  // The pinyin and the label of the parts that only the stroke index names (𢀖 jīng).
   const partPinyin = {};
   const partLabel = {};
   const collect = (ps) => {
@@ -684,108 +732,142 @@ function writeMeaningTrees(DIR, appDir) {
       collect(p.p);
     }
   };
-  for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json'))) {
-    collect(JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')).p);
-  }
-  const src = {
+  for (const file of Object.values(index)) collect(file.p);
+  const firstSense = (c) => entries.get(c)?.definition?.split(/[;,]/)[0] ?? null;
+  return {
     glyphs,
-    mmah,
+    mmah: entries,
     origins,
-    loans: loansFile.loans,
-    loanTrad: loansFile.simplified ?? {},
+    loans: loans.loans ?? {},
+    loanTrad: loans.simplified ?? {},
+    stories,
+    usedStories: new Set(),
+    readLabels: new Set(),
+    simplificationGaps: [],
     simpOf,
     variantForms,
+    medians,
     pinyinOf: (c) => {
-      const own = mmah.get(c)?.pinyin ?? [];
+      const own = entries.get(c)?.pinyin ?? [];
       return own.length ? own : partPinyin[c] ? [partPinyin[c]] : [];
     },
-    strokeCount: (c) => medians[c]?.length ?? null,
-    labelOf: (c) => partLabel[c] ?? mmah.get(c)?.definition?.split(/[;,]/)[0] ?? null,
+    strokeCount: (c) => strokeCounts[c] ?? medians[c]?.length ?? null,
+    labelOf: (c) => partLabel[c] ?? firstSense(c),
+    firstSense,
     // A character that Wiktionary or Make Me a Hanzi calls a picture, in any of its types.
     isPicture: (c) =>
       c in origins && !glyphs[c]?.liushu?.length
         ? origins[c]?.type === 'pictographic'
-        : (glyphs[c]?.liushu ?? []).includes('p') || mmah.get(c)?.etymology?.type === 'pictographic',
+        : (glyphs[c]?.liushu ?? []).includes('p') || entries.get(c)?.etymology?.type === 'pictographic',
     // A character that stands alone: in the main CJK block, with a reading.
-    standalone: (c) => /^[一-鿿]$/u.test(c) && (mmah.get(c)?.pinyin?.length ?? 0) > 0,
+    standalone: (c) => /^[一-鿿]$/u.test(c) && (entries.get(c)?.pinyin?.length ?? 0) > 0,
   };
+}
 
-  const files = fs.readdirSync(DIR).filter((f) => /^[0-9a-f]+\.json$/.test(f));
-  const chars = {};
-  const stats = { chars: 0, oldNodes: 0, newNodes: 0, topKind: {}, gaps: {}, unexplainedPieces: 0, sources: {} };
-  const gapRows = [];
-  const count = (n) => 1 + (n.p ?? n.parts ?? []).reduce((a, k) => a + count(k), 0);
-  const slim = (n) => ({ c: n.c, s: n.s, l: n.l, ...(n.p ? { p: n.p.map(slim) } : {}) });
-  for (const f of files) {
-    const b = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
-    const n = medians[b.c]?.length ?? 0;
-    const top = { c: b.c, s: [...Array(n).keys()], l: mmah.get(b.c)?.definition?.split(/[;,]/)[0] ?? null, y: mmah.get(b.c)?.pinyin?.[0], p: b.p ?? [] };
-    const tree = meaningTreeOf(b.c, top, src);
-    stats.chars++;
-    stats.oldNodes += count(top) - 1;
-    stats.newNodes += count(tree) - 1;
-    stats.topKind[tree.kind] = (stats.topKind[tree.kind] ?? 0) + 1;
-    const srcKey = (tree.source ?? 'none').replace(/ via .*/, '') + (tree.simplifiedFrom ? ' (simplified)' : '');
-    stats.sources[srcKey] = (stats.sources[srcKey] ?? 0) + 1;
+/**
+ * The meaning tree of each character of the stroke index, as breakdown files,
+ * and the gaps of the data:
+ *
+ * - `files`: the breakdown file of each character, by file name
+ * - `trees`: the meaning trees in full, for the review page
+ * - `gaps`: one row for each gap, `{ type, char, part, detail, chars }`.
+ *   `chars` holds the characters of the index that the gap touches. The rows
+ *   that touch the most characters come first
+ * - `unusedStories`: the characters of the stories file that no tree uses (a
+ *   typo)
+ * - `readLabels`: the parts whose label decides a split of the tree, though
+ *   no tree shows them
+ */
+function buildMeaningTrees(raw) {
+  const src = sourcesOf(raw);
+  const files = {};
+  const trees = {};
+  const rows = new Map();
+  const touch = (type, char, part, detail, top) => {
+    const key = [type, char, part, detail].join('\u0000');
+    if (!rows.has(key)) rows.set(key, { type, char, part, detail, chars: new Set() });
+    rows.get(key).chars.add(top);
+  };
+  for (const [name, file] of Object.entries(raw.index)) {
+    const char = file.c;
+    const n = src.strokeCount(char) ?? 0;
+    const top = {
+      c: char,
+      s: [...Array(n).keys()],
+      l: src.firstSense(char),
+      y: src.pinyinOf(char)[0],
+      p: file.p ?? [],
+    };
+    src.simplificationGaps.length = 0;
+    const tree = meaningTreeOf(char, top, src);
     const walk = (x) => {
-      if (x.kind === 'unexplained' && x.role === 'unexplained') stats.unexplainedPieces++;
-      for (const g of x.gaps ?? []) {
-        stats.gaps[g.type] = (stats.gaps[g.type] ?? 0) + 1;
-        gapRows.push([b.c, x.c, g.type, g.part, g.detail ?? g.role ?? '']);
-      }
+      for (const g of x.gaps) touch(g.type, x.c ?? '', g.part ?? '', g.detail ?? '', char);
       (x.parts ?? []).forEach(walk);
     };
     walk(tree);
-    markChanged(tree, b.c, medians);
-    chars[b.c] = { m: medians[b.c] ?? [], old: (b.p ?? []).map(slim), tree };
+    for (const g of src.simplificationGaps) touch('simplification', g.char, '', g.detail, char);
+    markChanged(tree, char, src.medians);
+    trees[char] = tree;
+    files[name] = fileOf(tree);
   }
-
-  // The files that the app reads.
-  fs.rmSync(appDir, { recursive: true, force: true });
-  fs.mkdirSync(appDir, { recursive: true });
-  for (const [c, { tree }] of Object.entries(chars)) {
-    fs.writeFileSync(path.join(appDir, `${c.codePointAt(0).toString(16)}.json`), JSON.stringify(tree));
-  }
-  fs.writeFileSync(path.join(appDir, 'ATTRIBUTION.txt'), MEANING_TREE_ATTRIBUTION);
-  fs.copyFileSync(path.join(SRC, 'CC-BY-SA-4.0.txt'), path.join(appDir, 'LICENSE.txt'));
-  return { chars, stats, gapRows };
+  const gaps = [...rows.values()]
+    .map((row) => ({ ...row, chars: [...row.chars].sort() }))
+    .sort(
+      (a, b) =>
+        b.chars.length - a.chars.length ||
+        GAP_TYPES.indexOf(a.type) - GAP_TYPES.indexOf(b.type) ||
+        (a.char < b.char ? -1 : a.char > b.char ? 1 : 0),
+    );
+  const unusedStories = Object.keys(src.stories)
+    .filter((c) => !src.usedStories.has(c))
+    .sort();
+  return { files, trees, gaps, unusedStories, readLabels: src.readLabels };
 }
 
-/** The text of ATTRIBUTION.txt of the meaning tree files. */
-const MEANING_TREE_ATTRIBUTION = [
-  'The meaning tree files in this directory hold the story of each character',
-  'and of its parts, from the "Glyph origin" and "Etymology" sections of the',
-  'English Wiktionary (https://en.wiktionary.org), by the Wiktionary',
-  'contributors, through Wiktextract (https://kaikki.org) and the Wiktionary',
-  'API. HanLearn shortened the text and removed its markup.',
-  '',
-  'The parts and their strokes come from the component breakdown files of',
-  '/breakdowns/ (see ATTRIBUTION.txt there), from Make Me a Hanzi',
-  '(https://github.com/skishore/makemeahanzi), and from',
-  'migration/components/loans.json and origins.json of HanLearn.',
-  '',
-  'The Wiktionary text is available under the Creative Commons',
-  'Attribution-ShareAlike 4.0 International License (LICENSE.txt,',
-  'https://creativecommons.org/licenses/by-sa/4.0/).',
-].join('\n') + '\n';
+/** What each gap type means, for the head of origin-gaps.md. */
+const GAP_MEANINGS = {
+  'no strokes': 'A part of the origin matches no strokes. The character is an atom.',
+  'too few strokes': 'The parts of the origin hold too few of the strokes. The character is an atom.',
+  'sound far': 'The sound part shares neither its initial nor its final with the character.',
+  'no story': 'Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.',
+  simplification: 'The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".',
+};
 
-module.exports = { meaningTreeOf, originOf, parseCompound, parseSimplified, soundFar, writeMeaningTrees };
-
-if (require.main === module) {
-  const fs = require('fs');
-  const path = require('path');
-  const ROOT = path.join(__dirname, '..');
-  const { chars, stats, gapRows } = writeMeaningTrees(
-    path.join(ROOT, 'web-client', 'public', 'breakdowns'),
-    path.join(ROOT, 'web-client', 'public', 'meaning-tree'),
-  );
-  // The review page of the maintainer: every tree beside its old breakdown.
-  const data = JSON.stringify({ chars, stats, gaps: gapRows });
-  const html = fs
-    .readFileSync(path.join(__dirname, 'meaningTree.prototype.template.html'), 'utf8')
-    .replace('/*DATA*/null', () => data);
-  const out = path.join(__dirname, 'meaning-tree.prototype.html');
-  fs.writeFileSync(out, html);
-  console.log(stats);
-  console.log(`wrote ${out} (${(html.length / 1e6).toFixed(1)} MB)`);
+/** The text of origin-gaps.md: one row for each gap, the most HSK characters first. */
+function originGapsReport(gaps) {
+  const cell = (text) => String(text).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  const shown = 12;
+  const rows = gaps.map((g) => {
+    const more = g.chars.length > shown ? ` +${g.chars.length - shown}` : '';
+    return `| ${g.chars.length} | ${g.type} | ${cell(g.char)} | ${cell(g.part)} | ${cell(g.detail)} | ${g.chars.slice(0, shown).join(' ')}${more} |`;
+  });
+  return [
+    '# Origin gaps',
+    '',
+    '`npm run build:dict` writes this file. Do not edit it.',
+    '',
+    'Each row is one gap of the origin data. The rows that touch the most HSK',
+    'characters come first. No gap fails the build. The gap types:',
+    '',
+    ...GAP_TYPES.map((type) => `- **${type}**: ${GAP_MEANINGS[type]}`),
+    '',
+    `Gaps: ${gaps.length}.`,
+    '',
+    '| HSK characters | Gap | Character | Part | Detail | Characters |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...rows,
+    '',
+  ].join('\n');
 }
+
+module.exports = {
+  GAP_TYPES,
+  buildMeaningTrees,
+  originGapsReport,
+  meaningTreeOf,
+  originOf,
+  parseCompound,
+  parseSimplified,
+  soundFar,
+  sourcesOf,
+};

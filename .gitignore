@@ -9,8 +9,6 @@ functions/data/dictionary.json
 web-client/public/premade-lists/
 web-client/public/sentences/
 web-client/public/breakdowns/
-web-client/public/meaning-tree/
-migration/meaning-tree.prototype.html
 web-client/public/handwriting/
 functions/lib
 

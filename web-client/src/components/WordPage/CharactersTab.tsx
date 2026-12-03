@@ -7,12 +7,8 @@ import CharacterPanel from '../Characters/CharacterPanel';
 import { ReadingsLoad } from './useCharacterReadings';
 import { readingLine } from './readingLine';
 import { sensesLine } from '../../utils/wordPage';
-// PROTOTYPE (breakdown details)
-import PrototypeSwitcher, { useVariant } from '../PrototypeSwitcher/PrototypeSwitcher';
-import { PROTO_KEYS } from '../Characters/CharacterBreakdown';
-import { variantNames } from '../Characters/BreakdownDetails.prototype';
-import { FocusHeader, useFocusState } from '../Characters/BreakdownFocus.prototype';
-import { TypeChip } from '../Characters/BreakdownDetails.prototype';
+import { FocusHeader, useFocusState } from '../Characters/BreakdownFocus';
+import { TypeChip } from '../Characters/BreakdownDetails';
 
 interface Props {
   chars: string[];
@@ -27,7 +23,6 @@ interface Props {
  */
 const CharactersTab: React.FC<Props> = ({ chars, index, onSelect, readingsAt }) => {
   const char = chars[index];
-  const protoVariant = useVariant(PROTO_KEYS, 'A');
   const [focusInfo, FocusProvider] = useFocusState();
   const focused = focusInfo !== null && focusInfo.path.length > 0;
   const load = readingsAt(index);
@@ -93,11 +88,6 @@ const CharactersTab: React.FC<Props> = ({ chars, index, onSelect, readingsAt }) 
           </Box>
         )}
         <CharacterPanel key={`${char}-${index}`} char={char} />
-        <PrototypeSwitcher
-          keys={PROTO_KEYS}
-          current={protoVariant}
-          names={{ M: 'Meaning tree (#610)', now: 'Current', ...variantNames }}
-        />
         {focused && (
           <Box sx={{ alignSelf: 'stretch' }}>
             <FocusHeader info={focusInfo} />

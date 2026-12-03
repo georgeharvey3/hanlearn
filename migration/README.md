@@ -199,19 +199,36 @@ Two strokes change places only on a proof that both are in the wrong place. Neit
 
 One stroke that does not fit its name proves nothing. A source can name a stroke loosely: AnimCJK calls the dot in 監 一. Such a stroke stays in its place. This rule has no tolerance. It compares the width of a stroke with its height.
 
-### Origin
+### The meaning tree
 
-The origin of a character tells how its form came to carry its meaning (#569). It comes from the etymology of the Make Me a Hanzi entry of the character. A traditional character has its own entry. The `type` of the etymology gives the kind of origin:
+The tree above is the **stroke index**. It finds the strokes of each part, and the app never shows it. Each breakdown file holds the **meaning tree** of its character instead (#610, #613). The rules are pure, in `meaningTree.js`.
 
-- `ideographic` and `pictographic` give a story origin: the `hint` sentence, "A person 亻 leaning against a tree 木". A character of the story takes the strokes of the part that it is, at any level. The part nearest the top wins, and another form of the character also matches (人 matches 亻). `ORIGIN_FORMS` in `componentBreakdown.js` adds the variant glyphs that a text names for a part, for example 木 for 朩 and 乂 for 㐅. These forms apply to the origin only, so the Wiktionary comparison stays strict. A character that is no part stays in the text. The build does not repair the text.
-- `pictophonetic` gives a meaning-and-sound origin. `semantic` names the meaning part, `hint` gives its gloss, and `phonetic` names the sound part. When the entry names only one of the two parts, the origin has only that side.
-- Any other type, or no etymology, gives no origin.
+A part splits only when its own character origin names its parts. So 照 splits into 灬 and 昭, 昭 into 日 and 召, and 召 into 口 and 刀. Every other part is an **atom**: 木 stays whole, with the story "A tree". The stroke match finds the strokes of each part of an origin in the stroke index. A side form matches its full form (亻 and 人).
 
-The build finds the meaning part and the sound part with a stroke match. A top part matches when it is the character of the data. A part at any level matches when it has the strokes that the Make Me a Hanzi entry gives that character. So the meaning part of 跑 is 𧾷, though the data names 足. The 心 of 德 is below 𢛳, which Make Me a Hanzi does not have as a step. When the entry gives a part no strokes, the build finds the part by its character at any level, as for a story. Make Me a Hanzi gives 塗 as 涂 over 土, so 氵 has no strokes of its own. The sound part shows the pinyin of the part, or the pinyin of the data character.
+These rules give the origin of a character:
 
-`components/origins.json` is the overrides file. It gives a character an etymology in the shape of Make Me a Hanzi, in place of its own, or `null` for no origin. The build stops when an override names a character with no breakdown file.
+- Wiktionary decides the type of an origin and gives its parts, from `components/source/wiktionary-glyphs.json`. Make Me a Hanzi gives an origin only when Wiktionary has no entry.
+- A simplified form takes the origin of its traditional form. The note "Simplified from 鷄 (奚 → 又 and 鳥 → 鸟)" gives the replaced parts. A part that a mark replaced is an **empty part** (又 in 鸡).
+- When Wiktionary gives more than one type, the character is contested. It does not split.
+- A loan is an atom. Its story is its line in `components/loans.json`.
+- A part of the origin that matches no strokes makes the character an atom. Its visible parts show with the role "shape".
+- Strokes that the origin does not name form one **unexplained part**.
 
-The build writes `components/origin-mismatches.md`. The report lists each character of a story that is no part, and each meaning part or sound part that the stroke match does not find. A mismatch does not stop the build. For each row, add an override, or accept the source. Most rows are correct: a story can name another character ("Simplified form of 東", "compare 乒"). An override corrects a wrong part, a wrong form or a typo of the data. In CI, the build prints only the count.
+Each part has a **role** in its parent: `meaning`, `sound`, `shape`, `empty` or `unexplained`.
+
+The files hold no Wiktionary text. The story of a character comes from `components/stories.json`, then from Make Me a Hanzi when its type agrees with Wiktionary. A meaning-and-sound character has no story, because its roles tell it. A Claude Code session writes each line of `stories.json` in its own words from the Wiktionary glyph origin, as for `loans.json`. The build stops when a line of `stories.json` is in no meaning tree.
+
+`components/origins.json` overrides the origin of a character that Wiktionary does not tag. It has the shape of a Make Me a Hanzi etymology, or `null` for no origin. The build stops when an override names a character with no breakdown file.
+
+The build writes `components/origin-gaps.md`. Each row is one gap, with the HSK characters that it touches, and the rows that touch the most characters come first. No gap stops the build. The gaps are:
+
+- **no strokes**: a part of an origin matches no strokes.
+- **too few strokes**: the parts of an origin hold too few of the strokes.
+- **sound far**: a sound part shares neither its initial nor its final with the character.
+- **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and `stories.json` has no line. Add one.
+- **simplification**: a "Simplified from" note does not parse.
+
+In CI, the build prints only the count. `node migration/meaningTree.audit.js` checks the invariants of the built trees.
 
 ### The definitions file
 
@@ -233,7 +250,7 @@ A part with no entry in the labels file takes the first sense of its Make Me a H
 
 The labels file holds the learner label of the most frequent parts in HSK 1–7 (#531), and of every part of the HSK 1–3 trees of that time (#532). It also holds a label for each stroke and for the frequent forms that AnimCJK names. A side form takes its learner name (亻 is "person", not "man"). A character takes the sense that a learner needs inside other characters (凶 is "fierce", not "culprit").
 
-The build stops when the labels file gives a label to a part that is in no breakdown. This occurs with a typo.
+The build stops when the labels file gives a label, or a shape, to a part that is in no meaning tree. A label also counts when it keeps a group of the stroke index whole in a meaning tree.
 
 ### The Wiktionary comparison
 
@@ -257,7 +274,7 @@ The report gives one row for each split of a part, with the HSK characters that 
 
 For each row, correct `definitions.json`, or accept the source.
 
-The breakdown files hold no Wiktionary data, so their `LICENSE.txt` does not change. `ATTRIBUTION.txt` credits Wiktionary for the comparison.
+The breakdown files hold Wiktionary facts (types and parts), and no Wiktionary text. So their `LICENSE.txt` does not change. `ATTRIBUTION.txt` credits Wiktionary as a source.
 
 ### Output
 
@@ -270,9 +287,9 @@ The build writes these files to `web-client/public/breakdowns/`. They are build 
 | `LICENSE.txt` | The licence of the files: LGPL 3.0, with the Unihan notice |
 | `GPL.txt` | The GPL 3.0, which the LGPL adds to |
 
-Each file is `{ c, p, o? }`: the character, its parts and its origin. `p` is `null` for a character of one stroke. Each part is `{ c, s, l, y?, p? }`. `c` is the character (`null` for a piece with no name), `s` the stroke indices in the top character, and `l` the label. `y` is the pinyin, and `p` holds the parts of the part. Only a part of one stroke has no `p`. Two parts can share a stroke (the 田 and the 土 of 里).
+Each file is `{ c, p, k?, t? }`: the character, its parts, the type of its origin and its story. `p` is `null` for an atom. Each part is `{ c, s, l, y?, r?, k?, t?, w?, x?, p? }`. `c` is the character (`null` for a piece with no name), `s` the stroke indices in the top character, and `l` the label. `y` is the pinyin, `r` the role in the parent, `k` and `t` the type and the story of the part itself, and `p` the parts of the part. `w` names the older form that the part is written for (巳 for 己 in 改), and `x` marks a part that its parent draws with other strokes (才 in 在). Two parts can share a stroke.
 
-A story origin is `{ t }`. `t` is a list of segments: a text, or `{ c, s }` for a character that is a part, with the strokes of that part. A meaning-and-sound origin is `{ m?, n? }`. `m` is `{ c, l?, s? }`: the meaning part and its gloss. `n` is `{ c, y?, s? }`: the sound part and its pinyin. A side with no `s` matches no part. The app shows a part of the origin in the ink of the top part that holds its strokes.
+`k` is one of `pictographic`, `ideographic`, `pictophonetic`, `loan`, `contested` and `unclear`. The app shows each character of a story that is a part in the ink of that part.
 
 ### Review
 

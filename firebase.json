@@ -49,15 +49,6 @@
         ]
       },
       {
-        "source": "meaning-tree/**",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
-      },
-      {
         "source": "handwriting/**",
         "headers": [
           {
