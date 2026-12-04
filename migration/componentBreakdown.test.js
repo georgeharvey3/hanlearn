@@ -419,6 +419,18 @@ describe('the meaning tree of buildBreakdowns', () => {
 
   });
 
+  describe('an origins.json line over a Wiktionary type tag', () => {
+    const origins = (reason) => ({ 木: { type: 'pictographic', hint: 'A tree with its roots', ...(reason ? { reason } : {}) } });
+
+    it('applies when the line has a reason of the review pass', () => {
+      expect(file(build(['木'], { origins: origins('Wiktionary: …') }), '木').t).toBe('A tree with its roots');
+    });
+
+    it('gives way to the tag when the line has no reason', () => {
+      expect(file(build(['木'], { origins: origins() }), '木').t).toBe('A tree');
+    });
+  });
+
   describe('a part drawn as another form', () => {
     // The origin of 可 names 丂, and the strokes draw 丁.
     const glyphs = {

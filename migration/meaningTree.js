@@ -65,7 +65,8 @@ function originOf(char, src, seen = new Set(), asPart = false) {
   seen.add(char);
   // Our own overrides (origins.json) correct Make Me a Hanzi, so they apply
   // only where Wiktionary has no type tag: a tagged reading is better (務:
-  // phonetic 敄 + semantic 力, where the override names 矛 inside 敄).
+  // phonetic 敄 + semantic 力, where the override names 矛 inside 敄). A line
+  // of the review pass, with a reason, applies over a tag too (#618).
   if (hasOverride(char, src))
     return overrideOrigin(char, src.origins[char]);
   const g = src.glyphs[char];
@@ -289,7 +290,9 @@ function builtFrom(target, char, src, depth = 3) {
  * ideographic entry names its parts in its story, each a meaning part.
  */
 const hasOverride = (char, src) =>
-  !!src.origins && Object.prototype.hasOwnProperty.call(src.origins, char) && !src.glyphs[char]?.liushu?.length;
+  !!src.origins &&
+  Object.prototype.hasOwnProperty.call(src.origins, char) &&
+  (!src.glyphs[char]?.liushu?.length || !!src.reviewedOrigins?.has(char));
 
 function overrideOrigin(char, o) {
   if (!o) return { kind: 'unknown', source: 'ours', parts: [] };
@@ -943,6 +946,7 @@ function sourcesOf({
   tradForms = {},
   inOrigin = {},
   byForm = {},
+  reviewedOrigins = new Set(),
   labels = {},
   words,
   finalGate = false,
@@ -979,6 +983,7 @@ function sourcesOf({
     glyphs,
     mmah: entries,
     origins,
+    reviewedOrigins,
     loans: loans.loans ?? {},
     loanTrad: loans.simplified ?? {},
     stories,

@@ -157,6 +157,10 @@ Do not change the other fields. Do not remove a line.
     Make no more overrides for that cause.
 20. Flag the nodes of a pattern. The build correction is its own pull request.
     The hash sends the nodes that it changes back to the queue.
+21. A pattern whose status in `breakdown-issues.md` says "one node at a time"
+    gets no build correction. Correct each of its nodes with one line in
+    `origins.json` or `labels.json` (`inOrigin` or `labels`). The line quotes
+    its source in the `reason`.
 
 ## Reasons
 
