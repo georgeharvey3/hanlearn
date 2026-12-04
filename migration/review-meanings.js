@@ -141,11 +141,28 @@ function pictureOf(drawn, medians) {
   );
 }
 
-/** The text of a level, one line for each fact, for the batch and the page. */
-function describe(level) {
-  const head = [level.k ?? 'no type', level.l ? `"${level.l}"` : null, level.y ?? null].filter(Boolean).join(' · ');
-  const parts = level.p.map((p) => `${p.c ?? '·'} ${p.r ?? ''}${p.l ? ` "${p.l}"` : ''}${p.y ? ` ${p.y}` : ''}`);
-  return [head, level.t ? `story: ${level.t}` : 'story: none', ...parts];
+/** Where one level appears: "As the sound part of 仁 and 2 more trees". */
+function whereOf(uses = []) {
+  return uses
+    .map(({ role, trees, example }) => {
+      const more = trees > 1 ? ` and ${trees - 1} more ${trees === 2 ? 'tree' : 'trees'}` : '';
+      return role === null ? `In its own tree (${example})` : `As the ${role} part of ${example}${more}`;
+    })
+    .join('; ');
+}
+
+/** The type and the story of a level. */
+const originLine = (level) => `${level.k ?? 'no type'} · ${level.t ? `story: ${level.t}` : 'no story'}`;
+
+/**
+ * The text of one row of the page: where the level appears, then its label,
+ * pinyin and parts. `shared` leaves out the type and the story, which the
+ * head of the node then gives once.
+ */
+function describe(level, uses, shared) {
+  const label = [level.l ? `label "${level.l}"` : 'no label', level.y ? `pinyin ${level.y}` : 'no pinyin'];
+  const parts = level.p.map((p) => `part ${p.c ?? '·'} (${p.r ?? 'no role'})${p.l ? ` "${p.l}"` : ''}${p.y ? ` ${p.y}` : ''}`);
+  return [whereOf(uses), ...(shared ? [] : [originLine(level)]), label.join(' · '), ...parts];
 }
 
 function writeBatch() {
@@ -171,9 +188,9 @@ function writeBatch() {
       fs.writeFileSync(path.join(PICTURES, file), pictureOf(drawn, inputs.medians));
       return `pictures/${file}`;
     });
-    return { verdict: null, ...evidenceOf(node, sources), drawn: node.drawn, hash: node.hash, pictures };
+    return { verdict: null, ...evidenceOf(node, sources), drawn: node.drawn, uses: node.uses, hash: node.hash, pictures };
   });
-  const before = Object.fromEntries(result.nodes.map((n) => [n.c, { hash: n.hash, reach: n.reach, levels: n.levels, drawn: n.drawn }]));
+  const before = Object.fromEntries(result.nodes.map((n) => [n.c, { hash: n.hash, reach: n.reach, levels: n.levels, drawn: n.drawn, uses: n.uses }]));
   fs.writeFileSync(BEFORE_PATH, JSON.stringify(before));
   fs.writeFileSync(BATCH_PATH, '[\n' + entries.map((e) => JSON.stringify(e)).join(',\n') + '\n]\n');
   console.log(`Wrote ${entries.length} nodes to: ${BATCH_PATH}`);
@@ -192,20 +209,27 @@ function writePage(batch, nodes, medians) {
   const chars = [...new Set([...Object.keys(before), ...now.keys()])];
   const changed = chars
     .filter((c) => before[c]?.hash !== now.get(c)?.hash)
-    .map((c) => ({ c, verdict: verdicts.get(c) ?? 'outside the batch', reach: (before[c] ?? now.get(c)).reach, levels: before[c]?.levels ?? [], drawn: before[c]?.drawn ?? [] }));
+    .map((c) => ({ c, verdict: verdicts.get(c) ?? 'outside the batch', reach: (before[c] ?? now.get(c)).reach, levels: before[c]?.levels ?? [], drawn: before[c]?.drawn ?? [], uses: before[c]?.uses ?? [] }));
   const ok = batch.filter((e) => e.verdict === 'ok' && now.get(e.c)?.hash === e.hash);
   const sample = [...ok].sort(() => Math.random() - 0.5).slice(0, SAMPLE_SIZE);
   const escape = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const side = (levels, drawn) =>
-    levels
-      .map((level, i) => `<div class="level">${pictureOf(drawn[i], medians)}<pre>${escape(describe(level).join('\n'))}</pre></div>`)
-      .join('');
+  // One row for each way that the node appears. The type and the story show
+  // once when every row has the same ones.
+  const side = (levels, drawn, uses = []) => {
+    const shared = new Set(levels.map(originLine)).size === 1;
+    const head = shared ? `<p class="origin">${escape(originLine(levels[0]))}</p>` : '';
+    const rows = levels.map((level, i) => {
+      const [where, ...rest] = describe(level, uses[i], shared);
+      return `<div class="level">${pictureOf(drawn[i], medians)}<div><p class="where">${escape(where)}</p><pre>${escape(rest.join('\n'))}</pre></div></div>`;
+    });
+    return head + rows.join('');
+  };
   const row = (e) => {
     const after = now.get(e.c);
     return (
       `<section><h2>${escape(e.c)} <small>${escape(e.verdict ?? 'no verdict')} · reach ${e.reach}</small></h2>` +
-      `<div class="pair"><div><h3>Before</h3>${e.levels.length ? side(e.levels, e.drawn) : '<p>No tree held this node.</p>'}</div>` +
-      `<div><h3>After</h3>${after ? side(after.levels, after.drawn) : '<p>No tree holds this node.</p>'}</div></div></section>`
+      `<div class="pair"><div><h3>Before</h3>${e.levels.length ? side(e.levels, e.drawn, e.uses) : '<p>No tree held this node.</p>'}</div>` +
+      `<div><h3>After</h3>${after ? side(after.levels, after.drawn, after.uses) : '<p>No tree holds this node.</p>'}</div></div></section>`
     );
   };
   const html = `<!doctype html>
@@ -218,9 +242,15 @@ function writePage(batch, nodes, medians) {
   .pair { display: flex; gap: 24px; flex-wrap: wrap; }
   .level { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
   pre { margin: 0; white-space: pre-wrap; font: 13px sans-serif; }
+  .where { margin: 0 0 4px; font-weight: 600; }
+  .origin { margin: 0 0 8px; }
+  .pair > div { flex: 1 1 420px; }
 </style>
 <h1>Meaning tree review: ${batch.length} nodes</h1>
 <p>${changed.length} changed nodes. ${sample.length} random nodes with the verdict ok.</p>
+<p>A node can look different in different trees: a sound part shows its pinyin, and a parent can give it a
+label of its own. Each row is one of these looks, with one tree that shows it. In each picture, the black
+strokes are the node, each part has its own ink, and the pale strokes are the rest of that tree.</p>
 <h1>Changed</h1>
 ${changed.map(row).join('\n')}
 <h1>Accepted with no change</h1>

@@ -74,10 +74,13 @@ const drawnOf = (part, top, isTop) => ({
 });
 
 /**
- * The nodes of the breakdown files: `[{ c, levels, drawn, hash, reach,
+ * The nodes of the breakdown files: `[{ c, levels, drawn, uses, hash, reach,
  * holders }]`. `levels` holds each distinct level of the node, and `drawn`
- * gives the first place that draws each one, for its picture. `holders`
- * gives the HSK characters whose tree holds the node, in code point order.
+ * gives the first place that draws each one, for its picture. `uses` tells
+ * where each level appears: `[{ role, trees, example }]`, one entry for each
+ * role in a parent (null for the node's own tree), the most trees first.
+ * `holders` gives the HSK characters whose tree holds the node, in code
+ * point order.
  */
 function nodesOf(files) {
   const byChar = new Map();
@@ -88,9 +91,13 @@ function nodesOf(files) {
     const level = levelOf(part, isTop);
     const text = stable(level);
     // The node's own file draws its level best: it comes first.
-    if (!n.levels.has(text) || (isTop && n.levels.get(text).drawn.top !== c)) {
-      n.levels.set(text, { level, drawn: drawnOf(part, top, isTop) });
-    }
+    if (!n.levels.has(text)) n.levels.set(text, { level, drawn: drawnOf(part, top, isTop), uses: new Map() });
+    const entry = n.levels.get(text);
+    // The node's own file draws its level best: it comes first.
+    if (isTop && entry.drawn.top !== c) entry.drawn = drawnOf(part, top, isTop);
+    const role = isTop ? null : part.r ?? null;
+    if (!entry.uses.has(role)) entry.uses.set(role, { role, trees: new Set(), example: top });
+    entry.uses.get(role).trees.add(top);
     n.holders.add(top);
   };
   const walk = (parts, top) => {
@@ -107,7 +114,12 @@ function nodesOf(files) {
     const sorted = [...n.levels.entries()].sort(([a], [b]) => compareText(a, b)).map(([, v]) => v);
     const levels = sorted.map((v) => v.level);
     const holders = [...n.holders].sort(compareText);
-    return { c: n.c, levels, drawn: sorted.map((v) => v.drawn), hash: nodeHash(levels), reach: holders.length, holders };
+    const uses = sorted.map((v) =>
+      [...v.uses.values()]
+        .map((u) => ({ role: u.role, trees: u.trees.size, example: u.example }))
+        .sort((a, b) => b.trees - a.trees),
+    );
+    return { c: n.c, levels, drawn: sorted.map((v) => v.drawn), uses, hash: nodeHash(levels), reach: holders.length, holders };
   });
 }
 
