@@ -13,8 +13,10 @@ import {
   parseMakeMeAHanzi,
   strokeOrder,
   wiktionaryComposition,
+  wordCharsOf,
 } from './componentBreakdown';
 import { endsOf } from './strokeMedians';
+import { STORY_WORDS, VERDICTS, storyWords } from './meaningReview';
 
 const COMPONENTS = path.join(__dirname, 'components');
 const SOURCE = path.join(COMPONENTS, 'source');
@@ -267,6 +269,10 @@ describe('the meaning tree of buildBreakdowns', () => {
     丈: glyph(['ic'], 'Ideogrammic compound (會意 /会意): 十 (“ten”) + 又 (“hand”) – ten chi is one zhang.'),
     休: glyph(['ic'], 'Ideogrammic compound (會意 /会意): 人 (“person”) + 龘 (“dragons”) + 齉 (“snuffle”).'),
     汉: glyph([], 'Simplified from 漢 (elimination of right component to 又 (yòu)).'),
+    明: glyph(['ic'], 'Ideogrammic compound (會意 /会意): 日 (“sun”) + 月 (“moon”).'),
+    肝: glyph(['psc'], 'Phono-semantic compound (形聲 /形声): semantic ⺼ (“flesh”) + phonetic 干.'),
+    池: glyph(['psc'], 'Phono-semantic compound (形聲 /形声): semantic 氵 + phonetic 也.'),
+    好: glyph(['ic'], 'Ideogrammic compound (會意 /会意): 女 (“woman”) + 子 (“child”).'),
   };
   const build = (chars, options = {}) =>
     buildBreakdowns({ chars, ...sources, labels: {}, glyphs, loans: { loans: { 來: 'A stalk of wheat; borrowed for its sound to mean “come”' } }, ...options });
@@ -334,6 +340,11 @@ describe('the meaning tree of buildBreakdowns', () => {
     );
   });
 
+  it('drops the gap of a part with no strokes when the atom has a story line', () => {
+    const result = build(['休'], { stories: { 休: 'A person resting' } });
+    expect(result.gaps.filter((g) => g.type === 'no strokes' && g.char === '休')).toEqual([]);
+  });
+
   it('lists a sound part that shares neither its initial nor its final with the character', () => {
     // 他 tā and 也 yě
     expect(build(['他']).gaps).toContainEqual({
@@ -356,6 +367,59 @@ describe('the meaning tree of buildBreakdowns', () => {
     // 灬 and 日 have no Wiktionary entry in the fixture: no gap. 召 shào and 刀 dāo share their final.
     expect(gaps[0].chars.length).toBeGreaterThanOrEqual(gaps[gaps.length - 1].chars.length);
     expect(new Set(gaps.map((g) => [g.type, g.char, g.part].join())).size).toBe(gaps.length);
+  });
+
+  it('gives a part the label of its origin in this tree', () => {
+    const labels = { labels: { 月: 'moon or flesh' }, inOrigin: { 月: { 明: 'moon', 肝: { label: 'flesh', reason: 'semantic ⺼' } } } };
+    const result = build(['明', '肝'], { labels });
+    expect(file(result, '明').p.find((p) => p.c === '月').l).toBe('moon');
+    expect(file(result, '肝').p.find((p) => p.c === '月').l).toBe('flesh');
+    expect(result.unused).toEqual([]);
+  });
+
+  it('shows pinyin only on a sound part and on a character that is a word', () => {
+    const result = build(['池', '好'], { words: new Set(['女', '也']) });
+    const [water, sound] = file(result, '池').p;
+    expect(water).not.toHaveProperty('y');
+    expect(sound).toMatchObject({ c: '也', y: 'yě' });
+    const [woman, child] = file(result, '好').p;
+    expect(woman).toMatchObject({ c: '女', y: 'nǚ' });
+    // 子 is no word of the fixture, and its role is meaning.
+    expect(child).not.toHaveProperty('y');
+  });
+
+  it('gives a side form no pinyin, though its full form is a word', () => {
+    const result = build(['池'], { words: new Set(['水', '也']) });
+    expect(file(result, '池').p[0]).not.toHaveProperty('y');
+  });
+
+  it('gives a meaning-and-sound compound its line of the stories file', () => {
+    const tree = file(build(['他'], { stories: { 他: { story: 'A person 亻; 也 gave the old sound', reason: 'pilot' } } }), '他');
+    expect(tree).toMatchObject({ k: 'pictophonetic', t: 'A person 亻; 也 gave the old sound' });
+  });
+
+  it('takes the story of Make Me a Hanzi until the final gate, then only the stories file', () => {
+    expect(file(build(['木']), '木').t).toBe('A tree');
+    const gated = build(['木'], { finalGate: true });
+    expect(file(gated, '木')).not.toHaveProperty('t');
+    expect(gated.storyless).toEqual(['木']);
+    const told = build(['木'], { finalGate: true, stories: { 木: 'A tree: trunk, branches and roots' } });
+    expect(file(told, '木').t).toBe('A tree: trunk, branches and roots');
+    expect(told.storyless).toEqual([]);
+  });
+
+  it('lists no node with no story line before the final gate', () => {
+    expect(build(['木']).storyless).toEqual([]);
+  });
+
+  it('counts the reviewed, stale, flagged and unreviewed nodes of the record', () => {
+    const first = build(['他']);
+    const hash = first.nodes.find((n) => n.c === '也').hash;
+    const record = {
+      也: { hash, verdict: 'ok', date: '2026-12-04' },
+      亻: { hash: 'old', verdict: 'ok', date: '2026-12-01' },
+    };
+    expect(build(['他'], { record }).reviews).toEqual({ reviewed: 1, stale: 1, flagged: 0, unreviewed: 1 });
   });
 
   it('keeps in the stroke index the full tree, and in the files no stroke split of an atom', () => {
@@ -483,20 +547,43 @@ describe('the committed files', () => {
   it('hold one line of our own words for each story, with no Wiktionary text', () => {
     const { stories } = readJson(COMPONENTS, 'stories.json');
     const { loans } = readJson(COMPONENTS, 'loans.json');
-    for (const [char, line] of Object.entries({ ...stories, ...loans })) {
+    // A line of the review pass (#618) is { story, reason }.
+    const text = (line) => (line !== null && typeof line === 'object' ? line.story : line);
+    for (const [char, value] of Object.entries({ ...stories, ...loans })) {
+      if (typeof value === 'object') expect(value.reason, char).toBeTruthy();
+      const line = text(value);
       expect(typeof line, char).toBe('string');
       expect(line, char).not.toMatch(/\n|Pictogram \(|Ideogram \(|compound \(|形聲|會意|象形|OC \*/);
     }
   });
 
   it('give each meaning tree part only strokes of its parent', () => {
+    // One expect for the whole set: an expect for each stroke is too slow under the full run.
+    const wrong = [];
     const check = (char, strokes, parts) => {
-      const inside = parts.flatMap((part) => part.s);
-      for (const stroke of inside) expect(strokes, char).toContain(stroke);
-      for (const part of parts) if (part.p) check(char, part.s, part.p);
+      for (const part of parts) {
+        if (part.s.some((stroke) => !strokes.includes(stroke))) wrong.push(`${char} > ${part.c}`);
+        if (part.p) check(char, part.s, part.p);
+      }
     };
     for (const file of Object.values(result.files)) {
       if (file.p) check(file.c, range(0, strokeCounts[file.c] - 1), file.p);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('record each review with the hash of a node, a verdict, a date and a story line', () => {
+    const { reviews } = readJson(COMPONENTS, 'reviews.json');
+    const { stories } = readJson(COMPONENTS, 'stories.json');
+    for (const [char, review] of Object.entries(reviews)) {
+      expect(review.hash, char).toMatch(/^[0-9a-f]{16}$/);
+      expect(VERDICTS, char).toContain(review.verdict);
+      expect(review.date, char).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (review.verdict === 'flagged') continue;
+      const line = stories[char];
+      const story = typeof line === 'object' ? line?.story : line;
+      expect(story, char).toBeTruthy();
+      expect(storyWords(story), char).toBeLessThanOrEqual(STORY_WORDS);
     }
   });
 
@@ -504,6 +591,20 @@ describe('the committed files', () => {
     expect(committedLabels.labels['凶']).toBe('fierce');
     expect(firstSense(entries.get('凶').definition)).toBe('culprit');
     expect(committedLabels.labels['丷']).toBeTruthy();
+  });
+});
+
+describe('wordCharsOf', () => {
+  it('gives the characters of one-character entries, but not a radical or a side form', () => {
+    const words = [
+      { simp: '曰', trad: '曰', meaning: 'to speak/to say' },
+      { simp: '氵', trad: '氵', meaning: '"water" radical in Chinese characters (Kangxi radical 85), occurring' },
+      { simp: '辶', trad: '辶', meaning: 'to walk (side part of split character)' },
+      { simp: '纟', trad: '糹', meaning: '"silk" radical in Chinese characters (Kangxi radical 120), occurring' },
+      { simp: '鸡', trad: '雞', meaning: 'fowl/chicken' },
+      { simp: '朋友', trad: '朋友', meaning: 'friend' },
+    ];
+    expect([...wordCharsOf(words)].sort()).toEqual(['曰', '雞', '鸡'].sort());
   });
 });
 

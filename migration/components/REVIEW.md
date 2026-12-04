@@ -1,0 +1,182 @@
+# Review the meaning trees
+
+This file is the prompt for a Claude Code session that reviews one batch of
+nodes of the meaning trees (#618). It holds the steps and the rubric. Read it
+all before the first node.
+
+A **node** is one character of a meaning tree, at its own level: its type, its
+parts with their roles and strokes, its label, its pinyin and its story. Each
+node gets one review, because one character holds one node in every tree. A
+**review** is one verdict on one node, with the hash of the node. A later
+change to the node makes the review stale, and the node goes back to the
+queue. The **reach** of a node is the number of HSK characters whose meaning
+tree holds it.
+
+The pass makes no API call. All work runs in Claude Code sessions.
+
+## Start the session
+
+1. Run `node migration/review-meanings.js` from the repository root. For the
+   pilot batch, run `node migration/review-meanings.js --limit 30`.
+2. Read `migration/components/scratch/review-batch.json` and the pictures in
+   `migration/components/scratch/pictures/`.
+3. Review each node of the batch with the rubric below.
+4. Write the verdict of each node in its `verdict` field.
+5. Run `npm run build:dict`.
+6. Run `node migration/review-meanings.js --done`. The script records the
+   verdicts in `reviews.json` and writes
+   `migration/components/scratch/review-page.html`.
+7. Publish the page as an artifact.
+8. Open one pull request for the batch. Link the page in the body.
+
+If `--done` gives problems, correct them and run it again. It records nothing
+while one problem stays.
+
+If a file of the part reports exists at `migration/part-reports.csv`, the
+script reads it. `--reports <file.csv>` reads another file. Make the file with
+`node migration/export-part-reports.js`.
+
+## The queue
+
+The script gives the nodes in this order:
+
+1. The nodes of open part reports. A report is open when no review of the
+   current node is on or after the date of the report.
+2. The other nodes with no review or with a stale review, in bands of reach
+   (1, 2-3, 4-7, 8-15 and more). The band with the most reach comes first.
+3. In each band, the nodes with a row in `origin-gaps.md` come first.
+
+A flagged node does not come back until its hash changes.
+
+## The batch
+
+Each line of `review-batch.json` is one node.
+
+| Field | Meaning |
+|---|---|
+| `verdict` | Your verdict: `ok`, `changed` or `flagged`. The script writes `null` |
+| `c`, `reach` | The character of the node, and its reach |
+| `levels` | Each distinct level of the node, as the learner sees it. `k` type, `t` story, `l` label, `y` pinyin, `p` parts. The strokes of a part count from the start of the node |
+| `wiktionary` | The Wiktionary glyph origin, or `null` |
+| `makeMeAHanzi` | The Make Me a Hanzi entry, or `null`. It is evidence only |
+| `animcjk` | The AnimCJK split of each set |
+| `gaps` | The rows of `origin-gaps.md` for this node |
+| `reports` | The open part reports of this node |
+| `examples` | 3 HSK characters that hold the node |
+| `pictures` | One picture for each level. The parts have the inks of `partInk`. Black strokes are in no part. Pale strokes are outside the node |
+
+Do not change the other fields. Do not remove a line.
+
+## The verdicts
+
+- `ok`: the node is correct as it is. A node with this verdict needs a line in
+  `stories.json` already.
+- `changed`: you changed a committed file, and the node is now correct.
+- `flagged`: you have a doubt and no source. Add an entry to
+  `breakdown-issues.md` and change nothing. The node stays unreviewed: the
+  record keeps the flag, and the node does not come back until its hash
+  changes.
+
+## The rubric
+
+### Sources
+
+1. Read the evidence of the batch. Do not use your recall for an origin.
+2. Wiktionary decides the type and the parts of an origin. This keeps ADR 0022.
+3. To override Wiktionary, you need a named scholarly source that the
+   maintainer can fetch. Add the override to `origins.json`. Its `reason`
+   quotes the source and gives its URL.
+4. If you have a doubt and no source, flag the node.
+5. If the origin is contested, keep "Not explained". Write no story that takes
+   a side (#610).
+
+### Changed forms
+
+6. A part that survives only in a changed form (止 in 辶, 生 in 青) is an atom.
+   Its story gives the old form: "From 辵: a foot 止 on a road 彳."
+
+### Stories
+
+7. Every node gets one line in `stories.json`, in your own words. Make Me a
+   Hanzi is evidence only. Do not copy its text or the text of Wiktionary.
+8. A story is one sentence of 15 words or fewer, in plain English. The limit
+   is provisional: the pilot batch tests it.
+9. Each part that a story names shows its character: "Water 氵 for a river".
+10. Use the template of the type of the node:
+
+| Type | The story tells | Example |
+|---|---|---|
+| Picture | What the shape shows | A tree: trunk, branches and roots. |
+| Meaning compound | How the parts make the meaning | |
+| Meaning and sound | Why the meaning part fits. The sound only when the link is not clear | Water 氵 for a river; 可 gave the old sound. |
+| Simplified | What the simplification replaced | Simplified from 鷄; 又 replaces 奚. |
+| Loan | The picture, then the borrowing | |
+| Changed form | What the shape was | From 辵: a foot 止 on a road 彳. |
+
+11. If a sound part sounds far from its character, and the source gives its
+    role, keep the role. The story tells the old sound.
+
+### Labels
+
+12. A label gives the meaning of the part as a component, in one to three
+    words: 氵 "water", 辶 "walk". 了 is not "done".
+13. If a form has two origins, give it the label of its origin in each tree.
+    Use `inOrigin` in `labels.json`: 月 is "moon" in 明 and "flesh" in 肝.
+
+### Pinyin
+
+14. The build gives the pinyin. A node shows pinyin only when it is a
+    character that is a word, or when its role is sound. A side form (氵 扌 辶)
+    and a shape that is not a character show no pinyin.
+
+### Strokes
+
+15. Read each picture. Make sure that each part has the strokes of its name.
+    A wrong stroke under a right name (酉, 丅) passes the Wiktionary check, so
+    the picture is the only check.
+16. Correct a wrong stroke assignment in `definitions.json`.
+
+### Repeated faults
+
+17. If a second node has the same cause as an earlier node, stop. Add the
+    cause to the section "Patterns" of `breakdown-issues.md`, with both nodes.
+    Make no more overrides for that cause.
+18. Flag the nodes of a pattern. The build correction is its own pull request.
+    The hash sends the nodes that it changes back to the queue.
+
+## Reasons
+
+Each new or changed line of `stories.json`, `labels.json`, `origins.json` and
+`definitions.json` carries a `reason`. The diff is the review. Use these
+shapes:
+
+| File | A line with a reason |
+|---|---|
+| `stories.json` | `"木": { "story": "A tree: trunk, branches and roots.", "reason": "…" }` |
+| `labels.json` `labels` | `"氵": { "label": "water", "reason": "…" }` |
+| `labels.json` `inOrigin` | `"月": { "肝": { "label": "flesh", "reason": "…" } }` |
+| `origins.json` | `"了": { "type": "pictographic", "hint": "…", "reason": "…" }`. For no origin: `{ "type": "none", "reason": "…" }` |
+| `definitions.json` | `{ "text": "酉⿻兀:1日:2兀:2日:2", "reason": "…" }` |
+
+The build reads only the text. A line with no reason stays legal: the lines
+before the pass have none.
+
+## The pull request of a batch
+
+- Open one pull request for each batch.
+- Commit `reviews.json` and the changed files. Do not commit `scratch/`.
+- Link the page of `--done` in the body. The page shows each changed node
+  before and after, and 10 random nodes with the verdict `ok`.
+
+## The pilot
+
+The first batch is the 30 nodes with the most reach. The maintainer reviews
+each node on the page. Each correction of the maintainer becomes a rule of
+this file before batch 2. Batches after the pilot have 100 nodes.
+
+## The final gate
+
+The last pull request of the pass sets `FINAL_GATE` to `true` in
+`build-dictionary.js`. A story then comes only from `stories.json`, with no
+fallback to Make Me a Hanzi. A node with no line in `stories.json` fails the
+build.

@@ -511,20 +511,36 @@ function nodeWithStrokes(node, strokes) {
 }
 
 /**
+ * The pinyin that a node shows (#618): a sound part always shows its pinyin,
+ * and any other node only when its character is a word. A side form (氵 扌
+ * 辶) and a shape that is no character show none. With no `words` (a test
+ * fixture), every node keeps the pinyin of the stroke index.
+ */
+function shownPinyin(char, y, role, src) {
+  if (role === 'sound') return y ?? (char ? src.pinyinOf(char)[0] : undefined);
+  if (!src.words) return y;
+  return char && src.words.has(char) ? y : undefined;
+}
+
+/**
  * The meaning tree of `char`, drawn by the stroke index node `index`
  * ({ c, s, l, y, p } from a breakdown file). Gives a node
  * { c, s, l, y, role, kind, story, source, parts?, gaps[] }.
  */
 function meaningTreeOf(char, index, src, role = null, path = []) {
   const origin = originOf(char, src, new Set(), role !== null);
+  // The stories file comes first, for every type (#618). After the final gate
+  // of the review pass, it is the only source of a story.
+  const story = ownStory(char, src) ?? (src.finalGate ? undefined : origin.story);
+  const parent = path[path.length - 1];
   const node = {
     c: char,
     s: index.s,
-    l: index.l,
-    y: index.y,
+    l: (parent && src.labelIn?.(char, parent)) ?? index.l,
+    y: shownPinyin(char, index.y, role, src),
     role,
     kind: origin.kind,
-    story: origin.story,
+    story,
     source: origin.source,
     note: origin.note,
     simplifiedFrom: origin.simplifiedFrom,
@@ -532,7 +548,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     phonetic: origin.phonetic || (origin.parts ?? []).some((p) => p.role === 'sound') || undefined,
     // Wiktionary and Make Me a Hanzi disagree on the type, and the stories
     // file has no line: the part shows its role and no story.
-    gaps: origin.storyMissing && !origin.story ? [{ type: 'no story', part: origin.storyMissing, detail: '' }] : [],
+    gaps: origin.storyMissing && !story ? [{ type: 'no story', part: origin.storyMissing, detail: '' }] : [],
   };
   if (path.includes(char)) return node;
   if (origin.kind === 'picture') {
@@ -587,7 +603,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   const parts = [];
   for (const [p, found] of hits) {
     if (p.role === 'empty') {
-      parts.push({ c: found.c, s: found.s, l: found.l, y: found.y, role: 'empty', kind: 'empty', replaces: p.replaces, gaps: [] });
+      parts.push({ c: found.c, s: found.s, l: found.l, y: shownPinyin(found.c, found.y, 'empty', src), role: 'empty', kind: 'empty', replaces: p.replaces, gaps: [] });
       continue;
     }
     const child = meaningTreeOf(found.c, found, src, p.role, [...path, char]);
@@ -636,7 +652,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
       const reads = (a, b) =>
         src.pinyinOf(a).some((x) => src.pinyinOf(b).some((y) => stripTone(x) === stripTone(y)));
       if (origin.simplifiedFrom && !(drawn.c && (src.simpOf[p.c] === drawn.c || reads(drawn.c, p.c)))) {
-        parts.push({ c: drawn.c, s: drawn.s, l: drawn.l, y: drawn.y, role: 'empty', kind: 'empty', replaces: p.c, gaps: [] });
+        parts.push({ c: drawn.c, s: drawn.s, l: drawn.l, y: shownPinyin(drawn.c, drawn.y, 'empty', src), role: 'empty', kind: 'empty', replaces: p.c, gaps: [] });
         drawn.s.forEach((s) => taken.add(s));
         missing.length = 0;
         rest = [];
@@ -664,7 +680,9 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     // describes an older form (疑: "originally 大 + 夂 + 丨"), or the modern
     // form fused its parts (金, 辶). A split that shows only some parts would
     // show coincidences, so the part is an atom that keeps its story.
-    node.gaps.push({ type: 'no strokes', part: missing.map((p) => p.c).join(' '), detail: reading.map((p) => p.c).join(' + ') });
+    // A story line of the review pass tells the old form (#618): no gap then.
+    if (!Object.prototype.hasOwnProperty.call(src.stories, char))
+      node.gaps.push({ type: 'no strokes', part: missing.map((p) => p.c).join(' '), detail: reading.map((p) => p.c).join(' + ') });
     node.kind = 'fused';
     node.fusedFrom = origin.kind;
     return withShapes(node, index, src, [...path, char]);
@@ -859,6 +877,9 @@ function sourcesOf({
   strokeCounts,
   medians = {},
   tradForms = {},
+  inOrigin = {},
+  words,
+  finalGate = false,
 }) {
   const simpOf = {};
   for (const [c, g] of Object.entries(glyphs)) {
@@ -888,7 +909,7 @@ function sourcesOf({
   };
   for (const file of Object.values(index)) collect(file.p);
   const firstSense = (c) => entries.get(c)?.definition?.split(/[;,]/)[0] ?? null;
-  return {
+  const src = {
     glyphs,
     mmah: entries,
     origins,
@@ -896,6 +917,16 @@ function sourcesOf({
     loanTrad: loans.simplified ?? {},
     stories,
     usedStories: new Set(),
+    words,
+    finalGate,
+    usedInOrigin: new Set(),
+    // The label of a part in the origin of one parent (月 "flesh" in 肝).
+    labelIn: (c, parent) => {
+      const label = inOrigin[c]?.[parent];
+      if (label === undefined) return undefined;
+      src.usedInOrigin.add(`${c} in ${parent}`);
+      return label;
+    },
     readLabels: new Set(),
     simplificationGaps: [],
     simpOf,
@@ -917,6 +948,7 @@ function sourcesOf({
     // A character that stands alone: in the main CJK block, with a reading.
     standalone: (c) => /^[一-鿿]$/u.test(c) && (entries.get(c)?.pinyin?.length ?? 0) > 0,
   };
+  return src;
 }
 
 /**
@@ -976,7 +1008,11 @@ function buildMeaningTrees(raw) {
   const unusedStories = Object.keys(src.stories)
     .filter((c) => !src.usedStories.has(c))
     .sort();
-  return { files, trees, gaps, unusedStories, readLabels: src.readLabels };
+  const unusedInOrigin = Object.entries(raw.inOrigin ?? {})
+    .flatMap(([c, byParent]) => Object.keys(byParent).map((parent) => `${c} in ${parent}`))
+    .filter((key) => !src.usedInOrigin.has(key))
+    .sort();
+  return { files, trees, gaps, unusedStories, unusedInOrigin, readLabels: src.readLabels };
 }
 
 /** What each gap type means, for the head of origin-gaps.md. */
