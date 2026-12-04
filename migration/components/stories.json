@@ -310,6 +310,10 @@
     "寸": {"story": "Two origins: a hand marking the elbow 肘, and a loan for an inch.", "reason": "Wiktionary: \"Two separate characters with this form exist\": an abbreviated 尊 borrowed for a unit of measurement, and \"a line on the hand, emphasizing the elbow. Original form of 肘\"."},
     "儿": {"story": "A standing person, a form of 人; also simplified from 兒, a child.", "reason": "Wiktionary: \"a standing person. A radical form of 人\" and \"Also Simplified from 兒\". Wiktionary for 兒: \"an infant\"."},
     "亠": {"story": "A lid with a handle; in 高 and 京, the roof of a tower.", "reason": "Wiktionary: \"A couvercle with a handle on top\" and \"in 高, 京, 亭, and 亮 it represents the roof of a tower\"."},
-    "八": {"story": "Two lines bending apart, “to divide”; borrowed for “eight”.", "reason": "Wiktionary: \"two bent lines indicating the original meaning of \"to divide\". This character is later borrowed to mean \"eight\"\"."}
+    "八": {"story": "Two lines bending apart, “to divide”; borrowed for “eight”.", "reason": "Wiktionary: \"two bent lines indicating the original meaning of \"to divide\". This character is later borrowed to mean \"eight\"\"."},
+    "⺼": {"story": "Meat, from 肉; at the side of a character it is written as 月.", "reason": "Wiktionary for 肉: \"a slice of meat. Stylized into 月 when next to a phonetic component\". Make Me a Hanzi for ⺼: \"Meat on the ribs of an animal; compare 肉\"."},
+    "肉": {"story": "A slice of meat, or the ribs of an animal.", "reason": "Wiktionary: \"Pictogram – ribs of an animal’s torso or simply a physical representation of a slice of meat\"."},
+    "阜": {"story": "A row of steps up a hill; it means a mound.", "reason": "Wiktionary (fetched 2026-12-04): \"Pictogram, a row of steps on a hill, still visible in the upper part 𠂤\". Definition: \"mound\"."},
+    "邑": {"story": "A city wall 囗 above a kneeling person 卪: a town.", "reason": "Wiktionary (fetched 2026-12-04): \"Ideogrammic compound: 囗 (“enclosure; city wall”) + 卪 (“kneeling person”)\". Definition: \"city; town\". Make Me a Hanzi (\"A place 口 where people hope 巴 to settle\") disagrees: Wiktionary says the bottom part is unrelated to 巴."}
   }
 }

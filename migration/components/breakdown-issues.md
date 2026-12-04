@@ -40,11 +40,14 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   - 八: Wiktionary gives "two bent lines … to divide", borrowed for "eight".
     The part in 分 means "divide", not "eight".
 
-  Possible build correction: take the label from the form that the origin
-  of the parent names (⺼ or 月), as `named` in `meaningTree.js` already
-  records it. A story line then needs a way to differ by tree, or the
-  rubric needs a rule for a node with two origins. Decide at the pilot
-  review.
+  **Status:** fixed (#621). Decided at the pilot review:
+  - 月 and 阝: `byForm` in `labels.json` gives a label for each form that
+    the origin of a parent names (⺼, 肉, 阜, 邑). Each named form is a
+    review node with its own story line. A part that no origin names keeps
+    "moon or flesh" or "mound or town".
+  - 寸, 儿, 亠 and 八: no source names the origin in each tree. Each one
+    has a label that names both origins, and a story that tells both
+    (`REVIEW.md` rule 14).
 
   A related question: Wiktionary also lists characters where a form is a
   false friend (土 in 走 and 金, 田 in 果). These parts have the role
