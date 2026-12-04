@@ -12,6 +12,7 @@ import { QuizType } from '../../utils/audioSettings';
 import { VocabProgress } from '../../utils/savedSession';
 import { SessionPlan } from './Logic/TestLogic';
 import { RemoteAlternatives } from '../../utils/alternativeAnswers';
+import { Tone } from '../../utils/tonePicker';
 
 export interface TestState {
   testSet: Word[];
@@ -61,6 +62,23 @@ export interface TestState {
    * outline that the writer shows after five misses on one stroke is not one.
    */
   hintShown: boolean;
+  /**
+   * The syllables of the tone picker, without tones, or null when it is not
+   * on screen. A pinyin transcript fills them; the learner taps each tone.
+   * They come from the transcript, never from the asked word. See #630.
+   */
+  toneSyllables: string[] | null;
+  /** The tone tapped on each syllable of the tone picker, or null for none yet. */
+  toneTaps: (Tone | null)[];
+  /** The syllables of the tone picker that the last "Incorrect tones" marked. */
+  toneWrong: boolean[];
+  /**
+   * Whether the answer of the current question started as a transcript in
+   * the tone picker. It stays true when the learner changes to the keyboard.
+   */
+  answerSpoken: boolean;
+  /** Whether the learner sent an attempt of the current question that started as a transcript. */
+  spokenSent: boolean;
   /** The first wrong typed answer of the current question, or null. */
   firstWrongAnswer: string | null;
   /** The alternative answers sent on the current question, in order. */

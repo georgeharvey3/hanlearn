@@ -38,6 +38,8 @@ import {
 } from '../../utils/alternativeAnswers';
 import { CurrentQuestion } from '../../utils/savedSession';
 import { canCountAsKnown } from './countAsKnown';
+import { Tone, heardSyllables, toneAnswer, tonedText } from '../../utils/tonePicker';
+import { checkTones } from '../../utils/pinyinMarks';
 
 /**
  * Misses on one stroke before the handwriting quiz shows the stroke outline.
@@ -73,6 +75,7 @@ const GRADE_DETAIL_KEYS = [
   'alternatives',
   'disambiguator',
   'overridden',
+  'spoken',
 ] as const satisfies readonly (keyof GradeDetail)[];
 
 /** How the learner got to a grade, with each field the grade does not hold left out. */
@@ -124,6 +127,11 @@ const FRESH_QUESTION = {
   missedCharIndices: [] as number[],
   hintShown: false,
   firstWrongAnswer: null,
+  toneSyllables: null,
+  toneTaps: [] as (Tone | null)[],
+  toneWrong: [] as boolean[],
+  answerSpoken: false,
+  spokenSent: false,
   alternativesSent: [] as string[],
 } as const;
 
@@ -396,6 +404,11 @@ export const useTestEngine = (props: Props) => {
         : {}),
       ...(state.alternativesSent.length > 0 ? { alternatives: state.alternativesSent } : {}),
       disambiguator: state.disambiguatorShown,
+      // A grade from a sent answer reads the answer it ended on; "I don't
+      // know" reads whether an attempt from the tone picker was sent.
+      ...(mode === 'input' && state.answerCategory === 'pinyin'
+        ? { spoken: revealed ? state.spokenSent : state.answerSpoken }
+        : {}),
     };
   };
 
@@ -629,6 +642,7 @@ export const useTestEngine = (props: Props) => {
         // show where the hint shows. See issues #348 and #396.
         setStateMerged((prevState) => ({
           result: copy.test.status.otherWord,
+          spokenSent: prevState.spokenSent || prevState.answerSpoken,
           alternativesSent: prevState.alternativesSent.concat(logged(input)),
           showDisambiguator: true,
           disambiguatorShown: true,
@@ -667,6 +681,13 @@ export const useTestEngine = (props: Props) => {
           toneErrorCount: prevState.toneErrorCount + (toneError ? 1 : 0),
           missCount: prevState.missCount + 1,
           firstWrongAnswer: prevState.firstWrongAnswer ?? logged(input),
+          spokenSent: prevState.spokenSent || prevState.answerSpoken,
+          // The tone picker marks the syllables of this attempt, and keeps the
+          // taps, so the learner taps only those again.
+          toneWrong:
+            toneError && prevState.toneSyllables && typeof prevState.answer === 'string'
+              ? checkTones(input, prevState.answer).map(({ wrongTone }) => wrongTone)
+              : [],
         }));
         if (
           current.useAutoRecord &&
@@ -688,11 +709,16 @@ export const useTestEngine = (props: Props) => {
   }, [getState, submitAnswer]);
 
   /**
-   * Put a transcript in the answer input, and send nothing.
+   * Put a transcript in front of the learner, and send nothing.
    *
    * The transcript is a measure of the recognizer, so it is not an attempt. The
    * learner reads it and sends it with the Submit button or the Enter key. See
    * docs/adr/0007-grade-the-first-attempt.md.
+   *
+   * A pinyin transcript goes into the tone picker, without tones: the
+   * recognizer hears characters, and the tones of their dictionary pinyin are
+   * not the learner's. The learner taps each tone (#630). Another transcript
+   * goes into the answer input.
    */
   const applySpeech = useCallback(
     (speech: string): void => {
@@ -701,39 +727,64 @@ export const useTestEngine = (props: Props) => {
       // the reveal, since it clears the result line. The attempt is over by
       // then, so the transcript is dropped rather than shown.
       if (current.submitDisabled) return;
-      const numToPinMap = [
-        'ling3',
-        'yi1',
-        'er4',
-        'san1',
-        'si4',
-        'wu3',
-        'liu4',
-        'qi1',
-        'ba1',
-        'jiu3',
-        'shi2',
-      ];
-
-      let submission: string;
 
       if (current.answerCategory === 'pinyin') {
-        const asPinyin = pinyin(speech, { toneType: 'num', type: 'array' });
-        const mapped = asPinyin.map((char) => {
-          if (!isNaN(Number(char))) {
-            return numToPinMap[Number(char)];
-          }
-          return char;
+        const syllables = heardSyllables(speech);
+        if (syllables.length === 0) {
+          setStateMerged({ result: copy.test.status.heardNothing });
+          return;
+        }
+        setStateMerged({
+          toneSyllables: syllables,
+          toneTaps: syllables.map(() => null),
+          toneWrong: [],
+          answerSpoken: true,
+          answerInput: '',
+          result: '',
         });
-        submission = mapped.join(' ');
-      } else {
-        submission = speech;
+        return;
       }
 
-      setStateMerged({ answerInput: submission, result: '' });
+      setStateMerged({ answerInput: speech, result: '' });
     },
     [getState, setStateMerged],
   );
+
+  /**
+   * Set the tone of one syllable of the tone picker. The answer input holds
+   * the answer only once each syllable has a tone, so Submit waits for that.
+   */
+  const onTapTone = useCallback(
+    (index: number, tone: Tone): void => {
+      const current = getState();
+      if (!current.toneSyllables || current.submitDisabled) return;
+      current.recognition?.abort();
+      const taps = current.toneTaps.map((tap, i) => (i === index ? tone : tap));
+      setStateMerged({
+        toneTaps: taps,
+        answerInput: toneAnswer(current.toneSyllables, taps),
+        pauseAutoRecord: true,
+      });
+    },
+    [getState, setStateMerged],
+  );
+
+  /**
+   * Leave the tone picker for the answer input. The syllables go into it,
+   * each with the tone tapped on it, and the question goes on as typed.
+   */
+  const onUseKeyboard = useCallback((): void => {
+    const current = getState();
+    if (!current.toneSyllables) return;
+    current.recognition?.abort();
+    setStateMerged({
+      answerInput: tonedText(current.toneSyllables, current.toneTaps),
+      toneSyllables: null,
+      toneTaps: [],
+      toneWrong: [],
+      pauseAutoRecord: true,
+    });
+  }, [getState, setStateMerged]);
 
   useEffect(() => {
     applySpeechRef.current = applySpeech;
@@ -1675,6 +1726,8 @@ export const useTestEngine = (props: Props) => {
     onInputChanged,
     onKeyPress,
     onListen,
+    onTapTone,
+    onUseKeyboard,
     onSpeak,
     onCorrectAnswer,
     onNearlyKnew,
