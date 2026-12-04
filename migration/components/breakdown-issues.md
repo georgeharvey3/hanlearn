@@ -84,7 +84,10 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   reverse also occurs: a hedge in a first line with no colon makes a clear
   picture contested: 牛 乂 (flagged).
 - **A named part with no strokes turns the other parts into shapes.** Found
-  by batch 2. Flagged: 付 (又), 兌 (㕣).
+  by batch 2. Flagged: 付 (又), 兌 (㕣), and about 30 nodes of batch 3.
+  **Status:** decided, no build change. The node stays whole, as
+  `meaningTree.js` intends, and its story tells the old form (REVIEW.md
+  rule 6). The next pass accepts these nodes with their story lines.
 - **Wrong pinyin reading.** Found by batch 2. 子 shows "zi", 卜 shows "bo",
   朩 shows "děng", and side forms show toneless pinyin from the word list
   (氺 "shui", 丷 "ha"). Rule 16 says a side form shows no pinyin.

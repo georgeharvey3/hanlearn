@@ -96,6 +96,9 @@ Do not change the other fields. Do not remove a line.
 
 6. A part that survives only in a changed form (止 in 辶, 生 in 青) is an atom.
    Its story gives the old form: "From 辵: a foot 止 on a road 彳."
+   The same holds for a node with a named part that is not drawn (唐, 夜):
+   the build keeps it whole, and its strokes show as shapes. Accept it with a
+   story that tells the old form. Do not flag it.
 
 ### Stories
 
