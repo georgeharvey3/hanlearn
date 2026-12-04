@@ -832,14 +832,14 @@ function buildBreakdowns({
   record = {},
 }) {
   // An origin with a reason and no type is no origin: `{ type: 'none', reason }` is null.
-  origins = Object.fromEntries(
+  const originTexts = Object.fromEntries(
     Object.entries(origins ?? {}).map(([c, o]) => [c, o?.type === 'none' ? null : o]),
   );
-  stories = textsOf(stories, 'story');
+  const storyTexts = textsOf(stories, 'story');
   const inOrigin = Object.fromEntries(
     Object.entries(labels?.inOrigin ?? {}).map(([c, byParent]) => [c, textsOf(byParent, 'label')]),
   );
-  const context = breakdownContext({ entries, strokeCounts, strokeEnds, animcjk, definitions, labels, origins });
+  const context = breakdownContext({ entries, strokeCounts, strokeEnds, animcjk, definitions, labels, origins: originTexts });
   const index = {};
   const missing = [];
   const sources = {};
@@ -870,8 +870,8 @@ function buildBreakdowns({
     glyphs,
     entries,
     loans,
-    stories,
-    origins,
+    stories: storyTexts,
+    origins: originTexts,
     strokeCounts,
     medians,
     inOrigin,
@@ -881,7 +881,7 @@ function buildBreakdowns({
   // The nodes of the review pass (#618), and the nodes with no story line,
   // which fail the build after the final gate.
   const nodes = nodesOf(trees.files);
-  const storyless = finalGate ? nodes.map((n) => n.c).filter((c) => !stories[c]).sort() : [];
+  const storyless = finalGate ? nodes.map((n) => n.c).filter((c) => !storyTexts[c]).sort() : [];
   // The parts that a meaning tree shows: only their labels stay in the labels file.
   const shown = new Set();
   const show = (parts) => {
@@ -1165,6 +1165,7 @@ module.exports = {
   parseIds,
   parseMakeMeAHanzi,
   strokeOrder,
+  textsOf,
   wiktionaryComposition,
   wordCharsOf,
 };

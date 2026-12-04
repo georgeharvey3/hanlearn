@@ -340,6 +340,11 @@ describe('the meaning tree of buildBreakdowns', () => {
     );
   });
 
+  it('drops the gap of a part with no strokes when the atom has a story line', () => {
+    const result = build(['休'], { stories: { 休: 'A person resting' } });
+    expect(result.gaps.filter((g) => g.type === 'no strokes' && g.char === '休')).toEqual([]);
+  });
+
   it('lists a sound part that shares neither its initial nor its final with the character', () => {
     // 他 tā and 也 yě
     expect(build(['他']).gaps).toContainEqual({

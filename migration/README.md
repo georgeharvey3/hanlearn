@@ -222,7 +222,7 @@ A node shows pinyin only when its character is a word, or when its role is sound
 
 A line of `stories.json`, `labels.json`, `origins.json` or `definitions.json` can carry a `reason`: `{ "story": "…", "reason": "…" }`. The build reads only the text. See `components/REVIEW.md` for each shape.
 
-`components/origins.json` overrides the origin of a character that Wiktionary does not tag. It has the shape of a Make Me a Hanzi etymology, or `null` for no origin. The build stops when an override names a character with no breakdown file.
+`components/origins.json` overrides the origin of a character that Wiktionary does not tag. It has the shape of a Make Me a Hanzi etymology, or `null` for no origin. A line with a reason gives no origin as `{ "type": "none", "reason": "…" }`. The build stops when an override names a character with no breakdown file.
 
 The build writes `components/origin-gaps.md`. Each row is one gap, with the HSK characters that it touches, and the rows that touch the most characters come first. No gap stops the build. The gaps are:
 

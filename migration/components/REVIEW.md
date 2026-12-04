@@ -73,7 +73,9 @@ Do not change the other fields. Do not remove a line.
   `stories.json` already.
 - `changed`: you changed a committed file, and the node is now correct.
 - `flagged`: you have a doubt and no source. Add an entry to
-  `breakdown-issues.md` and change nothing. The node stays unreviewed.
+  `breakdown-issues.md` and change nothing. The node stays unreviewed: the
+  record keeps the flag, and the node does not come back until its hash
+  changes.
 
 ## The rubric
 
@@ -125,8 +127,7 @@ Do not change the other fields. Do not remove a line.
 
 14. The build gives the pinyin. A node shows pinyin only when it is a
     character that is a word, or when its role is sound. A side form (氵 扌 辶)
-    and a shape that is not a character show no pinyin. If a node breaks this
-    rule, flag it.
+    and a shape that is not a character show no pinyin.
 
 ### Strokes
 

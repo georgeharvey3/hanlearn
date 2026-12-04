@@ -680,7 +680,9 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     // describes an older form (疑: "originally 大 + 夂 + 丨"), or the modern
     // form fused its parts (金, 辶). A split that shows only some parts would
     // show coincidences, so the part is an atom that keeps its story.
-    node.gaps.push({ type: 'no strokes', part: missing.map((p) => p.c).join(' '), detail: reading.map((p) => p.c).join(' + ') });
+    // A story line of the review pass tells the old form (#618): no gap then.
+    if (!Object.prototype.hasOwnProperty.call(src.stories, char))
+      node.gaps.push({ type: 'no strokes', part: missing.map((p) => p.c).join(' '), detail: reading.map((p) => p.c).join(' + ') });
     node.kind = 'fused';
     node.fusedFrom = origin.kind;
     return withShapes(node, index, src, [...path, char]);

@@ -22,19 +22,22 @@
  * Output (git ignores components/scratch/):
  *   components/scratch/review-batch.json   one entry for each node, with its evidence
  *   components/scratch/pictures/<hex>.svg  one picture for each level of each node
+ *   components/scratch/review-before.json  every node as the batch found it
  *   components/scratch/review-page.html    the trees before and after the batch
  */
 
 const fs = require('fs');
 const path = require('path');
 const { readCleanCedict, resolveHsk, breakdownInputs, COMPONENTS_DIR, REVIEWS_PATH } = require('./build-dictionary');
-const { buildBreakdowns, breakdownFileName } = require('./componentBreakdown');
+const { buildBreakdowns, breakdownFileName, textsOf } = require('./componentBreakdown');
 const { BATCH_SIZE, evidenceOf, recordVerdicts, reviewQueue } = require('./meaningReview');
 
 const SCRATCH = path.join(COMPONENTS_DIR, 'scratch');
 const BATCH_PATH = path.join(SCRATCH, 'review-batch.json');
 const PICTURES = path.join(SCRATCH, 'pictures');
 const PAGE_PATH = path.join(SCRATCH, 'review-page.html');
+/** Every node as the batch found it, so that the page shows each node that the batch changes. */
+const BEFORE_PATH = path.join(SCRATCH, 'review-before.json');
 const STORIES_PATH = path.join(COMPONENTS_DIR, 'stories.json');
 const DEFAULT_REPORTS = path.join(__dirname, 'part-reports.csv');
 
@@ -138,8 +141,6 @@ function pictureOf(drawn, medians) {
   );
 }
 
-const hexOf = (c) => breakdownFileName(c);
-
 /** The text of a level, one line for each fact, for the batch and the page. */
 function describe(level) {
   const head = [level.k ?? 'no type', level.l ? `"${level.l}"` : null, level.y ?? null].filter(Boolean).join(' · ');
@@ -166,12 +167,14 @@ function writeBatch() {
   const sources = { glyphs: inputs.glyphs, entries: inputs.entries, animcjk: inputs.animcjk, gaps: result.gaps, reports, record };
   const entries = batch.map((node) => {
     const pictures = node.drawn.map((drawn, i) => {
-      const file = `${hexOf(node.c)}-${i}.svg`;
+      const file = `${breakdownFileName(node.c)}-${i}.svg`;
       fs.writeFileSync(path.join(PICTURES, file), pictureOf(drawn, inputs.medians));
       return `pictures/${file}`;
     });
     return { verdict: null, ...evidenceOf(node, sources), drawn: node.drawn, hash: node.hash, pictures };
   });
+  const before = Object.fromEntries(result.nodes.map((n) => [n.c, { hash: n.hash, reach: n.reach, levels: n.levels, drawn: n.drawn }]));
+  fs.writeFileSync(BEFORE_PATH, JSON.stringify(before));
   fs.writeFileSync(BATCH_PATH, '[\n' + entries.map((e) => JSON.stringify(e)).join(',\n') + '\n]\n');
   console.log(`Wrote ${entries.length} nodes to: ${BATCH_PATH}`);
   console.log(`Wrote the pictures to: ${PICTURES}`);
@@ -179,11 +182,17 @@ function writeBatch() {
 
 /**
  * The page of the trees before and after the batch: every node whose level
- * changed, and SAMPLE_SIZE random nodes with the verdict ok.
+ * changed, in the batch or outside it (a label of `inOrigin` changes the
+ * parent), and SAMPLE_SIZE random nodes of the batch with the verdict ok.
  */
 function writePage(batch, nodes, medians) {
   const now = new Map(nodes.map((n) => [n.c, n]));
-  const changed = batch.filter((e) => now.get(e.c)?.hash !== e.hash);
+  const verdicts = new Map(batch.map((e) => [e.c, e.verdict]));
+  const before = fs.existsSync(BEFORE_PATH) ? readJson(BEFORE_PATH) : Object.fromEntries(batch.map((e) => [e.c, e]));
+  const chars = [...new Set([...Object.keys(before), ...now.keys()])];
+  const changed = chars
+    .filter((c) => before[c]?.hash !== now.get(c)?.hash)
+    .map((c) => ({ c, verdict: verdicts.get(c) ?? 'outside the batch', reach: (before[c] ?? now.get(c)).reach, levels: before[c]?.levels ?? [], drawn: before[c]?.drawn ?? [] }));
   const ok = batch.filter((e) => e.verdict === 'ok' && now.get(e.c)?.hash === e.hash);
   const sample = [...ok].sort(() => Math.random() - 0.5).slice(0, SAMPLE_SIZE);
   const escape = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -195,7 +204,7 @@ function writePage(batch, nodes, medians) {
     const after = now.get(e.c);
     return (
       `<section><h2>${escape(e.c)} <small>${escape(e.verdict ?? 'no verdict')} · reach ${e.reach}</small></h2>` +
-      `<div class="pair"><div><h3>Before</h3>${side(e.levels, e.drawn)}</div>` +
+      `<div class="pair"><div><h3>Before</h3>${e.levels.length ? side(e.levels, e.drawn) : '<p>No tree held this node.</p>'}</div>` +
       `<div><h3>After</h3>${after ? side(after.levels, after.drawn) : '<p>No tree holds this node.</p>'}</div></div></section>`
     );
   };
@@ -239,9 +248,7 @@ function recordBatch() {
   const batch = readBatch();
   const { inputs, result } = build();
   const file = readJson(REVIEWS_PATH);
-  const stories = Object.fromEntries(
-    Object.entries(readJson(STORIES_PATH).stories).map(([c, v]) => [c, typeof v === 'object' ? v.story : v]),
-  );
+  const stories = textsOf(readJson(STORIES_PATH).stories, 'story');
   const verdicts = Object.fromEntries(batch.map((e) => [e.c, e.verdict]));
   const { record, problems } = recordVerdicts({
     record: file.reviews,
@@ -254,6 +261,7 @@ function recordBatch() {
   writePage(batch, result.nodes, inputs.medians);
   fs.writeFileSync(REVIEWS_PATH, formatRecord(file.about, record));
   fs.rmSync(BATCH_PATH);
+  fs.rmSync(BEFORE_PATH, { force: true });
   const count = (v) => batch.filter((e) => e.verdict === v).length;
   console.log(`Recorded ${batch.length} nodes: ${count('ok')} ok, ${count('changed')} changed, ${count('flagged')} flagged.`);
   console.log(`Wrote: ${REVIEWS_PATH}`);
