@@ -888,7 +888,7 @@ function buildBreakdowns({
   });
   // The nodes of the review pass (#618), and the nodes with no story line,
   // which fail the build after the final gate.
-  const nodes = nodesOf(trees.files);
+  const nodes = nodesOf(trees.files, { byForm });
   const storyless = finalGate ? nodes.map((n) => n.c).filter((c) => !storyTexts[c]).sort() : [];
   // The parts that a meaning tree shows: only their labels stay in the labels file.
   const shown = new Set();
