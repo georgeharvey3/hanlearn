@@ -38,7 +38,7 @@
  */
 
 const { buildMeaningTrees } = require('./meaningTree');
-const { nodesOf, reviewCounts } = require('./meaningReview');
+const { nodesOf, reviewCounts, unmappedNodes } = require('./meaningReview');
 
 /**
  * The text of one line of the stories, labels, origins or definitions file.
@@ -474,7 +474,11 @@ function breakdownContext({
     if (!context.definitions.has(definition.char)) context.definitions.set(definition.char, []);
     context.definitions.get(definition.char).push(definition);
   };
-  for (const line of definitions) add(acjkDefinition(lineText(line, 'text'), 'file', groupNames));
+  // A line with `"groups": false` names none of its groups: 前⿱䒑3⿰月4刂2
+  // keeps 月 and 刂, not the look-alike 刖 that the group ⿰月刂 names.
+  for (const line of definitions) {
+    add(acjkDefinition(lineText(line, 'text'), 'file', line?.groups === false ? new Map() : groupNames));
+  }
   for (const set of ANIMCJK_SETS) {
     for (const [char, text] of Object.entries(animcjk.sets?.[set] ?? {})) {
       // A text that does not parse gives no definition. The build names it
@@ -797,6 +801,8 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  *   meaningReview.js
  * - `reviews`: the counts of the reviewed, stale, flagged and unreviewed
  *   nodes of `record`, the record file of the review pass
+ * - `unmapped`: the reviewed nodes whose story names a part that is not
+ *   drawn and leaves a shape unmapped (unmappedShapes in meaningReview.js)
  * - `storyless`: after the final gate (`finalGate`), the nodes with no line
  *   in the stories file. Empty before it
  *
@@ -914,6 +920,7 @@ function buildBreakdowns({
     unusedStories: trees.unusedStories,
     nodes,
     storyless,
+    unmapped: unmappedNodes(nodes, record),
     reviews: reviewCounts(nodes, record),
     missing,
     sources,

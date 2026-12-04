@@ -120,7 +120,10 @@ describe('parseAcjk', () => {
   });
 
   it('parses every committed definition, with the operand counts of its operators', () => {
-    for (const text of definitions) expect(parseAcjk(text).irregular, text).toBe(false);
+    for (const line of definitions) {
+      const text = typeof line === 'object' ? line.text : line;
+      expect(parseAcjk(text).irregular, text).toBe(false);
+    }
   });
 });
 
@@ -549,6 +552,14 @@ describe('buildBreakdowns', () => {
     const result = build(['好'], { definitions: ['好⿰女3⿱乛1⿻一1亅1'], labels: { groups: { '⿱乛⿻一亅': '好' } } });
     expect(result.selfNamed).toEqual(['好 > 好']);
     expect(build(['好']).selfNamed).toEqual([]);
+  });
+
+  it('names no group of a definition line with "groups": false', () => {
+    const text = '好⿰女3⿱乛1⿻一1亅1';
+    const labels = { groups: { '⿱乛⿻一亅': '子' } };
+    const parts = (definitions) => build(['好'], { definitions, labels }).index[breakdownFileName('好')].p.map((p) => p.c);
+    expect(parts([text])).toEqual(['女', '子']);
+    expect(parts([{ text, groups: false }])).toEqual(['女', '乛', '亅', '一']);
   });
 
   it('lists the definitions of the file that no breakdown uses', () => {

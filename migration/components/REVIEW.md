@@ -98,7 +98,16 @@ Do not change the other fields. Do not remove a line.
    Its story gives the old form: "From 辵: a foot 止 on a road 彳."
    The same holds for a node with a named part that is not drawn (唐, 夜):
    the build keeps it whole, and its strokes show as shapes. Accept it with a
-   story that tells the old form. Do not flag it.
+   story that tells the old form, and that says what each drawn shape was:
+   "From 歬: a foot 止, now 䒑, on a boat 舟, now 月; a knife 刂 added later."
+   The learner sees the shapes, not the old parts, so a story that names
+   only the old parts does not explain the picture. The build fails on a
+   reviewed node whose story names a part that is not drawn and leaves a
+   shape unnamed (`unmappedShapes`). The node itself and the form that the
+   story comes from ("Simplified from 見") do not count. If the source does
+   not say what a shape was, flag the node. If a shape holds the strokes of
+   two old parts (刖 for 月 and 刂), correct the split in `definitions.json`
+   (rule 18).
 
 ### Stories
 
@@ -176,6 +185,7 @@ shapes:
 | `labels.json` `inOrigin` | `"月": { "肝": { "label": "flesh", "reason": "…" } }` |
 | `origins.json` | `"了": { "type": "pictographic", "hint": "…", "reason": "…" }`. For no origin: `{ "type": "none", "reason": "…" }` |
 | `definitions.json` | `{ "text": "酉⿻兀:1日:2兀:2日:2", "reason": "…" }` |
+| `definitions.json`, no group names | `{ "text": "前⿱䒑3⿰月4刂2", "groups": false, "reason": "…" }`. The build then names no group of the line: ⿰月刂 stays 月 and 刂, not 刖 |
 
 The build reads only the text. A line with no reason stays legal: the lines
 before the pass have none.

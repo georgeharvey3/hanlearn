@@ -349,6 +349,8 @@ function breakdownInputs(words, catalogue) {
  * - the definitions file holds a text that no breakdown uses
  * - the labels file gives a label to a part that is in no breakdown
  * - the origins file gives an origin to a character with no breakdown file
+ * - a reviewed node has a story that names a part that is not drawn, and
+ *   leaves a drawn shape unmapped
  */
 function buildComponentBreakdowns(words, catalogue, outputDir) {
   const sourceDir = path.join(COMPONENTS_DIR, 'source');
@@ -387,6 +389,13 @@ function buildComponentBreakdowns(words, catalogue, outputDir) {
     throw new Error(
       'After the final gate, every node needs a line in migration/components/stories.json. ' +
         'These nodes have none: ' + result.storyless.join(' '),
+    );
+  }
+  if (result.unmapped.length) {
+    throw new Error(
+      'These reviewed nodes have a story that names parts that are not drawn, and it does not ' +
+        'say what each drawn shape was (REVIEW.md, rule 6). Name each shape in the story, or ' +
+        'flag the node: ' + result.unmapped.join(', '),
     );
   }
   if (result.unknownOrigins.length) {
