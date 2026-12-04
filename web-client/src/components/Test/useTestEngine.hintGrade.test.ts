@@ -26,6 +26,10 @@ vi.mock('../../services/dictionaryService', () => ({
   fetchAlternatives: vi.fn(),
 }));
 
+vi.mock('../../services/breakdownService', () => ({
+  breakdownOf: vi.fn((c: string) => Promise.resolve({ c, p: [{ c: '丿', s: [0], l: 'slash' }] })),
+}));
+
 import { renderHook, act } from '@testing-library/react';
 import { useTestEngine } from './useTestEngine';
 import { fetchAlternatives } from '../../services/dictionaryService';
@@ -214,7 +218,7 @@ describe('useTestEngine — a hint caps the question at lapse', () => {
     expect(result.current.state.gradeList).toMatchObject([{ result: 'lapse' }]);
   });
 
-  it('caps a CM drawing after the outline', async () => {
+  it('caps a CM drawing after the glosses', async () => {
     const result = question(CHANG, 'CM', '长', ['long']);
 
     await hint(result);
@@ -222,7 +226,9 @@ describe('useTestEngine — a hint caps the question at lapse', () => {
       result.current.onCorrectAnswer();
     });
 
-    expect(result.current.state.gradeList).toMatchObject([{ result: 'lapse', hint: true }]);
+    expect(result.current.state.gradeList).toMatchObject([
+      { result: 'lapse', hint: true, outline: false },
+    ]);
   });
 });
 
@@ -287,7 +293,7 @@ describe('useTestEngine — the CM initials', () => {
     ]);
   });
 
-  it('still caps the outline when the initials show', async () => {
+  it('still caps the glosses when the initials show', async () => {
     const result = question(CHANG, 'CM', '长', ['long']);
 
     act(() => {

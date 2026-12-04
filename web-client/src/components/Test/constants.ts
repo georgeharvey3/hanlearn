@@ -58,6 +58,8 @@ export const createInitialState = (props: Props): TestState => {
     missCount: 0,
     missedCharIndices: [],
     hintShown: false,
+    charHints: [],
+    glosses: null,
     firstWrongAnswer: null,
     alternativesSent: [],
     alternatives: props.resume?.alternatives ?? null,

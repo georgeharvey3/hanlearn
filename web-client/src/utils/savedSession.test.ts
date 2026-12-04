@@ -96,7 +96,7 @@ describe('saveSession / readSavedSession — the current question', () => {
   });
 
   it('returns null for a current question with a malformed field', () => {
-    const malformed = { ...current, aids: { ...current.aids, gradeCap: 'fail' } };
+    const malformed = { ...current, aids: { ...current.aids, gradeCap: 'hint' } };
     localStorage.setItem(SAVED_SESSION_KEY, JSON.stringify(session({ current: malformed as any })));
     expect(readSavedSession()).toBeNull();
   });

@@ -9,6 +9,7 @@ import { ButtonSpinner, StudyButton } from './Study/parts';
 import { answerQuizType } from './answerQuizType';
 import { fail } from './constants';
 import { canCountAsKnown } from './countAsKnown';
+import { nextCharHintStep } from './charHint';
 
 interface TestActionsProps {
   state: TestState;
@@ -98,14 +99,23 @@ const TestActions: React.FC<TestActionsProps> = ({
   const graded = state.outcome !== null;
 
   const hintDisabled = state.showAnswer || state.idkDisabled || state.hintLoading;
+  // A drawn character has two hint steps, and the label names the next one,
+  // so that the learner knows its cost before the press.
+  const drawing = state.answerCategory === 'character';
 
   const hintButton = (
-    <StudyButton disabled={hintDisabled} pressed={state.showHint} onClick={onHint}>
+    <StudyButton disabled={hintDisabled} pressed={!drawing && state.showHint} onClick={onHint}>
       {state.hintLoading ? (
         <>
           <ButtonSpinner />
           {copy.test.loadingHint}
         </>
+      ) : drawing ? (
+        nextCharHintStep(state) === 'glosses' ? (
+          copy.test.hint
+        ) : (
+          copy.test.outline
+        )
       ) : spokenQuestion ? (
         copy.test.hint
       ) : state.showHint ? (
@@ -155,7 +165,7 @@ const TestActions: React.FC<TestActionsProps> = ({
             {copy.test.gradeLapse}
           </GradeButton>
           {/* A hint caps the question at a lapse, so it leaves no pass to report. */}
-          {state.gradeCap !== 'lapse' && (
+          {state.gradeCap === 'pass' && (
             /* Wrapped, because the click event would otherwise arrive as the grade. */
             <GradeButton
               grade="pass"

@@ -38,9 +38,18 @@ import {
 } from '../../utils/alternativeAnswers';
 import { CurrentQuestion } from '../../utils/savedSession';
 import { canCountAsKnown } from './countAsKnown';
+import { breakdownOf } from '../../services/breakdownService';
+import {
+  CharHint,
+  NO_CHAR_HINT,
+  charCap,
+  glossText,
+  nextCharHintStep,
+  worseGrade,
+} from './charHint';
 
 /**
- * Misses on one stroke before the handwriting quiz shows the stroke outline.
+ * Misses on one stroke before the handwriting quiz shows the stroke highlight.
  *
  * The demo shows the outline sooner, so that a visitor sees the whole quiz in a
  * few strokes. The demo grades nothing, so the two numbers never disagree about
@@ -67,6 +76,8 @@ const GRADE_DETAIL_KEYS = [
   'position',
   'misses',
   'hint',
+  'outline',
+  'strokeHints',
   'revealed',
   'answerMs',
   'answer',
@@ -89,14 +100,18 @@ const gradeDetailOf = (grade: DirectionGrade): GradeDetail =>
  * gets none either: the breakdown is the aid for a direction the learner has
  * just lost, which is what issue #335 asks for.
  */
-const componentsToReview = (state: TestState, result: DirectionResult): string[] => {
+const componentsToReview = (
+  state: TestState,
+  result: DirectionResult,
+  revealed = false,
+): string[] => {
   if (result === 'pass') return [];
   if (state.answerCategory !== 'character' && state.questionCategory !== 'character') return [];
   const chars = Array.from(state.chosenCharacter ?? '');
-  // A drawn word that lapsed offers only the characters the learner missed.
-  // A fail ("I don't know" or the reveal) offers them all, and so does a
-  // lapse that no one character caused.
-  if (result === 'lapse' && state.missedCharIndices.length > 0) {
+  // A drawn word that lapsed or failed offers only the characters the learner
+  // missed. A reveal ("I don't know" or its animation) offers them all, and so
+  // does a miss that no one character caused.
+  if (!revealed && state.missedCharIndices.length > 0) {
     return chars.filter((_, index) => state.missedCharIndices.includes(index));
   }
   return chars;
@@ -105,6 +120,37 @@ const componentsToReview = (state: TestState, result: DirectionResult): string[]
 /** The miss list with `index` added once. */
 const withMissedChar = (missed: number[], index: number): number[] =>
   missed.includes(index) ? missed : missed.concat(index);
+
+/**
+ * The state after a change to the aids of the character at `index`: its aids,
+ * the cap of the word, which takes the worst cap of its characters, and the
+ * miss list. The list has no holes, so that the saved session reads it back.
+ */
+const withCharHint = (
+  prev: TestState,
+  index: number,
+  change: (aid: CharHint) => CharHint,
+): Pick<TestState, 'charHints' | 'gradeCap' | 'missedCharIndices'> => {
+  const charHints = Array.from(
+    { length: Math.max(prev.charHints.length, index + 1) },
+    (_, i) => prev.charHints[i] ?? NO_CHAR_HINT,
+  );
+  const aid = change(charHints[index]);
+  charHints[index] = aid;
+  const cap = charCap(aid);
+  return {
+    charHints,
+    gradeCap: worseGrade(prev.gradeCap, cap),
+    missedCharIndices:
+      cap === 'pass' ? prev.missedCharIndices : withMissedChar(prev.missedCharIndices, index),
+  };
+};
+
+/** The gloss text of a character. A breakdown that does not load gives none. */
+const glossesOf = (char: string): Promise<string | null> =>
+  breakdownOf(char)
+    .then(glossText)
+    .catch(() => null);
 
 /**
  * The state a question starts with that the question before it may have
@@ -123,6 +169,8 @@ const FRESH_QUESTION = {
   missCount: 0,
   missedCharIndices: [] as number[],
   hintShown: false,
+  charHints: [] as CharHint[],
+  glosses: null,
   firstWrongAnswer: null,
   alternativesSent: [] as string[],
 } as const;
@@ -389,6 +437,12 @@ export const useTestEngine = (props: Props) => {
       position: state.gradeList.length,
       ...(mode !== 'flashcard' ? { misses: state.missCount } : {}),
       hint: state.hintShown,
+      ...(mode === 'handwriting'
+        ? {
+            outline: state.charHints.some((aid) => aid.outline),
+            strokeHints: state.charHints.reduce((sum, aid) => sum + aid.strokes.length, 0),
+          }
+        : {}),
       revealed,
       ...(state.questionShownAt !== null ? { answerMs: Date.now() - state.questionShownAt } : {}),
       ...(mode === 'input' && state.firstWrongAnswer !== null
@@ -504,8 +558,8 @@ export const useTestEngine = (props: Props) => {
    *
    * `grade` is what the learner reported in flashcard mode, held to the cap of
    * the question, so a hint never reports a `pass`. Every other answer mode
-   * reads the cap, which is `pass` until a wrong attempt, a hint, or five
-   * misses on one stroke drops it.
+   * reads the cap, which is `pass` until a wrong attempt, a hint, the outline
+   * or the stroke highlight drops it.
    */
   const onCorrectAnswer = useCallback(
     (grade?: DirectionResult): void => {
@@ -741,32 +795,76 @@ export const useTestEngine = (props: Props) => {
 
   // --- Hanzi Writer ---
 
+  /**
+   * Load the gloss text of the character at `index` of the current drawn
+   * answer. `press` is a press of the Hint button that waits for it: the
+   * glosses then show, and cap the character at a lapse. A character with no
+   * glosses costs nothing, and the button moves on to the outline. A late
+   * answer, after the learner moved on, changes nothing.
+   */
+  const loadGlosses = useCallback(
+    (char: string, index: number, press = false): void => {
+      const asked = getState().currentPair;
+      if (press) setStateMerged({ hintLoading: true });
+      glossesOf(char).then((text) => {
+        const current = getState();
+        if (
+          current.currentPair !== asked ||
+          current.writingIndex !== index ||
+          current.outcome !== null
+        ) {
+          if (press) setStateMerged({ hintLoading: false });
+          return;
+        }
+        setStateMerged((prevState) => ({
+          glosses: { index, text },
+          ...(press ? { hintLoading: false } : {}),
+          ...(press && text !== null
+            ? {
+                hint: text,
+                showHint: true,
+                hintShown: true,
+                result: '',
+                ...withCharHint(prevState, index, (aid) => ({ ...aid, glosses: true })),
+              }
+            : {}),
+        }));
+      });
+    },
+    [getState, setStateMerged],
+  );
+
   const quizWriter = useCallback(
     (writer: HanziWriterInstance, char: string, index: number): void => {
       writer.quiz({
-        // The outline appears after this many misses on one stroke, so this is
-        // the point where the app helps and the question stops being a pass.
-        // A word of more than one character keeps the cap across its characters,
-        // which gives the word the worst grade of them.
+        // The stroke highlight appears after this many misses on one stroke,
+        // so this is the point where the app helps and the character stops
+        // being a pass. One highlight caps it at a lapse, and two or more
+        // grade it a fail. A word of more than one character keeps the cap
+        // across its characters, which gives the word the worst grade of them.
         onMistake: (strokeData) => {
           // onComplete moves `index` on, so read it now, not in the update.
           const missedIndex = index;
           setStateMerged((prevState) => ({
             missCount: prevState.missCount + 1,
-            // Hanzi Writer shows the outline here by itself. The learner did
-            // not ask for it, so it is no hint: `misses` records it.
+            // Hanzi Writer shows the highlight here by itself. The learner did
+            // not ask for it, so it is no hint: `strokeHints` records it.
             ...(strokeData.mistakesOnStroke >= missesBeforeHint
-              ? {
-                  gradeCap: 'lapse' as const,
-                  missedCharIndices: withMissedChar(prevState.missedCharIndices, missedIndex),
-                }
+              ? withCharHint(prevState, missedIndex, (aid) =>
+                  aid.strokes.includes(strokeData.strokeNum)
+                    ? aid
+                    : { ...aid, strokes: aid.strokes.concat(strokeData.strokeNum) },
+                )
               : {}),
           }));
         },
         onComplete: () => {
           index++;
-          setStateMerged({ writingIndex: index });
+          // Each character has its own hint steps, so the glosses of the last
+          // one leave the card.
+          setStateMerged({ writingIndex: index, showHint: false, hint: null });
           if (index < char.length) {
+            loadGlosses(char[index], index);
             setTimeout(() => {
               updateHanziWriterQuiz(writer, char, index);
             }, 1000);
@@ -783,7 +881,7 @@ export const useTestEngine = (props: Props) => {
         },
       });
     },
-    [missesBeforeHint, onCorrectAnswer, setStateMerged],
+    [loadGlosses, missesBeforeHint, onCorrectAnswer, setStateMerged],
   );
 
   const updateHanziWriterQuiz = (
@@ -818,10 +916,12 @@ export const useTestEngine = (props: Props) => {
         onLoadCharDataError: onCharDataError,
       });
 
-      setStateMerged({ writer, writingIndex: 0 });
+      setStateMerged({ writer, writingIndex: 0, glosses: null });
+      // The label of the Hint button reads the glosses, so they load now.
+      loadGlosses(char[index], index);
       quizWriter(writer, char, index);
     },
-    [missesBeforeHint, quizWriter, setStateMerged],
+    [loadGlosses, missesBeforeHint, quizWriter, setStateMerged],
   );
 
   const updateHanziWriterAnimate = (
@@ -855,7 +955,7 @@ export const useTestEngine = (props: Props) => {
 
           // The reveal is a fail of a character the learner was writing, so the
           // components are offered before the next question.
-          const review = componentsToReview(latest, 'fail');
+          const review = componentsToReview(latest, 'fail', true);
 
           if (remainingQueue.length === 0) {
             holdOrAdvance(
@@ -955,7 +1055,7 @@ export const useTestEngine = (props: Props) => {
     // The question was revealed, so it is a fail: a character question offers
     // its components. Any reveal but a flashcard grade waits for Continue, so
     // that the learner reads the answer; a flashcard grade has the timer below.
-    const review = componentsToReview(current, 'fail');
+    const review = componentsToReview(current, 'fail', true);
     const hold = !current.showAnswer;
 
     if (remainingQueue.length === 0) {
@@ -1065,9 +1165,55 @@ export const useTestEngine = (props: Props) => {
   );
 
   /**
+   * The next step of the hint of a drawn character: the glosses of its parts,
+   * then the outline. The glosses cap the character at a lapse. The outline
+   * is a reveal, so it grades the character a fail, and a later press flashes
+   * it again at no extra cost. See
+   * docs/adr/0022-the-character-outline-is-a-reveal.md.
+   */
+  const charHint = useCallback(
+    (current: TestState, writer: HanziWriterInstance): void => {
+      const index = current.writingIndex;
+      const char = typeof current.answer === 'string' ? current.answer[index] : undefined;
+      if (!char) return;
+
+      if (nextCharHintStep(current) === 'glosses') {
+        const known = current.glosses?.index === index ? current.glosses.text : null;
+        if (known !== null) {
+          setStateMerged((prevState) => ({
+            hint: known,
+            showHint: true,
+            hintShown: true,
+            ...withCharHint(prevState, index, (aid) => ({ ...aid, glosses: true })),
+          }));
+        } else {
+          loadGlosses(char, index, true);
+        }
+        return;
+      }
+
+      // A writer whose stroke data failed to load throws here, and has no
+      // outline to show. The load failure is already reported.
+      try {
+        writer.showOutline();
+      } catch {
+        return;
+      }
+      setStateMerged((prevState) =>
+        withCharHint(prevState, index, (aid) => ({ ...aid, outline: true })),
+      );
+      setTimeout(() => {
+        writer.hideOutline();
+      }, 1000);
+    },
+    [loadGlosses, setStateMerged],
+  );
+
+  /**
    * Show the hint of the current question, or hide it. A hint gives one step of
    * the answer, so it caps the question at a lapse, once however many presses
-   * follow. See docs/adr/0018-a-hint-caps-the-grade.md.
+   * follow. See docs/adr/0018-a-hint-caps-the-grade.md. A drawn character has
+   * two steps instead, and no hide: see `charHint`.
    */
   const onHint = useCallback((): void => {
     const current = getState();
@@ -1076,10 +1222,11 @@ export const useTestEngine = (props: Props) => {
     if (current.hintLoading || current.idkDisabled) {
       return;
     }
+    if (current.answerCategory === 'character') {
+      if (current.writer) charHint(current, current.writer);
+      return;
+    }
     if (current.showHint) {
-      if (current.answerCategory === 'character' && current.writer) {
-        current.writer.hideOutline();
-      }
       setStateMerged({ showHint: false, hint: null, hintSentence: null });
       return;
     }
@@ -1095,24 +1242,8 @@ export const useTestEngine = (props: Props) => {
       );
     } else if (current.answerCategory === 'meaning' && current.chosenCharacter) {
       showSentenceHint(current.chosenCharacter);
-    } else if (current.answerCategory === 'character' && current.writer) {
-      // A writer whose stroke data failed to load throws here, and has no
-      // outline to show. The load failure is already reported.
-      try {
-        current.writer.showOutline();
-      } catch {
-        return;
-      }
-      setStateMerged((prevState) => ({
-        gradeCap: 'lapse',
-        hintShown: true,
-        missedCharIndices: withMissedChar(prevState.missedCharIndices, prevState.writingIndex),
-      }));
-      setTimeout(() => {
-        current.writer!.hideOutline();
-      }, 1000);
     }
-  }, [getState, setStateMerged, showSentenceHint]);
+  }, [charHint, getState, setStateMerged, showSentenceHint]);
 
   const onPlayHintSentence = useCallback((): void => {
     const sentence = getState().hintSentence;
@@ -1139,14 +1270,15 @@ export const useTestEngine = (props: Props) => {
   }, [setStateMerged]);
 
   /**
-   * Change the stroke-check lapse of the current drawn character to a pass.
-   * The grade keeps its misses and records the override, so the review log
-   * can tell it from a pass the learner drew. It is one-way. See issue #475.
+   * Change the stroke-check lapse or fail of the current drawn character to a
+   * pass. The grade keeps its misses and records the override, so the review
+   * log can tell it from a pass the learner drew. It is one-way. See issues
+   * #475 and #631.
    */
   const onCountAsKnown = useCallback((): void => {
     setStateMerged((prevState) => {
       const last = prevState.gradeList[prevState.gradeList.length - 1];
-      if (!canCountAsKnown(prevState) || last?.result !== 'lapse') return {};
+      if (!canCountAsKnown(prevState) || last?.result === 'pass') return {};
       return {
         gradeList: prevState.gradeList
           .slice(0, -1)
@@ -1610,6 +1742,7 @@ export const useTestEngine = (props: Props) => {
             aids: {
               gradeCap: state.gradeCap,
               hintShown: state.hintShown,
+              charHints: state.charHints,
               showDisambiguator: state.showDisambiguator,
               disambiguatorShown: state.disambiguatorShown,
               alternativesSent: state.alternativesSent,
@@ -1624,6 +1757,7 @@ export const useTestEngine = (props: Props) => {
       headPair,
       state.gradeCap,
       state.hintShown,
+      state.charHints,
       state.showDisambiguator,
       state.disambiguatorShown,
       state.alternativesSent,

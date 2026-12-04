@@ -29,6 +29,10 @@ vi.mock('./constants', () => ({
     gradeList: [],
     gradeCap: 'pass',
     missedCharIndices: [],
+    charHints: [],
+    glosses: null,
+    writingIndex: 0,
+    outcome: null,
     toneErrorCount: 0,
     alternativesSent: [],
     alternatives: null,
@@ -79,6 +83,20 @@ vi.mock('../../services/ttsService', () => ({
   speak: vi.fn(() => ({ play: vi.fn(), stop: vi.fn() })),
   prefetch: vi.fn(),
   stopAll: vi.fn(),
+}));
+
+// Every character has two labelled parts, so the first press of Hint shows
+// its glosses. See issue #631.
+vi.mock('../../services/breakdownService', () => ({
+  breakdownOf: vi.fn((c: string) =>
+    Promise.resolve({
+      c,
+      p: [
+        { c: '亻', s: [0, 1], l: 'person' },
+        { c: '尔', s: [2, 3, 4, 5, 6], l: 'you' },
+      ],
+    }),
+  ),
 }));
 
 import { getHintSentence } from '../../services/sentenceService';
@@ -451,15 +469,24 @@ describe('useTestEngine — the grade of the first attempt', () => {
     expect(result.current.state.toneErrorCount).toBe(0);
   });
 
-  it('caps the question at a lapse when the learner asks for the stroke outline', () => {
-    const result = meaningQuestion({ answerCategory: 'character', writer: mockWriter });
-
-    act(() => {
-      result.current.onHint();
+  it('caps the question at a lapse on the glosses, and a fail on the outline', async () => {
+    const result = meaningQuestion({
+      answerCategory: 'character',
+      answer: '你好',
+      writer: mockWriter,
     });
 
-    expect(mockWriter.showOutline).toHaveBeenCalled();
+    await act(async () => {
+      result.current.onHint();
+    });
+    expect(mockWriter.showOutline).not.toHaveBeenCalled();
     expect(result.current.state.gradeCap).toBe('lapse');
+
+    await act(async () => {
+      result.current.onHint();
+    });
+    expect(mockWriter.showOutline).toHaveBeenCalled();
+    expect(result.current.state.gradeCap).toBe('fail');
   });
 });
 
@@ -639,8 +666,11 @@ describe('useTestEngine — character hint flash', () => {
     mockWriter.hideOutline.mockClear();
     const result = renderEngineWithState({
       answerCategory: 'character',
+      answer: '你',
       writer: mockWriter,
       showHint: false,
+      // The glosses are shown, so the next press is the outline.
+      charHints: [{ glosses: true, outline: false, strokes: [] }],
     });
 
     act(() => {
@@ -661,8 +691,11 @@ describe('useTestEngine — character hint flash', () => {
     mockWriter.showOutline.mockClear();
     const result = renderEngineWithState({
       answerCategory: 'character',
+      answer: '你',
       writer: mockWriter,
       showHint: false,
+      // The glosses are shown, so the next press is the outline.
+      charHints: [{ glosses: true, outline: false, strokes: [] }],
     });
 
     act(() => {
@@ -1596,9 +1629,9 @@ describe('useTestEngine — how the learner got to the grade', () => {
         expect(canCountAsKnown(result.current.state)).toBe(false);
       });
 
-      it('is not offered after a hint, with or without five misses', () => {
+      it('is not offered after a hint, with or without five misses', async () => {
         const { result, quiz } = handwritingQuestion();
-        act(() => {
+        await act(async () => {
           result.current.onHint();
         });
         strokeCheckLapse(quiz);
