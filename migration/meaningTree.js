@@ -552,6 +552,32 @@ function applyForm(child, parent, src) {
 }
 
 /**
+ * A part drawn as another form (#618): the origin of the parent names 丂 in
+ * 可, and the strokes draw 丁. The part is the named form: it takes the
+ * label, the story, the type and the pinyin rule of 丂, and `w` names it. The
+ * split of the drawn form is a coincidence of shape, so the part shows no
+ * parts. Only a sound part shows pinyin: the sound of the named form. `byForm` comes
+ * first, and a label for one parent (inOrigin) comes before both.
+ */
+function asWrittenFor(child, parent, src) {
+  const form = child.writtenFor;
+  if (!form || form === child.c || src.byForm[child.c]?.[form] !== undefined) return child;
+  const quiet = { ...src, quiet: true, simplificationGaps: undefined };
+  const origin = originOf(form, quiet, new Set(), true);
+  const label = src.labelOf?.(form);
+  if (label && src.labelIn(child.c, parent) === undefined) child.l = label;
+  child.kind = origin.kind === 'compound' ? 'fused' : origin.kind;
+  if (origin.kind === 'compound') child.fusedFrom = 'compound';
+  child.source = origin.source;
+  child.story = ownStory(form, src) ?? (src.finalGate ? undefined : origin.story);
+  // The drawn form reads as itself (关 guān), not as the named form (絲 sī):
+  // only a sound part shows pinyin, the sound of the named form.
+  child.y = child.role === 'sound' ? src.pinyinOf(form)[0] : undefined;
+  delete child.parts;
+  return child;
+}
+
+/**
  * The meaning tree of `char`, drawn by the stroke index node `index`
  * ({ c, s, l, y, p } from a breakdown file). Gives a node
  * { c, s, l, y, role, kind, story, source, parts?, gaps[] }.
@@ -695,6 +721,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
         : { c: null, s: drawn.s, l: null, role: p.role, kind: 'unknown', gaps: [] };
       child.writtenFor = p.c;
       applyForm(child, char, src);
+      asWrittenFor(child, char, src);
       // A sound part gives the sound of the part it is written for: 𠃌 in 成
       // has no reading of its own, but gives the sound of 丁.
       if (p.role === 'sound') child.y = src.pinyinOf(p.c)[0] ?? child.y;
@@ -910,6 +937,7 @@ function sourcesOf({
   tradForms = {},
   inOrigin = {},
   byForm = {},
+  labels = {},
   words,
   finalGate = false,
 }) {
@@ -972,7 +1000,13 @@ function sourcesOf({
       return own.length ? own : partPinyin[c] ? [partPinyin[c]] : [];
     },
     strokeCount: (c) => strokeCounts[c] ?? medians[c]?.length ?? null,
-    labelOf: (c) => partLabel[c] ?? firstSense(c),
+    // The labels file first: the label of a form that is drawn as another
+    // form (丂 drawn as 丁) is in no stroke index.
+    labelOf: (c) => {
+      if (labels[c] === undefined) return partLabel[c] ?? firstSense(c);
+      src.readLabels.add(c);
+      return labels[c];
+    },
     firstSense,
     // A character that Wiktionary or Make Me a Hanzi calls a picture, in any of its types.
     isPicture: (c) =>

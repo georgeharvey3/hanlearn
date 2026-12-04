@@ -22,33 +22,32 @@ Gaps: 1112.
 | 22 | no strokes | 尚 | 八 向 | 八 + 向 | 倘 償 党 嘗 堂 嫦 尚 常 廠 掌 撐 擋 +10 |
 | 21 | no strokes | 廾 | 𠂇 又 | 𠂇 + 又 | 卉 喷 噴 墳 开 异 弃 弄 弈 弊 愤 憤 +9 |
 | 20 | no strokes | 飠 | 亼 皀 | 亼 + 皀 | 蝕 飢 飯 飲 飼 飽 飾 餃 餅 餌 餒 餓 +8 |
-| 17 | no strokes | 共 | 廾 口 | 廾 + 口 | 供 共 哄 巷 恭 拱 撰 暴 曝 殿 洪 港 +5 |
-| 16 | no strokes | 生 | 屮 | 屮 + 一 | 剷 姓 性 星 牲 猩 生 產 甦 窿 胜 腥 +4 |
-| 16 | no strokes | 甫 | 屮 田 | 屮 + 田 | 傅 博 哺 捕 搏 敷 縛 缚 膊 葡 薄 補 +4 |
 | 16 | no strokes | 饣 | 亼 皀 | 亼 + 皀 | 蚀 饥 饭 饱 饲 饵 饶 饺 饼 饿 馁 馅 +4 |
-| 14 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 关 凑 吞 天 奏 娱 揍 添 湊 联 舔 誤 +2 |
+| 15 | no strokes | 共 | 廾 口 | 廾 + 口 | 供 共 哄 巷 恭 拱 撰 暴 曝 洪 港 瀑 +3 |
+| 15 | no strokes | 生 | 屮 | 屮 + 一 | 剷 姓 性 星 牲 猩 生 產 甦 窿 胜 腥 +3 |
+| 15 | no strokes | 甫 | 屮 田 | 屮 + 田 | 傅 博 哺 捕 搏 縛 缚 膊 葡 薄 補 輔 +3 |
 | 13 | no strokes | 见 | 目 卩 | 目 + 卩 | 揽 搅 现 窥 缆 舰 见 观 规 觅 视 览 +1 |
 | 12 | no strokes | 具 | 鼎 廾 | 鼎 + 廾 | 俱 具 填 巅 巔 惧 慎 真 鎮 镇 顛 颠 |
+| 12 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 关 凑 吞 天 奏 娱 揍 添 湊 舔 誤 误 |
 | 11 | no strokes | 千 | 人 | 一 + 人 | 乖 動 千 懂 插 種 腫 董 衝 迁 重 |
 | 11 | no strokes | 青 | 生 井 | 生 + 井 | 情 晴 清 猜 睛 精 請 请 青 静 靜 |
-| 10 | no strokes | 去 | 大 口 | 大 + 口 | 丟 丢 劫 却 去 怯 摆 法 罢 脚 |
 | 10 | no strokes | 寺 | 𡳿 又 | 𡳿 + 又 | 侍 寺 峙 待 持 時 特 等 詩 诗 |
 | 10 | no strokes | 昜 | 丂 | 日 + 丂 | 場 揚 暢 楊 湯 燙 盪 腸 蕩 陽 |
 | 10 | no strokes | 釒 | 士 呂 亼 | 士 + 呂 + 亼 | 鈣 銳 鋁 鎊 鏈 鏟 鏽 鑑 鑲 鑽 |
 | 9 | no strokes | 佥 | 竹 僉 | 竹 + 僉 | 俭 剑 捡 敛 检 签 脸 险 验 |
+| 9 | no strokes | 去 | 大 口 | 大 + 口 | 丟 丢 劫 却 去 怯 法 罢 脚 |
 | 9 | no strokes | 旁 | 同 | 同 + 方 | 傍 旁 榜 磅 膀 謗 谤 鎊 镑 |
 | 9 | no strokes | 真 | 貝 𠂈 | 貝 + 𠂈 | 填 巅 巔 慎 真 鎮 镇 顛 颠 |
 | 9 | no parts | 兼 |  | Ideogrammic compound (會意 /会意): Hand 又 (as in 肀) holding two grain stalks 禾. Comp | 兼 嫌 廉 歉 簾 謙 谦 賺 赚 |
-| 9 | no parts | 化 |  | Ideogrammic compound (會意 /会意) of two 人 (“person”), one upright (亻) and one upsid | 化 华 哗 花 訛 讹 貨 货 靴 |
 | 9 | sound far | 反 | 𠂆 | fǎn vs yì | 反 叛 扳 板 版 贩 返 飯 饭 |
 | 9 | no story | 釆 | 釆 |  | 奧 審 悉 播 番 竊 翻 释 釋 |
 | 8 | no strokes | 半 | 八 牛 | 八 + 牛 | 伴 判 半 叛 拌 畔 胖 衅 |
 | 8 | no strokes | 咅 | 否 | 丶 + 否 | 倍 剖 培 菩 賠 赔 部 陪 |
 | 8 | no strokes | 辟 | 卩 䇂 | 卩 + 䇂 | 僻 劈 壁 臂 譬 辟 避 闢 |
 | 8 | no strokes | 𠃓 | 日 丂 | 日 + 丂 | 场 扬 杨 汤 烫 畅 肠 荡 |
+| 8 | no parts | 化 |  | Ideogrammic compound (會意 /会意) of two 人 (“person”), one upright (亻) and one upsid | 化 华 花 訛 讹 貨 货 靴 |
 | 8 | no parts | 多 |  | Ideogrammic compound (會意 /会意) – two pieces of meat (肉). In the bronze script, 肉  | 侈 哆 多 够 夠 夥 爹 移 |
 | 8 | no parts | 戋 |  | Simplified from 戔 | 残 浅 溅 盏 线 贱 践 钱 |
-| 8 | no parts | 𠤎 |  |  | 化 华 哗 花 讹 貨 货 靴 |
 | 8 | no story | 畐 | 畐 |  | 副 富 幅 福 蔔 輻 辐 逼 |
 | 7 | no strokes | 付 | 又 | 亻 + 又 + 寸 | 付 俯 咐 府 符 腐 附 |
 | 7 | no strokes | 兌 | 㕣 | 㕣 + 儿 | 兌 悅 稅 脫 說 銳 閱 |
@@ -57,10 +56,10 @@ Gaps: 1112.
 | 7 | no strokes | 重 | 人 東 | 人 + 東 | 動 懂 種 腫 董 衝 重 |
 | 7 | no strokes | 麻 | 𣏟 | 厂 + 𣏟 | 嘛 摩 磨 蘑 魔 麻 麼 |
 | 7 | no parts | 戔 |  | He Linyi: Ideogrammic compound (會意 /会意) (OC *zlaːn): two 戈 (“spear”) facing each | 殘 淺 濺 盞 賤 踐 錢 |
+| 7 | no parts | 𠤎 |  |  | 化 华 花 讹 貨 货 靴 |
 | 7 | sound far | 奇 | 可 | qí vs kě | 倚 奇 寄 椅 畸 騎 骑 |
 | 7 | sound far | 曷 | 匃 | hé vs gài | 喝 揭 歇 渴 竭 藹 遏 |
 | 6 | no strokes | 䜌 | 絲 | 絲 + 言 | 孿 彎 戀 灣 蠻 變 |
-| 6 | no strokes | 产 | 生 产 | 生 + 产 | 产 剷 薩 鏟 铲 颜 |
 | 6 | no strokes | 光 | 火 卩 | 火 + 卩 | 光 恍 晃 耀 輝 辉 |
 | 6 | no strokes | 卑 | 甲 𠂇 | 甲 + 𠂇 | 卑 啤 牌 痺 碑 脾 |
 | 6 | no strokes | 吕 | 㫃 从 | 㫃 + 从 | 侣 宫 營 营 鋁 铝 |
@@ -76,6 +75,7 @@ Gaps: 1112.
 | 6 | no parts | 用 |  | Phono-semantic compound (形聲 /形声): formed by adding a handle to 同 (OC *lˤoŋ). | 佣 傭 庸 憊 拥 用 |
 | 6 | simplification | 产 |  | Simplified from 産 (a variant of 產) by removing 生. | 产 剷 薩 鏟 铲 颜 |
 | 5 | no strokes | 乡 | 𠨍 皀 | 𠨍 + 皀 | 乡 嚮 擁 鄉 響 |
+| 5 | no strokes | 产 | 生 产 | 生 + 产 | 产 剷 薩 铲 颜 |
 | 5 | no strokes | 亲 | 辛 見 | 辛 + 見 | 亲 新 薪 襯 親 |
 | 5 | no strokes | 兩 | 㒳 | 一 + 㒳 | 倆 兩 滿 瞞 輛 |
 | 5 | no strokes | 勾 | 丩 口 | 丩 + 口 | 勾 构 沟 购 钩 |
@@ -160,7 +160,6 @@ Gaps: 1112.
 | 3 | too few strokes | 宿 |  | 5/11 strokes | 宿 縮 缩 |
 | 3 | no parts | 北 |  | Ideogrammic compound (會意 /会意) – two men back to back. Originally meaning “back”; | 乖 北 背 |
 | 3 | no parts | 尼 |  | Ideogrammic compound (會意 /会意). The character does not appear as an independent c | 呢 尼 泥 |
-| 3 | no parts | 昷 |  |  | 温 瘟 蕴 |
 | 3 | no parts | 曹 |  | Originally 㯥 (cáo), an ideogrammic compound (會意 /会意): two bundles 東. The origina | 槽 糟 遭 |
 | 3 | no parts | 章 |  | Ideogrammic compound (會意 /会意): A chisel 辛 piercing a piece of untreated jade in  | 彰 章 障 |
 | 3 | sound far | 壯 | 爿 | zhuàng vs qiáng | 壯 莊 裝 |
@@ -238,6 +237,7 @@ Gaps: 1112.
 | 2 | no parts | 太 |  | Phono-semantic compound (形聲 /形声): a differentiated form of 大 (OC *daːds, *daːds, | 太 汰 |
 | 2 | no parts | 奚 |  | Ideogrammic compound (會意 /会意): a hand (爪) grabbing a person (大) by their braids  | 溪 雞 |
 | 2 | no parts | 敢 |  | ideogrammic compound (會意 /会意): a hand (又) using a capturing tool (𰅱) to hunt a  | 嚴 敢 |
+| 2 | no parts | 昷 |  |  | 温 瘟 |
 | 2 | no parts | 猒 |  | In bronze inscriptions, ideogrammic compound (會意 /会意): a dog 犬 eating 口 (“mouth” | 厭 壓 |
 | 2 | no parts | 赫 |  | Phono-semantic compound (形聲 /形声, OC *qʰraːɡ): Duplication of 赤 (“red”), with 赤 ( | 嚇 赫 |
 | 2 | no parts | 頻 |  | Originally 瀕, ideogrammic compound (會意 /会意): a person 頁 near the water's edge 涉, | 蘋 頻 |

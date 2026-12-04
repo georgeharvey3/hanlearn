@@ -417,10 +417,37 @@ describe('the meaning tree of buildBreakdowns', () => {
       expect(result.nodes.map((n) => n.c)).toContain('⺼');
     });
 
-    it('keeps a part written for a form outside byForm in the node of its drawn form', () => {
-      const result = build(['肝'], { labels: { ...labels, byForm: {} }, stories });
-      expect(result.nodes.map((n) => n.c)).toContain('月');
-      expect(result.nodes.map((n) => n.c)).not.toContain('⺼');
+  });
+
+  describe('a part drawn as another form', () => {
+    // The origin of 可 names 丂, and the strokes draw 丁.
+    const glyphs = {
+      可: glyph(['psc'], 'Phono-semantic compound (形聲 /形声): semantic 口 (“mouth”) + phonetic 丂.'),
+      丂: glyph(['p'], 'Pictogram (象形) – breath held back.'),
+      丁: glyph(['p'], 'Pictogram (象形) – a nail.'),
+    };
+    const labels = { labels: { 丂: 'breath', 丁: 'nail', 口: 'mouth' } };
+    const stories = { 丂: 'Breath held back by an obstacle.', 丁: 'A nail, seen from the side.' };
+    const part = (result) => file(result, '可').p.find((p) => p.w === '丂');
+
+    it('takes the label, the story and the type of the named form', () => {
+      expect(part(build(['可'], { glyphs, labels, stories }))).toMatchObject({
+        c: '丁',
+        w: '丂',
+        l: 'breath',
+        t: 'Breath held back by an obstacle.',
+        k: 'pictographic',
+      });
+    });
+
+    it('gives a sound part the sound of the named form', () => {
+      expect(part(build(['可'], { glyphs, labels, stories })).y).toBe('kǎo');
+    });
+
+    it('is a level of the review node of the named form', () => {
+      const nodes = build(['可'], { glyphs, labels, stories }).nodes.map((n) => n.c);
+      expect(nodes).toContain('丂');
+      expect(nodes).not.toContain('丁');
     });
   });
 
