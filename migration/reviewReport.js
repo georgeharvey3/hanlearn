@@ -108,6 +108,8 @@ function readRows(csv) {
         toneErrors: number(cells.tone_errors),
         misses: number(cells.misses),
         hint: flag(cells.hint),
+        outline: flag(cells.outline),
+        strokeHints: number(cells.stroke_hints),
         revealed: flag(cells.revealed),
         answerMs: number(cells.answer_ms),
         answer: cells.answer,
@@ -228,14 +230,27 @@ function hints(rows) {
   return { pinyinAndMeaning, characters };
 }
 
-/** How many `fail` grades came from a reveal. */
+/**
+ * How many `fail` grades came from a reveal, and, from log version 3, how many
+ * drawn answers failed from the outline or from the stroke highlight (#631).
+ * A drawn answer that the outline failed counts only as an outline. Any other
+ * drawn fail with a stroke highlight came from the highlight: only two or more
+ * highlights on one character grade `fail`.
+ */
 function revealedFails(rows) {
   const fails = rows.filter((row) => row.grade === 'fail');
   const revealed = fails.filter((row) => row.revealed).length;
+  const notRevealed = fails.filter((row) => !row.revealed);
+  const outline = notRevealed.filter((row) => row.outline).length;
+  const strokeHighlights = notRevealed.filter(
+    (row) => !row.outline && (row.strokeHints ?? 0) > 0,
+  ).length;
   return {
     fails: fails.length,
     revealed,
     share: fails.length === 0 ? null : revealed / fails.length,
+    outline,
+    strokeHighlights,
   };
 }
 
@@ -619,7 +634,7 @@ function toMarkdown(report) {
     ),
     '',
     '### Character answers',
-    'The stroke outline is the answer. From log version 2, a hinted question ends as a lapse or a fail. In version 1, a hinted question can also pass.',
+    'In log versions 1 and 2, the hint is the stroke outline, which is the answer. From version 2, a hinted question ends as a lapse or a fail. In version 1, a hinted question can also pass. From version 3, the hint is the glosses of the parts, and the outline is a reveal that grades fail.',
     table(
       [
         label('Direction', (row) => row.direction),
@@ -638,6 +653,7 @@ function toMarkdown(report) {
   add(
     '## 5. Reveals',
     `Fail grades: ${fails.fails}. From a reveal: ${fails.revealed} (${percent(fails.share)}). A flashcard self-grade of fail is not a reveal.`,
+    `From log version 3, drawn answers that failed from the outline: ${fails.outline}. From the stroke highlight: ${fails.strokeHighlights}.`,
     table(
       [
         label('Direction', (row) => row.direction),

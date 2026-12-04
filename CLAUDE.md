@@ -153,16 +153,19 @@ users/{userId}/
   │   └── char, parent, part: string | null, strokes: number[], label: string | null,
   │       reason?: string | null (#563), reportedAt
   └── reviewLog/{autoId}         # One document per saved session, write-once (#397)
-      ├── version: 2, date: string, reviewedAt: Timestamp  # 1 before #396: `hint` was free
+      ├── version: 3, date: string, reviewedAt: Timestamp  # 1 before #396: `hint` was free
+      │                          # 2 before #631: the CM hint was the outline
       ├── scheduler: string      # The weights in use: 'fsrs-6-default'
       └── reviews: [{            # One entry per graded question, no UI
             wordId, direction, grade, mode?,
             before: { stability, difficulty, lastReview, retrievability } | null,
             after: { stability, difficulty, interval },
             position?, toneErrors, misses?, hint?, revealed?, answerMs?, answer?,
+            outline?,            # CM: the learner asked for the outline, a reveal (#631)
+            strokeHints?,        # CM: strokes on which the stroke highlight fired (#631)
             alternatives?,       # The alternative answers sent, in order (#348)
             disambiguator?,      # Whether the cue that names the word showed; free (#396)
-            overridden?          # A stroke-check lapse counted as known: grade 'pass' (#475)
+            overridden?          # A stroke-check lapse or fail counted as known: grade 'pass' (#475)
           }]
 
 words/{wordId}                   # Read-only shared dictionary (admin-managed)

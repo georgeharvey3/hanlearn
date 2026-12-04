@@ -25,6 +25,8 @@ const review = (extra = {}) => ({
   tone_errors: 0,
   misses: 0,
   hint: false,
+  outline: '',
+  stroke_hints: '',
   disambiguator: false,
   overridden: '',
   revealed: false,
@@ -292,7 +294,36 @@ describe('reviewReport reveals', () => {
       ['input', 0.5],
       ['flashcard', 0],
     ]);
-    expect(result.reveals.fails).toEqual({ fails: 2, revealed: 1, share: 0.5 });
+    expect(result.reveals.fails).toEqual({
+      fails: 2,
+      revealed: 1,
+      share: 0.5,
+      outline: 0,
+      strokeHighlights: 0,
+    });
+  });
+
+  // From log version 3, a drawn fail comes from a reveal, the outline or the
+  // stroke highlight (#631).
+  it('tells the fails of a drawn answer apart', () => {
+    const drawn = { mode: 'handwriting', direction: 'CM', card_id: '101_CM', log_version: 3 };
+    const result = report([
+      review({ ...drawn, grade: 'fail', revealed: true, stroke_hints: 2, position: 0 }),
+      review({ ...drawn, grade: 'fail', outline: true, stroke_hints: 2, position: 1 }),
+      review({ ...drawn, grade: 'fail', outline: false, stroke_hints: 2, position: 2 }),
+      review({ ...drawn, grade: 'lapse', outline: false, stroke_hints: 1, position: 3 }),
+    ]);
+
+    expect(result.reveals.fails).toEqual({
+      fails: 3,
+      revealed: 1,
+      share: 1 / 3,
+      outline: 1,
+      strokeHighlights: 1,
+    });
+    expect(toMarkdown(result)).toContain(
+      'drawn answers that failed from the outline: 1. From the stroke highlight: 1.',
+    );
   });
 });
 
