@@ -146,6 +146,13 @@ export interface GradeDetail {
    * the misses. Absent means not overridden. See issue #475.
    */
   overridden?: boolean;
+  /**
+   * True when the sent pinyin answer started as a transcript in the tone
+   * picker, also after the learner changed to the keyboard. False for a typed
+   * pinyin answer. The grade and the scheduler do not read it. Absent on
+   * other answers and on entries before #630.
+   */
+  spoken?: boolean;
 }
 
 /** The longest first wrong answer the review log keeps. */

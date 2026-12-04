@@ -57,6 +57,8 @@ const Test: React.FC<Props> = (props) => {
     onInputChanged,
     onKeyPress,
     onListen,
+    onTapTone,
+    onUseKeyboard,
     onSpeak,
     onCorrectAnswer,
     onNearlyKnew,
@@ -140,6 +142,8 @@ const Test: React.FC<Props> = (props) => {
             onInputChanged={onInputChanged}
             onFocusEntry={onFocusEntry}
             onListen={onListen}
+            onTapTone={onTapTone}
+            onUseKeyboard={onUseKeyboard}
           />
         )}
         <StatusLine tone={tone} icon={icon}>
@@ -164,6 +168,8 @@ const Test: React.FC<Props> = (props) => {
             onInputChanged={onInputChanged}
             onFocusEntry={onFocusEntry}
             onListen={onListen}
+            onTapTone={onTapTone}
+            onUseKeyboard={onUseKeyboard}
           />
         )}
       </Box>

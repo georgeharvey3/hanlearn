@@ -192,6 +192,11 @@ export const copy = {
     answerInput: 'Your answer',
     placeholderMeaning: 'Type the meaning',
     placeholderPinyin: 'Pinyin with tone numbers',
+    // The tone picker of a spoken pinyin answer: one row of tones per syllable.
+    toneMarks: { 1: 'ˉ', 2: 'ˊ', 3: 'ˇ', 4: 'ˋ', 0: '·' },
+    toneButton: (tone: number) => (tone === 0 ? 'Neutral tone' : `Tone ${tone}`),
+    wrongTone: 'Incorrect tone',
+    useKeyboard: 'Use keyboard',
     recordSpeech: 'Record speech',
     stopRecording: 'Stop recording',
     check: 'Check',
