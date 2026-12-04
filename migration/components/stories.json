@@ -283,6 +283,27 @@
     "頻": "A person 頁 at the water’s edge 涉: on the verge",
     "𠂇": "A left hand: 又 turned the other way",
     "𠫓": "A turned 子: a newborn baby coming out head first",
-    "𡨄": "Two hands 廾 stuffing items 工 into a house 宀"
+    "𡨄": "Two hands 廾 stuffing items 工 into a house 宀",
+    "口": {"story": "An open mouth.", "reason": "Wiktionary: \"Pictogram – resembles an open mouth.\""},
+    "氵": {"story": "From 水: water, written at the left side of a character.", "reason": "Wiktionary: \"Radical form of 水 (water).\" For 水: \"Next to a character, it is compressed and stylized into 氵\"."},
+    "扌": {"story": "From 手: a hand, written at the left side of a character.", "reason": "Wiktionary gives no origin. Make Me a Hanzi: \"A hand with the fingers splayed; compare 手\". The build reads 扌 as a form of 手."},
+    "木": {"story": "A tree: branches at the top, roots at the bottom.", "reason": "Wiktionary: \"Pictogram – a tree: branches on top, roots on the bottom\"."},
+    "亻": {"story": "From 人: a person, written at the left side of a character.", "reason": "Wiktionary: \"A stylization of 人.\" The old line \"The legs of a human being\" has no source."},
+    "土": {"story": "A mound of earth; its broad middle became the cross stroke.", "reason": "Wiktionary: \"a mound of earth … the broad middle part developing into the horizontal stroke\". Make Me a Hanzi gives a potter's wheel, with no support."},
+    "日": {"story": "The sun, with a mark inside to tell it from 口.", "reason": "Wiktionary: \"the sun. A dot or line was added in the centre to distinguish it from … 口\"."},
+    "一": {"story": "One stroke for the number one.", "reason": "Wiktionary: \"Ideogram: a horizontal stroke, indicating the number one\". The old line (heaven, earth) has no source."},
+    "艹": {"story": "From 艸: grass, written at the top of a character.", "reason": "Wiktionary has no text. Make Me a Hanzi: \"Simplified form of 艸; grass sprouting\". The build reads 艹 as a form of 艸."},
+    "辶": {"story": "From 辵, with a foot 止 for walking.", "reason": "Wiktionary: \"Combining form of 辵\". Make Me a Hanzi gives 辵 the meaning part 止, \"foot\". No source gives 彳, so the story leaves it out."},
+    "二": {"story": "Two parallel lines for the number two.", "reason": "Wiktionary: \"Ideogram – two parallel strokes\"."},
+    "言": {"story": "A mouth 口 with a mark above; what the mark shows is disputed.", "reason": "Wiktionary: \"From 口 and ▽ (possibly …)\". The origin is contested, so the story takes no side."},
+    "又": {"story": "A right hand; the first form of 右.", "reason": "Wiktionary: \"Pictogram – a right hand. Original form of 右\"."},
+    "心": {"story": "A heart, now much changed in form.", "reason": "Wiktionary: \"Pictogram – a heart, now highly stylized.\""},
+    "女": {"story": "A woman kneeling with her arms folded.", "reason": "Wiktionary: \"a woman with folded arms kneeling or standing\". Make Me a Hanzi gives \"turned to the side\"."},
+    "刂": {"story": "From 刀: a knife, written at the right side of a character.", "reason": "Wiktionary has no text. Make Me a Hanzi: \"knife\". The build reads 刂 as a form of 刀."},
+    "糹": {"story": "From 糸: a skein of silk, written at the left side of a character.", "reason": "Wiktionary for 糸: \"Pictogram: a skein of silk.\" The build reads 糹 as a form of 糸."},
+    "纟": {"story": "Simplified from 糹, the form of silk 糸 at the left side.", "reason": "CC-CEDICT gives 糹 as the traditional form of 纟. Wiktionary for 糸: \"a skein of silk\"."},
+    "田": {"story": "A field divided into four plots.", "reason": "Wiktionary: \"pictographic representation of a field divided into four sections\"."},
+    "火": {"story": "Flames of a fire; at the bottom of a character it is 灬.", "reason": "Wiktionary: \"a fire. Written as 灬 when at the bottom of a character\"."},
+    "讠": {"story": "From the cursive form of 訁, the side form of speech 言.", "reason": "Wiktionary: \"From cursive script of 訁.\""}
   }
 }

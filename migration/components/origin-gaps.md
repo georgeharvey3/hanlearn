@@ -12,11 +12,10 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 1113.
+Gaps: 1112.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
-| 104 | no strokes | 辶 | 止 | 止 | 導 巡 篷 糙 縫 缝 腿 莲 蓬 蓮 謎 譴 +92 |
 | 43 | no strokes | 钅 | 士 呂 亼 | 士 + 呂 + 亼 | 衔 针 钉 钓 钙 钞 钟 钢 钥 钦 钧 钩 +31 |
 | 42 | no strokes | 金 | 士 呂 亼 | 士 + 呂 + 亼 | 欽 瀏 金 釘 針 釣 鈔 鈞 鈴 鉗 鉛 鉤 +30 |
 | 31 | no parts | 从 |  | Ideogrammic compound (會意) – a person (人) walking with another person in the same | 丛 从 俠 儉 劍 坐 夾 峽 座 從 挫 挾 +19 |
