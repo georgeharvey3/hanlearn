@@ -304,6 +304,12 @@
     "纟": {"story": "Simplified from 糹, the form of silk 糸 at the left side.", "reason": "CC-CEDICT gives 糹 as the traditional form of 纟. Wiktionary for 糸: \"a skein of silk\"."},
     "田": {"story": "A field divided into four plots.", "reason": "Wiktionary: \"pictographic representation of a field divided into four sections\"."},
     "火": {"story": "Flames of a fire; at the bottom of a character it is 灬.", "reason": "Wiktionary: \"a fire. Written as 灬 when at the bottom of a character\"."},
-    "讠": {"story": "From the cursive form of 訁, the side form of speech 言.", "reason": "Wiktionary: \"From cursive script of 訁.\""}
+    "讠": {"story": "From the cursive form of 訁, the side form of speech 言.", "reason": "Wiktionary: \"From cursive script of 訁.\""},
+    "月": {"story": "A crescent moon.", "reason": "Wiktionary: \"pictographic representation of a crescent moon\". The flesh form ⺼ is a node of its own (byForm)."},
+    "阝": {"story": "From 阜, a mound, at the left; from 邑, a town, at the right.", "reason": "Wiktionary names 阜 (“mound”) in the origin of 12 parents and 邑 (“town, city”) in 9. Each 阜 part is at the left, and each 邑 part at the right."},
+    "寸": {"story": "Two origins: a hand marking the elbow 肘, and a loan for an inch.", "reason": "Wiktionary: \"Two separate characters with this form exist\": an abbreviated 尊 borrowed for a unit of measurement, and \"a line on the hand, emphasizing the elbow. Original form of 肘\"."},
+    "儿": {"story": "A standing person, a form of 人; also simplified from 兒, a child.", "reason": "Wiktionary: \"a standing person. A radical form of 人\" and \"Also Simplified from 兒\". Wiktionary for 兒: \"an infant\"."},
+    "亠": {"story": "A lid with a handle; in 高 and 京, the roof of a tower.", "reason": "Wiktionary: \"A couvercle with a handle on top\" and \"in 高, 京, 亭, and 亮 it represents the roof of a tower\"."},
+    "八": {"story": "Two lines bending apart, “to divide”; borrowed for “eight”.", "reason": "Wiktionary: \"two bent lines indicating the original meaning of \"to divide\". This character is later borrowed to mean \"eight\"\"."}
   }
 }
