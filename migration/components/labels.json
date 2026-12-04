@@ -737,6 +737,17 @@
     "𢇇": "silk threads",
     "𥫗": "bamboo"
   },
+  "byForm": {
+    "月": {
+      "月": {"label": "moon", "reason": "Wiktionary for 月: \"pictographic representation of a crescent moon\". The origin of the parent names 月 (明: \"日 (“sun”) + 月 (“moon”)\")."},
+      "⺼": {"label": "flesh", "reason": "Wiktionary names ⺼ in the origin of the parent: 肝 \"semantic ⺼ (“flesh; body part”)\"."},
+      "肉": {"label": "flesh", "reason": "Wiktionary names 肉 in the origin of the parent (腸, 腹). Wiktionary for 肉: \"Stylized into 月 when next to a phonetic component\". Make Me a Hanzi for 肉: \"meat; flesh\"."}
+    },
+    "阝": {
+      "阜": {"label": "mound", "reason": "Wiktionary names 阜 in the origin of the parent: 陳 \"semantic 阜 (“mound”)\"."},
+      "邑": {"label": "town", "reason": "Wiktionary names 邑 in the origin of the parent: 都 \"semantic 邑 (“town, city”)\"."}
+    }
+  },
   "groups": {
     "⿱亠凶": "㐫",
     "⿱廿⿻口夫": "𦰩"

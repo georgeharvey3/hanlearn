@@ -100,9 +100,10 @@ function nodesOf(files) {
     entry.uses.get(role).trees.add(top);
     n.holders.add(top);
   };
+  // A part written for another form (月 for the flesh ⺼) belongs to the node of that form.
   const walk = (parts, top) => {
     for (const part of parts ?? []) {
-      if (part.c) add(part, top, false);
+      if (part.c) add(part.w ? { ...part, c: part.w } : part, top, false);
       walk(part.p, top);
     }
   };
