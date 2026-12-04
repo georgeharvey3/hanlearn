@@ -28,6 +28,9 @@ The pass makes no API call. All work runs in Claude Code sessions.
    `migration/components/scratch/review-page.html`.
 7. Publish the page as an artifact.
 8. Open one pull request for the batch. Link the page in the body.
+9. Update the progress issue #629. Copy the counts of `build:dict` into its
+   table, and add the pull request to its list. Edit the body with
+   `gh issue edit 629 --body-file <file>`.
 
 If `--done` gives problems, correct them and run it again. It records nothing
 while one problem stays.
