@@ -33,17 +33,34 @@ for (const g of FORM_GROUPS) for (const f of g) if (!FORM.has(f)) FORM.set(f, [.
 const formOf = (c) => (c ? FORM.get(c.normalize('NFKC')) ?? c.normalize('NFKC') : null);
 
 const HAN = /\p{Script=Han}/u;
+/**
+ * The start of a simplification note: "Simplified from 開", and the same note
+ * as "Unorthodox variant Simplified from 樂" or "From cursive script of 專".
+ */
+const SIMPLIFIED = '(?:(?:An? )?unorthodox variant )?(?:Simplified (?:from|form of)|From (?:the )?cursive script of)';
+/** "Variant of 箇", "A popular variant of 弔", "Rare and unorthodox variant of 齊". */
+const VARIANT = /^(?:An? )?(?:\w+ )?(?:and \w+ )?variant (?:form )?of (\S)/iu;
 const firstHan = (s) => [...s].find((c) => HAN.test(c)) ?? null;
 
 const KIND_OF_CODE = { p: 'picture', i: 'indicative', ic: 'compound', psc: 'compound', j: 'loan' };
-const HEDGE = /\b(possibly|perhaps|probably|unclear|uncertain|disputed|unknown)\b/i;
+const HEDGE = /\b(possibly|perhaps|probably|unclear|uncertain|disputed|unknown|inconclusive)\b/i;
+/**
+ * A line that gives rival readings of the glyph (白: "Two theories:"; 力:
+ * "alternative interpretation, either an arm … or a wooden plough"; 永:
+ * "Alternatively, pictogram of a person swimming"). "Other explanations"
+ * (咸) follows a main reading, and so does a hedged alternative (因:
+ * "Alternatively, possibly …") or one about the word, not the glyph (井:
+ * "Alternatively, original character of 刑"): no rival.
+ */
+const RIVALS =
+  /\b(?:two|various|several|multiple|different) (?:different |possible )*(?:theories|interpretations|explanations)\b|^conflation of|alternative interpretation|matter of debate|\b(?:likely|may have)\b.*\b(?:pictogram|ideogram)|^(?:alternatively|otherwise),? (?:it's )?(?:an? |the )?(?:pictogram|ideogram|according|open)/i;
 
 /**
  * The origin of one character from the sources, before any stroke match.
  * Gives { kind, source, parts: [{ c, role }], story?, simplifiedFrom?, replaced? }.
  * kind: compound | picture | indicative | loan | contested | unknown.
  */
-function originOf(char, src, seen = new Set()) {
+function originOf(char, src, seen = new Set(), asPart = false) {
   if (seen.has(char)) return { kind: 'unknown', source: null, parts: [] };
   seen.add(char);
   // Our own overrides (origins.json) correct Make Me a Hanzi, so they apply
@@ -58,18 +75,49 @@ function originOf(char, src, seen = new Set()) {
   // A side form (亻 氵 灬) takes the origin of its full form.
   const full = formOf(char);
   if (full !== char && !g?.liushu?.length) {
-    const base = originOf(full, src, seen);
+    const base = originOf(full, src, seen, asPart);
     return { ...base, story: base.story ? `Side form of ${full}. ${base.story}` : `Side form of ${full}`, sideOf: full };
   }
 
   // A simplified form takes the origin of its traditional form.
-  const simp = g && parseSimplified(g);
-  if (g && simplificationGap(g, simp)) src.simplificationGaps?.push({ char, detail: g.text.split('\n')[0] });
-  const redirect = g && g.liushu?.length === 0 && !g.text ? g.redirects?.[0] : undefined;
-  const trad = simp?.from ?? redirect ?? src.loanTrad[char];
+  const first = g && parseSimplified(g);
+  if (g && simplificationGap(g, first)) src.simplificationGaps?.push({ char, detail: g.text.split('\n')[0] });
+  // A Glyph origin section can tell two characters of one shape: its own
+  // origin (the type tag) and the simplification of another character. 开 is
+  // 干 + 干 (the origin of 幵) and also "Simplified from 開"; 厂 is a cliff and
+  // also "Simplified from 厰". A whole character takes the simplification that
+  // an HSK word pairs it with (开 of 開始 → 開), else its own origin. A part
+  // inside another character takes its own origin: the 厂 of 原 is the cliff.
+  // A section with no type tag gives only the simplification.
+  const own = !!g?.section && g.liushu?.length > 0;
+  const paired = g?.section ? simplificationsOf(g.text).find((n) => src.tradForms[char]?.has(n.from)) : null;
+  const simp = !g?.section ? first : own ? (asPart ? null : paired ?? null) : paired ?? first;
+  // A redirect sends a page to the page of its word. On a page with no glyph
+  // origin, the redirect gives the origin. On a section with no type tag, it
+  // counts only when an HSK word pairs it with this character: a redirect can
+  // name a younger form (屮 → 草). A redirect is no simplification when the
+  // target is built from this character: 从 redirects to 從 (辵 + 从), 囗 to
+  // 國 (囗 + 或), 廾 to 拱 (扌 + 共, 共 = 廾 + 口). Such a character is the
+  // older one, and keeps an origin of its own. One such target is enough: 从
+  // also redirects to 叢.
+  const redirects = !g
+    ? []
+    : g.section
+      ? own
+        ? []
+        : (g.redirects ?? []).filter((r) => src.tradForms[char]?.has(r))
+      : g.liushu?.length === 0 && !g.text
+        ? (g.redirects ?? []).filter((r) => r !== char)
+        : [];
+  const redirect =
+    src.quiet || !redirects.some((r) => builtFrom(r, char, src)) ? redirects[0] : undefined;
+  // A note can name a variant with no entry (龙: "Simplified from 𢅛, a variant
+  // form of 龍"): the redirect then gives the origin.
+  const noted = simp?.from && !src.glyphs[simp.from] && redirect ? redirect : simp?.from;
+  const trad = noted ?? redirect ?? src.loanTrad[char];
   // A variant takes the origin of the form it varies (强 of 強), with the
   // usual rules: a named part that is not drawn makes it an atom.
-  const variant = !g?.liushu?.length && /^(?:An? )?(?:\w+ )?variant (?:form )?of (\S)/iu.exec(g?.text ?? '')?.[1];
+  const variant = !g?.liushu?.length && VARIANT.exec(g?.text ?? '')?.[1];
   if (!trad && variant && variant !== char) {
     const base = originOf(variant, src, seen);
     return { ...base, variantOf: variant, source: base.source ? `${base.source} via ${variant}` : `via ${variant}` };
@@ -83,7 +131,19 @@ function originOf(char, src, seen = new Set()) {
     const glyphs = { ...src.glyphs, [trad]: { liushu: g.liushu, loan: false, text: told } };
     tradBase = originOf(trad, { ...src, glyphs }, new Set(seen));
   }
-  if (tradBase) {
+  // A form that leads to no origin (侠 → 俠, 说 → 説: entries with no glyph
+  // origin; 温 → 溫, whose parts are named only in words) gives way to the own
+  // entry of Make Me a Hanzi.
+  // A compound named only in words gives way only when Make Me a Hanzi agrees
+  // on its type: 尋 is a compound of meanings, so 寻 takes no sound part.
+  const agrees = (t) => (src.glyphs[t]?.liushu ?? []).includes('psc') === (mm?.etymology?.type === 'pictophonetic');
+  const deadEnd =
+    tradBase &&
+    !tradBase.story &&
+    !tradBase.parts.length &&
+    mm?.etymology &&
+    (tradBase.kind === 'unknown' || (tradBase.unnamed && agrees(trad)));
+  if (tradBase && !deadEnd) {
     const base = tradBase;
     const replaced = simp?.replaced ?? {};
     const simplify = (list) => list.map((p) => {
@@ -125,17 +185,19 @@ function originOf(char, src, seen = new Set()) {
       return { kind: 'compound', source: 'wiktionary', parts, story: loan };
     // A line that starts with its parts and no type tag is a compound of
     // meanings (企: "人 (“person”) + 止 (“foot”) – a person standing on
-    // tiptoes"). A line that names a sound or a rebus is no such compound.
-    if (/^\p{Script=Han}[^.]*?\+\s*\p{Script=Han}/u.test(line) && !/semantic|phonetic|rebus|borrow/i.test(line)) {
-      const body = line.replace(/\([^)]*\)/g, ' ').split(/[.–—;:]/)[0];
-      const named = body.split('+').map(firstHan).filter(Boolean);
-      if (named.length > 1 && !HEDGE.test(line))
-        return {
-          kind: 'compound',
-          source: 'wiktionary',
-          parts: named.map((c) => ({ c, role: 'meaning' })),
-          ...storyOf(char, src, ['ic'], loan),
-        };
+    // tiptoes"; 佩: "A compound of 人 + 凡 + 巾"; 磊: "Triplication of 石").
+    // A line that names a sound or a rebus is no such compound.
+    const lead = line.replace(/^(?:a compound of|in (?:the )?current form,)\s*/i, '');
+    // "Duplication of 柰 or 祟" names no one part.
+    const copies = /^(?:duplication|triplication) of \p{Script=Han}(?![^.]*\bor\b)/iu.test(lead);
+    if ((copies || /^\p{Script=Han}[^.]*?\+\s*\p{Script=Han}/u.test(lead)) && !/semantic|phonetic|rebus|borrow/i.test(lead)) {
+      const body = lead.replace(/\([^)]*\)/g, ' ').split(/[.–—;:]/)[0];
+      const named = copies ? parseCompound(body, false).map((p) => p.c) : body.split('+').map(firstHan).filter(Boolean);
+      if (named.length > 1 && !HEDGE.test(line)) {
+        const story = storyOf(char, src, ['ic'], loan);
+        if (onlyParts(lead)) delete story.storyMissing;
+        return { kind: 'compound', source: 'wiktionary', parts: named.map((c) => ({ c, role: 'meaning' })), ...story };
+      }
     }
   }
 
@@ -147,16 +209,31 @@ function originOf(char, src, seen = new Set()) {
       return { kind: 'contested', source: 'wiktionary', parts: [], story: story.story, note: line };
     if (kinds.size === 0) return { kind: 'loan', source: 'wiktionary', parts: [], ...story };
     const kind = [...kinds][0];
+    const rival = g.liushu.includes('psc') ? null : g.text.split('\n').slice(0, 3).find((l) => RIVALS.test(l));
+    // A picture with rival readings is disputed. So is a compound with a
+    // whole other origin (亼: "Otherwise, it's an open mouth 口 reversed").
+    if (rival && (kind !== 'compound' || /^(?:alternatively|otherwise)\b/i.test(rival)))
+      return { kind: 'contested', source: 'wiktionary', parts: [], story: story.story, note: line };
+    // A compound whose parts are agreed, but not what they show (審: "There
+    // are two theories about 田"), splits and needs no story.
+    if (rival) delete story.storyMissing;
     if (kind !== 'compound') return { kind, source: 'wiktionary', parts: [], ...story };
     // An entry can give one reading per line (埋: "Originally written 薶, …:
     // 艸 + 貍", then "Later changed to 埋, …: 土 + 里"). The tree takes the
     // first reading whose parts are drawn.
-    const readings = g.text
-      .split('\n')
-      .slice(0, 4)
-      .map((l) => parseCompound(l, g.liushu.includes('psc')))
-      .filter((r) => r.length > 1);
-    if (readings.length === 0) return { kind: 'contested', source: 'wiktionary', parts: [], story: story.story, note: line };
+    const lines = g.text.split('\n').slice(0, 4);
+    const parse = (psc) => lines.map((l) => parseCompound(l, psc)).filter((r) => r.length > 1);
+    let readings = parse(g.liushu.includes('psc'));
+    // An entry tagged both ways can give only its meaning reading, with "+"
+    // (体: "Ideogrammic compound: 亻 + 本"). Its sound reading, if any, comes first.
+    if (readings.length === 0 && g.liushu.includes('ic')) readings = parse(false);
+    // A line that names its parts and says no more (宮: "宀 + 呂") gives no
+    // story to source: its parts say it all, as in a meaning-and-sound compound.
+    if (onlyParts(line)) delete story.storyMissing;
+    // A compound whose text names its parts in words, not with "+" (从: "a
+    // person (人) walking with another person"), is no dispute: its parts are
+    // not named, so it does not split.
+    if (readings.length === 0) return { kind: 'compound', source: 'wiktionary', parts: [], unnamed: true, ...story };
     return { kind, source: 'wiktionary', parts: readings[0], altParts: readings.slice(1), ...story };
   }
 
@@ -170,11 +247,39 @@ function originOf(char, src, seen = new Set()) {
     if (e.phonetic) parts.push({ c: e.phonetic, role: 'sound' });
     return { kind: 'compound', source: 'mmah', parts };
   }
+  // An "ideographic" entry can still name its sound part (炸: "A sudden 乍
+  // flame 火; 乍 also provides the pronunciation"). With one other part, that
+  // is a meaning-and-sound origin.
+  const sound = /(\p{Script=Han})\s+also\s+provides\s+the\s+pronun(?:ci)?ation/u.exec(e.hint ?? '')?.[1];
+  const others = [...new Set([...(e.hint ?? '').split(';')[0]].filter((c) => HAN.test(c) && c !== sound))];
+  if (sound && others.length === 1)
+    return { kind: 'compound', source: 'mmah', parts: [{ c: others[0], role: 'meaning' }, { c: sound, role: 'sound' }] };
   // A story of Make Me a Hanzi alone is no evidence for a split: many are
   // folk stories (乏: "a foot running into a wall 丿"; 冬: "a man walking on
   // ice"). The character is an atom with no story, until Wiktionary or our own
   // stories file gives one.
   return { kind: 'unknown', source: e.type === 'ideographic' ? 'mmah' : null, parts: [], story: loan ?? ownStory(char, src) };
+}
+
+/**
+ * Whether the origin of `target` names `char` as a part, at most `depth`
+ * levels down. The check reads the origins without side effects: it records
+ * no gap and uses no story.
+ */
+function builtFrom(target, char, src, depth = 3) {
+  if (depth === 0) return false;
+  // A quiet read takes the first redirect, so two pages that redirect to each
+  // other do not loop.
+  const quiet = { ...src, quiet: true, simplificationGaps: undefined, usedStories: undefined };
+  // The composition clause of the entry can name the character in words (蟲:
+  // "Triplication of 虫"), which gives no parts.
+  const line = src.glyphs[target]?.text?.split('\n')[0] ?? '';
+  const clause = line.slice(line.indexOf(':') + 1).replace(/\([^)]*\)/g, ' ').split(/[.–—;]/)[0];
+  if (/:/.test(line) && Array.from(clause).some((c) => formOf(c) === formOf(char))) return true;
+  const parts = originOf(target, quiet, new Set([char])).parts ?? [];
+  return parts.some(
+    (p) => p.c && (formOf(p.c) === formOf(char) || (p.c !== target && builtFrom(p.c, char, quiet, depth - 1))),
+  );
 }
 
 /**
@@ -207,14 +312,22 @@ function overrideOrigin(char, o) {
  */
 function afterSimplified(text) {
   const [first, ...rest] = text.split('\n');
-  const after = first.replace(/^Simplified (?:from|form of)[^.]*\.\s*/u, '');
+  const after = first.replace(new RegExp(`^${SIMPLIFIED}[^.]*\\.\\s*`, 'iu'), '');
   if (after !== first && after.trim()) return [after, ...rest].join('\n').trim();
   return after === first ? '' : rest.join('\n').trim();
 }
 
+/** Every "Simplified from" note of a text, on any line (开: "Also Simplified from 開"). */
+function simplificationsOf(text) {
+  return (text ?? '')
+    .split('\n')
+    .map((line) => parseSimplified({ text: line.replace(/^Also /u, '') }))
+    .filter(Boolean);
+}
+
 /** "Simplified from 鷄 (奚 → 又 and 鳥 → 鸟)" */
 function parseSimplified(g) {
-  const m = /^Simplified (?:from|form of) (\S)(?:\s*\(([^)]*)\))?/u.exec(g.text ?? '');
+  const m = new RegExp(`^${SIMPLIFIED} (\\S)(?:\\s*\\(([^)]*)\\))?`, 'iu').exec(g.text ?? '');
   if (!m) return null;
   const replaced = {};
   for (const r of (m[2] ?? '').matchAll(/(\S+)\s*→\s*(\S+)/g)) {
@@ -237,11 +350,36 @@ function parseCompound(line, psc) {
     return parts;
   }
   for (const piece of body.split('+')) {
+    // "Triplication of 口", "two 戈": the part, as many times as the line says.
+    const copies = /^\s*(duplication of|triplication of|two|three|four)\s+(\p{Script=Han})/iu.exec(piece);
+    if (copies) {
+      const n = { 'duplication of': 2, 'triplication of': 3, two: 2, three: 3, four: 4 }[copies[1].toLowerCase()];
+      for (let i = 0; i < n; i++) parts.push({ c: copies[2], alts: [], role: 'meaning' });
+      continue;
+    }
     // "大 or 文": either form names the part.
     const names = piece.split(/\bor\b/).map(firstHan).filter(Boolean);
     if (names.length) parts.push({ c: names[0], alts: names.slice(1), role: 'meaning' });
   }
   return parts.length > 1 ? parts : [];
+}
+
+/**
+ * Whether a line of a compound names only its parts, their glosses and the
+ * type, and pointers to other characters: "Ideogrammic compound (會意): 宀 +
+ * 呂", "duplication of 夫", "口 + 口. Unrelated to 雚".
+ */
+function onlyParts(line) {
+  return (
+    line
+      .replace(/^[^:]*:/, '')
+      // A pointer to another character is no story (吅: "Unrelated to 雚").
+      .replace(/\b(?:unrelated to|compare|see also)\b[^.]*\.?/gi, '')
+      .replace(/\([^)]*\)/g, '')
+      .replace(/\p{Script=Han}/gu, '')
+      .replace(/\b(?:duplication|triplication|of)\b/gi, '')
+      .replace(/[+.,;\s]/g, '') === ''
+  );
 }
 
 /** The story of a character in the stories file, our own words, or undefined. */
@@ -277,9 +415,9 @@ function storyOf(char, src, codes, loan) {
  * (汉: "elimination of right component to 又").
  */
 function simplificationGap(g, simp) {
-  if (!/^Simplified (?:from|form of)\b/u.test(g.text ?? '')) return false;
+  if (!new RegExp(`^${SIMPLIFIED}\\b`, 'iu').test(g.text ?? '')) return false;
   if (!simp) return true;
-  const note = /^Simplified (?:from|form of) \S\s*\(([^)]*)\)/u.exec(g.text)?.[1];
+  const note = new RegExp(`^${SIMPLIFIED} \\S\\s*\\(([^)]*)\\)`, 'iu').exec(g.text)?.[1];
   return !!note && Object.keys(simp.replaced).length === 0;
 }
 
@@ -378,7 +516,7 @@ function nodeWithStrokes(node, strokes) {
  * { c, s, l, y, role, kind, story, source, parts?, gaps[] }.
  */
 function meaningTreeOf(char, index, src, role = null, path = []) {
-  const origin = originOf(char, src);
+  const origin = originOf(char, src, new Set(), role !== null);
   const node = {
     c: char,
     s: index.s,
@@ -405,6 +543,12 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     }
   }
   if (origin.kind !== 'compound') return withShapes(node, index, src, [...path, char]);
+  if (origin.unnamed) {
+    node.gaps.push({ type: 'no parts', part: '', detail: (src.glyphs[char]?.text ?? '').split('\n')[0].slice(0, 80) });
+    node.kind = 'fused';
+    node.fusedFrom = 'compound';
+    return withShapes(node, index, src, [...path, char]);
+  }
 
   // A part can be drawn as a variant form of it (閒 as 間 in 簡), or as the
   // simplified form of that variant (间 in 简).
@@ -689,7 +833,7 @@ function fileOf(tree) {
 }
 
 /** The gap types of origin-gaps.md, in the order of its tables. */
-const GAP_TYPES = ['no strokes', 'too few strokes', 'sound far', 'no story', 'simplification'];
+const GAP_TYPES = ['no strokes', 'too few strokes', 'no parts', 'sound far', 'no story', 'simplification'];
 
 /**
  * The sources of the meaning trees, from the raw data:
@@ -705,7 +849,17 @@ const GAP_TYPES = ['no strokes', 'too few strokes', 'sound far', 'no story', 'si
  * - `medians`: optional, the median lines of the strokes, to mark a part that
  *   its parent draws with other strokes
  */
-function sourcesOf({ index, glyphs, entries, loans = {}, stories = {}, origins = {}, strokeCounts, medians = {} }) {
+function sourcesOf({
+  index,
+  glyphs,
+  entries,
+  loans = {},
+  stories = {},
+  origins = {},
+  strokeCounts,
+  medians = {},
+  tradForms = {},
+}) {
   const simpOf = {};
   for (const [c, g] of Object.entries(glyphs)) {
     if (!g) continue;
@@ -719,7 +873,7 @@ function sourcesOf({ index, glyphs, entries, loans = {}, stories = {}, origins =
   const variantForms = {};
   for (const [c, g] of Object.entries(glyphs)) {
     if (!g || g.liushu?.length) continue;
-    const of = /^(?:An? )?(?:\w+ )?variant (?:form )?of (\S)/iu.exec(g.text ?? '')?.[1];
+    const of = VARIANT.exec(g.text ?? '')?.[1];
     if (of && of !== c) (variantForms[of] ??= []).push(c);
   }
   // The pinyin and the label of the parts that only the stroke index names (𢀖 jīng).
@@ -745,6 +899,7 @@ function sourcesOf({ index, glyphs, entries, loans = {}, stories = {}, origins =
     readLabels: new Set(),
     simplificationGaps: [],
     simpOf,
+    tradForms,
     variantForms,
     medians,
     pinyinOf: (c) => {
@@ -828,6 +983,7 @@ function buildMeaningTrees(raw) {
 const GAP_MEANINGS = {
   'no strokes': 'A part of the origin matches no strokes. The character is an atom.',
   'too few strokes': 'The parts of the origin hold too few of the strokes. The character is an atom.',
+  'no parts': 'Wiktionary gives a compound but names its parts in words, not with "+". The character is an atom.',
   'sound far': 'The sound part shares neither its initial nor its final with the character.',
   'no story': 'Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.',
   simplification: 'The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".',

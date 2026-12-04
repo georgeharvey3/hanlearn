@@ -777,6 +777,7 @@ function buildBreakdowns({
   loans,
   stories,
   medians,
+  tradForms = {},
 }) {
   const context = breakdownContext({ entries, strokeCounts, strokeEnds, animcjk, definitions, labels, origins });
   const index = {};
@@ -805,6 +806,7 @@ function buildBreakdowns({
   }
   const trees = buildMeaningTrees({
     index,
+    tradForms,
     glyphs,
     entries,
     loans,
