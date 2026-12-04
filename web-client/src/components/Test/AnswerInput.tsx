@@ -139,13 +139,13 @@ const AnswerInput: React.FC<AnswerInputProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   // The keyboard control of the tone picker hands the syllables to the field.
-  const [typeFromPicker, setTypeFromPicker] = useState(false);
+  const [focusAfterPicker, setFocusAfterPicker] = useState(false);
   useEffect(() => {
-    if (typeFromPicker && state.toneSyllables === null) {
+    if (focusAfterPicker && state.toneSyllables === null) {
       inputRef.current?.focus();
-      setTypeFromPicker(false);
+      setFocusAfterPicker(false);
     }
-  }, [typeFromPicker, state.toneSyllables]);
+  }, [focusAfterPicker, state.toneSyllables]);
   // "Incorrect tones" shows the attempt with the wrong syllables underlined.
   // A tap goes back to the field; the count tells one wrong attempt from the
   // next, since each shows the same words on the status line.
@@ -258,7 +258,10 @@ const AnswerInput: React.FC<AnswerInputProps> = ({
         wrong={state.result === copy.test.status.tones ? state.toneWrong : []}
         onTap={onTapTone}
         onUseKeyboard={() => {
-          setTypeFromPicker(true);
+          // The learner chose to type: an "Incorrect tones" result goes
+          // straight to the field, not to the marked attempt.
+          setEditingAt(state.toneErrorCount);
+          setFocusAfterPicker(true);
           onUseKeyboard();
         }}
       />

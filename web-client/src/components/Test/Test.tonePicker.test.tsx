@@ -232,6 +232,19 @@ describe('Tone picker', () => {
     });
   });
 
+  it('opens the text input from the keyboard control after "Incorrect tones"', async () => {
+    const { user } = renderQuestion();
+    await speak(user, '东西');
+    await tap(user, 'dong', 'Tone 1');
+    await tap(user, 'xi', 'Tone 1');
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    await user.click(screen.getByRole('button', { name: 'Use keyboard' }));
+
+    const input = screen.getByRole('textbox', { name: 'Your answer' });
+    expect(input).toHaveValue('dong1 xi1');
+    expect(input).toHaveFocus();
+  });
+
   it('logs a typed pinyin answer as not spoken', async () => {
     const { user } = renderQuestion();
     await user.type(screen.getByRole('textbox', { name: 'Your answer' }), 'dong1 xi5');
