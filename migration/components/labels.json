@@ -776,14 +776,15 @@
   "inOrigin": {
     "口": {
       "韋": {"label": "enclosure", "reason": "Wiktionary for 韋: \"舛 + 囗 – footsteps around an enclosure\". The drawn 口 stands for 囗 and showed \"mouth\"."},
-      "右": {"label": "mark", "reason": "Wiktionary for 右: \"a meaningless 口 component was added as a distinguishing mark\"."},
+      "右": {"label": "mark", "reason": "Wiktionary: for 右: \"in bronze inscriptions, a meaningless 口 component was added as a distinguishing mark\". The part showed \"mouth\". The type stays as tagged, \"phonetic 又 + semantic 口\": one reading, not two."},
       "㕣": {"label": "valley", "reason": "Wiktionary: for 㕣: \"valley 口 in between two mountain walls\". Not \"mouth\"."}
     },
     "𦍌": {
       "義": {"label": "good", "reason": "Wiktionary for 義: \"The component 羊 here signifies \\\"good; beautiful; auspicious\\\" and not \\\"sheep\\\".\""}
     },
     "冂": {
-      "內": {"label": "outskirts", "reason": "Wiktionary for 內: \"冂 (“city outskirts”) + 入 (“to enter”)\". The part showed \"down box\"."}
+      "內": {"label": "outskirts", "reason": "Wiktionary for 內: \"冂 (“city outskirts”) + 入 (“to enter”)\". The part showed \"down box\"."},
+      "内": {"label": "house", "reason": "Wiktionary for 内: \"semantic 冂 (“house”)\". \"down box\" names only the shape."}
     },
     "力": {
       "劦": {"label": "plough", "reason": "Wiktionary for 劦: \"three 力 (“plough”) – to plough together; to cooperate\". Each part showed \"strength\"."}
@@ -818,9 +819,6 @@
     },
     "㐄": {
       "舛": {"label": "right foot", "reason": "Wiktionary for 舛: \"two feet facing in the same direction … the right foot … still resembles the form in earlier script\". The part shows \"to stride\"."}
-    },
-    "执": {
-      "热": {"label": "planting", "reason": "Wiktionary for 热: \"Simplified from 熱 (埶 → 执)\". For 埶: \"a kneeling person planting a sapling, hence “to plant”\". The label \"hold\" is the sense of 執."}
     },
     "十": {
       "支": {"label": "bamboo branch", "reason": "Wiktionary for 支: \"十 (“(half of 竹) branch of bamboo”)\". The label \"ten\" is the usual sense."},
@@ -874,7 +872,8 @@
       "官": {"label": "many rooms", "reason": "Wiktionary for 官: \"宀 + 𠂤 – multiple rooms under a roof\"; for 𠂤: \"In 官 it represents multiple rooms under a roof\". The part showed \"to store up\"."}
     },
     "彡": {
-      "参": {"label": "light rays", "reason": "参 is simplified from 參. Wiktionary for 彡: \"in 參 they represent the light rays of three stars\"."}
+      "参": {"label": "light rays", "reason": "参 is simplified from 參. Wiktionary for 彡: \"in 參 they represent the light rays of three stars\"."},
+      "參": {"label": "light rays", "reason": "Wiktionary for 彡: \"in 參 they represent the light rays of three stars\". Wiktionary for 參: \"彡 (“light rays”)\"."}
     },
     "正": {
       "延": {"label": "foot and mark", "reason": "Wiktionary: for 延: \"止 (“foot”)\" and \"The stroke at the top started being added as a distinguishing mark\". The drawn 正 is that stroke over 止, not \"correct\" (look-alike, rule 21)."}
@@ -895,11 +894,9 @@
     "曰": {
       "曹": {"label": "added mark", "reason": "Wiktionary: for 曹: \"囗 was added as a distinguishing mark, which corrupted into 甘 in bronze inscriptions and 曰 in Seal Script\"."}
     },
-    "𢆶": {
-      "樂": {"label": "strings", "reason": "Wiktionary: for 樂: \"絲 (“string”) + 木 … The oracle bone form shows two strings connected to the wood\"."}
-    },
     "白": {
-      "樂": {"label": "thumb or sound", "reason": "Wiktionary: for 樂: \"a 白 component was added in between the two strings, which may either represent the thumb (fiddling) or a phonetic part\"."}
+      "樂": {"label": "thumb or sound", "reason": "Wiktionary: for 樂: \"a 白 component was added in between the two strings, which may either represent the thumb (fiddling) or a phonetic part\"."},
+      "皇": {"label": "plume", "reason": "Wiktionary: for 皇: \"semantic 𤼽\", \"a single plume of a 鳳凰 (peacock)\". The drawn 白 stands for 𤼽 and would show \"white\"."}
     },
     "弋": {
       "武": {"label": "dagger-axe", "reason": "Wiktionary: for 武: \"the 戈 component is written above the 止 component\". The drawn 弋 is part of that 戈, not \"peg\" (look-alike, rule 21)."}
@@ -927,11 +924,6 @@
     },
     "頁": {
       "頻": {"label": "person", "reason": "Wiktionary: for 頻: \"a person 頁 near the water's edge\"."}
-    }
-  },
-  "inOrigin": {
-    "彡": {
-      "參": {"label": "light rays", "reason": "Wiktionary for 彡: \"in 參 they represent the light rays of three stars\". Wiktionary for 參: \"彡 (“light rays”)\"."}
     },
     "龷": {
       "昔": {"label": "rough texture", "reason": "Wiktionary for 昔: \"The phonetic top component originally depicted \\\"rough/wrinkled\\\" or \\\"intertwined\\\" textures\". The label \"twenty\" names only the shape."}
@@ -942,9 +934,6 @@
     "丂": {
       "考": {"label": "cane", "reason": "Wiktionary for 考: \"耂 (“an old man …”) + 丂 (“a walking cane”)\". The label \"breath\" is one of four readings of 丂."}
     },
-    "冂": {
-      "内": {"label": "house", "reason": "Wiktionary for 内: \"semantic 冂 (“house”)\". \"down box\" names only the shape."}
-    },
     "戌": {
       "咸": {"label": "axe", "reason": "Wiktionary for 咸: \"戌 (“ax”)\". \"11th terrestrial branch\" is a later use."}
     },
@@ -953,6 +942,12 @@
     },
     "日": {
       "星": {"label": "stars", "reason": "Wiktionary for 星: \"phonetic 晶 (“twinkling stars”) … 晶 was later simplified into 日.\" The part shows \"sun\" with the pinyin jīng."}
+    },
+    "匕": {
+      "尼": {"label": "person", "reason": "Wiktionary: for 尼: \"another man (匕)\". The part showed \"spoon or person\"."}
+    },
+    "尸": {
+      "尼": {"label": "person", "reason": "Wiktionary: for 尼: \"a man (尸)\". The part showed \"body\"."}
     }
   },
   "groups": {

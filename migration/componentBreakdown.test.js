@@ -429,6 +429,17 @@ describe('the meaning tree of buildBreakdowns', () => {
     it('gives way to the tag when the line has no reason', () => {
       expect(file(build(['木'], { origins: origins() }), '木').t).toBe('A tree');
     });
+
+    it('marks an origin contested', () => {
+      const tree = file(build(['木'], { origins: { 木: { type: 'contested', reason: '…' } } }), '木');
+      expect(tree.k).toBe('contested');
+      expect(tree.p).toBeNull();
+    });
+
+    it('names a part twice with parts', () => {
+      const origins = { 林: { type: 'ideographic', parts: ['木', '木'], hint: 'Two trees', reason: '…' } };
+      expect(file(build(['林'], { origins }), '林').p.map((p) => p.c)).toEqual(['木', '木']);
+    });
   });
 
   describe('a part drawn as another form', () => {
@@ -597,6 +608,24 @@ describe('buildBreakdowns', () => {
 });
 
 describe('the committed files', () => {
+  // JSON.parse keeps only the last of two equal keys, so a second section
+  // (a second "inOrigin") would hide the first without an error.
+  it.each(['labels.json', 'stories.json', 'origins.json'])('has each key once in each object of %s', (name) => {
+    const text = fs.readFileSync(path.join(COMPONENTS, name), 'utf8');
+    const open = [];
+    const dupes = [];
+    for (const m of text.matchAll(/"((?:[^"\\]|\\.)*)"(\s*:)?|[{}]/g)) {
+      if (m[0] === '{') open.push(new Set());
+      else if (m[0] === '}') open.pop();
+      else if (m[2]) {
+        const keys = open[open.length - 1];
+        if (keys.has(m[1])) dupes.push(m[1]);
+        keys.add(m[1]);
+      }
+    }
+    expect(dupes).toEqual([]);
+  });
+
   /** Each character that AnimCJK and Hanzi Writer both have, in the simplified set. */
   const chars = Object.keys(animcjk.sets.hans).filter((char) => strokeCounts[char] !== undefined);
   const result = buildBreakdowns({

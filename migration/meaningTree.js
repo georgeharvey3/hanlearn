@@ -297,13 +297,17 @@ const hasOverride = (char, src) =>
 function overrideOrigin(char, o) {
   if (!o) return { kind: 'unknown', source: 'ours', parts: [] };
   if (o.type === 'pictographic') return { kind: 'picture', source: 'ours', parts: [], story: o.hint };
+  // Two or more readings that the sources leave open (#618): no split.
+  if (o.type === 'contested') return { kind: 'contested', source: 'ours', parts: [], story: o.hint };
   if (o.type === 'pictophonetic') {
     const parts = [];
     if (o.semantic) parts.push({ c: o.semantic, role: 'meaning' });
     if (o.phonetic) parts.push({ c: o.phonetic, role: 'sound' });
     return { kind: 'compound', source: 'ours', parts };
   }
-  const named = [...new Set(Array.from(o.hint ?? '').filter((c) => c !== char && HAN.test(c)))];
+  // `parts` names the meaning parts in order, a part as many times as it is
+  // drawn (从: 人 + 人). Else each Han character of the hint names one part.
+  const named = o.parts ?? [...new Set(Array.from(o.hint ?? '').filter((c) => c !== char && HAN.test(c)))];
   if (named.length === 0) return { kind: 'unknown', source: 'ours', parts: [], story: o.hint };
   return { kind: 'compound', source: 'ours', parts: named.map((c) => ({ c, role: 'meaning' })), story: o.hint };
 }

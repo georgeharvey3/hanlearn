@@ -130,7 +130,7 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 ### Flag pass flags (#618)
 
-The 109 nodes that are still flagged after the flag pass. Each line gives the
+The 98 nodes that are still flagged after the flag pass. Each line gives the
 doubt that is left. These lines replace the batch 2 and batch 3 lists below
 for these nodes.
 
@@ -156,7 +156,6 @@ for these nodes.
 - **亘:** The part drawn as 日 is written for 囘 (w) but keeps the label "sun": 囘 has no label and no source glosses it. Story ready: "Originally 𠄢: 囘 between two lines 二." (Wiktionary: "Originally 𠄢: 二 + 囘").
 - **亢:** Shape only: Wiktionary has no text and Make Me a Hanzi gives no origin. 亠 "lid or roof" and 几 "table" are shapes with meaning labels.
 - **亲:** Wrong pinyin: the shape 朩 shows "děng". Rule 6 otherwise. Story ready: "From 親: its left part, once a variant 亲 of the chisel 辛." (Wiktionary for 親: "stylized as 亲, which originally is a variant of 辛, the chisel").
-- **从:** Parts named in prose: "a person (人) walking with another person". Wiktionary has a type tag, so origins.json cannot apply; both 人 show the role "shape". Needs a parser correction.
 - **侌:** No source: Wiktionary has no text; Make Me a Hanzi gives only "phonetic 今". Strokes 4-7 have no character and the role unexplained.
 - **兀:** No origin source: Wiktionary has only "; “to cut off the feet”" and redirects to 尢. Make Me a Hanzi alone gives "Cutting 一 off the feet 儿".
 - **冃:** Wrong pinyin: 冃 is the sound part of 冒 (Wiktionary for 冒: "phonetic 冃") but shows no pinyin (rule 16). The story line "A hat, first written for 帽" is right but has no reason yet.
@@ -177,17 +176,12 @@ for these nodes.
 - **咠:** Shape only: Wiktionary has no text; Make Me a Hanzi ("To whisper 口 in someone's ear 耳") is evidence only.
 - **啇:** Shape only: no Wiktionary text, no Make Me a Hanzi origin, four shape parts; 丷 shows the pinyin "ha".
 - **圥:** No source: no Wiktionary text, no Make Me a Hanzi origin. The label "mushroom" is the Unicode sense; one level splits it into 土 and 儿 as shapes.
-- **士:** Type shows contested, but Wiktionary gives one picture ("a war axe"); "perhaps" in a side clause of the first line trips HEDGE (pattern of 牛 乂). Tagged p, so origins.json cannot override it.
 - **备:** Shape only, untagged simplification: Wiktionary "Simplified from 俻 (elimination of 亻), a variant of 備". origins.json has no simplified type, so one line cannot give it an origin. Story ready: "Simplified from 俻, a form of 備, with 亻 dropped."
-- **太:** Parts named in prose ("a differentiated form of 大 … with a 丶 added"), gap "no parts"; the tree types it ideographic with no parts. Tagged psc, so origins.json cannot override it. Story ready: "Big 大 with an extra dot 丶: too big."
 - **夾:** Wrong stroke split in one level (挾 set): 大 gets strokes 0-6 and 从 gets 1-4, which overlap. Not correctable in definitions.json from the evidence. Story ready: "A person 大 with two people 人 at the sides."
 - **子:** Wrong pinyin: the node shows "zi" (neutral tone, from the word list); the character reads zǐ. The build gives the pinyin (pattern "wrong pinyin reading").
 - **宁:** Wiktionary gives only "Pictogram (象形)." with no image. No source for a story. Make Me a Hanzi (宀 + 丁) is evidence only.
-- **少:** Type shows contested, but Wiktionary gives one picture ("four dots … to indicate a few"); "perhaps" on the detail trips HEDGE (pattern of 牛 乂). Tagged p, so origins.json cannot override it.
-- **尼:** Parts named in prose ("a man (尸) sitting on … another man (匕)") show as shapes. Tagged ic, so an origins.json line cannot correct it (hasOverride skips a tagged entry). Story line is right.
 - **属:** No source: Wiktionary has no text for 属. The type and the parts (semantic 尸, phonetic 禹) come from Make Me a Hanzi. Wiktionary for 屬 gives "semantic 㞑 + phonetic 蜀", but no source says what 禹 replaced.
 - **屬:** Wrong stroke split. Proposed definitions.json line, not applied (needs a build check): 屬⿱㞑⿸尸3氺5蜀⿱罒5⿹勹2虫6. Wiktionary: "semantic 㞑 (“tail”) + phonetic 蜀". AnimCJK hans 屬⿸尸.3⿳氺5罒5⿹勹2虫6 has no 㞑 or 蜀 group, so neither is drawn and 7 shapes show (二 "two" twice, from the ja set). Strokes 0-7 are 㞑 and 8-20 are 蜀. Needs a build check.
-- **屰:** Type shows contested, but Wiktionary gives one picture ("an upside down human figure (大 inverted)"); "perhaps" hedges only the added stroke (pattern of 牛 乂). Tagged p, so origins.json cannot override it. Story ready: "A person 大 upside down: backwards; first written for 逆."
 - **巤:** Shape only: no Wiktionary text, no origin type. Make Me a Hanzi alone gives "A mouse's 鼠 whiskers 巛". The label "a mouse's whiskers" has four words.
 - **巩:** No source: Wiktionary gives only "See 𢀜", and 𢀜 has no entry in the data. The type and the parts come from Make Me a Hanzi.
 - **廷:** The named form 𡈼 (Wiktionary: "semantic 廴 + phonetic 𡈼") has no label, no pinyin and no source, so the sound part shows "carry" from the drawn 壬 and no pinyin.
@@ -203,13 +197,9 @@ for these nodes.
 - **林:** First line of the glyph text is cut ("to give the idea of multiple trees"); its second line is "Duplication of 木". An origins.json hint names 木 once, so it gives one part. Needs a fetch or parser fix.
 - **氺:** Wrong pinyin: the side form shows toneless "shui" from the word list (rule 16). Story ready when fixed: "From 水: water, as written at the bottom of 泰 or 录."
 - **活:** The sound part is now written for 𠯑 (w), but it keeps the label "tongue" of 舌 and shows no pinyin: 𠯑 has no label and no reading in our data. Story ready: "Water 氵 with 𠯑 for the sound; 𠯑 later became 舌."
-- **牛:** Shows "contested", but Wiktionary is clear: "Pictogram of a bull's head, with two horns and two ears. Perhaps unrelated to 告". The hedge is about 告. Wiktionary has a type tag, so origins.json cannot correct it. Story ready: "A bull's head with two horns and two ears."
 - **畐:** Wiktionary gives only "Pictogram (象形)." and Make Me a Hanzi gives no etymology. No source says what the picture shows.
 - **疾:** Wiktionary: "phonetic 疒 + phonetic ⿰大矢 … an arrow flying towards a person". The build draws ⿰大矢 as 大 alone (sound, dà, "big"), and the arrow tip 𠂉 is unexplained. The split cannot be corrected in definitions.json. Story ready: "Two words merged: illness 疒, and an arrow 矢 flying at a person 大: fast."
-- **發:** Pattern "a history read as a dispute": the node shows contested, but Wiktionary gives one history: "a bow firing an arrow. A hand (攴) was added later … turned into the phonetic component 癹". Tagged, so origins.json cannot correct it. Story ready: "A bow 弓 shooting; an added hand became 癹, which gives the sound."
-- **皇:** Type: Wiktionary tags p then psc as a history ("a phonetic 王 was later added"), and the build shows contested with no parts. origins.json cannot override a tagged entry. Story ready: "A peacock's plume; 王 was added later for the sound."
 - **知:** Wiktionary: "大 (“adult”) + 口 + 子 … 大 corrupted into 矢 … 子 started being dropped". The build draws 𠂉 for 子 (w, "child"), but 𠂉 is the top of 矢, and 子 is gone. The stroke split cannot be corrected in definitions.json. The story line is right.
-- **粦:** Wiktionary calls the 炎 + 舛 reading an error of Shuowen ("erroneously interprets it as an ideogrammic compound"), but the tree shows it. The entry is tagged ic, so origins.json cannot override it, and no source gives the true type.
 - **羕:** Wrong pinyin: Wiktionary "phonetic 羊 + semantic 永", but the sound part is drawn as 𦍌 and shows rèn, not yáng. Story ready: "Long 永 water; 羊 gave the sound."
 - **翏:** Wiktionary: "Unclear, various theories exist", and it names none, so no story can name each theory. Both parts are shapes; 㐱 shows "bushy".
 - **臤:** No Wiktionary origin (empty text, only a redirect). The parts and the sound role of 臣 come from Make Me a Hanzi alone, whose hint is folk. No source for a type or a story.
@@ -220,7 +210,6 @@ for these nodes.
 - **貇:** No source: Wiktionary has no text and redirects to 懇 and 貌. Type and roles come from Make Me a Hanzi only.
 - **賈:** Pinyin doubt: Wiktionary names phonetic 襾, but the sound part is drawn as 覀 and shows xī. Story ready: "Shells 貝 for trade; 襾 gave the old sound."
 - **责:** The top 龶 shows the role empty and "grow", but Wiktionary for 責 names it phonetic 朿 ("Top component now resembles 生"), and 责 is "Simplified from 責 (貝 → 贝)". The simplification marks it empty. Story ready: "Simplified from 責: 贝 replaces 貝."
-- **赫:** Parts named in prose ("Duplication of 赤 (“red”), with 赤 acting as the phonetic component"), gap "no parts": both 赤 show shape. Tagged psc, so origins.json cannot override it. Story ready: "Red 赤 doubled for bright; 赤 also gives the sound."
 - **遀:** No source: Wiktionary redirects 遀 to 隋 and 隨, and the build gives it the origin of 隋 ("隓 + 肉"). No source names the own origin of 遀.
 - **隺:** Shape only: no Wiktionary text (確 uses it as phonetic only); Make Me a Hanzi alone: "A bird 隹 flying close to the ceiling 冖".
 - **養:** Wrong pinyin from the build: the sound part 羊 is drawn as 𦍌 and shows rèn (gap "sound far yǎng vs rèn"). Wiktionary: "phonetic 羊 (“sheep”) + semantic 食 (“to feed”)". Story ready: "Food 食 to feed; 羊 gave the sound."

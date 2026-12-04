@@ -12,11 +12,10 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 960.
+Gaps: 958.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
-| 31 | no parts | 从 |  | Ideogrammic compound (會意) – a person (人) walking with another person in the same | 丛 从 俠 儉 劍 坐 夾 峽 座 從 挫 挾 +19 |
 | 12 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 关 凑 吞 天 奏 娱 揍 添 湊 舔 誤 误 |
 | 9 | no parts | 兼 |  | Ideogrammic compound (會意 /会意): Hand 又 (as in 肀) holding two grain stalks 禾. Comp | 兼 嫌 廉 歉 簾 謙 谦 賺 赚 |
 | 9 | sound far | 反 | 𠂆 | fǎn vs yì | 反 叛 扳 板 版 贩 返 飯 饭 |
@@ -60,7 +59,6 @@ Gaps: 960.
 | 3 | too few strokes | 宿 |  | 5/11 strokes | 宿 縮 缩 |
 | 3 | too few strokes | 悤 |  | 4/11 strokes | 總 聰 蔥 |
 | 3 | no parts | 北 |  | Ideogrammic compound (會意 /会意) – two men back to back. Originally meaning “back”; | 乖 北 背 |
-| 3 | no parts | 尼 |  | Ideogrammic compound (會意 /会意). The character does not appear as an independent c | 呢 尼 泥 |
 | 3 | no parts | 曹 |  | Originally 㯥 (cáo), an ideogrammic compound (會意 /会意): two bundles 東. The origina | 槽 糟 遭 |
 | 3 | no parts | 章 |  | Ideogrammic compound (會意 /会意): A chisel 辛 piercing a piece of untreated jade in  | 彰 章 障 |
 | 3 | sound far | 壯 | 爿 | zhuàng vs qiáng | 壯 莊 裝 |
@@ -69,6 +67,7 @@ Gaps: 960.
 | 3 | sound far | 安 | 女 | ān vs nǚ | 安 按 案 |
 | 3 | sound far | 感 | 咸 | gǎn vs xián | 感 憾 撼 |
 | 3 | sound far | 番 | 釆 | fān vs biàn | 播 番 翻 |
+| 3 | sound far | 皇 | 王 | huáng vs wáng | 凰 煌 皇 |
 | 3 | sound far | 署 | 者 | shǔ vs zhě | 曙 署 薯 |
 | 3 | sound far | 義 | 我 | yì vs wǒ | 儀 義 議 |
 | 3 | sound far | 臧 | 戕 | zāng vs qiāng | 臟 藏 贓 |
@@ -87,18 +86,17 @@ Gaps: 960.
 | 2 | no parts | 備 |  | Phono-semantic (形聲 /形声, OC *brɯɡs) and ideogrammic compound (會意 /会意): a person ( | 備 憊 |
 | 2 | no parts | 兴 |  |  | 举 兴 |
 | 2 | no parts | 圣 |  | Unorthodox variant of 聖 found in the Ming dynasty orthographic dictionaries 《俗書刊 | 圣 怪 |
-| 2 | no parts | 太 |  | Phono-semantic compound (形聲 /形声): a differentiated form of 大 (OC *daːds, *daːds, | 太 汰 |
 | 2 | no parts | 奚 |  | Ideogrammic compound (會意 /会意): a hand (爪) grabbing a person (大) by their braids  | 溪 雞 |
 | 2 | no parts | 敢 |  | ideogrammic compound (會意 /会意): a hand (又) using a capturing tool (𰅱) to hunt a  | 嚴 敢 |
 | 2 | no parts | 昷 |  |  | 温 瘟 |
 | 2 | no parts | 猒 |  | In bronze inscriptions, ideogrammic compound (會意 /会意): a dog 犬 eating 口 (“mouth” | 厭 壓 |
-| 2 | no parts | 赫 |  | Phono-semantic compound (形聲 /形声, OC *qʰraːɡ): Duplication of 赤 (“red”), with 赤 ( | 嚇 赫 |
 | 2 | no parts | 頻 |  | Originally 瀕, ideogrammic compound (會意 /会意): a person 頁 near the water's edge 涉, | 蘋 頻 |
 | 2 | sound far | 你 | 尔 | nǐ vs ěr | 你 您 |
 | 2 | sound far | 匡 | 王 | kuāng vs wáng | 框 筐 |
 | 2 | sound far | 厓 | 圭 | yá vs guī | 崖 涯 |
 | 2 | sound far | 厨 | 豆 | chú vs dòu | 厨 橱 |
 | 2 | sound far | 壮 | 丬 | zhuàng vs qiáng | 壮 装 |
+| 2 | sound far | 太 | 大 | tài vs dà | 太 汰 |
 | 2 | sound far | 完 | 元 | wán vs yuán | 完 院 |
 | 2 | sound far | 宣 | 亘 | xuān vs gèn | 喧 宣 |
 | 2 | sound far | 察 | 祭 | chá vs jì | 察 擦 |
@@ -124,12 +122,12 @@ Gaps: 960.
 | 2 | sound far | 賈 | 覀 | jiǎ vs xī | 價 賈 |
 | 2 | sound far | 贲 | 卉 | bì vs huì | 喷 愤 |
 | 2 | sound far | 赞 | 兟 | zàn vs shēn | 攒 赞 |
+| 2 | sound far | 赫 | 赤 | hè vs chì | 嚇 赫 |
 | 2 | sound far | 路 | 各 | lù vs gè | 路 露 |
 | 2 | sound far | 阿 | 可 | ā vs kě | 啊 阿 |
 | 2 | sound far | 顛 | 真 | diān vs zhēn | 巔 顛 |
 | 2 | sound far | 颠 | 真 | diān vs zhēn | 巅 颠 |
 | 2 | sound far | 養 | 𦍌 | yǎng vs rèn | 癢 養 |
-| 2 | no story | 粦 | 粦 |  | 憐 鄰 |
 | 2 | simplification | 务 |  | Simplified from 務 (elimination of 矛) | 务 雾 |
 | 2 | simplification | 壳 |  | Simplified from 殻 (elimination of 殳). | 壳 殼 |
 | 2 | simplification | 备 |  | Simplified from 俻 (elimination of 亻), a variant of 備. Officially adopted as the simplified form of 備 in the Chinese Character Simplification Scheme (《漢字簡化方案》) in 1956. | 备 惫 |

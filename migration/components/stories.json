@@ -272,7 +272,7 @@
     "啚": "A granary 㐭 outside the city boundary 囗: the borderland",
     "奚": "A hand 爪 seizing a person 大 by the braids 幺: a servant",
     "尗": "A wooden stake digging into the earth",
-    "尼": "A man 尸 sitting or leaning on another man 匕",
+    "尼": {"story": "One person 尸 resting against another 匕: close, intimate.", "reason": "Wiktionary: \"a man (尸) sitting on or leaning on another man (匕), giving the original meaning of “to stop” or “close; intimate”\". The old line copied the Wiktionary text."},
     "开": "Two trunks 干 of the same height",
     "曹": "Two bundles 東 side by side: a pair",
     "民": "An eye pierced by a sharp cross-shaped tool",
@@ -1039,6 +1039,14 @@
     "葬": {"story": "The dead 死 in the grass 茻, now split into 艹 and 廾.", "reason": "Wiktionary: \"茻 (“grass”) + 死 (“dead person”) – bury the dead … Top is now grass radical (艹), while bottom is simplified to 廾\". 茻 is not drawn whole (rule 6)."},
     "買": {"story": "A net 网 and cowries 貝; or 罒 is short for 羅, the sound.", "reason": "Wiktionary: \"Ideogrammic compound: 网 (“net”) + 貝 (“money cowrie”)\" and \"Baxter and Sagart (2014) … abbreviated phonetic 羅 + semantic 貝\". The story names both."},
     "賣": {"story": "Out 出, now 士, added to buy 買: to sell; 買 gives the sound.", "reason": "Wiktionary: \"Originally 𧷓 … semantic 出 (“go out”) + phonetic 買 (“buy”)\", \"出 … was eventually reduced to the etymologically unrelated 士\", and \"to cause to buy → to sell\". The part now shows \"go out\" (w)."},
-    "辡": {"story": "Two chisels 辛 used to mark prisoners: to accuse, to quarrel.", "reason": "Wiktionary: \"Duplication of 辛, hence two chisels or knives to mark prisoners, to indicate \\\"recriminate/accuse; quarrel; debate\\\"\". No origins.json line: an ideographic hint names 辛 once and cannot give two parts, so the two 辛 stay shapes."}
+    "辡": {"story": "Two chisels 辛 used to mark prisoners: to accuse, to quarrel.", "reason": "Wiktionary: \"Duplication of 辛, hence two chisels or knives to mark prisoners, to indicate \\\"recriminate/accuse; quarrel; debate\\\"\". No origins.json line: an ideographic hint names 辛 once and cannot give two parts, so the two 辛 stay shapes."},
+    "牛": {"story": "A bull's head seen from the front: two horns and two ears.", "reason": "Wiktionary: \"Pictogram (象形) of a bull's head, with two horns and two ears\"."},
+    "赫": {"story": "Red 赤 doubled for a blazing red; 赤 also gave the sound.", "reason": "Wiktionary: \"Duplication of 赤 (“red”), with 赤 … acting as the phonetic component\". CC-CEDICT 赫: \"bright; glorious\"."},
+    "屰": {"story": "A person 大 drawn upside down: going against, backwards.", "reason": "Wiktionary: \"an upside down human figure (大 inverted) – opposite, backwards, opposing … Original form of 逆\"."},
+    "太": {"story": "Big 大 with a dot 丶 added for “too big”; 大 gave the sound.", "reason": "Wiktionary: \"a differentiated form of 大 … with a 丶 added to represent 太 (“too big”)\"."},
+    "粦": {"story": "Not fire 炎: the top was a figure 大 with dots, later written 米.", "reason": "Wiktionary: \"舛 is graphically detached from the 大 with the dots, which in turn is … interpreted as the unrelated 炎\"; \"the top further corrupts into the unrelated 米\"."},
+    "皇": {"story": "A peacock plume 𤼽, now written 白; 王 was added for the sound.", "reason": "Wiktionary: \"a single plume of a 鳳凰 (peacock); a phonetic 王 … was later added … semantic 𤼽 + phonetic 王\"."},
+    "發": {"story": "A bow 弓 shooting an arrow; the added hand became 癹, the sound.", "reason": "Wiktionary: \"a bow firing an arrow. A hand (攴) was added later … The hand further turned into the phonetic component 癹\"."},
+    "从": {"story": "One person 人 walking behind another 人: to follow.", "reason": "Wiktionary: \"a person (人) walking with another person in the same direction – to follow.\""}
   }
 }
