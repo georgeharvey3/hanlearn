@@ -33,7 +33,9 @@ If `--done` gives problems, correct them and run it again. It records nothing
 while one problem stays.
 
 If a file of the part reports exists at `migration/part-reports.csv`, the
-script reads it. `--reports <file.csv>` reads another file. Make the file with
+script reads it. `--reports <file.csv>` reads another file. `--chars <characters>` gives a
+batch of these nodes only: use it to review the flagged nodes of a pattern
+again after its build correction. Make the file with
 `node migration/export-part-reports.js`.
 
 ## The queue
