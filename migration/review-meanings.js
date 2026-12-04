@@ -7,13 +7,16 @@
  * (components/reviews.json). It needs no network.
  *
  * Usage:
- *   node review-meanings.js [--limit <n>] [--reports <file.csv>]
+ *   node review-meanings.js [--limit <n>] [--reports <file.csv>] [--chars <characters>]
  *       print the counts, and write the next batch (100 nodes by default),
  *       with the evidence and one picture of each node
  *   node review-meanings.js --page
  *       write the page of the trees before and after the batch, and record nothing
  *   node review-meanings.js --done
  *       record the verdicts of the batch in reviews.json, and write the page
+ *
+ * --chars gives a batch of the named nodes only, in any state: for example
+ * the flagged nodes of a pattern after its build correction.
  *
  * --reports reads the CSV file of export-part-reports.js. Without it, the
  * script reads migration/part-reports.csv when it exists. The nodes of open
@@ -177,7 +180,14 @@ function writeBatch() {
   }
   const reports = readReports();
   const limit = Number(argument('--limit') ?? BATCH_SIZE);
-  const batch = reviewQueue(result.nodes, { record, reports, gaps: result.gaps, limit });
+  const chars = argument('--chars');
+  const batch = chars
+    ? [...new Set(Array.from(chars))].map((c) => {
+        const node = result.nodes.find((n) => n.c === c);
+        if (!node) throw new Error(`No meaning tree holds the node ${c}.`);
+        return node;
+      })
+    : reviewQueue(result.nodes, { record, reports, gaps: result.gaps, limit });
   if (batch.length === 0) return console.log('The queue is empty.');
   fs.rmSync(PICTURES, { recursive: true, force: true });
   fs.mkdirSync(PICTURES, { recursive: true });

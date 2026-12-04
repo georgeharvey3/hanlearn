@@ -523,6 +523,35 @@ function shownPinyin(char, y, role, src) {
 }
 
 /**
+ * A form with two origins (#618): 月 is the moon or the flesh ⺼, and 阝 is
+ * the hill 阜 or the town 邑. `byForm` in the labels file gives a label for
+ * each form that an origin can name. When the origin of the parent names one
+ * (semantic ⺼ in 肝, 邑 in 都), the part takes the label, the story and the
+ * pinyin rule of that form, and `w` names it. When the origin names the
+ * drawn form itself (月 in 明), only the label changes. A shape part, or a
+ * form that no origin names, keeps the label that names both.
+ */
+function applyForm(child, parent, src) {
+  const forms = src.byForm[child.c];
+  if (!forms || child.role === 'shape') return;
+  const form = child.writtenFor ?? child.named ?? child.c;
+  if (forms[form] === undefined) return;
+  src.usedForms.add(`${child.c} as ${form}`);
+  // A label for this one parent (inOrigin) still comes first.
+  if (src.labelIn(child.c, parent) === undefined) child.l = forms[form];
+  if (form === child.c) return;
+  child.writtenFor = form;
+  // A side form of the drawn form (⺼ of 月) takes the origin of the drawn
+  // form, the moon: only its line in the stories file tells it. A quiet read
+  // of another form (肉) records no gap.
+  const quiet = { ...src, quiet: true, simplificationGaps: undefined };
+  const fallback = formOf(form) === formOf(child.c) || src.finalGate ? undefined : originOf(form, quiet).story;
+  child.story = ownStory(form, src) ?? fallback;
+  // The drawn form reads as itself (yuè), not as the named form: only a sound part shows pinyin.
+  if (child.role !== 'sound') child.y = undefined;
+}
+
+/**
  * The meaning tree of `char`, drawn by the stroke index node `index`
  * ({ c, s, l, y, p } from a breakdown file). Gives a node
  * { c, s, l, y, role, kind, story, source, parts?, gaps[] }.
@@ -608,6 +637,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     }
     const child = meaningTreeOf(found.c, found, src, p.role, [...path, char]);
     if (p.c !== found.c) child.named = p.c;
+    applyForm(child, char, src);
     if (p.role === 'sound') {
       const cp = src.pinyinOf(char);
       const pp = found.y ? [found.y] : src.pinyinOf(found.c);
@@ -664,6 +694,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
         ? meaningTreeOf(drawn.c, drawn, src, p.role, [...path, char])
         : { c: null, s: drawn.s, l: null, role: p.role, kind: 'unknown', gaps: [] };
       child.writtenFor = p.c;
+      applyForm(child, char, src);
       // A sound part gives the sound of the part it is written for: 𠃌 in 成
       // has no reading of its own, but gives the sound of 丁.
       if (p.role === 'sound') child.y = src.pinyinOf(p.c)[0] ?? child.y;
@@ -878,6 +909,7 @@ function sourcesOf({
   medians = {},
   tradForms = {},
   inOrigin = {},
+  byForm = {},
   words,
   finalGate = false,
 }) {
@@ -920,6 +952,8 @@ function sourcesOf({
     words,
     finalGate,
     usedInOrigin: new Set(),
+    byForm,
+    usedForms: new Set(),
     // The label of a part in the origin of one parent (月 "flesh" in 肝).
     labelIn: (c, parent) => {
       const label = inOrigin[c]?.[parent];
@@ -1012,7 +1046,11 @@ function buildMeaningTrees(raw) {
     .flatMap(([c, byParent]) => Object.keys(byParent).map((parent) => `${c} in ${parent}`))
     .filter((key) => !src.usedInOrigin.has(key))
     .sort();
-  return { files, trees, gaps, unusedStories, unusedInOrigin, readLabels: src.readLabels };
+  const unusedForms = Object.entries(raw.byForm ?? {})
+    .flatMap(([c, forms]) => Object.keys(forms).map((form) => `${c} as ${form}`))
+    .filter((key) => !src.usedForms.has(key))
+    .sort();
+  return { files, trees, gaps, unusedStories, unusedInOrigin, unusedForms, readLabels: src.readLabels };
 }
 
 /** What each gap type means, for the head of origin-gaps.md. */

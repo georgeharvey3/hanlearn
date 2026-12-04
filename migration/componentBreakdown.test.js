@@ -377,6 +377,47 @@ describe('the meaning tree of buildBreakdowns', () => {
     expect(result.unused).toEqual([]);
   });
 
+  describe('a form with two origins', () => {
+    // 月 is the moon in 明 and the flesh ⺼ in 肝: the origin of the parent names the form.
+    const labels = {
+      labels: { 月: 'moon or flesh', 干: 'shield', 日: 'sun' },
+      byForm: { 月: { 月: 'moon', '⺼': { label: 'flesh', reason: 'Wiktionary names ⺼' } } },
+    };
+    const stories = { '⺼': 'From 肉: meat, written as 月 at the side' };
+
+    it('takes the label and the story of the form that the origin names', () => {
+      const part = file(build(['肝'], { labels, stories }), '肝').p.find((p) => p.c === '月');
+      expect(part).toMatchObject({ l: 'flesh', w: '⺼', t: 'From 肉: meat, written as 月 at the side' });
+    });
+
+    it('takes the label of the form itself when the origin names it', () => {
+      const part = file(build(['明'], { labels, stories }), '明').p.find((p) => p.c === '月');
+      expect(part.l).toBe('moon');
+      expect(part).not.toHaveProperty('w');
+    });
+
+    it('gives a side form of the drawn form no story but its own line', () => {
+      const part = file(build(['肝'], { labels, stories: {} }), '肝').p.find((p) => p.c === '月');
+      expect(part).not.toHaveProperty('t');
+    });
+
+    it('shows no pinyin on a form that is no word', () => {
+      const part = file(build(['肝'], { labels, stories, words: new Set(['月', '干']) }), '肝').p.find((p) => p.c === '月');
+      expect(part).not.toHaveProperty('y');
+    });
+
+    it('lists a form of byForm that no tree names', () => {
+      const result = build(['明'], { labels: { ...labels, byForm: { 月: { 月: 'moon', 肉: 'flesh' } } }, stories: {} });
+      expect(result.unused).toContain('月 as 肉');
+      expect(result.unused).not.toContain('月 as 月');
+    });
+
+    it('gives the review node of the named form', () => {
+      const result = build(['肝'], { labels, stories });
+      expect(result.nodes.map((n) => n.c)).toContain('⺼');
+    });
+  });
+
   it('shows pinyin only on a sound part and on a character that is a word', () => {
     const result = build(['池', '好'], { words: new Set(['女', '也']) });
     const [water, sound] = file(result, '池').p;

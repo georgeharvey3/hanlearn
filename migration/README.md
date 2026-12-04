@@ -255,6 +255,8 @@ A part with no entry in the labels file takes the first sense of its Make Me a H
 
 The labels file holds the learner label of the most frequent parts in HSK 1–7 (#531), and of every part of the HSK 1–3 trees of that time (#532). It also holds a label for each stroke and for the frequent forms that AnimCJK names. A side form takes its learner name (亻 is "person", not "man"). A character takes the sense that a learner needs inside other characters (凶 is "fierce", not "culprit").
 
+`byForm` in the labels file gives a label for each form of a part with two origins: `"月": { "月": "moon", "⺼": "flesh", "肉": "flesh" }`. When the origin of the parent names one of these forms (semantic ⺼ in 肝), the part takes its label and its story, and `w` names the form. A shape part, or a part that no origin names, keeps its label from `labels` ("moon or flesh"). The build stops when a form of `byForm` is in no tree.
+
 `inOrigin` in the labels file gives the label of a part in the origin of one parent: `"月": { "明": "moon", "肝": "flesh" }`. It comes before `labels`.
 
 The build stops when the labels file gives a label, or a shape, to a part that is in no meaning tree. A label also counts when it keeps a group of the stroke index whole in a meaning tree. The build also stops when a label of `inOrigin` is in no tree.

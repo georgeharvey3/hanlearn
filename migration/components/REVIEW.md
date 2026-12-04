@@ -33,7 +33,9 @@ If `--done` gives problems, correct them and run it again. It records nothing
 while one problem stays.
 
 If a file of the part reports exists at `migration/part-reports.csv`, the
-script reads it. `--reports <file.csv>` reads another file. Make the file with
+script reads it. `--reports <file.csv>` reads another file. `--chars <characters>` gives a
+batch of these nodes only: use it to review the flagged nodes of a pattern
+again after its build correction. Make the file with
 `node migration/export-part-reports.js`.
 
 ## The queue
@@ -120,28 +122,33 @@ Do not change the other fields. Do not remove a line.
 
 12. A label gives the meaning of the part as a component, in one to three
     words: 氵 "water", 辶 "walk". 了 is not "done".
-13. If a form has two origins, give it the label of its origin in each tree.
-    Use `inOrigin` in `labels.json`: 月 is "moon" in 明 and "flesh" in 肝.
+13. If a form has two origins, give each origin a label in `byForm` of
+    `labels.json`. The build gives a part the label of the form that the
+    origin of its parent names: 月 is "moon" in 明 and "flesh" ⺼ in 肝. A
+    named form (⺼) is a node of its own, with its own story line.
+14. If no source names the origin in a tree, the part keeps a label that
+    names both ("hill or town"). Its story tells both origins in 15 words or
+    fewer. Use `inOrigin` only to correct one parent.
 
 ### Pinyin
 
-14. The build gives the pinyin. A node shows pinyin only when it is a
+15. The build gives the pinyin. A node shows pinyin only when it is a
     character that is a word, or when its role is sound. A side form (氵 扌 辶)
     and a shape that is not a character show no pinyin.
 
 ### Strokes
 
-15. Read each picture. Make sure that each part has the strokes of its name.
+16. Read each picture. Make sure that each part has the strokes of its name.
     A wrong stroke under a right name (酉, 丅) passes the Wiktionary check, so
     the picture is the only check.
-16. Correct a wrong stroke assignment in `definitions.json`.
+17. Correct a wrong stroke assignment in `definitions.json`.
 
 ### Repeated faults
 
-17. If a second node has the same cause as an earlier node, stop. Add the
+18. If a second node has the same cause as an earlier node, stop. Add the
     cause to the section "Patterns" of `breakdown-issues.md`, with both nodes.
     Make no more overrides for that cause.
-18. Flag the nodes of a pattern. The build correction is its own pull request.
+19. Flag the nodes of a pattern. The build correction is its own pull request.
     The hash sends the nodes that it changes back to the queue.
 
 ## Reasons
@@ -154,6 +161,7 @@ shapes:
 |---|---|
 | `stories.json` | `"木": { "story": "A tree: trunk, branches and roots.", "reason": "…" }` |
 | `labels.json` `labels` | `"氵": { "label": "water", "reason": "…" }` |
+| `labels.json` `byForm` | `"月": { "⺼": { "label": "flesh", "reason": "…" } }` |
 | `labels.json` `inOrigin` | `"月": { "肝": { "label": "flesh", "reason": "…" } }` |
 | `origins.json` | `"了": { "type": "pictographic", "hint": "…", "reason": "…" }`. For no origin: `{ "type": "none", "reason": "…" }` |
 | `definitions.json` | `{ "text": "酉⿻兀:1日:2兀:2日:2", "reason": "…" }` |
