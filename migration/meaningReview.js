@@ -21,7 +21,7 @@ const VERDICTS = ['ok', 'changed', 'flagged'];
 const STORY_WORDS = 15;
 
 /** The size of a batch after the pilot. */
-const BATCH_SIZE = 100;
+const BATCH_SIZE = 500;
 
 const compareText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 

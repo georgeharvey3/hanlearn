@@ -8,7 +8,7 @@
  *
  * Usage:
  *   node review-meanings.js [--limit <n>] [--reports <file.csv>] [--chars <characters>]
- *       print the counts, and write the next batch (100 nodes by default),
+ *       print the counts, and write the next batch (500 nodes by default),
  *       with the evidence and one picture of each node
  *   node review-meanings.js --page
  *       write the page of the trees before and after the batch, and record nothing

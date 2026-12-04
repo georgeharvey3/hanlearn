@@ -22,6 +22,7 @@
     "賴": { "type": "pictophonetic", "phonetic": "束", "semantic": "貝", "hint": "money" },
     "鸟": { "type": "pictographic", "hint": "Simplified form of 鳥, a bird" },
     "麦": { "type": "ideographic", "hint": "Simplified form of 麥; grains 來 ready to be harvested 夂" },
-    "黨": { "type": "pictophonetic", "phonetic": "尚", "semantic": "黑", "hint": "dark" }
+    "黨": { "type": "pictophonetic", "phonetic": "尚", "semantic": "黑", "hint": "dark" },
+    "牙": { "type": "pictographic", "hint": "A pair of elephant tusks", "reason": "Wiktionary: \"The pictogram of a pair of elephant tusks.\" Its tag list is empty, so the build read no type." }
   }
 }

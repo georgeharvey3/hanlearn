@@ -34,14 +34,14 @@
     "田": "field",
     "乙": "second",
     "⺈": "knife top",
-    "凵": "open box",
+    "凵": {"label": "cave", "reason": "Wiktionary: \"Pictogram: a cave\". \"open box\" has no source."},
     "⺊": "divination",
     "小": "small",
     "辶": "walk",
     "冫": "ice",
     "讠": "speech",
     "女": "woman",
-    "尸": "corpse",
+    "尸": {"label": "body", "reason": "Wiktionary: \"When used as a radical, 尸 is usually derived from a variation of 人 or 亻, as in 尾.\" The part is a body or person in most trees, not a corpse."},
     "卜": "divination",
     "纟": "silk",
     "目": "eye",
@@ -91,7 +91,7 @@
     "子": "child",
     "石": "stone",
     "工": "work",
-    "巳": "snake",
+    "巳": {"label": "fetus or snake", "reason": "Wiktionary: \"Two different theories\": a fetus (\"it can be seen in 包, 胞\") and a snake. Rule 15: no source names the origin in each tree."},
     "⺮": "bamboo",
     "爫": "claw or hand",
     "用": "use",
@@ -103,7 +103,7 @@
     "页": "head",
     "彳": "step",
     "艮": "stubborn",
-    "亼": "gather",
+    "亼": {"label": "gather or mouth", "reason": "Wiktionary gives two origins: \"To gather from three sides\" and \"an open mouth 口 reversed upside-down\". Wiktionary for 食: \"亼 (“mouth”)\". No source names the origin in each tree (rule 15)."},
     "足": "foot",
     "丰": "plenty",
     "弓": "bow",
@@ -174,7 +174,7 @@
     "且": "moreover",
     "分": "divide",
     "林": "forest",
-    "肀": "brush",
+    "肀": {"label": "hand holding", "reason": "Wiktionary for 妻: \"肀 (“hand grabbing hair”)\", where the part has the role meaning (4 trees). \"brush\" fits only 聿. The label names both uses (REVIEW.md rule 15)."},
     "少": "few",
     "束": "bundle",
     "歹": "bones",
@@ -206,7 +206,7 @@
     "車": "vehicle",
     "門": "gate",
     "入": "enter",
-    "豆": "bean",
+    "豆": {"label": "vessel or bean", "reason": "Wiktionary: \"some kind of container. Borrowed phonetically for the plant name\". As a part it is a vessel: 登 \"豆 (“… raised object; stepping stone”)\", 豐 \"豆, which is another pot\". Rule 15."},
     "巴": "cling",
     "釒": "metal",
     "見": "see",
@@ -228,9 +228,9 @@
     "京": "capital",
     "元": "first",
     "头": "head",
-    "虍": "tiger stripes",
+    "虍": {"label": "tiger", "reason": "Wiktionary: \"Pictogram – tiger's head.\" \"tiger stripes\" has no source."},
     "昜": "sunshine",
-    "弋": "dart",
+    "弋": {"label": "peg", "reason": "Wiktionary: \"Pictogram: a sharp peg\"."},
     "㠯": "mound",
     "令": "order",
     "生": "life",
@@ -254,7 +254,7 @@
     "僉": "all",
     "臣": "minister or eye",
     "禸": "track",
-    "爿": "split wood",
+    "爿": {"label": "bed", "reason": "Wiktionary: \"Pictogram – a bed. The original form of 牀\"."},
     "泉": "water spring",
     "叀": "spindle",
     "父": "father",
@@ -293,7 +293,7 @@
     "品": "goods",
     "周": "circle",
     "角": "horn",
-    "丬": "split wood",
+    "丬": {"label": "bed", "reason": "Wiktionary for 爿 (丬 redirects to it): \"Pictogram – a bed\". No source gives \"split wood\"."},
     "專": "special",
     "韋": "leather",
     "平": "level",
@@ -735,7 +735,15 @@
     "牜": "ox",
     "𠮛": "one mouth",
     "𢇇": "silk threads",
-    "𥫗": "bamboo"
+    "𥫗": "bamboo",
+    "𠤎": {"label": "upside-down person", "reason": "Wiktionary for 化: \"one upright (亻) and one upside down (𠤎)\". \"seven\" has no source."},
+    "龷": {"label": "rough texture", "reason": "Wiktionary for 昔: \"The phonetic top component originally depicted \\\"rough/wrinkled\\\" or \\\"intertwined\\\" textures\". \"twenty\" has no source."},
+    "戌": {"label": "axe or halberd", "reason": "Wiktionary: \"Pictogram of an axe or halberd\". The label was the name of the earthly branch, which is no meaning as a part."},
+    "吋": {"label": "inch", "reason": "The old label \"English inch (unlike 寸\" is a cut dictionary sense."},
+    "𫶧": {"label": "river", "reason": "Wiktionary for 巟: \"phonetic 亡 + semantic 川\". 𫶧 is 川 at the bottom of 巟 and shows no label now."},
+    "堯": {"label": "lofty", "reason": "Wiktionary: 垚 \"tall (of earth)\" + 兀 \"towering and bald\". The old label \"a legendary ancient emperor-sage\" has 5 words (rule 13)."},
+    "尧": {"label": "lofty", "reason": "Simplified from 堯; same label. The old label has 5 words (rule 13)."},
+    "尃": {"label": "distribute", "reason": "Wiktionary: \"– to distribute crops\". The old label \"to announce\" comes from no origin."}
   },
   "byForm": {
     "月": {
@@ -746,6 +754,35 @@
     "阝": {
       "阜": {"label": "mound", "reason": "Wiktionary names 阜 in the origin of the parent: 陳 \"semantic 阜 (“mound”)\"."},
       "邑": {"label": "town", "reason": "Wiktionary names 邑 in the origin of the parent: 都 \"semantic 邑 (“town, city”)\"."}
+    },
+    "王": {
+      "玉": {"label": "jade", "reason": "Wiktionary names 玉 in the origin of the parent: 球 \"semantic 玉 (“jade”)\", also 現 and 理. 球 already draws 王 for 玉."}
+    }
+  },
+  "inOrigin": {
+    "彡": {
+      "參": {"label": "light rays", "reason": "Wiktionary for 彡: \"in 參 they represent the light rays of three stars\". Wiktionary for 參: \"彡 (“light rays”)\"."}
+    },
+    "龷": {
+      "昔": {"label": "rough texture", "reason": "Wiktionary for 昔: \"The phonetic top component originally depicted \\\"rough/wrinkled\\\" or \\\"intertwined\\\" textures\". The label \"twenty\" names only the shape."}
+    },
+    "巳": {
+      "包": {"label": "fetus", "reason": "Wiktionary for 包: \"a fetus (巳) in the womb (勹)\". Wiktionary for 巳 gives two theories, a fetus or a snake, and names 包 for the fetus."}
+    },
+    "丂": {
+      "考": {"label": "cane", "reason": "Wiktionary for 考: \"耂 (“an old man …”) + 丂 (“a walking cane”)\". The label \"breath\" is one of four readings of 丂."}
+    },
+    "冂": {
+      "内": {"label": "house", "reason": "Wiktionary for 内: \"semantic 冂 (“house”)\". \"down box\" names only the shape."}
+    },
+    "戌": {
+      "咸": {"label": "axe", "reason": "Wiktionary for 咸: \"戌 (“ax”)\". \"11th terrestrial branch\" is a later use."}
+    },
+    "豆": {
+      "登": {"label": "raised stand", "reason": "Wiktionary for 登: \"豆 (“pictogrammic of raised object; stepping stone”)\". \"bean\" is a later meaning."}
+    },
+    "日": {
+      "星": {"label": "stars", "reason": "Wiktionary for 星: \"phonetic 晶 (“twinkling stars”) … 晶 was later simplified into 日.\" The part shows \"sun\" with the pinyin jīng."}
     }
   },
   "groups": {

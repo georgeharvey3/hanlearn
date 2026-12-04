@@ -115,40 +115,44 @@ Do not change the other fields. Do not remove a line.
 | Loan | The picture, then the borrowing | |
 | Changed form | What the shape was | From 辵: a foot 止 on a road 彳. |
 
-11. If a sound part sounds far from its character, and the source gives its
+11. If Wiktionary is silent on a detail, and Make Me a Hanzi gives a
+    concrete image that does not contradict Wiktionary, the story can keep
+    the image in your own words. The reason says so. The pilot dropped the
+    potter's wheel of 土, and the maintainer objected.
+12. If a sound part sounds far from its character, and the source gives its
     role, keep the role. The story tells the old sound.
 
 ### Labels
 
-12. A label gives the meaning of the part as a component, in one to three
+13. A label gives the meaning of the part as a component, in one to three
     words: 氵 "water", 辶 "walk". 了 is not "done".
-13. If a form has two origins, give each origin a label in `byForm` of
+14. If a form has two origins, give each origin a label in `byForm` of
     `labels.json`. The build gives a part the label of the form that the
     origin of its parent names: 月 is "moon" in 明 and "flesh" ⺼ in 肝. A
     named form (⺼) is a node of its own, with its own story line.
-14. If no source names the origin in a tree, the part keeps a label that
+15. If no source names the origin in a tree, the part keeps a label that
     names both ("hill or town"). Its story tells both origins in 15 words or
     fewer. Use `inOrigin` only to correct one parent.
 
 ### Pinyin
 
-15. The build gives the pinyin. A node shows pinyin only when it is a
+16. The build gives the pinyin. A node shows pinyin only when it is a
     character that is a word, or when its role is sound. A side form (氵 扌 辶)
     and a shape that is not a character show no pinyin.
 
 ### Strokes
 
-16. Read each picture. Make sure that each part has the strokes of its name.
+17. Read each picture. Make sure that each part has the strokes of its name.
     A wrong stroke under a right name (酉, 丅) passes the Wiktionary check, so
     the picture is the only check.
-17. Correct a wrong stroke assignment in `definitions.json`.
+18. Correct a wrong stroke assignment in `definitions.json`.
 
 ### Repeated faults
 
-18. If a second node has the same cause as an earlier node, stop. Add the
+19. If a second node has the same cause as an earlier node, stop. Add the
     cause to the section "Patterns" of `breakdown-issues.md`, with both nodes.
     Make no more overrides for that cause.
-19. Flag the nodes of a pattern. The build correction is its own pull request.
+20. Flag the nodes of a pattern. The build correction is its own pull request.
     The hash sends the nodes that it changes back to the queue.
 
 ## Reasons
@@ -175,12 +179,17 @@ before the pass have none.
 - Commit `reviews.json` and the changed files. Do not commit `scratch/`.
 - Link the page of `--done` in the body. The page shows each changed node
   before and after, and 10 random nodes with the verdict `ok`.
+- In the body, list 20 random nodes of the batch, each with a link to a word
+  page that holds it: on staging (before) and on the preview of the pull
+  request (after). The maintainer checks only these 20 nodes, in the app.
 
 ## The pilot
 
 The first batch is the 30 nodes with the most reach. The maintainer reviews
 each node on the page. Each correction of the maintainer becomes a rule of
-this file before batch 2. Batches after the pilot have 100 nodes.
+this file before batch 2. Batches after the pilot have 500 nodes. A session
+can split a batch between reviewers that write no committed file, then apply
+their changes in one place.
 
 ## The final gate
 
