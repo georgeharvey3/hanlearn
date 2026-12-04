@@ -302,8 +302,21 @@ function buildComponentBreakdowns(catalogue, outputDir) {
   const chars = catalogue.flatMap((list) =>
     list.entries.flatMap((entry) => [...entry.simp, ...entry.trad]),
   );
+  // The traditional forms of each simplified character, from the HSK words
+  // that write it (开 in 开始, 開 in 開始). A meaning tree takes the origin of a
+  // redirect only for such a pair.
+  const tradForms = {};
+  for (const entry of catalogue.flatMap((list) => list.entries)) {
+    const simp = [...entry.simp];
+    const trad = [...entry.trad];
+    if (simp.length !== trad.length) continue;
+    simp.forEach((c, i) => {
+      if (c !== trad[i]) (tradForms[c] ??= new Set()).add(trad[i]);
+    });
+  }
   const result = buildBreakdowns({
     chars,
+    tradForms,
     entries: parseMakeMeAHanzi(fs.readFileSync(path.join(sourceDir, 'dictionary.txt'), 'utf8')),
     strokeCounts: readJson(sourceDir, 'stroke-counts.json').counts,
     strokeEnds: Object.fromEntries(

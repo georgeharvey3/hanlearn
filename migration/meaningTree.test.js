@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { originGapsReport, parseCompound, parseSimplified, soundFar } from './meaningTree';
+import { originGapsReport, originOf, parseCompound, parseSimplified, soundFar, sourcesOf } from './meaningTree';
 
 // The texts are recorded entries of wiktionary-glyphs.json.
 
@@ -54,5 +54,145 @@ describe('originGapsReport', () => {
     ]);
     expect(report).toContain('| 2 | no story | 宀 | 宀 |  | 安 字 |');
     expect(report).toContain('| 1 | sound far | 他 | 也 | tā vs yě | 他 |');
+  });
+});
+
+describe('originOf', () => {
+  // 从 and 囗 have no glyph origin of their own on Wiktionary. Their pages
+  // redirect to 從 and 國, the characters that are built from them.
+  const glyphs = {
+    从: { liushu: [], loan: false, text: '', redirects: ['從', '叢'] },
+    從: { liushu: ['psc'], loan: false, text: 'Phono-semantic compound (形聲 /形声): semantic 辵 + phonetic 从.' },
+    來: { liushu: ['p'], loan: false, text: 'Pictogram (象形) – a wheat plant.' },
+    来: { liushu: [], loan: false, text: '', redirects: ['來'] },
+    比: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意) – two people side by side.', section: true },
+    // The Glyph origin section of 开 tells 幵, a character of the same shape.
+    开: {
+      liushu: ['ic'],
+      loan: false,
+      text: 'Ideogrammic compound (會意): 干 + 干 (“trunk”).\nAlso Simplified from 開 (門 → ∅).',
+      redirects: ['開'],
+      section: true,
+    },
+    // A cliff, and also the simplified form of 厰, a variant of 廠.
+    厂: { liushu: ['p'], loan: false, text: 'Simplified from 厰 (敞 → ∅).\nPictogram (象形) – a cliff face.', redirects: ['廠'], section: true },
+    開: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意 /会意): 門 (“door”) + 一 + 廾 (“a pair of hands”).' },
+    虫: { liushu: ['p'], loan: false, text: 'Pictogram (象形): a snake.', redirects: ['蟲'], section: true },
+    蟲: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意 /会意): Triplication of 虫 (“snake; insect”).' },
+    龙: { liushu: [], loan: false, text: 'Simplified from 𢅛, a variant form of 龍.', redirects: ['龍'], section: true },
+    龍: { liushu: ['p'], loan: false, text: 'Pictogram (象形) – a sacred composite creature.' },
+    // An ancient form of 草: its page redirects there.
+    屮: { liushu: ['p'], loan: false, text: 'Pictogram (象形): A sprouting plant.', redirects: ['草'], section: true },
+    草: { liushu: ['psc'], loan: false, text: 'Phono-semantic compound (形聲 /形声): semantic 艸 + phonetic 早.' },
+    白: { liushu: ['p'], loan: false, text: 'Two theories:\n*pictogram (象形) of an acorn.\n*A human head.' },
+    亼: {
+      liushu: ['ic'],
+      loan: false,
+      text: 'Ideogrammic compound (會意 /会意): 入 + 一. To gather from three sides.\nOtherwise, it\'s an open mouth 口 reversed upside-down.',
+    },
+    体: { liushu: ['ic', 'psc'], loan: false, text: 'Ideogrammic compound (會意 /会意): 亻 (“person”) + 本 (“basis”).' },
+    品: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意 /会意): Triplication of 口, representing various objects.' },
+    乐: { liushu: [], loan: false, text: 'Unorthodox variant Simplified from 樂 found in a moveable type copy.' },
+    樂: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意 /会意): 絲 (“string”) + 木 (“wood”).' },
+    专: { liushu: [], loan: false, text: 'From cursive script of 專.', section: true },
+    專: { liushu: ['p'], loan: false, text: 'Pictogram (象形): a hand turning a spindle.' },
+    磊: { liushu: [], loan: false, text: 'Triplication of 石 (“stone”).' },
+    侠: { liushu: [], loan: false, text: '', redirects: ['俠'] },
+    俠: { liushu: [], loan: false, text: '' },
+    宮: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意 /会意): 宀 + 呂.' },
+    攸: {
+      liushu: ['ic'],
+      loan: false,
+      text: 'Ideogrammic compound (會意 /会意): 人 + 攴. There are two possible explanations:',
+    },
+  };
+  const entries = new Map([
+    ['从', { etymology: { type: 'ideographic', hint: 'Two people 人, one following the other' } }],
+    ['炸', { etymology: { type: 'ideographic', hint: 'A sudden 乍 flame 火; 乍 also provides the pronunciation' } }],
+    ['侠', { etymology: { type: 'pictophonetic', semantic: '亻', phonetic: '夹', hint: 'person' } }],
+  ]);
+  const tradForms = { 开: new Set(['開']), 虫: new Set(['蟲']), 龙: new Set(['龍']), 厂: new Set(['廠']) };
+  const src = sourcesOf({ index: {}, glyphs, entries, strokeCounts: {}, tradForms });
+
+  it('takes no origin from a redirect to a character that is built from it', () => {
+    expect(originOf('从', src).simplifiedFrom).toBeUndefined();
+  });
+
+  it('takes the origin of a redirect to a character that is not built from it', () => {
+    expect(originOf('来', src)).toMatchObject({ kind: 'picture', simplifiedFrom: '來' });
+  });
+
+  it('takes the paired simplification of a section for a whole character, and its own origin for a part', () => {
+    expect(originOf('开', src)).toMatchObject({ simplifiedFrom: '開' });
+    expect(originOf('开', src, new Set(), true).simplifiedFrom).toBeUndefined();
+  });
+
+  it('gives a picture with rival readings as disputed', () => {
+    expect(originOf('白', src)).toMatchObject({ kind: 'contested', parts: [] });
+  });
+
+  it('gives a compound with a whole other origin as disputed', () => {
+    expect(originOf('亼', src)).toMatchObject({ kind: 'contested', parts: [] });
+  });
+
+  it('splits a compound whose parts are agreed but not what they show, and asks for no story', () => {
+    const origin = originOf('攸', src);
+    expect(origin.parts.map((p) => p.c)).toEqual(['人', '攴']);
+    expect(origin.storyMissing).toBeUndefined();
+  });
+
+  it('reads the parts of an entry tagged both ways from a line with no roles', () => {
+    expect(originOf('体', src).parts.map((p) => p.c)).toEqual(['亻', '本']);
+  });
+
+  it('repeats a part that the line multiplies', () => {
+    expect(originOf('品', src).parts.map((p) => p.c)).toEqual(['口', '口', '口']);
+  });
+
+  it('reads a simplification that Wiktionary words as a variant or a cursive form', () => {
+    expect(originOf('乐', src)).toMatchObject({ simplifiedFrom: '樂' });
+    expect(originOf('专', src)).toMatchObject({ simplifiedFrom: '專' });
+  });
+
+  it('splits an untagged line that multiplies a part', () => {
+    expect(originOf('磊', src).parts.map((p) => p.c)).toEqual(['石', '石', '石']);
+  });
+
+  it('reads the sound part that an ideographic Make Me a Hanzi entry names', () => {
+    expect(originOf('炸', src).parts).toEqual([
+      { c: '火', role: 'meaning' },
+      { c: '乍', role: 'sound' },
+    ]);
+  });
+
+  it('takes the own Make Me a Hanzi entry when a redirect leads to no origin', () => {
+    expect(originOf('侠', src)).toMatchObject({ kind: 'compound', source: 'mmah' });
+  });
+
+  it('asks for no story when the source names only the parts', () => {
+    expect(originOf('宮', src).storyMissing).toBeUndefined();
+  });
+
+  it('keeps the own origin of a section whose simplification no HSK word pairs', () => {
+    expect(originOf('厂', src)).toMatchObject({ kind: 'picture' });
+    expect(originOf('厂', src).simplifiedFrom).toBeUndefined();
+  });
+
+  it('keeps the Glyph origin section when the redirect target is built from the character', () => {
+    expect(originOf('虫', src)).toMatchObject({ kind: 'picture' });
+    expect(originOf('虫', src).simplifiedFrom).toBeUndefined();
+  });
+
+  it('keeps the Glyph origin section when no HSK word pairs the redirect as a traditional form', () => {
+    expect(originOf('屮', src)).toMatchObject({ kind: 'picture' });
+    expect(originOf('屮', src).simplifiedFrom).toBeUndefined();
+  });
+
+  it('takes the origin of the redirect when the simplification note names a form with no entry', () => {
+    expect(originOf('龙', src)).toMatchObject({ kind: 'picture', simplifiedFrom: '龍' });
+  });
+
+  it('gives a compound with no named parts, not a dispute, when the text names no parts with "+"', () => {
+    expect(originOf('比', src)).toMatchObject({ kind: 'compound', parts: [], unnamed: true });
   });
 });

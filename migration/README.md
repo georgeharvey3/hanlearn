@@ -224,6 +224,7 @@ The build writes `components/origin-gaps.md`. Each row is one gap, with the HSK 
 
 - **no strokes**: a part of an origin matches no strokes.
 - **too few strokes**: the parts of an origin hold too few of the strokes.
+- **no parts**: Wiktionary gives a compound, but names its parts in words, not with "+".
 - **sound far**: a sound part shares neither its initial nor its final with the character.
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and `stories.json` has no line. Add one.
 - **simplification**: a "Simplified from" note does not parse.

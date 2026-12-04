@@ -89,10 +89,23 @@ function hanCompoundText(t) {
   return (type ? `${type}: ` : '') + parts.join(' + ');
 }
 
+/**
+ * {{Han simp|讀|f=言|t=讠|f2=賣|t2=卖}} as "Simplified from 讀 (言 → 讠 and 賣 →
+ * 卖)", the text that Wiktionary shows. A part that becomes nothing (開: f=門,
+ * t=&nbsp;) shows as ∅.
+ */
+function hanSimpText(t) {
+  const changes = ['', '2', '3']
+    .filter((n) => t.named[`f${n}`])
+    .map((n) => `${t.named[`f${n}`]} → ${(t.named[`t${n}`] ?? '').replace(/&nbsp;/g, ' ').trim() || '∅'}`);
+  return `Simplified from ${t.positional[0] ?? ''}` + (changes.length ? ` (${changes.join(' and ')})` : '');
+}
+
 /** One template as plain text: its link text, or nothing. */
 function templateText(t) {
   const name = t.name.toLowerCase();
   if (name === 'han compound') return hanCompoundText(t);
+  if (name === 'han simp') return hanSimpText(t);
   if (name === 'liushu') return LIUSHU[t.positional[0]] ?? '';
   if (['m', 'l', 'm-lite', 'l-lite'].includes(name)) {
     const word = (t.positional[1] ?? '').replace(/\/\/.*$/, '');
@@ -227,7 +240,9 @@ async function main() {
   const todo = Object.keys(glyphs).filter((c) => {
     const g = glyphs[c];
     if (!g) return true;
-    return !g.liushu?.length && !g.redirects && !g.section && !/^Simplified/.test(g.text ?? '');
+    // An entry with a redirect is read too: a page that redirects its word
+    // can still give the origin of its glyph (虫 → 蟲, 囗 → 國, 从 → 從).
+    return !g.liushu?.length && !g.section && !/^Simplified/.test(g.text ?? '');
   });
   console.log(`${todo.length} characters to read`);
   let found = 0;
@@ -244,7 +259,8 @@ async function main() {
         ...old,
         liushu: origin.liushu,
         loan: old.loan || origin.loan,
-        text: [origin.text, old.text].filter(Boolean).join('\n'),
+        // The old text can repeat the section (㐆): keep one copy.
+        text: [origin.text, old.text && !origin.text.includes(old.text) ? old.text : ''].filter(Boolean).join('\n'),
         section: true,
       };
       found++;

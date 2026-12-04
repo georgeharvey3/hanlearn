@@ -56,7 +56,8 @@
    "text": "Reverse of 身, a pictogram that represents a pregnant woman.",
    "redirects": [
     "依"
-   ]
+   ],
+   "section": true
   },
   "㐌": {
    "liushu": [],
@@ -76,13 +77,16 @@
    ]
   },
   "㐬": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形): a newborn baby, shown upside down. The upper portion is an inverted 子. The three lower lines represent amniotic fluid or hair. The interpretation as fluid is supported by the comparison of 旒 and 游, originally variants of one another. (Note that the oracle bone form of 子 also depicted hair.)",
    "redirects": [
     "突",
     "育"
-   ]
+   ],
+   "section": true
   },
   "㐭": {
    "liushu": [
@@ -455,10 +459,11 @@
   "万": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Used as a tribal name in oracle inscriptions. Used as a number since the Spring and Autumn and Warring States periods.\nVarious theories have been proposed for its original meaning:\nQu Wanli, Qiu Xigui and others propose that it originally refers to a type of dancer-musicians. This usage is attested in the oracle inscriptions. This may be supported by ancient literature, e.g. Shijing, which mentions a type of dance called 萬舞.\nLin Yiguang proposes that it is an ancient form of 丏, acting as a phonetic component in 賓.\nSome propose that it is a differentiated form of 亥.",
    "redirects": [
     "萬"
-   ]
+   ],
+   "section": true
   },
   "丈": {
    "liushu": [
@@ -821,11 +826,12 @@
   "义": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Derived from 乂.\nOriginally 乂 was borrowed because of homophony and being mostly displaced by (刈). Later, to avoid confusion a stroke was added on top of 乂 to distinguish correctly. Now a homophonic character; compare 舊 → 旧",
    "redirects": [
     "義",
     "叉"
-   ]
+   ],
+   "section": true
   },
   "之": {
    "liushu": [
@@ -870,7 +876,7 @@
   "乐": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant found in a moveable type copy of 《嶺南逸事》. First attested in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930 that records unorthodox forms (俗字) that have existed since the Song dynasty. Also found as a cursive form (草書) of in 《中國書法大字典》.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 樂 found in a moveable type copy of 《嶺南逸事》. First attested in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930 that records unorthodox forms (俗字 (súzì)) that have existed since the Song dynasty. Also found as a cursive form (草書 (cǎoshū)) of simplified from 樂 in 《中國書法大字典》.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
+   "text": "Unorthodox variant Simplified from 樂 found in a moveable type copy of 《嶺南逸事》. First attested in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930 that records unorthodox forms (俗字) that have existed since the Song dynasty. Also found as a cursive form (草書) of Simplified from 樂 in 《中國書法大字典》.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 樂 found in a moveable type copy of 《嶺南逸事》. First attested in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930 that records unorthodox forms (俗字 (súzì)) that have existed since the Song dynasty. Also found as a cursive form (草書 (cǎoshū)) of simplified from 樂 in 《中國書法大字典》.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
    "section": true
   },
   "乑": {
@@ -1361,13 +1367,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *njɯŋ): semantic 亻 + phonetic 乃 (OC *nɯːʔ).\n; “to be done repeatedly; as before”"
   },
   "从": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意) – a person (人) walking with another person in the same direction – to follow.. See the bottom component of 旅 (< 𣃨).",
    "redirects": [
     "從",
     "叢"
-   ]
+   ],
+   "section": true
   },
   "仑": {
    "liushu": [],
@@ -1387,11 +1396,12 @@
   "仓": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Variant character of 倉, listed in the Shuowen Jiezi as an \"odd character\". This variant first appeared in Jin bamboo slips.",
    "redirects": [
     "倉",
     "艙"
-   ]
+   ],
+   "section": true
   },
   "仔": {
    "liushu": [
@@ -1585,13 +1595,13 @@
   "伟": {
    "liushu": [],
    "loan": false,
-   "text": "From the cursive script of 偉..\nFrom the cursive script of 偉 (wěi). Simplified from 偉 (韋 → 韦).",
+   "text": "From the cursive script of 偉. Simplified from 偉 (韋 → 韦).\nFrom the cursive script of 偉 (wěi). Simplified from 偉 (韋 → 韦).",
    "section": true
   },
   "传": {
    "liushu": [],
    "loan": false,
-   "text": "From cursive script of 傳..\nFrom cursive script of 傳 /传. Simplified from 傳 (專 → 专).",
+   "text": "From cursive script of 傳. Simplified from 傳 (專 → 专).\nFrom cursive script of 傳 /传. Simplified from 傳 (專 → 专).",
    "section": true
   },
   "伤": {
@@ -2502,13 +2512,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *da): semantic 人 + phonetic 諸 (OC *tjaː, *tja)."
   },
   "儿": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形) – a standing person. A radical form of 人.\nAlso Simplified from 兒 (臼 → ∅).\nIn the character 亮, the standing person 儿 was corrupted into 几. Unrelated to 匹.",
    "redirects": [
     "兒",
     "人"
-   ]
+   ],
+   "section": true
   },
   "兀": {
    "liushu": [],
@@ -2703,11 +2716,12 @@
   "兰": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "From the cursive script of 藍. Originally intended as the simplified form of 藍 but instead became designated as the simplified form of 蘭, which shares the same pronunciation as 藍 in Standard Mandarin.",
    "redirects": [
     "藍",
     "籃"
-   ]
+   ],
+   "section": true
   },
   "共": {
    "liushu": [
@@ -2760,7 +2774,7 @@
   "兹": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant with 䒑 as the top component instead of 艹 found in the Ming dynasty orthographic dictionary 《俗書刊誤》.\nThe earliest known form of this character can be traced back to the Han dynasty 《孔宙碑》 tablet written in clerical script.\nThis character became the orthodox form in mainland China based on the 1965 Table of General Used Chinese Characters for Publishing 《印刷通用漢字字形表》 where Xin Zixing (新字形#新舊字形對照表) is promulgated for the first time.\nUnorthodox variant simplified from 茲 with 䒑 as the top component instead of 艹 found in the Ming dynasty orthographic dictionary 《俗書刊誤》.\nThe earliest known form of this character can be traced back to the Han dynasty 《孔宙碑》 tablet written in clerical script.\nThis character became the orthodox form in mainland China based on the 1965 Table of General Used Chinese Characters for Publishing 《印刷通用漢字字形表》 where Xin Zixing (新字形) is promulgated for the first time.",
+   "text": "Unorthodox variant Simplified from 茲 with 䒑 as the top component instead of 艹 found in the Ming dynasty orthographic dictionary 《俗書刊誤》.\nThe earliest known form of this character can be traced back to the Han dynasty 《孔宙碑》 tablet written in clerical script.\nThis character became the orthodox form in mainland China based on the 1965 Table of General Used Chinese Characters for Publishing 《印刷通用漢字字形表》 where Xin Zixing (新字形#新舊字形對照表) is promulgated for the first time.\nUnorthodox variant simplified from 茲 with 䒑 as the top component instead of 艹 found in the Ming dynasty orthographic dictionary 《俗書刊誤》.\nThe earliest known form of this character can be traced back to the Han dynasty 《孔宙碑》 tablet written in clerical script.\nThis character became the orthodox form in mainland China based on the 1965 Table of General Used Chinese Characters for Publishing 《印刷通用漢字字形表》 where Xin Zixing (新字形) is promulgated for the first time.",
    "section": true
   },
   "养": {
@@ -2857,11 +2871,12 @@
   "冏": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Perhaps a hut (stylized as 穴) with a mouth in the middle (口) to indicate an opening, hence a window.",
    "redirects": [
     "囧",
     "坰"
-   ]
+   ],
+   "section": true
   },
   "冒": {
    "liushu": [
@@ -2968,7 +2983,7 @@
   "冲": {
    "liushu": [],
    "loan": false,
-   "text": "An unorthodox variant that can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official character by the People's Republic of China.\nAn unorthodox variant simplified from 沖 (氵 → 冫) that can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official character by the People's Republic of China.",
+   "text": "An unorthodox variant Simplified from 沖 (氵 → 冫) that can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official character by the People's Republic of China.\nAn unorthodox variant simplified from 沖 (氵 → 冫) that can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official character by the People's Republic of China.",
    "section": true
   },
   "决": {
@@ -3013,13 +3028,16 @@
    ]
   },
   "凄": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 仌 (“ice”) + phonetic 妻.",
    "redirects": [
     "淒",
     "悽"
-   ]
+   ],
+   "section": true
   },
   "准": {
    "liushu": [],
@@ -3350,11 +3368,12 @@
   "别": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Variant of 別, where 𠮠 is replaced with the visually-similar 另.\nOfficially adopted as the simplified form of 彆 in the Chinese Character Simplification Scheme (s:漢字簡化方案) in 1956.",
    "redirects": [
     "別",
     "彆"
-   ]
+   ],
+   "section": true
   },
   "刮": {
    "liushu": [
@@ -3913,10 +3932,11 @@
   "匊": {
    "liushu": [],
    "loan": false,
-   "text": "Clipping of 鞠 (Zhao, 2002; Wu, 2023).",
+   "text": "Clipping of 鞠 (; ).\nClipping of 鞠 (Zhao, 2002; Wu, 2023).",
    "redirects": [
     "鞠"
-   ]
+   ],
+   "section": true
   },
   "匋": {
    "liushu": [
@@ -4339,13 +4359,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *kaɡ, *kʰaɡ): phonetic 𧮫 (jué) + semantic 卩."
   },
   "厂": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 厰 (敞 → ∅).\nPictogram (象形) – a cliff face.",
    "redirects": [
     "䉷",
     "廠"
-   ]
+   ],
+   "section": true
   },
   "厃": {
    "liushu": [
@@ -4373,11 +4396,12 @@
   "历": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 歷 by keeping the character's basic structure but replacing the components under 厂 with phonetic 力.",
    "redirects": [
     "歷",
     "曆"
-   ]
+   ],
+   "section": true
   },
   "厈": {
    "liushu": [],
@@ -4499,13 +4523,16 @@
    "text": "Ideogram (指事) – revolving around oneself – original character for 私 (“selfish; private”).\nAccording to Han Feizi, which was referenced in Shuowen:\nCompare 公 (“public”)."
   },
   "厷": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形): a hand, an arm and a rounded part that represents either a shoulder or an elbow — original form of 肱.\nToday the arm is not visible anymore, the hand is stylized as a left hand, and a semi-open shape 厶 at the bottom represents either the shoulder or elbow.",
    "redirects": [
     "雄",
     "宏"
-   ]
+   ],
+   "section": true
   },
   "厸": {
    "liushu": [],
@@ -4523,11 +4550,12 @@
   "厽": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Unrelated to 參.",
    "redirects": [
     "壘",
     "儡"
-   ]
+   ],
+   "section": true
   },
   "县": {
    "liushu": [],
@@ -4588,7 +4616,7 @@
   "双": {
    "liushu": [],
    "loan": false,
-   "text": "which is also a variant form of 雙.\nThe earliest known record can be found in Ming dynasty s:俗書刋誤_(四庫全書本).\nThe character bears superficial similarity to the early form of 友. However, the former is not a direct descendant of the latter.\nDuplication of 又.\nSimplified from 䨇 (elimination of 雔), which is also a variant form of 雙.\nThe earliest known record can be found in Ming dynasty 《俗書刊誤》.\nThe character 双 bears superficial similarity to the early form of 友 (yǒu). However, the former is not a direct descendant of the latter.",
+   "text": "Simplified from 䨇 (雔 → ∅), which is also a variant form of 雙.\nThe earliest known record can be found in Ming dynasty s:俗書刋誤_(四庫全書本).\nThe character bears superficial similarity to the early form of 友. However, the former is not a direct descendant of the latter.\nDuplication of 又.\nSimplified from 䨇 (elimination of 雔), which is also a variant form of 雙.\nThe earliest known record can be found in Ming dynasty 《俗書刊誤》.\nThe character 双 bears superficial similarity to the early form of 友 (yǒu). However, the former is not a direct descendant of the latter.",
    "section": true
   },
   "反": {
@@ -4618,11 +4646,12 @@
   "发": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 發 in the 1956 Chinese Character Simplification Scheme by the People's Republic of China.",
    "redirects": [
     "發",
     "髮"
-   ]
+   ],
+   "section": true
   },
   "叒": {
    "liushu": [
@@ -4668,7 +4697,7 @@
   "叙": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant found in the Tang dynasty orthographic dictionary Ganlu Zishu (干祿字書) and eventually adopted as an official form by the People's Republic of China.\nUnorthodox variant simplified from 敘 (攴 → 又) found in the Tang dynasty orthographic dictionary Ganlu Zishu (干祿字書) and eventually adopted as an official form by the People's Republic of China.",
+   "text": "Unorthodox variant Simplified from 敘 (攴 → 又) found in the Tang dynasty orthographic dictionary Ganlu Zishu (干祿字書) and eventually adopted as an official form by the People's Republic of China.\nUnorthodox variant simplified from 敘 (攴 → 又) found in the Tang dynasty orthographic dictionary Ganlu Zishu (干祿字書) and eventually adopted as an official form by the People's Republic of China.",
    "section": true
   },
   "叚": {
@@ -4808,13 +4837,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *ɢʷɯʔ, *ɢʷɯs): phonetic 又 (OC *ɢʷɯs) + semantic 口. Originally written as 又 as a phonetic loan in the oracle bone script; in bronze inscriptions, a meaningless 口 component was added as a distinguishing mark.\nFrom Proto-Sino-Tibetan *g-(j/r)a (“right (hand)”) (STEDT). Cognate with Tibetan གཡས (g.yas, “right”), Jingpho hkra (khʒa⁵⁵, “right”), Burmese ယာ (ya), ညာ (nya).\n友 (OC *ɢʷɯʔ, “be friendly; friend”) is the endoactive derivation of 右 (OC *ɢʷɯʔ) (Schuessler, 2007).\n佑 (OC *ɢʷɯs, “to aid”), 祐 (OC *ɢʷɯs, “(of divinity) to assist; to bless”), 宥 (OC *ɢʷɯs, “to pardon; magnanimous”) are exoactive derivations of 右 (OC *ɢʷɯʔ) (ibid.).\n; “(politics) right-wing”"
   },
   "叶": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 口 + phonetic 十 – an ancient variant form of 協 (“to cooperate”) used since antiquity.\nIt was later borrowed for 葉 because 協 and 葉 are homophones in some varieties of Northern. This usage was made official in Simplified Chinese.",
    "redirects": [
     "協",
     "葉"
-   ]
+   ],
+   "section": true
   },
   "号": {
    "liushu": [
@@ -4867,13 +4899,16 @@
    "text": "Ideogrammic compound (會意 /会意): 夂 (“sole of foot”) + 口 – to come, to enter; original form of 𢓜 and 格 (OC *klaːɡ, *kraːɡ). The mouth could be referred to the entrance of a cavern or building (see 高, 去 and 谷; however, this is not the case in 向). Compare 出.\nSino-Tibetan. Derived from 舉 (OC kaʔ) with distributive suffix -k. Cognate with Proto-Lolo-Burmese *ka (“all”) (Schuessler, 2007)"
   },
   "吅": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意): 口 + 口. Unrelated to 雚.",
    "redirects": [
     "喧",
     "訟"
-   ]
+   ],
+   "section": true
   },
   "合": {
    "liushu": [
@@ -5103,7 +5138,7 @@
     "ic"
    ],
    "loan": false,
-   "text": "Ideogrammic compound (會意): 口 (“mouth”) + 木 (“wood”) – dull, not sharp; wooden. Then the meaning evolved into \"not sharp > stupid\"\nSee 保.\n; Etymology 1\n; Etymology 2\n; Etymology 3",
+   "text": "Ideogrammic compound (會意): 口 (“mouth”) + 木 (“wood”) – dull, not sharp; wooden. Then the meaning evolved into \"not sharp > stupid\"\nSee 保.\nSimplified from 槑.\n; Etymology 1\n; Etymology 2\n; Etymology 3",
    "section": true
   },
   "呈": {
@@ -5153,11 +5188,12 @@
   "呙": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified Chinese.",
    "redirects": [
     "窩",
     "萵"
-   ]
+   ],
+   "section": true
   },
   "呛": {
    "liushu": [],
@@ -5307,7 +5343,7 @@
     "ic"
    ],
    "loan": false,
-   "text": "Ideogrammic compound (會意): 戌 (“ax”) + 口 — to terminate. The *口 is a distinguishing mark. Later borrowed to mean \"all\".\nOther explanations include shouting together with a spear in front of the battlefield, implying everyone; alternatively, to cut off one's head with an ax, depriving them of all they have; alternatively, to break a pot with an ax.\nFor etymology 2,.\nCompare Khmer ព្រម (prɔɔm, “to agree; to go along with; together”) (Schuessler, 2007).",
+   "text": "Ideogrammic compound (會意): 戌 (“ax”) + 口 — to terminate. The *口 is a distinguishing mark. Later borrowed to mean \"all\".\nOther explanations include shouting together with a spear in front of the battlefield, implying everyone; alternatively, to cut off one's head with an ax, depriving them of all they have; alternatively, to break a pot with an ax.\nFor etymology 2, Simplified from 鹹 (鹵 → ∅).\nCompare Khmer ព្រម (prɔɔm, “to agree; to go along with; together”) (Schuessler, 2007).",
    "section": true
   },
   "咼": {
@@ -5560,13 +5596,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *mɯns): phonetic 門 (OC *mɯːn) + semantic 口.\nExoactive derivation of 聞 (OC *mɯn, “to hear”) with suffix *-s, literally \"let (me) hear\" (Schuessler, 2007). See there for more."
   },
   "啚": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意): 囗 (“city boundary”) + 㐭 (“granary”) – a granary outside city borders, hence “borderland, countryside”. Original form of 鄙.",
    "redirects": [
     "鄙",
     "圖"
-   ]
+   ],
+   "section": true
   },
   "啞": {
    "liushu": [
@@ -5726,13 +5765,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *los): semantic 口 (“mouth”) + phonetic 俞 (OC *l̥ʰus, *lo)."
   },
   "喿": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意): 品 (“three mouths”) + 木 (“tree”) – chirping of birds in a tree. Original form of 噪. Similar but unrelated to 果.",
    "redirects": [
     "噪",
     "鍬"
-   ]
+   ],
+   "section": true
   },
   "嗅": {
    "liushu": [
@@ -5870,13 +5912,18 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *ʔseʔ): semantic 口 + phonetic 觜 (OC *ʔse, *ʔse, *ʔseʔ).\nRelated to 觜 (OC *ʔse, *ʔse, *ʔseʔ, “horn-like hair on the owl-head; beak of a bird; mouth”).\nFurther etymology is unknown. Schuessler (2007) relates it to Tibetan མཚུལ་པ (mtshul pa, “lower part of the face; muzzle; beak”), which is from Proto-Sino-Tibetan *m-ts(j)ul (“lip; beak”) (STEDT)."
   },
   "嘼": {
-   "liushu": [],
+   "liushu": [
+    "p",
+    "psc",
+    "2"
+   ],
    "loan": false,
-   "text": "",
+   "text": "According to the Shuowen Jiezi, a Pictogram (象形) of an animal, with for its ears and for its head. The feet, originally depicted as in the variant, simplified as.\nThe Shuowen explanation of the character conflicts with several scholars. considers the character to be a compound of with added as a distinguishing mark, making it a Phono-semantic compound (形聲). This aligns with 's criticism of the pronunciation given in the Shuowen (fanqie ). He argues that there is no evidence supporting it, while there's proof of it instead being pronounced the same as 單. According to him, however, should be a of, with the component omitted.",
    "redirects": [
     "畜",
     "獸"
-   ]
+   ],
+   "section": true
   },
   "嘿": {
    "liushu": [],
@@ -5978,11 +6025,12 @@
   "囗": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Pictogram of a square-shaped enclosure. Unrelated to 口 (open mouth) and most likely unrelated to the original version of 丁 (head of a nail). Also unrelated to 因, in which it represents a carpet or mat.",
    "redirects": [
     "國",
     "口"
-   ]
+   ],
+   "section": true
   },
   "囚": {
    "liushu": [
@@ -6041,13 +6089,16 @@
    ]
   },
   "园": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 囗 + phonetic 元.",
    "redirects": [
     "團",
     "刓"
-   ]
+   ],
+   "section": true
   },
   "困": {
    "liushu": [
@@ -7267,11 +7318,12 @@
   "妇": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 婦 (冖 → ∅ and 巾 → ∅) compare 扫 from 掃.",
    "redirects": [
     "婦",
     "𡠭"
-   ]
+   ],
+   "section": true
   },
   "妈": {
    "liushu": [],
@@ -7681,7 +7733,7 @@
   "孙": {
    "liushu": [],
    "loan": false,
-   "text": "From cursive script of 孫.\nFrom cursive script of 孫 /孙.\nSimplified from 孫 (系 → 小)",
+   "text": "From cursive script of 孫.\nSimplified from 孫 (系 → 小)\nFrom cursive script of 孫 /孙.\nSimplified from 孫 (系 → 小)",
    "section": true
   },
   "孚": {
@@ -8350,13 +8402,16 @@
    "section": true
   },
   "尗": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形) – a wooden stake digging the dirt. See also 弋 and 才.",
    "redirects": [
     "菽",
     "叔"
-   ]
+   ],
+   "section": true
   },
   "尘": {
    "liushu": [
@@ -8632,13 +8687,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *tjoɡ, *djoɡ): semantic 㞑 (“tail”) + phonetic 蜀 (OC *djoɡ).\nFrom Proto-Sino-Tibetan *m-dz(y)u-k (“to belong, trust, depend, accept, take”). Cognate with Burmese ယူ (yu, “to take”) (STEDT)."
   },
   "屮": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "; Etymology 1 and 2\n; Etymology 3",
+   "text": "Pictogram (象形): A sprouting plant. Both glyphs ⿻凵丨 and ⿻凵丿 are used, where the former is standard. Compare 屯 and 艸.\nSee 䶹 and its evolution 𠂇.\n; Etymology 1 and 2\n; Etymology 3",
    "redirects": [
     "草",
     "左"
-   ]
+   ],
+   "section": true
   },
   "屯": {
    "liushu": [
@@ -8648,13 +8706,16 @@
    "text": "Pictogram (象形) – a swollen sprout or bud beginning to emerge; the original form of 芚.\n;hill\n;village, hamlet"
   },
   "屰": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形) – an upside down human figure (大 inverted) – opposite, backwards, opposing. In the small script version, a horizontal stroke was added perhaps to emphasize the fact that the man is upside down. Original form of 逆.",
    "redirects": [
     "霸",
     "戟"
-   ]
+   ],
+   "section": true
   },
   "山": {
    "liushu": [
@@ -8883,21 +8944,25 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *tiːn): semantic 山 + phonetic 顛 (OC *tiːn, *tʰiːns).\nFrom Proto-Sino-Tibetan *tVŋ (“upper part”). Cognate with 顛 (OC *tiːn, “top of the head”)."
   },
   "巛": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形) of water flowing; see 水, 川, and 𡿧. Unrelated to 兪 (> 俞).",
    "redirects": [
     "川",
     "鬊"
-   ]
+   ],
+   "section": true
   },
   "巜": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Related to 巛, which represents water flowing; however, the amount of water flowing is smaller. Unrelated to 兪 (> 俞).",
    "redirects": [
     "澮"
-   ]
+   ],
+   "section": true
   },
   "川": {
    "liushu": [
@@ -8979,11 +9044,12 @@
   "巩": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "See 𢀜.",
    "redirects": [
     "鞏",
     "𢀜"
-   ]
+   ],
+   "section": true
   },
   "巫": {
    "liushu": [],
@@ -9069,7 +9135,8 @@
    "text": "Uncertain. Shuowen interprets the glyph as an inverted 之 (originally written as 㞢). Zhang Shichao (張世超) also interprets it as \"roots\" (柢). However, 之 in oracle bones represents a footprint.",
    "redirects": [
     "師"
-   ]
+   ],
+   "section": true
   },
   "币": {
    "liushu": [],
@@ -9611,13 +9678,16 @@
    "text": "Ideogrammic compound (會意 /会意): 廴 + 聿. Originally, a pictogram (象形) — a hand (又) planting a pole (𰀁) into a base (Ji Xusheng, 2004). The left component was originally written as ∟. The right component is stylized as 聿; while the hand is still recognizable, the bottom part is unrelated to a writing brush.\nThe whole character is mostly similar to 叔."
   },
   "廾": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意): 𠂇 (“left hand”) + 又 (“right hand”) – both hands. Also written 𠬞.\nOften stylized as 八 at the bottom of a character, e.g., 兵, 共, 具, and 兴 (which however is unrelated to the legs of a table in 其, 真, and 典). See also the top component of 學. Eventually, see the top component of 泰, 奉, 奏, and 秦 in their original version.\nSlightly conservative variant of 廿.",
    "redirects": [
     "拱",
     "廿"
-   ]
+   ],
+   "section": true
   },
   "廿": {
    "liushu": [],
@@ -9626,13 +9696,16 @@
    "section": true
   },
   "开": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意): 干 + 干 (“trunk”). Two trunks are of the same height.\nAlso Simplified from 開 (門 → ∅).\nAs a component in composite characters, the part is not directly related to 開 and instead originally derives from 井 (such as in 刑, 型, etc.) or from 幵 (such as in 研, 形, etc.).",
    "redirects": [
     "開",
     "亓"
-   ]
+   ],
+   "section": true
   },
   "异": {
    "liushu": [
@@ -9751,13 +9824,16 @@
    "text": "Simplified from 張 (長 → 长)."
   },
   "弥": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 弓 (“bow”) + phonetic 尔\nUsage recorded as early the 6th century, found in the Yupians:玉篇 (四庫全書本), which was used interchangeably with 彌.",
    "redirects": [
     "彌",
     "瀰"
-   ]
+   ],
+   "section": true
   },
   "弦": {
    "liushu": [
@@ -9855,17 +9931,18 @@
   "归": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant found in various moveable type copies of classical novels. First attested in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930 that records unorthodox forms (俗字) that have existed since the Song dynasty.\nOriginally part of the 324 simplified characters introduced by the Republic of China (Kuomintang government) in 1935 but was later retracted in 1936.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 歸 found in various moveable type copies of classical novels. First attested in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930 that records unorthodox forms (俗字 (súzì)) that have existed since the Song dynasty.\nOriginally part of the 324 simplified characters introduced by the Republic of China (Kuomintang government) in 1935 but was later retracted in 1936.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
+   "text": "Unorthodox variant Simplified from 歸 found in various moveable type copies of classical novels. First attested in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930 that records unorthodox forms (俗字) that have existed since the Song dynasty.\nOriginally part of the 324 simplified characters introduced by the Republic of China (Kuomintang government) in 1935 but was later retracted in 1936.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 歸 found in various moveable type copies of classical novels. First attested in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930 that records unorthodox forms (俗字 (súzì)) that have existed since the Song dynasty.\nOriginally part of the 324 simplified characters introduced by the Republic of China (Kuomintang government) in 1935 but was later retracted in 1936.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
    "section": true
   },
   "当": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Unorthodox variant of 當. From cursive script.",
    "redirects": [
     "當",
     "噹"
-   ]
+   ],
+   "section": true
   },
   "彔": {
    "liushu": [
@@ -10541,12 +10618,15 @@
    "section": true
   },
   "悦": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 心 (“heart”) + phonetic 兌. It expresses the meaning of being delighted.",
    "redirects": [
     "悅"
-   ]
+   ],
+   "section": true
   },
   "您": {
    "liushu": [
@@ -10649,12 +10729,15 @@
    "text": "Phono-semantic compound (形聲 /形声): semantic 忄 (“heart”) + phonetic 店 (OC *tiːms)."
   },
   "惧": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 心 (“heart”) + phonetic 具. Originally, it was a popular variant of 懼.",
    "redirects": [
     "懼"
-   ]
+   ],
+   "section": true
   },
   "惨": {
    "liushu": [],
@@ -11362,10 +11445,11 @@
   "扫": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 掃 (冖 → ∅ and 巾 → ∅). Compare 妇 from 婦.",
    "redirects": [
     "掃"
-   ]
+   ],
+   "section": true
   },
   "扬": {
    "liushu": [],
@@ -11609,13 +11693,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *toʔ): semantic 手 (“hand”) + phonetic 主 (OC *tjoʔ).\nFrom Proto-Sino-Tibetan *duːŋ (“post; column”). Cognate with 柱 (OC *toʔ, *doʔ, “post; column”); see there for more."
   },
   "担": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 擔 (詹 → 旦). Compare 胆 < 膽. Attested as early as the Yuan dynasty.\nSimplified from 揭 (曷 → 旦).\nPhono-semantic compound (形聲): semantic 手 (“hand”) + phonetic 旦.",
    "redirects": [
     "撣",
     "笪"
-   ]
+   ],
+   "section": true
   },
   "拆": {
    "liushu": [
@@ -11835,7 +11922,7 @@
   "拿": {
    "liushu": [],
    "loan": false,
-   "text": "合 + 手.\nA later alternative glyph of 拏 and 挐 for senses related to “to take with hand”. Originally regarded as unorthodox by Zhengzitong and Zihui.\n合 + 手.\nA later alternative glyph of 拏 and 挐 for senses related to “to take with hand”. Originally regarded as unorthodox by Zhengzitong and Zihui.",
+   "text": "合 + 手.\nA later alternative glyph of 拏 and 挐 for senses related to “to take with hand”. Originally regarded as unorthodox by Zhengzitong and Zihui.",
    "section": true
   },
   "持": {
@@ -12079,13 +12166,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *hljaːʔ): semantic 扌 (“hand”) + phonetic 舍 (OC *hljaːʔ, *hljaːs) – to discard with the hand.\n;to give up\n:舍 (OC *hljaːs) is perhaps its exoactive derivative with suffix *-s/*-h (ibid.)\n:Schuessler also notes this word-family's parallel to 釋 (OC *hljaɡ) (whose derivative 赦 (OC *hljaɡs) is related by Wang (1982) to 捨 (OC *hljaːʔ) > 舍 (OC *hljaːs)), even though the different phonetics imply different Old Chinese pronuncations; the roots *lhaʔ ~ *lhak ~ *lhaiʔ (> 弛 (OC *l̥ajʔ) (B-S)) are probably variants with parallel morphological and semantic developments."
   },
   "据": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 手 (“hand”) + phonetic 居.",
    "redirects": [
     "倨",
     "據"
-   ]
+   ],
+   "section": true
   },
   "捲": {
    "liushu": [
@@ -12943,13 +13033,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *tjeŋs): phonetic 正 (OC *tjeŋ, *tjeŋs) + semantic 攴 (“action”).\nSpecialization of 正 (OC *tjeŋ, *tjeŋs, “straight, upright; right, correct; proper”)."
   },
   "敄": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): phonetic 矛 + semantic 攴 (“action”).",
    "redirects": [
     "務",
     "劺"
-   ]
+   ],
+   "section": true
   },
   "故": {
    "liushu": [
@@ -13081,7 +13174,7 @@
   "数": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant of 數, attested since Ming dynasty..\nUnorthodox variant of 數, attested since Ming dynasty. Simplified from 數 (婁 → 娄).",
+   "text": "Unorthodox variant of 數, attested since Ming dynasty. Simplified from 數 (婁 → 娄).\nUnorthodox variant of 數, attested since Ming dynasty. Simplified from 數 (婁 → 娄).",
    "section": true
   },
   "敲": {
@@ -13346,11 +13439,12 @@
   "旧": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Graphical variant of 臼, which is also the phonetic component of 舊 and 舅.",
    "redirects": [
     "臼",
     "舅"
-   ]
+   ],
+   "section": true
   },
   "旨": {
    "liushu": [
@@ -14042,7 +14136,7 @@
   "杀": {
    "liushu": [],
    "loan": false,
-   "text": "Phonetic and vulgar form of 殺.. Compare 壳 from 殼.\nPhonetic and vulgar form of 殺. Simplified from 殺 (elimination of 殳 and 丶). Compare 壳 from 殼.",
+   "text": "Phonetic and vulgar form of 殺. Simplified from 殺 (殳 → ∅ and 丶 → ∅). Compare 壳 from 殼.\nPhonetic and vulgar form of 殺. Simplified from 殺 (elimination of 殳 and 丶). Compare 壳 from 殼.",
    "section": true
   },
   "杂": {
@@ -14182,13 +14276,16 @@
    "section": true
   },
   "构": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 木 + phonetic 勾.\nVariant of 構.",
    "redirects": [
     "構",
     "枸"
-   ]
+   ],
+   "section": true
   },
   "枉": {
    "liushu": [],
@@ -14537,13 +14634,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *l̥ʰoːŋʔ, *l'oːŋʔ): semantic 木 (“wood”) + phonetic 甬 (OC *loŋʔ).\nUnclear; compare Khmer ថាំង (thang), Thai ถัง (tǎng), which would suggest an areal word. See also Chepang [script needed] (dʰuŋ, “container, pot-shaped storage basket”) (Schuessler, 2007), as well as perhaps Burmese တောင်း (taung:, “basket”).\nHowever, the Old Chinese reconstructions make a formal relation difficult, and any borrowings would have to be from the Middle Chinese period and after. For potential inherited cognates, note instead similarities with Burmese လှောင် (hlaung, “to store up, shut up”)."
   },
   "桼": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意): 木 (“tree”) + 水 (“water”) – the resin (liquid) from a tree, used to make varnish.",
    "redirects": [
     "漆",
     "柒"
-   ]
+   ],
+   "section": true
   },
   "桿": {
    "liushu": [
@@ -15475,13 +15575,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *mraːŋ): phonetic 亡 (OC *maŋ) + semantic 民 (“people”)."
   },
   "气": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形): clouds flowing through the sky.\nIn the oracle bone script, it was represented by three horizontal strokes, expressing the \"feeling\" of the sky. However, in order to avoid confusion with the number 三, 气 was changed to draw a small stroke from top to bottom.\nIts variant is 乞 and was later used to distinguish a phonetically borrowed meaning, \"to beg\".\nSemantically unrelated to 氣 and its variant 餼 due to a different meaning (\"give food as a gift\").",
    "redirects": [
     "乞",
     "餼"
-   ]
+   ],
+   "section": true
   },
   "氛": {
    "liushu": [
@@ -15538,12 +15641,15 @@
    ]
   },
   "氾": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 水 + phonetic 𢎘.",
    "redirects": [
     "泛"
-   ]
+   ],
+   "section": true
   },
   "氿": {
    "liushu": [
@@ -15573,19 +15679,21 @@
   "汆": {
    "liushu": [],
    "loan": false,
-   "text": "Compound of 入水 (“go into water”).\nSpecification of the level-toned 爨 (MC tshwan) (Zhengzhang, 2003).",
+   "text": "Compound of 入水 (“go into water”).\nCompound of 入水 (“go into water”).\nSpecification of the level-toned 爨 (MC tshwan) (Zhengzhang, 2003).",
    "redirects": [
     "沬"
-   ]
+   ],
+   "section": true
   },
   "汇": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 滙 (隹 → ∅), the variant form of 匯.",
    "redirects": [
     "匯",
     "彙"
-   ]
+   ],
+   "section": true
   },
   "汉": {
    "liushu": [],
@@ -16077,7 +16185,7 @@
   "浊": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant found in the Ming dynasty orthographic dictionary 《字學三正》. Also found in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 濁 (蜀 → 虫) found in the Ming dynasty orthographic dictionary 《字學三正》. Also found in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
+   "text": "Unorthodox variant Simplified from 濁 (蜀 → 虫) found in the Ming dynasty orthographic dictionary 《字學三正》. Also found in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 濁 (蜀 → 虫) found in the Ming dynasty orthographic dictionary 《字學三正》. Also found in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
    "section": true
   },
   "测": {
@@ -16444,7 +16552,7 @@
   "温": {
    "liushu": [],
    "loan": false,
-   "text": "An unorthodox variant which can be found in various historical dictionaries.\nEventually adopted as an official form by the People's Republic of China in 1965 based on the Xin Zixing (新字形) standardized form of characters.\nIt represents a person bathing in a container full of warm water; the Kangxi radical of the water was added later.\nAn unorthodox variant simplified from 溫 (𥁕 → 昷) which can be found in various historical dictionaries.\nEventually adopted as an official form by the People's Republic of China in 1965 based on the Xin Zixing (新字形) standardized form of characters.\nIt represents a person bathing in a container full of warm water; the Kangxi radical of the water was added later.",
+   "text": "An unorthodox variant Simplified from 溫 (𥁕 → 昷) which can be found in various historical dictionaries.\nEventually adopted as an official form by the People's Republic of China in 1965 based on the Xin Zixing (新字形) standardized form of characters.\nIt represents a person bathing in a container full of warm water; the Kangxi radical of the water was added later.\nAn unorthodox variant simplified from 溫 (𥁕 → 昷) which can be found in various historical dictionaries.\nEventually adopted as an official form by the People's Republic of China in 1965 based on the Xin Zixing (新字形) standardized form of characters.\nIt represents a person bathing in a container full of warm water; the Kangxi radical of the water was added later.",
    "section": true
   },
   "測": {
@@ -17178,12 +17286,15 @@
    ]
   },
   "炉": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "The original character is 爐. Phono-semantic compound (形聲): semantic 火 (“fire”) + phonetic 盧. The commonly used modern character is based on a popular simplified form.",
    "redirects": [
     "爐"
-   ]
+   ],
+   "section": true
   },
   "炊": {
    "liushu": [
@@ -17271,11 +17382,12 @@
   "炼": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 煉 (柬 → 𫠣)\nand Simplified from 鍊 (柬 → 𫠣 and 金 → 火).",
    "redirects": [
     "煉",
     "鍊"
-   ]
+   ],
+   "section": true
   },
   "烁": {
    "liushu": [],
@@ -18040,13 +18152,16 @@
    "text": "Triplication of 犬 (“dog”)."
   },
   "猎": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 獵 (巤 → 昔).\nPhono-semantic compound (形聲): semantic 犬 (“dog”) + phonetic 昔.",
    "redirects": [
     "㹱",
     "獵"
-   ]
+   ],
+   "section": true
   },
   "猒": {
    "liushu": [
@@ -18231,7 +18346,7 @@
   "环": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant and found in the Ming dynasty orthographic dictionary 《字學三正》.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 環 (睘 → 不) and found in the Ming dynasty orthographic dictionary 《字學三正》.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
+   "text": "Unorthodox variant Simplified from 環 (睘 → 不) and found in the Ming dynasty orthographic dictionary 《字學三正》.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 環 (睘 → 不) and found in the Ming dynasty orthographic dictionary 《字學三正》.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
    "section": true
   },
   "现": {
@@ -18653,13 +18768,16 @@
    "text": ""
   },
   "畺": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意): 三 (“boundaries”) + 畕 (“fields”) — divided fields, now written 疆. The original character exists as a phonetic component.",
    "redirects": [
     "疆",
     "韁"
-   ]
+   ],
+   "section": true
   },
   "畾": {
    "liushu": [],
@@ -18796,12 +18914,15 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *ɡɯːn): semantic 疒 + phonetic 艮 (OC *kɯːns)."
   },
   "痛": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 疒 (“illness”) + phonetic 甬. The character conveys the meaning of \"pain\" or \"to hurt.\"",
    "redirects": [
     "疼"
-   ]
+   ],
+   "section": true
   },
   "痪": {
    "liushu": [],
@@ -19848,11 +19969,12 @@
   "祘": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Likely a clipping of 蒜 (; ).",
    "redirects": [
     "算",
     "蒜"
-   ]
+   ],
+   "section": true
   },
   "祝": {
    "liushu": [
@@ -19983,7 +20105,7 @@
     "ic"
    ],
    "loan": false,
-   "text": "In bronze inscriptions, Ideogrammic compound (會意): 林 (“forest”) + 𠦒 (“net”) – to set up a net in the forest for hunting.\nThe modern form descends from a variant that replaced 林 with 艸, later simplified as 屮 in small seal script, which corrupted further into 亠 in clerical script. The bottom component 𠦒 has corrupted into. Compare with 畢 and 禽.\nExists as traditional character, but also.",
+   "text": "In bronze inscriptions, Ideogrammic compound (會意): 林 (“forest”) + 𠦒 (“net”) – to set up a net in the forest for hunting.\nThe modern form descends from a variant that replaced 林 with 艸, later simplified as 屮 in small seal script, which corrupted further into 亠 in clerical script. The bottom component 𠦒 has corrupted into. Compare with 畢 and 禽.\nExists as traditional character, but also Simplified from 離.",
    "section": true
   },
   "禽": {
@@ -22501,7 +22623,7 @@
   "联": {
    "liushu": [],
    "loan": false,
-   "text": "Variant of 聯.. Compare 関 from 關.\nVariant of 聯. Simplified from 聯 (𢇇 → 关). Compare 関 from 關.",
+   "text": "Variant of 聯. Simplified from 聯 (𢇇 → 关). Compare 関 from 關.\nVariant of 聯. Simplified from 聯 (𢇇 → 关). Compare 関 from 關.",
    "section": true
   },
   "聖": {
@@ -22829,7 +22951,7 @@
     "psc"
    ],
    "loan": false,
-   "text": "The original semantic component 力 and part of the original phonetic component 朕 were replaced with 生, which serves as a phonetic component.\nPhono-semantic compound (形聲): semantic 肉 (“meat”) + phonetic 生.",
+   "text": "Simplified from 勝 (劵 → 生). The original semantic component 力 and part of the original phonetic component 朕 were replaced with 生, which serves as a phonetic component.\nPhono-semantic compound (形聲): semantic 肉 (“meat”) + phonetic 生.",
    "section": true
   },
   "胞": {
@@ -23620,13 +23742,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *tjɯ): semantic 艹 (“grass”) + phonetic 之 (OC *tjɯ) – a type of plant."
   },
   "芦": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Phono-semantic compound (形聲): semantic 艸 (“plant”) + phonetic 户.",
    "redirects": [
     "蘆",
     "芐"
-   ]
+   ],
+   "section": true
   },
   "芬": {
    "liushu": [
@@ -23693,11 +23818,12 @@
   "苏": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 蘇 (穌 → 办) via the cursive script.",
    "redirects": [
     "甦",
     "囌"
-   ]
+   ],
+   "section": true
   },
   "苗": {
    "liushu": [
@@ -24548,13 +24674,16 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *kʰʷral): phonetic 雐 (OC *qʰʷlaː) + semantic 亏 (“exhale”).\n; “quecto-”"
   },
   "虫": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形): a snake.\nThe character originally represented a type of venomous snake, while the derivative 蟲 represented worms and insects (or insect-like things). was later borrowed for 蟲 (possibly via simplification), and the character 虺 was created to represent the original meaning.",
    "redirects": [
     "蟲",
     "虺"
-   ]
+   ],
+   "section": true
   },
   "虹": {
    "liushu": [
@@ -25083,7 +25212,8 @@
    "text": "Appears as 𪉷 in the small seal script.",
    "redirects": [
     "剡"
-   ]
+   ],
+   "section": true
   },
   "覆": {
    "liushu": [
@@ -25215,7 +25345,7 @@
   "触": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant found in the Ming dynasty orthographic dictionary 《字學三正》. Also found in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 觸 (蜀 → 虫) found in the Ming dynasty orthographic dictionary 《字學三正》. Also found in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
+   "text": "Unorthodox variant Simplified from 觸 (蜀 → 虫) found in the Ming dynasty orthographic dictionary 《字學三正》. Also found in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 觸 (蜀 → 虫) found in the Ming dynasty orthographic dictionary 《字學三正》. Also found in 《宋元以來俗字譜》, a variant forms dictionary compiled in 1930.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
    "section": true
   },
   "觸": {
@@ -25940,11 +26070,12 @@
   "证": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 証 (言 → 讠). Since 証 was also used as a variant of 證, also became the simplified form of.",
    "redirects": [
     "證",
     "証"
-   ]
+   ],
+   "section": true
   },
   "评": {
    "liushu": [],
@@ -26242,13 +26373,17 @@
    "section": true
   },
   "豊": {
-   "liushu": [],
+   "liushu": [
+    "ic",
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Originally an Ideogrammic compound (會意): 壴 (“drum”) + 玨 (“strings of jade”) – ceremony. Original form of 禮.\nIn some bronze inscriptions, 壴 has been split into two, with 豆 on the bottom. Later scripts, including the seal script, have inherited this corruption, leading Shuowen to interpret this character as a Pictogram (象形) containing 豆 (“vessel”).\nDue to similarity with the unrelated 豐, 豊 has also been used as one of its variants.",
    "redirects": [
     "禮",
     "豐"
-   ]
+   ],
+   "section": true
   },
   "豎": {
    "liushu": [
@@ -26991,11 +27126,12 @@
   "赞": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 贊 (貝 → 贝).\nAlso Simplified from 讚 (言 → ∅ and 貝 → 贝).",
    "redirects": [
     "贊",
     "讚"
-   ]
+   ],
+   "section": true
   },
   "赠": {
    "liushu": [],
@@ -27089,7 +27225,7 @@
   "趋": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant. First attested in Cihai 《辭海》, a semi-encyclopedic dictionary published in China from 1936-1938.\nUnorthodox variant simplified from 趨 (芻 → 刍). First attested in Cihai 《辭海 (Cíhǎi)》, a semi-encyclopedic dictionary published in China from 1936-1938.",
+   "text": "Unorthodox variant Simplified from 趨 (芻 → 刍). First attested in Cihai 《辭海》, a semi-encyclopedic dictionary published in China from 1936-1938.\nUnorthodox variant simplified from 趨 (芻 → 刍). First attested in Cihai 《辭海 (Cíhǎi)》, a semi-encyclopedic dictionary published in China from 1936-1938.",
    "section": true
   },
   "趕": {
@@ -29127,11 +29263,12 @@
   "钟": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 鐘, replacing the original phonetic component 童 or 重 with the simpler phonetic component 中.",
    "redirects": [
     "鐘",
     "鍾"
-   ]
+   ],
+   "section": true
   },
   "钢": {
    "liushu": [],
@@ -29177,11 +29314,12 @@
   "钻": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 鑽 (釒 → 钅 and 贊 → 占) for use in simplified Chinese.",
    "redirects": [
     "鑽",
     "鉆"
-   ]
+   ],
+   "section": true
   },
   "铁": {
    "liushu": [],
@@ -29699,13 +29837,13 @@
   "阳": {
    "liushu": [],
    "loan": false,
-   "text": "An unorthodox variant which can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official simplified character by the People's Republic of China in 1956.\nAn unorthodox variant simplified from 陽 (昜 → 日) which can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official simplified character by the People's Republic of China in 1956.",
+   "text": "An unorthodox variant Simplified from 陽 (昜 → 日) which can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official simplified character by the People's Republic of China in 1956.\nAn unorthodox variant simplified from 陽 (昜 → 日) which can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official simplified character by the People's Republic of China in 1956.",
    "section": true
   },
   "阴": {
    "liushu": [],
    "loan": false,
-   "text": "An unorthodox variant which can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official simplified character by the People's Republic of China in 1956.\nAn unorthodox variant simplified from 陰 (侌 → 月) which can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official simplified character by the People's Republic of China in 1956.",
+   "text": "An unorthodox variant Simplified from 陰 (侌 → 月) which can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official simplified character by the People's Republic of China in 1956.\nAn unorthodox variant simplified from 陰 (侌 → 月) which can be found in various historical dictionaries such as the Kangxi dictionary.\nEventually adopted as an official simplified character by the People's Republic of China in 1956.",
    "section": true
   },
   "阵": {
@@ -30017,11 +30155,12 @@
   "隶": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 隸 (柰 → ∅). Similar but unrelated to 康.",
    "redirects": [
     "隸",
     "逮"
-   ]
+   ],
+   "section": true
   },
   "隸": {
    "liushu": [
@@ -30057,7 +30196,7 @@
   "难": {
    "liushu": [],
    "loan": false,
-   "text": "Unorthodox variant (elimination of left component to 又) found in the Ming dynasty orthographic dictionary 《俗書刊誤》.\nOriginally part of the 324 simplified characters introduced by the Republic of China (Kuomintang government) in 1935 but was later retracted in 1936.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 難 (elimination of left component to 又 (yòu)) found in the Ming dynasty orthographic dictionary 《俗書刊誤》.\nOriginally part of the 324 simplified characters introduced by the Republic of China (Kuomintang government) in 1935 but was later retracted in 1936.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
+   "text": "Unorthodox variant Simplified from 難 (elimination of left component to 又) found in the Ming dynasty orthographic dictionary 《俗書刊誤》.\nOriginally part of the 324 simplified characters introduced by the Republic of China (Kuomintang government) in 1935 but was later retracted in 1936.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.\nUnorthodox variant simplified from 難 (elimination of left component to 又 (yòu)) found in the Ming dynasty orthographic dictionary 《俗書刊誤》.\nOriginally part of the 324 simplified characters introduced by the Republic of China (Kuomintang government) in 1935 but was later retracted in 1936.\nEventually adopted as an official simplified character by the People's Republic of China in the 1956 Chinese Character Simplification Scheme.",
    "section": true
   },
   "雀": {
@@ -32006,10 +32145,11 @@
   "龙": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 𢅛, a variant form of 龍. 帝 is then removed, leaving 尨. This was simplified further by removing two of the three strokes of 彡.",
    "redirects": [
     "龍"
-   ]
+   ],
+   "section": true
   },
   "龜": {
    "liushu": [
@@ -32107,13 +32247,16 @@
    "text": "For pronunciation and definitions of 𠂆 – see 厂 (“cliff; habitable cave on a cliff”).\n(This character is a variant form of 厂)."
   },
   "𠂇": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形) – a left hand. 又 flipped. See also the top component of 灰, in which a left hand is barely visible.",
    "redirects": [
     "左",
     "有"
-   ]
+   ],
+   "section": true
   },
   "𠂉": null,
   "𠂊": null,
@@ -32196,11 +32339,12 @@
   "𠃓": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 昜 in Cursive script.",
    "redirects": [
     "昜",
     "易"
-   ]
+   ],
+   "section": true
   },
   "𠃛": {
    "liushu": [],
@@ -32339,13 +32483,16 @@
    "text": "According to STEDT, related to 磡 (OC *kʰuːms, “embankment”); see there for more."
   },
   "𠫓": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Pictogram (象形): inverted 子 — a newborn baby coming out of the womb head-first; see 毓. In the character 棄, it represents a newborn baby thrown out of a basket.",
    "redirects": [
     "育",
     "突"
-   ]
+   ],
+   "section": true
   },
   "𠫔": {
    "liushu": [],
@@ -32439,13 +32586,16 @@
    "text": ""
   },
   "𡨄": {
-   "liushu": [],
+   "liushu": [
+    "ic"
+   ],
    "loan": false,
-   "text": "",
+   "text": "Ideogrammic compound (會意): 宀 (“house”) + 工 (“two items”) + 廾 (“two hands”) – stuffing the house with items. Similar but unrelated to 共 but partly related to 展.",
    "redirects": [
     "塞",
     "罅"
-   ]
+   ],
+   "section": true
   },
   "𡩜": null,
   "𡩧": {
@@ -32571,10 +32721,11 @@
   "𢛳": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Han compound: 直 (\"looking forward\") + 心 (\"heart, mind\"). See also the modern variant 惪, which however is not used inside the character 德.",
    "redirects": [
     "德"
-   ]
+   ],
+   "section": true
   },
   "𢦏": {
    "liushu": [
@@ -32944,11 +33095,12 @@
   "𫢉": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Unorthodox variant found in",
    "redirects": [
     "今",
     "幹"
-   ]
+   ],
+   "section": true
   },
   "𫥎": null,
   "𫩏": {
