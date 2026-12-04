@@ -58,7 +58,7 @@ interface HintStepState {
   writingIndex: number;
   charHints: CharHint[];
   /** The gloss text of a character, once known: null when it has none. */
-  glosses: { index: number; text: string | null } | null;
+  loadedGlosses: { index: number; text: string | null } | null;
 }
 
 /**
@@ -67,10 +67,13 @@ interface HintStepState {
  * promises a hint the button cannot give. While the glosses load, the step is
  * the glosses: a press waits for them and costs nothing if there are none.
  */
-export const nextCharHintStep = (state: HintStepState): 'glosses' | 'outline' => {
+/** A step of the hint of a drawn character. */
+export type CharHintStep = 'glosses' | 'outline';
+
+export const nextCharHintStep = (state: HintStepState): CharHintStep => {
   const aid = state.charHints[state.writingIndex];
   if (aid?.glosses || aid?.outline) return 'outline';
-  if (state.glosses?.index === state.writingIndex && state.glosses.text === null) {
+  if (state.loadedGlosses?.index === state.writingIndex && state.loadedGlosses.text === null) {
     return 'outline';
   }
   return 'glosses';

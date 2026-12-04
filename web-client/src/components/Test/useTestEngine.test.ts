@@ -30,7 +30,7 @@ vi.mock('./constants', () => ({
     gradeCap: 'pass',
     missedCharIndices: [],
     charHints: [],
-    glosses: null,
+    loadedGlosses: null,
     writingIndex: 0,
     outcome: null,
     toneErrorCount: 0,

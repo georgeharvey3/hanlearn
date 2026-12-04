@@ -51,7 +51,7 @@ import {
 /**
  * Misses on one stroke before the handwriting quiz shows the stroke highlight.
  *
- * The demo shows the outline sooner, so that a visitor sees the whole quiz in a
+ * The demo shows the highlight sooner, so that a visitor sees the whole quiz in a
  * few strokes. The demo grades nothing, so the two numbers never disagree about
  * a grade the scheduler reads.
  */
@@ -100,18 +100,14 @@ const gradeDetailOf = (grade: DirectionGrade): GradeDetail =>
  * gets none either: the breakdown is the aid for a direction the learner has
  * just lost, which is what issue #335 asks for.
  */
-const componentsToReview = (
-  state: TestState,
-  result: DirectionResult,
-  revealed = false,
-): string[] => {
+const componentsToReview = (state: TestState, result: DirectionResult): string[] => {
   if (result === 'pass') return [];
   if (state.answerCategory !== 'character' && state.questionCategory !== 'character') return [];
   const chars = Array.from(state.chosenCharacter ?? '');
-  // A drawn word that lapsed or failed offers only the characters the learner
-  // missed. A reveal ("I don't know" or its animation) offers them all, and so
-  // does a miss that no one character caused.
-  if (!revealed && state.missedCharIndices.length > 0) {
+  // A drawn word that lapsed offers only the characters the learner missed.
+  // A fail (a reveal, the outline or the stroke highlight) offers them all,
+  // and so does a lapse that no one character caused.
+  if (result === 'lapse' && state.missedCharIndices.length > 0) {
     return chars.filter((_, index) => state.missedCharIndices.includes(index));
   }
   return chars;
@@ -146,6 +142,14 @@ const withCharHint = (
   };
 };
 
+/** The state with the gloss hint of the character at `index` on the card. */
+const withGlosses = (prev: TestState, index: number, text: string): Partial<TestState> => ({
+  hint: text,
+  showHint: true,
+  hintShown: true,
+  ...withCharHint(prev, index, (aid) => ({ ...aid, glosses: true })),
+});
+
 /** The gloss text of a character. A breakdown that does not load gives none. */
 const glossesOf = (char: string): Promise<string | null> =>
   breakdownOf(char)
@@ -170,7 +174,7 @@ const FRESH_QUESTION = {
   missedCharIndices: [] as number[],
   hintShown: false,
   charHints: [] as CharHint[],
-  glosses: null,
+  loadedGlosses: null,
   firstWrongAnswer: null,
   alternativesSent: [] as string[],
 } as const;
@@ -802,6 +806,8 @@ export const useTestEngine = (props: Props) => {
    * glosses costs nothing, and the button moves on to the outline. A late
    * answer, after the learner moved on, changes nothing.
    */
+  const betweenCharsRef = useRef(false);
+
   const loadGlosses = useCallback(
     (char: string, index: number, press = false): void => {
       const asked = getState().currentPair;
@@ -817,17 +823,9 @@ export const useTestEngine = (props: Props) => {
           return;
         }
         setStateMerged((prevState) => ({
-          glosses: { index, text },
+          loadedGlosses: { index, text },
           ...(press ? { hintLoading: false } : {}),
-          ...(press && text !== null
-            ? {
-                hint: text,
-                showHint: true,
-                hintShown: true,
-                result: '',
-                ...withCharHint(prevState, index, (aid) => ({ ...aid, glosses: true })),
-              }
-            : {}),
+          ...(press && text !== null ? { ...withGlosses(prevState, index, text), result: '' } : {}),
         }));
       });
     },
@@ -860,12 +858,16 @@ export const useTestEngine = (props: Props) => {
         },
         onComplete: () => {
           index++;
+          // The writer moves to the next character after a pause. Until then
+          // it holds the drawn one, so a hint has no character to act on.
+          betweenCharsRef.current = true;
           // Each character has its own hint steps, so the glosses of the last
           // one leave the card.
           setStateMerged({ writingIndex: index, showHint: false, hint: null });
           if (index < char.length) {
             loadGlosses(char[index], index);
             setTimeout(() => {
+              betweenCharsRef.current = false;
               updateHanziWriterQuiz(writer, char, index);
             }, 1000);
           } else {
@@ -899,6 +901,7 @@ export const useTestEngine = (props: Props) => {
       const flashChar = false;
 
       clearCharacterTarget();
+      betweenCharsRef.current = false;
 
       const writer = window.HanziWriter.create('character-target-div', char[index], {
         width: WRITER_SIZE,
@@ -916,7 +919,7 @@ export const useTestEngine = (props: Props) => {
         onLoadCharDataError: onCharDataError,
       });
 
-      setStateMerged({ writer, writingIndex: 0, glosses: null });
+      setStateMerged({ writer, writingIndex: 0, loadedGlosses: null });
       // The label of the Hint button reads the glosses, so they load now.
       loadGlosses(char[index], index);
       quizWriter(writer, char, index);
@@ -955,7 +958,7 @@ export const useTestEngine = (props: Props) => {
 
           // The reveal is a fail of a character the learner was writing, so the
           // components are offered before the next question.
-          const review = componentsToReview(latest, 'fail', true);
+          const review = componentsToReview(latest, 'fail');
 
           if (remainingQueue.length === 0) {
             holdOrAdvance(
@@ -1055,7 +1058,7 @@ export const useTestEngine = (props: Props) => {
     // The question was revealed, so it is a fail: a character question offers
     // its components. Any reveal but a flashcard grade waits for Continue, so
     // that the learner reads the answer; a flashcard grade has the timer below.
-    const review = componentsToReview(current, 'fail', true);
+    const review = componentsToReview(current, 'fail');
     const hold = !current.showAnswer;
 
     if (remainingQueue.length === 0) {
@@ -1175,17 +1178,12 @@ export const useTestEngine = (props: Props) => {
     (current: TestState, writer: HanziWriterInstance): void => {
       const index = current.writingIndex;
       const char = typeof current.answer === 'string' ? current.answer[index] : undefined;
-      if (!char) return;
+      if (!char || betweenCharsRef.current) return;
 
       if (nextCharHintStep(current) === 'glosses') {
-        const known = current.glosses?.index === index ? current.glosses.text : null;
+        const known = current.loadedGlosses?.index === index ? current.loadedGlosses.text : null;
         if (known !== null) {
-          setStateMerged((prevState) => ({
-            hint: known,
-            showHint: true,
-            hintShown: true,
-            ...withCharHint(prevState, index, (aid) => ({ ...aid, glosses: true })),
-          }));
+          setStateMerged((prevState) => withGlosses(prevState, index, known));
         } else {
           loadGlosses(char, index, true);
         }

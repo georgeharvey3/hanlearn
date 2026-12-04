@@ -39,7 +39,7 @@ const baseState = {
   gradeCap: 'pass',
   gradeList: [],
   charHints: [],
-  glosses: null,
+  loadedGlosses: null,
   writingIndex: 0,
   awaitingContinue: false,
 } as unknown as TestState;
@@ -244,7 +244,7 @@ describe('TestActions — the hint of a drawn character', () => {
   });
 
   it('names the outline first on a character with no glosses', () => {
-    renderActions({ ...drawing, glosses: { index: 0, text: null } });
+    renderActions({ ...drawing, loadedGlosses: { index: 0, text: null } });
     expect(screen.getByRole('button', { name: 'Outline' })).toBeInTheDocument();
   });
 

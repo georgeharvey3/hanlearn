@@ -309,6 +309,25 @@ describe('useTestEngine — the hint of a drawn character', () => {
       expect(writer.showOutline).toHaveBeenCalledTimes(1);
     });
 
+    it('ignores a press while the writer moves to the next character', async () => {
+      const result = await session(NIHAO);
+
+      act(() => {
+        quiz().onComplete();
+      });
+      await hint(result);
+      await hint(result);
+
+      expect(writer.showOutline).not.toHaveBeenCalled();
+      expect(result.current.state.charHints).toEqual([]);
+
+      await act(async () => {
+        vi.advanceTimersByTime(1000);
+      });
+      await hint(result);
+      expect(result.current.state.hint).toBe('woman + child');
+    });
+
     it('takes the worst grade of its characters', async () => {
       const result = await session(NIHAO);
 

@@ -74,7 +74,7 @@ export interface TestState {
    * The gloss text of the character the learner draws now, once it loaded:
    * null when the character has none. Null until then.
    */
-  glosses: { index: number; text: string | null } | null;
+  loadedGlosses: { index: number; text: string | null } | null;
   /** The first wrong typed answer of the current question, or null. */
   firstWrongAnswer: string | null;
   /** The alternative answers sent on the current question, in order. */
@@ -129,7 +129,7 @@ export interface TestState {
   /**
    * The text the hint shows on the card: the initials of each syllable, the
    * pinyin of an example sentence, or the glosses of the parts of a character.
-   * Null for a hint that has no text, such as a stroke outline.
+   * Null when no hint shows.
    */
   hint: string | null;
   /**
