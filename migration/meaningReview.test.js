@@ -6,6 +6,8 @@ import {
   recordVerdicts,
   reviewCounts,
   reviewQueue,
+  unmappedNodes,
+  unmappedShapes,
 } from './meaningReview';
 
 /**
@@ -253,6 +255,78 @@ describe('recordVerdicts', () => {
       '也: the story has 18 words, and the most is 15',
       '土: an accepted node needs a line in stories.json',
     ]);
+  });
+});
+
+describe('unmappedShapes', () => {
+  // 前 drawn as the shapes 䒑 月 刂, with a story of its old parts 止 and 舟.
+  const level = (t, p = ['䒑', '月', '刂']) => ({ k: 'ideographic', t, p: p.map((c) => ({ c, r: 'shape' })) });
+
+  it('gives the shapes that a story of undrawn parts does not name', () => {
+    expect(unmappedShapes('前', level('A foot 止 on a boat 舟 moving forward'))).toEqual(['䒑', '月', '刂']);
+    expect(unmappedShapes('前', level('A foot 止, now 䒑, on a boat 舟, now 月'))).toEqual(['刂']);
+  });
+
+  it('gives none when the story names each shape', () => {
+    expect(unmappedShapes('前', level('A foot 止, now 䒑, on a boat 舟, now 月; a knife 刂 added later.'))).toEqual([]);
+  });
+
+  it('gives none when the story names only drawn parts, or no part', () => {
+    expect(unmappedShapes('前', level('A knife 刂 under 䒑'))).toEqual([]);
+    expect(unmappedShapes('前', level('Origin not known.'))).toEqual([]);
+  });
+
+  it('does not count the node itself or the form that the story comes from', () => {
+    const 见 = { k: 'simplified', t: 'Simplified from 見 by its cursive form; 见 is short.', p: [{ c: '冂', r: 'shape' }, { c: '儿', r: 'shape' }] };
+    expect(unmappedShapes('见', 见)).toEqual([]);
+    expect(unmappedShapes('勾', level('A variant of 句', ['勹', '厶']))).toEqual([]);
+  });
+
+  it('gives none at a level with no shapes', () => {
+    const 辶 = { k: 'pictographic', t: 'From 辵: a foot 止 on a road 彳.', p: [] };
+    const 照 = { k: 'pictophonetic', t: 'Fire 灬 for light; 昭 gave the sound, from 召.', p: [{ c: '昭', r: 'sound' }, { c: '灬', r: 'meaning' }] };
+    expect(unmappedShapes('辶', 辶)).toEqual([]);
+    expect(unmappedShapes('照', 照)).toEqual([]);
+  });
+});
+
+describe('recordVerdicts and unmapped shapes', () => {
+  const 前 = {
+    '524d': {
+      c: '前',
+      k: 'ideographic',
+      t: 'A foot 止 on a boat 舟 moving forward',
+      p: [
+        { c: '䒑', s: [0, 1, 2], l: 'horns', r: 'shape' },
+        { c: '刖', s: [3, 4, 5, 6, 7, 8], l: 'cut off', r: 'shape' },
+      ],
+    },
+  };
+
+  it('gives a problem for an accepted node whose story leaves a shape unmapped', () => {
+    const { problems } = recordVerdicts({
+      record: {},
+      nodes: nodesOf(前),
+      verdicts: { 前: 'ok' },
+      stories: { 前: 'A foot 止 on a boat 舟 moving forward' },
+      date: '2026-12-04',
+    });
+    expect(problems).toEqual([
+      '前: the story names parts that are not drawn, so it must name each shape too. It does not name 䒑 刖',
+    ]);
+  });
+
+  it('gives the reviewed nodes with unmapped shapes, and skips stale and flagged ones', () => {
+    const nodes = nodesOf(前);
+    const hash = nodes.find((n) => n.c === '前').hash;
+    expect(unmappedNodes(nodes, { 前: { hash, verdict: 'ok', date: '2026-12-04' } })).toEqual(['前: 䒑 刖']);
+    expect(unmappedNodes(nodes, { 前: { hash: 'old', verdict: 'ok', date: '2026-12-04' } })).toEqual([]);
+    expect(unmappedNodes(nodes, { 前: { hash, verdict: 'flagged', date: '2026-12-04' } })).toEqual([]);
+  });
+
+  it('records a flag of such a node', () => {
+    const { problems } = recordVerdicts({ record: {}, nodes: nodesOf(前), verdicts: { 前: 'flagged' }, date: '2026-12-04' });
+    expect(problems).toEqual([]);
   });
 });
 

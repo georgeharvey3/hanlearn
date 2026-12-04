@@ -232,10 +232,54 @@ function recordVerdicts({ record, nodes, verdicts, stories = {}, date }) {
         problems.push(`${c}: the story has ${storyWords(story)} words, and the most is ${STORY_WORDS}`);
         continue;
       }
+      const unmapped = [...new Set(node.levels.flatMap((level) => unmappedShapes(c, level)))];
+      if (unmapped.length) {
+        problems.push(
+          `${c}: the story names parts that are not drawn, so it must name each shape too. It does not name ${unmapped.join(' ')}`,
+        );
+        continue;
+      }
     }
     next[c] = { hash: node.hash, verdict, date };
   }
   return { record: next, problems };
+}
+
+/** One Han character or radical form. */
+const HAN = /[\p{Script=Han}\u2E80-\u2FDF\u31C0-\u31EF]/gu;
+
+/**
+ * The shapes of one level of node `c` that its story leaves unmapped. A story
+ * that names a part that the level does not draw (止 and 舟 in 前) tells an
+ * old form, and the learner sees other shapes (䒑 月 刂). The story must then
+ * say what each shape was, so it names every shape part. Two names do not
+ * count: the node itself, and the form that the story comes from ("Simplified
+ * from 見", "a variant of 句"), which is the whole character and not a part.
+ * A level with no shape parts gives none.
+ */
+function unmappedShapes(c, level) {
+  const shapes = (level.p ?? []).filter((part) => part.r === 'shape' && part.c);
+  if (!shapes.length || !level.t) return [];
+  const named = new Set(level.t.match(HAN) ?? []);
+  const sources = new Set([...level.t.matchAll(/\b(?:from|of)\s+(\S)/giu)].map((m) => m[1]));
+  const drawn = new Set(level.p.map((part) => part.c));
+  const undrawn = [...named].filter((n) => n !== c && !drawn.has(n) && !sources.has(n));
+  if (!undrawn.length) return [];
+  return [...new Set(shapes.map((part) => part.c).filter((n) => !named.has(n)))];
+}
+
+/**
+ * The reviewed nodes whose story leaves a shape unmapped, as "c: shapes".
+ * The build fails on them: a review recorded before the rule, or a story
+ * changed after it, must not ship.
+ */
+function unmappedNodes(nodes, record = {}) {
+  return nodes
+    .filter((node) => statusOf(node, record) === 'reviewed')
+    .map((node) => [node.c, [...new Set(node.levels.flatMap((level) => unmappedShapes(node.c, level)))]])
+    .filter(([, shapes]) => shapes.length)
+    .map(([c, shapes]) => `${c}: ${shapes.join(' ')}`)
+    .sort(compareText);
 }
 
 /** The counts of `build:dict`: reviewed, stale, flagged and unreviewed nodes. */
@@ -261,4 +305,6 @@ module.exports = {
   reviewQueue,
   statusOf,
   storyWords,
+  unmappedNodes,
+  unmappedShapes,
 };
