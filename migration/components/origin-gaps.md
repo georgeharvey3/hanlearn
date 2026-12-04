@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 1042.
+Gaps: 1006.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -65,25 +65,16 @@ Gaps: 1042.
 | 4 | sound far | 邦 | 丰 | bāng vs fēng | 帮 綁 绑 邦 |
 | 4 | no story | 㝉 | 宁 |  | 濱 繽 賓 贮 |
 | 4 | simplification | 难 |  | Unorthodox variant Simplified from 難 (elimination of left component to 又) found in the Ming dynasty orthographic dictionary 《俗書刊誤》. | 摊 滩 瘫 难 |
-| 3 | no strokes | ⻌ | 止 | 止 | 過 遺 遼 |
-| 3 | no strokes | 全 | 入 玉 | 入 + 玉 | 全 拴 栓 |
 | 3 | no strokes | 刍 | 勹 屮 | 勹 + 屮 | 急 皱 趋 |
-| 3 | no strokes | 卬 | 匕 | 匕 + 卩 | 仰 昂 迎 |
-| 3 | no strokes | 向 | 宀 | 宀 + 口 | 向 响 嚮 |
 | 3 | no strokes | 埶 | 木 丮 | 木 + 丮 | 勢 熱 藝 |
 | 3 | no strokes | 執 | 㚔 丮 | 㚔 + 丮 | 執 墊 摯 |
 | 3 | no strokes | 夏 | 日 頁 | 日 + 頁 | 厦 夏 廈 |
 | 3 | no strokes | 奉 | 丰 廾 | 丰 + 廾 | 奉 捧 棒 |
 | 3 | no strokes | 宾 | 𡧍 貝 | 𡧍 + 貝 | 宾 滨 缤 |
 | 3 | no strokes | 屬 | 㞑 蜀 | 㞑 + 蜀 | 囑 屬 矚 |
-| 3 | no strokes | 差 | 來 𠂇 | 來 + 𠂇 | 差 搓 磋 |
-| 3 | no strokes | 当 | 尚 田 | 尚 + 田 | 当 挡 档 |
 | 3 | no strokes | 樂 | 絲 | 絲 + 木 | 樂 爍 藥 |
 | 3 | no strokes | 武 | 戈 | 戈 + 止 | 武 賦 赋 |
-| 3 | no strokes | 畏 | 卜 鬼 | 卜 + 鬼 | 喂 畏 餵 |
 | 3 | no strokes | 益 | 水 | 水 + 皿 | 溢 益 隘 |
-| 3 | no strokes | 离 | 离 隹 | 离 + 隹 | 璃 离 離 |
-| 3 | no strokes | 舍 | 余 | 余 + 口 | 捨 舍 舒 |
 | 3 | no strokes | 賓 | 𡧍 | 𡧍 + 貝 | 濱 繽 賓 |
 | 3 | no strokes | 赤 | 大 火 | 大 + 火 | 嚇 赤 赫 |
 | 3 | no strokes | 那 | 冄 邑 | 冄 + 邑 | 哪 挪 那 |
@@ -107,58 +98,35 @@ Gaps: 1042.
 | 3 | sound far | 賁 | 卉 | bì vs huì | 噴 墳 憤 |
 | 3 | no story | 夏 | 夏 |  | 厦 夏 廈 |
 | 3 | no story | 宁 | 宁 |  | 宁 拧 貯 |
-| 3 | no story | 首 | 𩠐 |  | 導 道 首 |
 | 3 | simplification | 关 |  | Simplified from 関 (elimination of 門). | 关 联 送 |
 | 2 | no strokes | 㝵 | 石 疑 | 石 + 疑 | 得 碍 |
-| 2 | no strokes | 为 | 又 象 | 又 + 象 | 为 伪 |
-| 2 | no strokes | 之 | 止 一 | 止 + 一 | 之 芝 |
-| 2 | no strokes | 乐 | 絲 木 | 絲 + 木 | 乐 烁 |
 | 2 | no strokes | 买 | 羅 貝 | 羅 + 貝 | 买 卖 |
-| 2 | no strokes | 会 | 合 𡆧 | 合 + 𡆧 | 会 绘 |
 | 2 | no strokes | 冗 | 宀 儿 | 宀 + 儿 | 冗 沉 |
-| 2 | no strokes | 写 | 宀 舄 | 宀 + 舄 | 写 泻 |
-| 2 | no strokes | 农 | 林 辰 | 林 + 辰 | 农 浓 |
-| 2 | no strokes | 匆 | 囪 心 | 囪 + 心 | 匆 葱 |
-| 2 | no strokes | 县 | 目 木 糸 | 目 + 木 + 糸 | 县 悬 |
 | 2 | no strokes | 唐 | 庚 | 庚 + 口 | 塘 糖 |
 | 2 | no strokes | 善 | 誩 | 誩 + 羊 | 善 膳 |
 | 2 | no strokes | 夜 | 亦 | 亦 + 夕 | 夜 液 |
 | 2 | no strokes | 奄 | 盍 甲 | 盍 + 甲 | 掩 淹 |
 | 2 | no strokes | 屋 | 𡉉 室 | 𡉉 + 室 | 屋 握 |
-| 2 | no strokes | 岁 | 步 戉 | 步 + 戉 | 岁 秽 |
 | 2 | no strokes | 度 | 石 | 石 + 又 | 度 渡 |
 | 2 | no strokes | 康 | 庚 米 | 庚 + 米 | 康 慷 |
 | 2 | no strokes | 庸 | 庚 同 | 庚 + 同 | 傭 庸 |
-| 2 | no strokes | 御 | 午 | 午 + 卩 | 御 禦 |
 | 2 | no strokes | 散 | 肉 𢽳 | 肉 + 𢽳 | 撒 散 |
 | 2 | no strokes | 昏 | 日 | 氏 + 日 + 日 | 婚 昏 |
 | 2 | no strokes | 春 | 艸 屯 | 艸 + 屯 + 日 | 春 蠢 |
-| 2 | no strokes | 會 | 合 𡆧 | 合 + 𡆧 | 會 繪 |
-| 2 | no strokes | 歲 | 步 戉 | 步 + 戉 | 歲 穢 |
 | 2 | no strokes | 毀 | 𬛸 | 𬛸 + 殳 | 毀 燬 |
 | 2 | no strokes | 炭 | 岸 | 火 + 岸 | 炭 碳 |
-| 2 | no strokes | 為 | 又 象 | 又 + 象 | 偽 為 |
 | 2 | no strokes | 然 | 肰 | 肰 + 火 | 然 燃 |
 | 2 | no strokes | 畫 | 規 | 聿 + 規 | 劃 畫 |
-| 2 | no strokes | 睘 | 目 袁 | 目 + 袁 | 環 還 |
-| 2 | no strokes | 秃 | 毛 儿 | 毛 + 儿 | 秃 颓 |
 | 2 | no strokes | 索 | 𣎳 | 糸 + 𣎳 | 嗦 索 |
-| 2 | no strokes | 縣 | 木 | 目 + 木 + 糸 | 懸 縣 |
 | 2 | no strokes | 習 | 彗 | 彗 + 日 | 摺 習 |
 | 2 | no strokes | 聽 | 𡈼 㥁 | 𡈼 + 耳 + 㥁 | 廳 聽 |
 | 2 | no strokes | 肯 | 冎 肉 | 冎 + 肉 | 啃 肯 |
-| 2 | no strokes | 臺 | 喬 室 | 喬 + 室 | 檯 臺 |
 | 2 | no strokes | 菐 | 丵 廾 | 丵 + 廾 | 撲 樸 |
 | 2 | no strokes | 葬 | 茻 | 茻 + 死 | 葬 髒 |
-| 2 | no strokes | 表 | 衣 毛 | 衣 + 毛 | 表 錶 |
-| 2 | no strokes | 袁 | 衣 又 | 衣 + 又 | 園 遠 |
 | 2 | no strokes | 賴 | 剌 | 剌 + 貝 | 懶 賴 |
 | 2 | no strokes | 遀 | 隓 肉 | 隓 + 肉 | 隨 髓 |
 | 2 | no strokes | 隆 | 降 | 降 + 生 | 窿 隆 |
-| 2 | no strokes | 香 | 黍 口 | 黍 + 口 | 香 馨 |
 | 2 | no strokes | 𡱒 | ⺼ 殿 | ⺼ + 殿 | 殿 澱 |
-| 2 | no strokes | 𢇇 | 絲 卝 | 絲 + 卝 | 聯 關 |
-| 2 | no strokes | 𥄳 | 目 | 目 | 壞 懷 |
 | 2 | too few strokes | 熏 |  | 4/14 strokes | 熏 薰 |
 | 2 | too few strokes | 累 |  | 0/11 strokes | 累 螺 |
 | 2 | too few strokes | 阴 |  | 0/6 strokes | 荫 阴 |
@@ -207,9 +175,6 @@ Gaps: 1042.
 | 2 | sound far | 顛 | 真 | diān vs zhēn | 巔 顛 |
 | 2 | sound far | 颠 | 真 | diān vs zhēn | 巅 颠 |
 | 2 | sound far | 養 | 𦍌 | yǎng vs rèn | 癢 養 |
-| 2 | no story | 为 | 爲 |  | 为 伪 |
-| 2 | no story | 為 | 爲 |  | 偽 為 |
-| 2 | no story | 率 | 率 |  | 摔 率 |
 | 2 | no story | 粦 | 粦 |  | 憐 鄰 |
 | 2 | simplification | 务 |  | Simplified from 務 (elimination of 矛) | 务 雾 |
 | 2 | simplification | 壳 |  | Simplified from 殻 (elimination of 殳). | 壳 殼 |
@@ -259,7 +224,6 @@ Gaps: 1042.
 | 1 | no strokes | 奖 | 將 犬 | 將 + 犬 | 奖 |
 | 1 | no strokes | 奪 | 衣 雀 又 | 衣 + 雀 + 又 | 奪 |
 | 1 | no strokes | 嬰 | 癭 | 貝 + 癭 | 嬰 |
-| 1 | no strokes | 存 | 才 | 才 + 子 | 存 |
 | 1 | no strokes | 孰 | 𦎫 丮 | 𦎫 + 丮 | 熟 |
 | 1 | no strokes | 宪 | 心 𡩜 | 心 + 𡩜 | 宪 |
 | 1 | no strokes | 寢 | 𠬶 | 宀 + 爿 + 𠬶 | 寢 |

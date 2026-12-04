@@ -367,7 +367,7 @@
     "彔": "carve",
     "彑": "snout",
     "苗": "seedling",
-    "爪": "claw",
+    "爪": {"label": "hand", "reason": "Wiktionary: \"Even if it can indicate a claw, actually the pictogram depicts a human hand\". The old label was \"claw\"."},
     "並": "side by side",
     "票": "ticket",
     "回": "return",
@@ -743,7 +743,16 @@
     "𫶧": {"label": "river", "reason": "Wiktionary for 巟: \"phonetic 亡 + semantic 川\". 𫶧 is 川 at the bottom of 巟 and shows no label now."},
     "堯": {"label": "lofty", "reason": "Wiktionary: 垚 \"tall (of earth)\" + 兀 \"towering and bald\". The old label \"a legendary ancient emperor-sage\" has 5 words (rule 13)."},
     "尧": {"label": "lofty", "reason": "Simplified from 堯; same label. The old label has 5 words (rule 13)."},
-    "尃": {"label": "distribute", "reason": "Wiktionary: \"– to distribute crops\". The old label \"to announce\" comes from no origin."}
+    "尃": {"label": "distribute", "reason": "Wiktionary: \"– to distribute crops\". The old label \"to announce\" comes from no origin."},
+    "尗": {"label": "wooden stake", "reason": "Wiktionary for 尗: \"Pictogram – a wooden stake digging the dirt\". Wiktionary for 叔: \"phonetic 尗 (“wooden stake”)\". The old label \"younger brother\" is the sense of 叔, not of the part (rule 13)."},
+    "枼": {"label": "leaves", "reason": "Wiktionary: \"leaves growing from a tree. Original form of 葉\". \"table\" is a dictionary sense with no link to the shape."},
+    "之": {"label": "to go", "reason": "Wiktionary: \"compound meaning “to go”\". The old label was a grammar note of 11 words (rule 13)."},
+    "卉": {"label": "plants", "reason": "The old label \"general term for plants\" has four words (rule 13). The sense stays."},
+    "乎": {"label": "particle", "reason": "The dictionary label \"interrogative or exclamatory final particle\" has five words (rule 13). CC-CEDICT: a final particle."},
+    "敄": {"label": "effort", "reason": "The dictionary label \"to put forth effort\" has four words (rule 13)."},
+    "𥄳": {"label": "tearful eye", "reason": "No label before. Wiktionary for 褱: 眔, \"an eye with tear under it\"; Wiktionary redirects 𥄳 to 眔."},
+    "丵": {"label": "chisel", "reason": "The old label \"thick\" is the dictionary sense. Wiktionary: \"Derived from 辛, a chisel tool\"; for 凿: \"A chisel inside of a mortar\"."},
+    "孚": {"label": "capture", "reason": "The old label \"to brood over eggs\" is the dictionary sense, in four words (rule 13). Wiktionary: \"to capture a child. The original form of 俘\"."}
   },
   "byForm": {
     "月": {
