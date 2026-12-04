@@ -1,0 +1,4 @@
+{
+  "about": "The record of the review pass of the meaning trees (#618). Each node maps to the hash of its level, the verdict of its review (ok, changed or flagged) and the date. A change to the node changes its hash, and the review is then stale. Only review-meanings.js --done writes this file. See REVIEW.md.",
+  "reviews": {}
+}

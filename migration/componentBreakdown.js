@@ -38,6 +38,18 @@
  */
 
 const { buildMeaningTrees } = require('./meaningTree');
+const { nodesOf, reviewCounts } = require('./meaningReview');
+
+/**
+ * The text of one line of the stories, labels, origins or definitions file.
+ * A line that the review pass adds or changes (#618) is an object with a
+ * `reason`: `{ story, reason }`, `{ label, reason }` or `{ text, reason }`.
+ * The build reads only the text.
+ */
+const lineText = (line, key) => (line !== null && typeof line === 'object' ? line[key] : line);
+
+/** Each value of a map as its text. */
+const textsOf = (map = {}, key) => Object.fromEntries(Object.entries(map).map(([k, v]) => [k, lineText(v, key)]));
 
 /** The Ideographic Description Characters, with the number of their operands. */
 const OPERATORS = {
@@ -446,7 +458,7 @@ function breakdownContext({
     groupNames,
     order: animcjk.order ?? {},
     meanings: animcjk.meanings ?? {},
-    labels: labels.labels ?? {},
+    labels: textsOf(labels.labels, 'label'),
     names: labels.names ?? {},
     shapes: new Set(labels.shapes ?? []),
     definitions: new Map(),
@@ -462,7 +474,7 @@ function breakdownContext({
     if (!context.definitions.has(definition.char)) context.definitions.set(definition.char, []);
     context.definitions.get(definition.char).push(definition);
   };
-  for (const text of definitions) add(acjkDefinition(text, 'file', groupNames));
+  for (const line of definitions) add(acjkDefinition(lineText(line, 'text'), 'file', groupNames));
   for (const set of ANIMCJK_SETS) {
     for (const [char, text] of Object.entries(animcjk.sets?.[set] ?? {})) {
       // A text that does not parse gives no definition. The build names it
@@ -721,6 +733,25 @@ function makePart(context, part, s) {
   return made;
 }
 
+/** A sense that names a character only as a radical or a side form (氵, 辶). */
+const RADICAL_SENSE = /\bradical\b|\bside (?:part|element)\b/i;
+
+/**
+ * The characters that are words (#618): each character of a one-character
+ * CC-CEDICT entry with a sense that is more than a radical note. A meaning
+ * tree shows pinyin only on these characters and on a sound part.
+ */
+function wordCharsOf(words) {
+  const chars = new Set();
+  for (const word of words) {
+    if ([...word.simp].length !== 1) continue;
+    if (word.meaning.split('/').every((sense) => RADICAL_SENSE.test(sense))) continue;
+    chars.add(word.simp);
+    chars.add(word.trad);
+  }
+  return chars;
+}
+
 /** The name of the breakdown file of a character: its code point in hex, "7919" for 礙. */
 const breakdownFileName = (char) => char.codePointAt(0).toString(16);
 
@@ -751,7 +782,8 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  * - `fallback`: the parts that the labels file does not label: they show the
  *   first sense of a dictionary, or no label
  * - `unused`: the labels of the labels file, and its `shapes`, whose part is
- *   in no meaning tree
+ *   in no meaning tree, and each label of `inOrigin` that no tree applies
+ *   ("月 in 明")
  * - `unusedDefinitions`: the texts of the definitions file that no breakdown
  *   uses
  * - `selfNamed`: the parts that have the name of a character above them, as
@@ -760,9 +792,26 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  *   breakdown file (a typo)
  * - `unusedStories`: the characters of the stories file that no meaning tree
  *   uses
+ * - `nodes`: the nodes of the review pass (#618): see nodesOf in
+ *   meaningReview.js
+ * - `reviews`: the counts of the reviewed, stale, flagged and unreviewed
+ *   nodes of `record`, the record file of the review pass
+ * - `storyless`: after the final gate (`finalGate`), the nodes with no line
+ *   in the stories file. Empty before it
  *
  * The meaning trees read `glyphs` (the Wiktionary glyph origins), `loans`,
- * `stories` and `medians` too: see sourcesOf in meaningTree.js.
+ * `stories` and `medians` too: see sourcesOf in meaningTree.js. They also
+ * read:
+ *
+ * - `labels.inOrigin`: the label of a part in the origin of one parent, part
+ *   to parent to label (月: { 明: "moon", 肝: "flesh" })
+ * - `words`: the characters that are words (wordCharsOf). A node shows pinyin
+ *   only when it is a word or a sound part
+ * - `finalGate`: true after the review pass. A story then comes only from the
+ *   stories file, with no fallback to Make Me a Hanzi
+ *
+ * A line of the stories, labels, origins or definitions file can be an object
+ * with a `reason` (see lineText).
  */
 function buildBreakdowns({
   chars,
@@ -778,7 +827,18 @@ function buildBreakdowns({
   stories,
   medians,
   tradForms = {},
+  words,
+  finalGate = false,
+  record = {},
 }) {
+  // An origin with a reason and no type is no origin: `{ type: 'none', reason }` is null.
+  origins = Object.fromEntries(
+    Object.entries(origins ?? {}).map(([c, o]) => [c, o?.type === 'none' ? null : o]),
+  );
+  stories = textsOf(stories, 'story');
+  const inOrigin = Object.fromEntries(
+    Object.entries(labels?.inOrigin ?? {}).map(([c, byParent]) => [c, textsOf(byParent, 'label')]),
+  );
   const context = breakdownContext({ entries, strokeCounts, strokeEnds, animcjk, definitions, labels, origins });
   const index = {};
   const missing = [];
@@ -814,7 +874,14 @@ function buildBreakdowns({
     origins,
     strokeCounts,
     medians,
+    inOrigin,
+    words,
+    finalGate,
   });
+  // The nodes of the review pass (#618), and the nodes with no story line,
+  // which fail the build after the final gate.
+  const nodes = nodesOf(trees.files);
+  const storyless = finalGate ? nodes.map((n) => n.c).filter((c) => !stories[c]).sort() : [];
   // The parts that a meaning tree shows: only their labels stay in the labels file.
   const shown = new Set();
   const show = (parts) => {
@@ -832,6 +899,9 @@ function buildBreakdowns({
     trees: trees.trees,
     gaps: trees.gaps,
     unusedStories: trees.unusedStories,
+    nodes,
+    storyless,
+    reviews: reviewCounts(nodes, record),
     missing,
     sources,
     unresolved: [...context.unresolved].sort(),
@@ -840,9 +910,10 @@ function buildBreakdowns({
     irregular: [...context.used].filter((d) => d.irregular).map((d) => `${d.source}: ${d.text}`).sort(),
     unlabelled: [...unlabelled].sort(),
     fallback: [...fallback].sort(),
-    unused: [...new Set([...Object.keys(context.labels), ...context.shapes])]
-      .filter((char) => !shown.has(char))
-      .sort(),
+    unused: [
+      ...[...new Set([...Object.keys(context.labels), ...context.shapes])].filter((char) => !shown.has(char)).sort(),
+      ...trees.unusedInOrigin,
+    ],
     unusedDefinitions: fileDefinitions.filter((d) => !context.used.has(d)).map((d) => d.text),
     selfNamed: [...selfNamed].sort(),
     unknownOrigins: [...context.origins.keys()].filter((char) => !index[breakdownFileName(char)]).sort(),
@@ -1095,4 +1166,5 @@ module.exports = {
   parseMakeMeAHanzi,
   strokeOrder,
   wiktionaryComposition,
+  wordCharsOf,
 };

@@ -539,6 +539,15 @@ An **unexplained part** is a group of strokes that the data does not explain.
 The **stroke index** is the full tree of strokes that the build uses to find the
 strokes of each part. The app never shows it.
 
+A **node** is one character of a meaning tree at its own level: its type, its
+parts with their roles and strokes, its label, its pinyin and its story.
+
+A **review** is one verdict on one node, recorded with the hash of the node. A
+change to the node makes the review stale.
+
+The **reach** of a node is the number of HSK characters whose meaning tree
+holds it.
+
 ## Alternative answer
 
 An **alternative answer** is an answer that fits the question shown but belongs

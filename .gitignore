@@ -62,3 +62,4 @@ __pycache__
 env/
 venv/
 migration/sentences/scratch/
+migration/components/scratch/

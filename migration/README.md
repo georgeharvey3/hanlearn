@@ -216,7 +216,11 @@ These rules give the origin of a character:
 
 Each part has a **role** in its parent: `meaning`, `sound`, `shape`, `empty` or `unexplained`.
 
-The files hold no Wiktionary text. The story of a character comes from `components/stories.json`, then from Make Me a Hanzi when its type agrees with Wiktionary. A meaning-and-sound character has no story, because its roles tell it. A Claude Code session writes each line of `stories.json` in its own words from the Wiktionary glyph origin, as for `loans.json`. The build stops when a line of `stories.json` is in no meaning tree.
+The files hold no Wiktionary text. The story of a character comes from `components/stories.json`, for every type of origin. With no line there, it comes from Make Me a Hanzi when its type agrees with Wiktionary. A meaning-and-sound character shows a story only from `stories.json`. A Claude Code session writes each line of `stories.json` in its own words from the Wiktionary glyph origin, as for `loans.json`. The build stops when a line of `stories.json` is in no meaning tree.
+
+A node shows pinyin only when its character is a word, or when its role is sound. A word is a character with a one-character CC-CEDICT entry, and a sense that is more than a radical note. So a side form (氵 扌 辶) shows no pinyin.
+
+A line of `stories.json`, `labels.json`, `origins.json` or `definitions.json` can carry a `reason`: `{ "story": "…", "reason": "…" }`. The build reads only the text. See `components/REVIEW.md` for each shape.
 
 `components/origins.json` overrides the origin of a character that Wiktionary does not tag. It has the shape of a Make Me a Hanzi etymology, or `null` for no origin. The build stops when an override names a character with no breakdown file.
 
@@ -251,7 +255,9 @@ A part with no entry in the labels file takes the first sense of its Make Me a H
 
 The labels file holds the learner label of the most frequent parts in HSK 1–7 (#531), and of every part of the HSK 1–3 trees of that time (#532). It also holds a label for each stroke and for the frequent forms that AnimCJK names. A side form takes its learner name (亻 is "person", not "man"). A character takes the sense that a learner needs inside other characters (凶 is "fierce", not "culprit").
 
-The build stops when the labels file gives a label, or a shape, to a part that is in no meaning tree. A label also counts when it keeps a group of the stroke index whole in a meaning tree.
+`inOrigin` in the labels file gives the label of a part in the origin of one parent: `"月": { "明": "moon", "肝": "flesh" }`. It comes before `labels`.
+
+The build stops when the labels file gives a label, or a shape, to a part that is in no meaning tree. A label also counts when it keeps a group of the stroke index whole in a meaning tree. The build also stops when a label of `inOrigin` is in no tree.
 
 ### The Wiktionary comparison
 
@@ -301,7 +307,17 @@ The build prints these lists for a person to review:
 - The number of parts that a top character draws in another stroke order.
 - The number of AnimCJK texts in use with another operand count.
 
+The build prints the counts of the review pass of the meaning trees: the reviewed, stale and unreviewed nodes. No count stops the build.
+
 `node migration/review-breakdowns.js <characters> [output file]` writes a page that draws the breakdown of the characters. Each picture shows one part that splits, with its own parts in colors. The page reads the breakdown files of the last build, and the browser downloads the stroke outlines from the CDN.
+
+### The review pass
+
+Claude Code sessions review each node of the meaning trees one time (#618). `components/REVIEW.md` is the prompt of a session: the steps and the rubric. `node migration/review-meanings.js` writes the next batch, with the evidence and one picture of each node, to `components/scratch/`. `--done` records the verdicts in `components/reviews.json` and writes the page of the trees before and after the batch. The rules of the queue and the record are pure, in `meaningReview.js`.
+
+`components/reviews.json` maps each node to the hash of its level, its verdict and the date. A change to the node changes its hash, and the node goes back to the queue.
+
+`FINAL_GATE` in `build-dictionary.js` stays `false` until the pass is complete. After the pass, a story comes only from `stories.json`, and a node with no line there stops the build.
 
 ## Handwriting Template Build
 
