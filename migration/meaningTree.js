@@ -325,9 +325,15 @@ function simplificationsOf(text) {
     .filter(Boolean);
 }
 
-/** "Simplified from 鷄 (奚 → 又 and 鳥 → 鸟)" */
+/**
+ * "Simplified from 鷄 (奚 → 又 and 鳥 → 鸟)", at the start of the text or at
+ * the start of a later sentence of its first line (杀: "Phonetic and vulgar
+ * form of 殺. Simplified from 殺 (殳 → ∅ and 丶 → ∅).").
+ */
 function parseSimplified(g) {
-  const m = new RegExp(`^${SIMPLIFIED} (\\S)(?:\\s*\\(([^)]*)\\))?`, 'iu').exec(g.text ?? '');
+  const first = (g.text ?? '').split('\n')[0];
+  const note = `${SIMPLIFIED} (\\S)(?:\\s*\\(([^)]*)\\))?`;
+  const m = new RegExp(`^${note}`, 'iu').exec(g.text ?? '') ?? new RegExp(`\\.\\s+${note}`, 'iu').exec(first);
   if (!m) return null;
   const replaced = {};
   for (const r of (m[2] ?? '').matchAll(/(\S+)\s*→\s*(\S+)/g)) {

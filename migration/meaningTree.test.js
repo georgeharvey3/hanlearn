@@ -18,6 +18,15 @@ describe('parseSimplified', () => {
     });
     expect(parseSimplified({ text: 'Pictogram (象形) – a tree.' })).toBeNull();
   });
+
+  it('reads a note at the start of a later sentence of the first line', () => {
+    expect(parseSimplified({ text: 'Variant of 聯. Simplified from 聯 (𢇇 → 关). Compare 関 from 關.' })).toEqual({
+      from: '聯',
+      replaced: { '𢇇': '关' },
+    });
+    expect(parseSimplified({ text: 'Pictogram.\nAlso Simplified from 開.' })).toBeNull();
+    expect(parseSimplified({ text: 'Considered a simplified form of 別.' })).toBeNull();
+  });
 });
 
 describe('parseCompound', () => {

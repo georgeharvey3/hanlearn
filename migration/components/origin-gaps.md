@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 1112.
+Gaps: 1113.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -26,8 +26,8 @@ Gaps: 1112.
 | 16 | no strokes | 生 | 屮 | 屮 + 一 | 剷 姓 性 星 牲 猩 生 產 甦 窿 胜 腥 +4 |
 | 16 | no strokes | 甫 | 屮 田 | 屮 + 田 | 傅 博 哺 捕 搏 敷 縛 缚 膊 葡 薄 補 +4 |
 | 16 | no strokes | 饣 | 亼 皀 | 亼 + 皀 | 蚀 饥 饭 饱 饲 饵 饶 饺 饼 饿 馁 馅 +4 |
-| 14 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 关 凑 吞 天 奏 娱 揍 添 湊 联 舔 誤 +2 |
 | 13 | no strokes | 见 | 目 卩 | 目 + 卩 | 揽 搅 现 窥 缆 舰 见 观 规 觅 视 览 +1 |
+| 13 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 关 凑 吞 天 奏 娱 揍 添 湊 舔 誤 误 +1 |
 | 12 | no strokes | 具 | 鼎 廾 | 鼎 + 廾 | 俱 具 填 巅 巔 惧 慎 真 鎮 镇 顛 颠 |
 | 11 | no strokes | 千 | 人 | 一 + 人 | 乖 動 千 懂 插 種 腫 董 衝 迁 重 |
 | 11 | no strokes | 青 | 生 井 | 生 + 井 | 情 晴 清 猜 睛 精 請 请 青 静 靜 |
@@ -177,7 +177,6 @@ Gaps: 1112.
 | 3 | no story | 夏 | 夏 |  | 厦 夏 廈 |
 | 3 | no story | 宁 | 宁 |  | 宁 拧 貯 |
 | 3 | no story | 首 | 𩠐 |  | 導 道 首 |
-| 3 | simplification | 关 |  | Simplified from 関 (elimination of 門). | 关 联 送 |
 | 2 | no strokes | 㝵 | 石 疑 | 石 + 疑 | 得 碍 |
 | 2 | no strokes | 为 | 又 象 | 又 + 象 | 为 伪 |
 | 2 | no strokes | 之 | 止 一 | 止 + 一 | 之 芝 |
@@ -280,6 +279,7 @@ Gaps: 1112.
 | 2 | no story | 為 | 爲 |  | 偽 為 |
 | 2 | no story | 率 | 率 |  | 摔 率 |
 | 2 | no story | 粦 | 粦 |  | 憐 鄰 |
+| 2 | simplification | 关 |  | Simplified from 関 (elimination of 門). | 关 送 |
 | 2 | simplification | 务 |  | Simplified from 務 (elimination of 矛) | 务 雾 |
 | 2 | simplification | 壳 |  | Simplified from 殻 (elimination of 殳). | 壳 殼 |
 | 2 | simplification | 备 |  | Simplified from 俻 (elimination of 亻), a variant of 備. Officially adopted as the simplified form of 備 in the Chinese Character Simplification Scheme (《漢字簡化方案》) in 1956. | 备 惫 |
@@ -694,6 +694,7 @@ Gaps: 1112.
 | 1 | sound far | 攜 | 巂 | xié vs guī | 攜 |
 | 1 | sound far | 攝 | 聶 | shè vs niè | 攝 |
 | 1 | sound far | 收 | 丩 | shōu vs jiū | 收 |
+| 1 | sound far | 数 | 娄 | shù vs lóu | 数 |
 | 1 | sound far | 敲 | 高 | qiāo vs gāo | 敲 |
 | 1 | sound far | 數 | 婁 | shù vs lóu | 數 |
 | 1 | sound far | 斜 | 余 | xié vs yú | 斜 |
