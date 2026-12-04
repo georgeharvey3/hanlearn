@@ -32,6 +32,7 @@ const { buildExampleSentences, unfilledOf } = require('./exampleSentences');
 const {
   breakdownFileName,
   buildBreakdowns,
+  wordCharsOf,
   compareWithWiktionary,
   parseMakeMeAHanzi,
 } = require('./componentBreakdown');
@@ -280,6 +281,59 @@ const licenseText = ({ licence }) => [
 /** The committed sources of the component breakdown (#528). */
 const COMPONENTS_DIR = path.join(__dirname, 'components');
 
+/** The record of the review pass of the meaning trees (#618): see components/REVIEW.md. */
+const REVIEWS_PATH = path.join(COMPONENTS_DIR, 'reviews.json');
+
+/**
+ * The final gate of the review pass (#618). The last pull request of the pass
+ * sets it to true: a story then comes only from stories.json, and a node with
+ * no line there fails the build.
+ */
+const FINAL_GATE = false;
+
+/**
+ * The inputs of buildBreakdowns for the HSK characters of `catalogue`, from
+ * the committed files, with no network. `words` is the clean CC-CEDICT.
+ */
+function breakdownInputs(words, catalogue) {
+  const sourceDir = path.join(COMPONENTS_DIR, 'source');
+  const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(...parts), 'utf8'));
+  const chars = catalogue.flatMap((list) =>
+    list.entries.flatMap((entry) => [...entry.simp, ...entry.trad]),
+  );
+  // The traditional forms of each simplified character, from the HSK words
+  // that write it (开 in 开始, 開 in 開始). A meaning tree takes the origin of a
+  // redirect only for such a pair.
+  const tradForms = {};
+  for (const entry of catalogue.flatMap((list) => list.entries)) {
+    const simp = [...entry.simp];
+    const trad = [...entry.trad];
+    if (simp.length !== trad.length) continue;
+    simp.forEach((c, i) => {
+      if (c !== trad[i]) (tradForms[c] ??= new Set()).add(trad[i]);
+    });
+  }
+  const medians = readJson(sourceDir, 'stroke-medians.json').medians;
+  return {
+    chars,
+    tradForms,
+    entries: parseMakeMeAHanzi(fs.readFileSync(path.join(sourceDir, 'dictionary.txt'), 'utf8')),
+    strokeCounts: readJson(sourceDir, 'stroke-counts.json').counts,
+    strokeEnds: Object.fromEntries(Object.entries(medians).map(([char, m]) => [char, endsOf(m)])),
+    animcjk: readJson(sourceDir, 'animcjk.json'),
+    definitions: readJson(COMPONENTS_DIR, 'definitions.json').definitions,
+    labels: readJson(COMPONENTS_DIR, 'labels.json'),
+    origins: readJson(COMPONENTS_DIR, 'origins.json').origins,
+    glyphs: readJson(sourceDir, 'wiktionary-glyphs.json').glyphs,
+    loans: readJson(COMPONENTS_DIR, 'loans.json'),
+    stories: readJson(COMPONENTS_DIR, 'stories.json').stories,
+    medians,
+    words: wordCharsOf(words),
+    finalGate: FINAL_GATE,
+    record: readJson(REVIEWS_PATH).reviews,
+  };
+}
+
 /**
  * Write one component breakdown file for each character of the HSK words,
  * from the committed AnimCJK and Make Me a Hanzi data, the definitions file
@@ -295,32 +349,12 @@ const COMPONENTS_DIR = path.join(__dirname, 'components');
  * - the definitions file holds a text that no breakdown uses
  * - the labels file gives a label to a part that is in no breakdown
  * - the origins file gives an origin to a character with no breakdown file
+ * - a reviewed node has a story that names a part that is not drawn, and
+ *   leaves a drawn shape unmapped
  */
-function buildComponentBreakdowns(catalogue, outputDir) {
+function buildComponentBreakdowns(words, catalogue, outputDir) {
   const sourceDir = path.join(COMPONENTS_DIR, 'source');
-  const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(...parts), 'utf8'));
-  const chars = catalogue.flatMap((list) =>
-    list.entries.flatMap((entry) => [...entry.simp, ...entry.trad]),
-  );
-  const result = buildBreakdowns({
-    chars,
-    entries: parseMakeMeAHanzi(fs.readFileSync(path.join(sourceDir, 'dictionary.txt'), 'utf8')),
-    strokeCounts: readJson(sourceDir, 'stroke-counts.json').counts,
-    strokeEnds: Object.fromEntries(
-      Object.entries(readJson(sourceDir, 'stroke-medians.json').medians).map(([char, medians]) => [
-        char,
-        endsOf(medians),
-      ]),
-    ),
-    animcjk: readJson(sourceDir, 'animcjk.json'),
-    definitions: readJson(COMPONENTS_DIR, 'definitions.json').definitions,
-    labels: readJson(COMPONENTS_DIR, 'labels.json'),
-    origins: readJson(COMPONENTS_DIR, 'origins.json').origins,
-    glyphs: readJson(sourceDir, 'wiktionary-glyphs.json').glyphs,
-    loans: readJson(COMPONENTS_DIR, 'loans.json'),
-    stories: readJson(COMPONENTS_DIR, 'stories.json').stories,
-    medians: readJson(sourceDir, 'stroke-medians.json').medians,
-  });
+  const result = buildBreakdowns(breakdownInputs(words, catalogue));
   if (result.unresolved.length) {
     throw new Error(
       'These parts have no definition with their stroke count. Add each one to ' +
@@ -349,6 +383,19 @@ function buildComponentBreakdowns(catalogue, outputDir) {
     throw new Error(
       'migration/components/stories.json gives a story that no meaning tree uses: ' +
         result.unusedStories.join(' '),
+    );
+  }
+  if (result.storyless.length) {
+    throw new Error(
+      'After the final gate, every node needs a line in migration/components/stories.json. ' +
+        'These nodes have none: ' + result.storyless.join(' '),
+    );
+  }
+  if (result.unmapped.length) {
+    throw new Error(
+      'These reviewed nodes have a story that names parts that are not drawn, and it does not ' +
+        'say what each drawn shape was (REVIEW.md, rule 6). Name each shape in the story, or ' +
+        'flag the node: ' + result.unmapped.join(', '),
     );
   }
   if (result.unknownOrigins.length) {
@@ -401,6 +448,11 @@ function buildComponentBreakdowns(catalogue, outputDir) {
   console.log('Parts that still use the fallback label: ' + result.fallback.length);
   writeWiktionaryDifferences(Object.values(result.index));
   writeOriginGaps(result.gaps);
+  const { reviewed, stale, flagged, unreviewed } = result.reviews;
+  console.log(
+    'Nodes of the meaning trees (#618): ' + reviewed + ' reviewed, ' + stale + ' stale, ' +
+      (unreviewed + flagged) + ' unreviewed (' + flagged + ' flagged).',
+  );
 }
 
 /** The report of the gaps of the origin data (#613). */
@@ -794,7 +846,7 @@ function buildDictionary() {
   buildSentences(words, catalogue, ranks, path.join(outputDir, 'sentences'));
 
   console.log('Writing the component breakdowns...');
-  buildComponentBreakdowns(catalogue, path.join(outputDir, 'breakdowns'));
+  buildComponentBreakdowns(words, catalogue, path.join(outputDir, 'breakdowns'));
 
 
   console.log('Writing the handwriting templates...');
@@ -840,4 +892,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { readCedict, readCleanCedict, emptiedReport, chengyuRowsOf, resolveHsk, sentenceInputs, GENERATED_PATH, BLOCKED_PATH, DISTRACTORS_PATH, BLOCKED_DISTRACTORS_PATH };
+module.exports = { breakdownInputs, COMPONENTS_DIR, REVIEWS_PATH, readCedict, readCleanCedict, emptiedReport, chengyuRowsOf, resolveHsk, sentenceInputs, GENERATED_PATH, BLOCKED_PATH, DISTRACTORS_PATH, BLOCKED_DISTRACTORS_PATH };

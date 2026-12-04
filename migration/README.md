@@ -216,14 +216,19 @@ These rules give the origin of a character:
 
 Each part has a **role** in its parent: `meaning`, `sound`, `shape`, `empty` or `unexplained`.
 
-The files hold no Wiktionary text. The story of a character comes from `components/stories.json`, then from Make Me a Hanzi when its type agrees with Wiktionary. A meaning-and-sound character has no story, because its roles tell it. A Claude Code session writes each line of `stories.json` in its own words from the Wiktionary glyph origin, as for `loans.json`. The build stops when a line of `stories.json` is in no meaning tree.
+The files hold no Wiktionary text. The story of a character comes from `components/stories.json`, for every type of origin. With no line there, it comes from Make Me a Hanzi when its type agrees with Wiktionary. A meaning-and-sound character shows a story only from `stories.json`. A Claude Code session writes each line of `stories.json` in its own words from the Wiktionary glyph origin, as for `loans.json`. The build stops when a line of `stories.json` is in no meaning tree.
 
-`components/origins.json` overrides the origin of a character that Wiktionary does not tag. It has the shape of a Make Me a Hanzi etymology, or `null` for no origin. The build stops when an override names a character with no breakdown file.
+A node shows pinyin only when its character is a word, or when its role is sound. A word is a character with a one-character CC-CEDICT entry, and a sense that is more than a radical note. So a side form (氵 扌 辶) shows no pinyin.
+
+A line of `stories.json`, `labels.json`, `origins.json` or `definitions.json` can carry a `reason`: `{ "story": "…", "reason": "…" }`. The build reads only the text. See `components/REVIEW.md` for each shape.
+
+`components/origins.json` overrides the origin of a character that Wiktionary does not tag. It has the shape of a Make Me a Hanzi etymology, or `null` for no origin. A line with a reason gives no origin as `{ "type": "none", "reason": "…" }`. The build stops when an override names a character with no breakdown file.
 
 The build writes `components/origin-gaps.md`. Each row is one gap, with the HSK characters that it touches, and the rows that touch the most characters come first. No gap stops the build. The gaps are:
 
 - **no strokes**: a part of an origin matches no strokes.
 - **too few strokes**: the parts of an origin hold too few of the strokes.
+- **no parts**: Wiktionary gives a compound, but names its parts in words, not with "+".
 - **sound far**: a sound part shares neither its initial nor its final with the character.
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and `stories.json` has no line. Add one.
 - **simplification**: a "Simplified from" note does not parse.
@@ -250,7 +255,13 @@ A part with no entry in the labels file takes the first sense of its Make Me a H
 
 The labels file holds the learner label of the most frequent parts in HSK 1–7 (#531), and of every part of the HSK 1–3 trees of that time (#532). It also holds a label for each stroke and for the frequent forms that AnimCJK names. A side form takes its learner name (亻 is "person", not "man"). A character takes the sense that a learner needs inside other characters (凶 is "fierce", not "culprit").
 
-The build stops when the labels file gives a label, or a shape, to a part that is in no meaning tree. A label also counts when it keeps a group of the stroke index whole in a meaning tree.
+`byForm` in the labels file gives a label for each form of a part with two origins: `"月": { "月": "moon", "⺼": "flesh", "肉": "flesh" }`. When the origin of the parent names one of these forms (semantic ⺼ in 肝), the part takes its label and its story, and `w` names the form. A shape part, or a part that no origin names, keeps its label from `labels` ("moon or flesh"). The build stops when a form of `byForm` is in no tree.
+
+A part drawn as another form is the form that the origin names: 可 names 丂, and its strokes draw 丁. The part takes the label, the story and the type of 丂, `w` names it, and it shows no parts of 丁. Only a sound part shows pinyin, the sound of 丂. The part is a level of the review node of 丂.
+
+`inOrigin` in the labels file gives the label of a part in the origin of one parent: `"月": { "明": "moon", "肝": "flesh" }`. It comes before `labels`.
+
+The build stops when the labels file gives a label, or a shape, to a part that is in no meaning tree. A label also counts when it keeps a group of the stroke index whole in a meaning tree. The build also stops when a label of `inOrigin` is in no tree.
 
 ### The Wiktionary comparison
 
@@ -300,7 +311,17 @@ The build prints these lists for a person to review:
 - The number of parts that a top character draws in another stroke order.
 - The number of AnimCJK texts in use with another operand count.
 
+The build prints the counts of the review pass of the meaning trees: the reviewed, stale and unreviewed nodes. No count stops the build.
+
 `node migration/review-breakdowns.js <characters> [output file]` writes a page that draws the breakdown of the characters. Each picture shows one part that splits, with its own parts in colors. The page reads the breakdown files of the last build, and the browser downloads the stroke outlines from the CDN.
+
+### The review pass
+
+Claude Code sessions review each node of the meaning trees one time (#618). `components/REVIEW.md` is the prompt of a session: the steps and the rubric. `node migration/review-meanings.js` writes the next batch, with the evidence and one picture of each node, to `components/scratch/`. `--done` records the verdicts in `components/reviews.json` and writes the page of the trees before and after the batch. The rules of the queue and the record are pure, in `meaningReview.js`.
+
+`components/reviews.json` maps each node to the hash of its level, its verdict and the date. A change to the node changes its hash, and the node goes back to the queue.
+
+`FINAL_GATE` in `build-dictionary.js` stays `false` until the pass is complete. After the pass, a story comes only from `stories.json`, and a node with no line there stops the build.
 
 ## Handwriting Template Build
 
