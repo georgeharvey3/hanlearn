@@ -24,6 +24,35 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 - **Found by the Wiktionary check.** `wiktionary-differences.md` lists each
   split that differs from Wiktionary (#563). The check found 獄, 击, 那, 我
   and 皮. It cannot find 酉 or 丅, because Wiktionary gives the same split.
+- **A form with two origins has one label in every tree.** Found by the
+  pilot batch of the review pass (#618). One form stands for two parts,
+  and the labels file gives it one label in every tree. Entries, flagged in
+  `reviews.json`:
+  - 月: "moon" (明) or "flesh" (肝). Wiktionary names the flesh form ⺼ in
+    the origin of each parent ("semantic ⺼ … + phonetic 干").
+  - 阝: "hill" (阜, at the left) or "town" (邑, at the right).
+  - 寸: Wiktionary gives "Two separate characters with this form": a loan
+    from 尊 for a unit of length, and a hand that marks the elbow (肘).
+  - 儿: Wiktionary gives "a standing person. A radical form of 人", and also
+    "Simplified from 兒". One story line cannot tell both.
+  - 亠: Wiktionary gives "A couvercle with a handle on top", but "in 高, 京,
+    亭, and 亮 it represents the roof of a tower".
+  - 八: Wiktionary gives "two bent lines … to divide", borrowed for "eight".
+    The part in 分 means "divide", not "eight".
+
+  **Status:** fixed (#621). Decided at the pilot review:
+  - 月 and 阝: `byForm` in `labels.json` gives a label for each form that
+    the origin of a parent names (⺼, 肉, 阜, 邑). Each named form is a
+    review node with its own story line. A part that no origin names keeps
+    "moon or flesh" or "mound or town".
+  - 寸, 儿, 亠 and 八: no source names the origin in each tree. Each one
+    has a label that names both origins, and a story that tells both
+    (`REVIEW.md` rule 14).
+
+  A related question: Wiktionary also lists characters where a form is a
+  false friend (土 in 走 and 金, 田 in 果). These parts have the role
+  "shape" there, but they still show the label "earth" or "field". The
+  pilot accepted 土 and 田.
 
 ## Entries
 

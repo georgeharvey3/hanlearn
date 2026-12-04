@@ -86,6 +86,14 @@ describe('nodesOf', () => {
     expect(node('他').drawn).toEqual([{ top: '他', s: null, p: [{ c: '亻', s: [0, 1] }, { c: '也', s: [2, 3, 4] }] }]);
   });
 
+  it('gives where each level appears: its role in each parent, with the trees and one example', () => {
+    const 也 = node('也');
+    const uses = 也.uses.flat();
+    expect(uses).toContainEqual({ role: null, trees: 1, example: '也' });
+    expect(uses).toContainEqual({ role: 'sound', trees: 3, example: '地' });
+    expect(也.uses).toHaveLength(也.levels.length);
+  });
+
   it('leaves out a stroke and a part with no character', () => {
     const withStrokes = {
       a: { c: '十', k: 'ideographic', p: [{ c: null, s: [0], l: null, r: 'unexplained' }, { c: '丨', s: [1], l: 'line', r: 'shape' }] },

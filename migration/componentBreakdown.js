@@ -782,7 +782,8 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  * - `fallback`: the parts that the labels file does not label: they show the
  *   first sense of a dictionary, or no label
  * - `unused`: the labels of the labels file, and its `shapes`, whose part is
- *   in no meaning tree, and each label of `inOrigin` that no tree applies
+ *   in no meaning tree, each label of `inOrigin` that no tree applies, and
+ *   each form of `byForm` that no origin names ("月 as 肉")
  *   ("月 in 明")
  * - `unusedDefinitions`: the texts of the definitions file that no breakdown
  *   uses
@@ -803,6 +804,9 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  * `stories` and `medians` too: see sourcesOf in meaningTree.js. They also
  * read:
  *
+ * - `labels.byForm`: the label of each form of a part with two origins, as
+ *   the origin of the parent names it (月: { 月: "moon", ⺼: "flesh" }). See
+ *   applyForm in meaningTree.js
  * - `labels.inOrigin`: the label of a part in the origin of one parent, part
  *   to parent to label (月: { 明: "moon", 肝: "flesh" })
  * - `words`: the characters that are words (wordCharsOf). A node shows pinyin
@@ -838,6 +842,9 @@ function buildBreakdowns({
   const storyTexts = textsOf(stories, 'story');
   const inOrigin = Object.fromEntries(
     Object.entries(labels?.inOrigin ?? {}).map(([c, byParent]) => [c, textsOf(byParent, 'label')]),
+  );
+  const byForm = Object.fromEntries(
+    Object.entries(labels?.byForm ?? {}).map(([c, forms]) => [c, textsOf(forms, 'label')]),
   );
   const context = breakdownContext({ entries, strokeCounts, strokeEnds, animcjk, definitions, labels, origins: originTexts });
   const index = {};
@@ -875,12 +882,13 @@ function buildBreakdowns({
     strokeCounts,
     medians,
     inOrigin,
+    byForm,
     words,
     finalGate,
   });
   // The nodes of the review pass (#618), and the nodes with no story line,
   // which fail the build after the final gate.
-  const nodes = nodesOf(trees.files);
+  const nodes = nodesOf(trees.files, { byForm });
   const storyless = finalGate ? nodes.map((n) => n.c).filter((c) => !storyTexts[c]).sort() : [];
   // The parts that a meaning tree shows: only their labels stay in the labels file.
   const shown = new Set();
@@ -913,6 +921,7 @@ function buildBreakdowns({
     unused: [
       ...[...new Set([...Object.keys(context.labels), ...context.shapes])].filter((char) => !shown.has(char)).sort(),
       ...trees.unusedInOrigin,
+      ...trees.unusedForms,
     ],
     unusedDefinitions: fileDefinitions.filter((d) => !context.used.has(d)).map((d) => d.text),
     selfNamed: [...selfNamed].sort(),
