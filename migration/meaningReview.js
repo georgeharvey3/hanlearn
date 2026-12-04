@@ -80,9 +80,10 @@ const drawnOf = (part, top, isTop) => ({
  * where each level appears: `[{ role, trees, example }]`, one entry for each
  * role in a parent (null for the node's own tree), the most trees first.
  * `holders` gives the HSK characters whose tree holds the node, in code
- * point order.
+ * point order. A part written for a form of `byForm` (月 for ⺼) is a level
+ * of the node of that form.
  */
-function nodesOf(files) {
+function nodesOf(files, { byForm = {} } = {}) {
   const byChar = new Map();
   const add = (part, top, isTop) => {
     const c = part.c;
@@ -100,10 +101,12 @@ function nodesOf(files) {
     entry.uses.get(role).trees.add(top);
     n.holders.add(top);
   };
-  // A part written for another form (月 for the flesh ⺼) belongs to the node of that form.
+  // A part written for a form of byForm (月 for the flesh ⺼) belongs to the
+  // node of that form. Any other written-for part stays with its drawn form.
   const walk = (parts, top) => {
     for (const part of parts ?? []) {
-      if (part.c) add(part.w ? { ...part, c: part.w } : part, top, false);
+      const form = part.w !== undefined && byForm[part.c]?.[part.w] !== undefined;
+      if (part.c) add(form ? { ...part, c: part.w } : part, top, false);
       walk(part.p, top);
     }
   };

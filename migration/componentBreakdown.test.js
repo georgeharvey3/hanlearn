@@ -416,6 +416,12 @@ describe('the meaning tree of buildBreakdowns', () => {
       const result = build(['肝'], { labels, stories });
       expect(result.nodes.map((n) => n.c)).toContain('⺼');
     });
+
+    it('keeps a part written for a form outside byForm in the node of its drawn form', () => {
+      const result = build(['肝'], { labels: { ...labels, byForm: {} }, stories });
+      expect(result.nodes.map((n) => n.c)).toContain('月');
+      expect(result.nodes.map((n) => n.c)).not.toContain('⺼');
+    });
   });
 
   it('shows pinyin only on a sound part and on a character that is a word', () => {
