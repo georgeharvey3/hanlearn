@@ -790,7 +790,7 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  * - `selfNamed`: the parts that have the name of a character above them, as
  *   "top > part". A character never holds itself
  * - `unknownOrigins`: the characters of the origin overrides that have no
- *   breakdown file (a typo)
+ *   breakdown file and are no node of a meaning tree (a typo)
  * - `unusedStories`: the characters of the stories file that no meaning tree
  *   uses
  * - `nodes`: the nodes of the review pass (#618): see nodesOf in
@@ -839,6 +839,9 @@ function buildBreakdowns({
   const originTexts = Object.fromEntries(
     Object.entries(origins ?? {}).map(([c, o]) => [c, o?.type === 'none' ? null : o]),
   );
+  // A line with a reason is a decision of the review pass (#618): it wins
+  // over a Wiktionary type tag too.
+  const reviewedOrigins = new Set(Object.entries(origins ?? {}).filter(([, o]) => o?.reason).map(([c]) => c));
   const storyTexts = textsOf(stories, 'story');
   const inOrigin = Object.fromEntries(
     Object.entries(labels?.inOrigin ?? {}).map(([c, byParent]) => [c, textsOf(byParent, 'label')]),
@@ -879,16 +882,18 @@ function buildBreakdowns({
     loans,
     stories: storyTexts,
     origins: originTexts,
+    reviewedOrigins,
     strokeCounts,
     medians,
     inOrigin,
     byForm,
+    labels: textsOf(labels?.labels ?? {}, 'label'),
     words,
     finalGate,
   });
   // The nodes of the review pass (#618), and the nodes with no story line,
   // which fail the build after the final gate.
-  const nodes = nodesOf(trees.files, { byForm });
+  const nodes = nodesOf(trees.files);
   const storyless = finalGate ? nodes.map((n) => n.c).filter((c) => !storyTexts[c]).sort() : [];
   // The parts that a meaning tree shows: only their labels stay in the labels file.
   const shown = new Set();
@@ -925,7 +930,10 @@ function buildBreakdowns({
     ],
     unusedDefinitions: fileDefinitions.filter((d) => !context.used.has(d)).map((d) => d.text),
     selfNamed: [...selfNamed].sort(),
-    unknownOrigins: [...context.origins.keys()].filter((char) => !index[breakdownFileName(char)]).sort(),
+    // A part of a meaning tree reads its override too (吕 in 营).
+    unknownOrigins: [...context.origins.keys()]
+      .filter((char) => !index[breakdownFileName(char)] && !nodes.some((n) => n.c === char))
+      .sort(),
   };
 }
 

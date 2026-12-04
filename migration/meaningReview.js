@@ -21,7 +21,7 @@ const VERDICTS = ['ok', 'changed', 'flagged'];
 const STORY_WORDS = 15;
 
 /** The size of a batch after the pilot. */
-const BATCH_SIZE = 100;
+const BATCH_SIZE = 500;
 
 const compareText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -80,10 +80,10 @@ const drawnOf = (part, top, isTop) => ({
  * where each level appears: `[{ role, trees, example }]`, one entry for each
  * role in a parent (null for the node's own tree), the most trees first.
  * `holders` gives the HSK characters whose tree holds the node, in code
- * point order. A part written for a form of `byForm` (月 for ⺼) is a level
- * of the node of that form.
+ * point order. A part written for another form (月 for ⺼, 丁 for 丂) is a
+ * level of the node of that form.
  */
-function nodesOf(files, { byForm = {} } = {}) {
+function nodesOf(files) {
   const byChar = new Map();
   const add = (part, top, isTop) => {
     const c = part.c;
@@ -101,12 +101,11 @@ function nodesOf(files, { byForm = {} } = {}) {
     entry.uses.get(role).trees.add(top);
     n.holders.add(top);
   };
-  // A part written for a form of byForm (月 for the flesh ⺼) belongs to the
-  // node of that form. Any other written-for part stays with its drawn form.
+  // A part written for another form (月 for the flesh ⺼, 丁 for 丂 in 可)
+  // shows the label and the story of that form, so it belongs to its node.
   const walk = (parts, top) => {
     for (const part of parts ?? []) {
-      const form = part.w !== undefined && byForm[part.c]?.[part.w] !== undefined;
-      if (part.c) add(form ? { ...part, c: part.w } : part, top, false);
+      if (part.c) add(part.w ? { ...part, c: part.w } : part, top, false);
       walk(part.p, top);
     }
   };

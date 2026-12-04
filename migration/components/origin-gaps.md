@@ -12,62 +12,21 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 1112.
+Gaps: 958.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
-| 43 | no strokes | 钅 | 士 呂 亼 | 士 + 呂 + 亼 | 衔 针 钉 钓 钙 钞 钟 钢 钥 钦 钧 钩 +31 |
-| 42 | no strokes | 金 | 士 呂 亼 | 士 + 呂 + 亼 | 欽 瀏 金 釘 針 釣 鈔 鈞 鈴 鉗 鉛 鉤 +30 |
-| 31 | no parts | 从 |  | Ideogrammic compound (會意) – a person (人) walking with another person in the same | 丛 从 俠 儉 劍 坐 夾 峽 座 從 挫 挾 +19 |
-| 22 | no strokes | 尚 | 八 向 | 八 + 向 | 倘 償 党 嘗 堂 嫦 尚 常 廠 掌 撐 擋 +10 |
-| 21 | no strokes | 廾 | 𠂇 又 | 𠂇 + 又 | 卉 喷 噴 墳 开 异 弃 弄 弈 弊 愤 憤 +9 |
-| 20 | no strokes | 飠 | 亼 皀 | 亼 + 皀 | 蝕 飢 飯 飲 飼 飽 飾 餃 餅 餌 餒 餓 +8 |
-| 17 | no strokes | 共 | 廾 口 | 廾 + 口 | 供 共 哄 巷 恭 拱 撰 暴 曝 殿 洪 港 +5 |
-| 16 | no strokes | 生 | 屮 | 屮 + 一 | 剷 姓 性 星 牲 猩 生 產 甦 窿 胜 腥 +4 |
-| 16 | no strokes | 甫 | 屮 田 | 屮 + 田 | 傅 博 哺 捕 搏 敷 縛 缚 膊 葡 薄 補 +4 |
-| 16 | no strokes | 饣 | 亼 皀 | 亼 + 皀 | 蚀 饥 饭 饱 饲 饵 饶 饺 饼 饿 馁 馅 +4 |
-| 14 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 关 凑 吞 天 奏 娱 揍 添 湊 联 舔 誤 +2 |
-| 13 | no strokes | 见 | 目 卩 | 目 + 卩 | 揽 搅 现 窥 缆 舰 见 观 规 觅 视 览 +1 |
-| 12 | no strokes | 具 | 鼎 廾 | 鼎 + 廾 | 俱 具 填 巅 巔 惧 慎 真 鎮 镇 顛 颠 |
-| 11 | no strokes | 千 | 人 | 一 + 人 | 乖 動 千 懂 插 種 腫 董 衝 迁 重 |
-| 11 | no strokes | 青 | 生 井 | 生 + 井 | 情 晴 清 猜 睛 精 請 请 青 静 靜 |
-| 10 | no strokes | 去 | 大 口 | 大 + 口 | 丟 丢 劫 却 去 怯 摆 法 罢 脚 |
-| 10 | no strokes | 寺 | 𡳿 又 | 𡳿 + 又 | 侍 寺 峙 待 持 時 特 等 詩 诗 |
-| 10 | no strokes | 昜 | 丂 | 日 + 丂 | 場 揚 暢 楊 湯 燙 盪 腸 蕩 陽 |
-| 10 | no strokes | 釒 | 士 呂 亼 | 士 + 呂 + 亼 | 鈣 銳 鋁 鎊 鏈 鏟 鏽 鑑 鑲 鑽 |
-| 9 | no strokes | 佥 | 竹 僉 | 竹 + 僉 | 俭 剑 捡 敛 检 签 脸 险 验 |
-| 9 | no strokes | 旁 | 同 | 同 + 方 | 傍 旁 榜 磅 膀 謗 谤 鎊 镑 |
-| 9 | no strokes | 真 | 貝 𠂈 | 貝 + 𠂈 | 填 巅 巔 慎 真 鎮 镇 顛 颠 |
+| 12 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 关 凑 吞 天 奏 娱 揍 添 湊 舔 誤 误 |
 | 9 | no parts | 兼 |  | Ideogrammic compound (會意 /会意): Hand 又 (as in 肀) holding two grain stalks 禾. Comp | 兼 嫌 廉 歉 簾 謙 谦 賺 赚 |
-| 9 | no parts | 化 |  | Ideogrammic compound (會意 /会意) of two 人 (“person”), one upright (亻) and one upsid | 化 华 哗 花 訛 讹 貨 货 靴 |
 | 9 | sound far | 反 | 𠂆 | fǎn vs yì | 反 叛 扳 板 版 贩 返 飯 饭 |
-| 9 | no story | 釆 | 釆 |  | 奧 審 悉 播 番 竊 翻 释 釋 |
-| 8 | no strokes | 半 | 八 牛 | 八 + 牛 | 伴 判 半 叛 拌 畔 胖 衅 |
-| 8 | no strokes | 咅 | 否 | 丶 + 否 | 倍 剖 培 菩 賠 赔 部 陪 |
-| 8 | no strokes | 辟 | 卩 䇂 | 卩 + 䇂 | 僻 劈 壁 臂 譬 辟 避 闢 |
-| 8 | no strokes | 𠃓 | 日 丂 | 日 + 丂 | 场 扬 杨 汤 烫 畅 肠 荡 |
+| 8 | no parts | 化 |  | Ideogrammic compound (會意 /会意) of two 人 (“person”), one upright (亻) and one upsid | 化 华 花 訛 讹 貨 货 靴 |
 | 8 | no parts | 多 |  | Ideogrammic compound (會意 /会意) – two pieces of meat (肉). In the bronze script, 肉  | 侈 哆 多 够 夠 夥 爹 移 |
 | 8 | no parts | 戋 |  | Simplified from 戔 | 残 浅 溅 盏 线 贱 践 钱 |
-| 8 | no parts | 𠤎 |  |  | 化 华 哗 花 讹 貨 货 靴 |
 | 8 | no story | 畐 | 畐 |  | 副 富 幅 福 蔔 輻 辐 逼 |
-| 7 | no strokes | 付 | 又 | 亻 + 又 + 寸 | 付 俯 咐 府 符 腐 附 |
-| 7 | no strokes | 兌 | 㕣 | 㕣 + 儿 | 兌 悅 稅 脫 說 銳 閱 |
-| 7 | no strokes | 臽 | 鹿 凵 | 鹿 + 凵 | 掐 焰 閻 阎 陷 餡 馅 |
-| 7 | no strokes | 襄 | 𤕦 | 𤕦 + 衣 | 嚷 壤 攘 讓 釀 鑲 镶 |
-| 7 | no strokes | 重 | 人 東 | 人 + 東 | 動 懂 種 腫 董 衝 重 |
-| 7 | no strokes | 麻 | 𣏟 | 厂 + 𣏟 | 嘛 摩 磨 蘑 魔 麻 麼 |
 | 7 | no parts | 戔 |  | He Linyi: Ideogrammic compound (會意 /会意) (OC *zlaːn): two 戈 (“spear”) facing each | 殘 淺 濺 盞 賤 踐 錢 |
+| 7 | no parts | 𠤎 |  |  | 化 华 花 讹 貨 货 靴 |
 | 7 | sound far | 奇 | 可 | qí vs kě | 倚 奇 寄 椅 畸 騎 骑 |
 | 7 | sound far | 曷 | 匃 | hé vs gài | 喝 揭 歇 渴 竭 藹 遏 |
-| 6 | no strokes | 䜌 | 絲 | 絲 + 言 | 孿 彎 戀 灣 蠻 變 |
-| 6 | no strokes | 产 | 生 产 | 生 + 产 | 产 剷 薩 鏟 铲 颜 |
-| 6 | no strokes | 光 | 火 卩 | 火 + 卩 | 光 恍 晃 耀 輝 辉 |
-| 6 | no strokes | 卑 | 甲 𠂇 | 甲 + 𠂇 | 卑 啤 牌 痺 碑 脾 |
-| 6 | no strokes | 吕 | 㫃 从 | 㫃 + 从 | 侣 宫 營 营 鋁 铝 |
-| 6 | no strokes | 員 | 〇 鼎 | 〇 + 鼎 | 勛 員 圓 損 隕 韻 |
-| 6 | no strokes | 壽 | 耂 𢏚 | 耂 + 𢏚 | 壽 濤 疇 禱 籌 鑄 |
-| 6 | no strokes | 寿 | 耂 𢏚 | 耂 + 𢏚 | 寿 涛 畴 祷 筹 铸 |
-| 6 | no strokes | 𦰩 | 水 熯 | 水 + 熯 | 嘆 攤 漢 灘 癱 難 |
 | 6 | no parts | 卓 |  | Ideogrammic compound (會意 /会意) of a child (子) with a type of flag (ㅏ) on their he | 卓 悼 掉 綽 绰 罩 |
 | 6 | no parts | 吉 |  | Ideogrammic compound (會意 /会意) – originally 圭 and 口 in the oracle bone script. Th | 吉 檯 洁 結 结 臺 |
 | 6 | no parts | 复 |  | Ideogrammic compound (會意 /会意). | 复 履 復 腹 複 覆 |
@@ -75,50 +34,14 @@ Gaps: 1112.
 | 6 | no parts | 夾 |  | Ideogrammic compound (會意 /会意) – one person (大) holding two other people (人) unde | 俠 夾 峽 挾 狹 頰 |
 | 6 | no parts | 用 |  | Phono-semantic compound (形聲 /形声): formed by adding a handle to 同 (OC *lˤoŋ). | 佣 傭 庸 憊 拥 用 |
 | 6 | simplification | 产 |  | Simplified from 産 (a variant of 產) by removing 生. | 产 剷 薩 鏟 铲 颜 |
-| 5 | no strokes | 乡 | 𠨍 皀 | 𠨍 + 皀 | 乡 嚮 擁 鄉 響 |
 | 5 | no strokes | 亲 | 辛 見 | 辛 + 見 | 亲 新 薪 襯 親 |
-| 5 | no strokes | 兩 | 㒳 | 一 + 㒳 | 倆 兩 滿 瞞 輛 |
-| 5 | no strokes | 勾 | 丩 口 | 丩 + 口 | 勾 构 沟 购 钩 |
-| 5 | no strokes | 匀 | 螾 呂 | 螾 + 呂 | 匀 均 鈞 钧 韵 |
-| 5 | no strokes | 员 | 〇 鼎 | 〇 + 鼎 | 勋 员 圆 损 陨 |
-| 5 | no strokes | 婁 | 爪 角 | 爪 + 角 + 女 | 屢 摟 數 樓 縷 |
-| 5 | no strokes | 戍 | 人 | 人 + 戈 | 幾 機 蔑 襪 譏 |
-| 5 | no strokes | 更 | 𰀒 攴 | 𰀒 + 攴 | 便 更 甦 硬 鞭 |
-| 5 | no strokes | 有 | 又 肉 | 又 + 肉 | 有 淆 賄 贿 郁 |
-| 5 | no strokes | 疑 | 夂 | 大 + 夂 + 丨 | 凝 擬 疑 癡 礙 |
-| 5 | no strokes | 皆 | 虍 几 口 | 虍 + 几 + 口 | 楷 皆 諧 谐 階 |
-| 5 | no strokes | 直 | 目 | 目 + 丨 | 值 植 殖 直 置 |
-| 5 | no strokes | 睪 | 目 矢 | 目 + 矢 | 擇 澤 繹 譯 釋 |
-| 5 | no strokes | 隶 | 隶 | 隶 | 康 慷 逮 隶 隸 |
-| 5 | no strokes | 𠬤 | 目 矢 | 目 + 矢 | 择 泽 绎 译 释 |
 | 5 | too few strokes | 票 |  | 0/11 strokes | 標 漂 票 飄 飘 |
 | 5 | no parts | 介 |  | Ideogrammic compound (會意 /会意): 人 (“person”) + two marks encompassing, indicating | 介 价 尬 界 阶 |
 | 5 | no parts | 卒 |  | There were 5 forms of 卒 in Shang oracle bone script (Qiu, 1990; Xuan, 2012): | 卒 碎 粹 翠 醉 |
 | 5 | no parts | 堇 |  | Ideogrammic compound (會意 /会意) — a person (大) being burned in a sacrificial cerem | 僅 勤 艱 謹 谨 |
 | 5 | sound far | 臤 | 臣 | qiān vs chén | 堅 緊 腎 豎 賢 |
 | 5 | sound far | 闌 | 柬 | lán vs jiǎn | 攔 欄 瀾 爛 蘭 |
-| 5 | no story | 票 | 𤐫 |  | 標 漂 票 飄 飘 |
 | 5 | simplification | 乡 |  | Simplified from 鄉 (elimination of 郎) | 乡 嚮 擁 鄉 響 |
-| 4 | no strokes | 专 | 叀 又 | 叀 + 又 | 专 传 砖 转 |
-| 4 | no strokes | 仑 | 亼 冊 | 亼 + 冊 | 伦 抡 论 轮 |
-| 4 | no strokes | 兰 | 艸 監 | 艸 + 監 | 兰 拦 栏 烂 |
-| 4 | no strokes | 兵 | 廾 | 斤 + 廾 | 兵 宾 滨 缤 |
-| 4 | no strokes | 勞 | 𬡤 | 𬡤 + 力 | 勞 嘮 撈 澇 |
-| 4 | no strokes | 叟 | 宀 火 | 宀 + 火 + 又 | 嫂 搜 瘦 艘 |
-| 4 | no strokes | 奂 | 夐 廾 | 夐 + 廾 | 唤 换 焕 痪 |
-| 4 | no strokes | 奐 | 夐 廾 | 夐 + 廾 | 喚 換 煥 瘓 |
-| 4 | no strokes | 市 | 兮 之 | 兮 + 之 | 市 柿 闹 鬧 |
-| 4 | no strokes | 录 | 金 彔 | 金 + 彔 | 剥 录 碌 绿 |
-| 4 | no strokes | 從 | 辵 | 辵 + 从 | 從 縱 聳 蹤 |
-| 4 | no strokes | 或 | 員 | 戈 + 員 | 國 域 惑 或 |
-| 4 | no strokes | 执 | 㚔 丮 | 㚔 + 丮 | 势 垫 执 挚 |
-| 4 | no strokes | 斥 | 广 屰 | 广 + 屰 | 拆 斥 訴 诉 |
-| 4 | no strokes | 昚 | 心 真 | 心 + 真 | 僚 潦 療 遼 |
-| 4 | no strokes | 朝 | 屮 | 屮 + 日 + 月 | 嘲 廟 朝 潮 |
-| 4 | no strokes | 电 | 雨 申 | 雨 + 申 | 掩 淹 电 電 |
-| 4 | no strokes | 童 | 䇂 見 | 䇂 + 見 | 幢 撞 童 鐘 |
-| 4 | no strokes | 與 | 舁 牙 | 舁 + 牙 | 嶼 與 舉 譽 |
-| 4 | no strokes | 色 | 爪 卩 | 爪 + 卩 | 绝 色 艳 艷 |
 | 4 | no parts | 冓 |  | Ideogrammic compound (會意 /会意) – two fish (魚) with their mouths facing each other | 構 溝 講 購 |
 | 4 | no parts | 奏 |  | Ideogrammic compound (會意 /会意): two hands (廾) holding an object, perhaps a musica | 凑 奏 揍 湊 |
 | 4 | sound far | 㒸 | 豕 | suì vs shǐ | 墜 遂 隊 隧 |
@@ -131,36 +54,11 @@ Gaps: 1112.
 | 4 | sound far | 苟 | 句 | gǒu vs jù | 擎 敬 警 驚 |
 | 4 | sound far | 贊 | 兟 | zàn vs shēn | 攢 讚 贊 鑽 |
 | 4 | sound far | 邦 | 丰 | bāng vs fēng | 帮 綁 绑 邦 |
-| 4 | no story | 㝉 | 宁 |  | 濱 繽 賓 贮 |
-| 4 | no story | 卂 | 卂 |  | 汛 訊 讯 迅 |
 | 4 | simplification | 难 |  | Unorthodox variant Simplified from 難 (elimination of left component to 又) found in the Ming dynasty orthographic dictionary 《俗書刊誤》. | 摊 滩 瘫 难 |
-| 3 | no strokes | ⻌ | 止 | 止 | 過 遺 遼 |
-| 3 | no strokes | 全 | 入 玉 | 入 + 玉 | 全 拴 栓 |
-| 3 | no strokes | 刍 | 勹 屮 | 勹 + 屮 | 急 皱 趋 |
-| 3 | no strokes | 卬 | 匕 | 匕 + 卩 | 仰 昂 迎 |
-| 3 | no strokes | 向 | 宀 | 宀 + 口 | 向 响 嚮 |
-| 3 | no strokes | 埶 | 木 丮 | 木 + 丮 | 勢 熱 藝 |
-| 3 | no strokes | 執 | 㚔 丮 | 㚔 + 丮 | 執 墊 摯 |
-| 3 | no strokes | 夏 | 日 頁 | 日 + 頁 | 厦 夏 廈 |
-| 3 | no strokes | 奉 | 丰 廾 | 丰 + 廾 | 奉 捧 棒 |
-| 3 | no strokes | 宾 | 𡧍 貝 | 𡧍 + 貝 | 宾 滨 缤 |
 | 3 | no strokes | 屬 | 㞑 蜀 | 㞑 + 蜀 | 囑 屬 矚 |
-| 3 | no strokes | 差 | 來 𠂇 | 來 + 𠂇 | 差 搓 磋 |
-| 3 | no strokes | 当 | 尚 田 | 尚 + 田 | 当 挡 档 |
-| 3 | no strokes | 樂 | 絲 | 絲 + 木 | 樂 爍 藥 |
-| 3 | no strokes | 武 | 戈 | 戈 + 止 | 武 賦 赋 |
-| 3 | no strokes | 畏 | 卜 鬼 | 卜 + 鬼 | 喂 畏 餵 |
-| 3 | no strokes | 益 | 水 | 水 + 皿 | 溢 益 隘 |
-| 3 | no strokes | 离 | 离 隹 | 离 + 隹 | 璃 离 離 |
-| 3 | no strokes | 舍 | 余 | 余 + 口 | 捨 舍 舒 |
-| 3 | no strokes | 賓 | 𡧍 | 𡧍 + 貝 | 濱 繽 賓 |
-| 3 | no strokes | 赤 | 大 火 | 大 + 火 | 嚇 赤 赫 |
-| 3 | no strokes | 那 | 冄 邑 | 冄 + 邑 | 哪 挪 那 |
-| 3 | no strokes | 鄉 | 𠨍 皀 | 𠨍 + 皀 | 嚮 鄉 響 |
 | 3 | too few strokes | 宿 |  | 5/11 strokes | 宿 縮 缩 |
+| 3 | too few strokes | 悤 |  | 4/11 strokes | 總 聰 蔥 |
 | 3 | no parts | 北 |  | Ideogrammic compound (會意 /会意) – two men back to back. Originally meaning “back”; | 乖 北 背 |
-| 3 | no parts | 尼 |  | Ideogrammic compound (會意 /会意). The character does not appear as an independent c | 呢 尼 泥 |
-| 3 | no parts | 昷 |  |  | 温 瘟 蕴 |
 | 3 | no parts | 曹 |  | Originally 㯥 (cáo), an ideogrammic compound (會意 /会意): two bundles 東. The origina | 槽 糟 遭 |
 | 3 | no parts | 章 |  | Ideogrammic compound (會意 /会意): A chisel 辛 piercing a piece of untreated jade in  | 彰 章 障 |
 | 3 | sound far | 壯 | 爿 | zhuàng vs qiáng | 壯 莊 裝 |
@@ -169,65 +67,18 @@ Gaps: 1112.
 | 3 | sound far | 安 | 女 | ān vs nǚ | 安 按 案 |
 | 3 | sound far | 感 | 咸 | gǎn vs xián | 感 憾 撼 |
 | 3 | sound far | 番 | 釆 | fān vs biàn | 播 番 翻 |
+| 3 | sound far | 皇 | 王 | huáng vs wáng | 凰 煌 皇 |
 | 3 | sound far | 署 | 者 | shǔ vs zhě | 曙 署 薯 |
 | 3 | sound far | 義 | 我 | yì vs wǒ | 儀 義 議 |
 | 3 | sound far | 臧 | 戕 | zāng vs qiāng | 臟 藏 贓 |
 | 3 | sound far | 覽 | 監 | lǎn vs jiān | 攬 纜 覽 |
 | 3 | sound far | 賁 | 卉 | bì vs huì | 噴 墳 憤 |
-| 3 | no story | 夏 | 夏 |  | 厦 夏 廈 |
 | 3 | no story | 宁 | 宁 |  | 宁 拧 貯 |
-| 3 | no story | 首 | 𩠐 |  | 導 道 首 |
-| 3 | simplification | 关 |  | Simplified from 関 (elimination of 門). | 关 联 送 |
-| 2 | no strokes | 㝵 | 石 疑 | 石 + 疑 | 得 碍 |
-| 2 | no strokes | 为 | 又 象 | 又 + 象 | 为 伪 |
-| 2 | no strokes | 之 | 止 一 | 止 + 一 | 之 芝 |
-| 2 | no strokes | 乐 | 絲 木 | 絲 + 木 | 乐 烁 |
-| 2 | no strokes | 买 | 羅 貝 | 羅 + 貝 | 买 卖 |
-| 2 | no strokes | 会 | 合 𡆧 | 合 + 𡆧 | 会 绘 |
-| 2 | no strokes | 冗 | 宀 儿 | 宀 + 儿 | 冗 沉 |
-| 2 | no strokes | 写 | 宀 舄 | 宀 + 舄 | 写 泻 |
-| 2 | no strokes | 农 | 林 辰 | 林 + 辰 | 农 浓 |
-| 2 | no strokes | 匆 | 囪 心 | 囪 + 心 | 匆 葱 |
-| 2 | no strokes | 县 | 目 木 糸 | 目 + 木 + 糸 | 县 悬 |
-| 2 | no strokes | 唐 | 庚 | 庚 + 口 | 塘 糖 |
-| 2 | no strokes | 善 | 誩 | 誩 + 羊 | 善 膳 |
-| 2 | no strokes | 夜 | 亦 | 亦 + 夕 | 夜 液 |
-| 2 | no strokes | 奄 | 盍 甲 | 盍 + 甲 | 掩 淹 |
-| 2 | no strokes | 屋 | 𡉉 室 | 𡉉 + 室 | 屋 握 |
-| 2 | no strokes | 岁 | 步 戉 | 步 + 戉 | 岁 秽 |
-| 2 | no strokes | 度 | 石 | 石 + 又 | 度 渡 |
-| 2 | no strokes | 康 | 庚 米 | 庚 + 米 | 康 慷 |
-| 2 | no strokes | 庸 | 庚 同 | 庚 + 同 | 傭 庸 |
-| 2 | no strokes | 御 | 午 | 午 + 卩 | 御 禦 |
-| 2 | no strokes | 散 | 肉 𢽳 | 肉 + 𢽳 | 撒 散 |
-| 2 | no strokes | 昏 | 日 | 氏 + 日 + 日 | 婚 昏 |
-| 2 | no strokes | 春 | 艸 屯 | 艸 + 屯 + 日 | 春 蠢 |
-| 2 | no strokes | 會 | 合 𡆧 | 合 + 𡆧 | 會 繪 |
-| 2 | no strokes | 歲 | 步 戉 | 步 + 戉 | 歲 穢 |
-| 2 | no strokes | 毀 | 𬛸 | 𬛸 + 殳 | 毀 燬 |
-| 2 | no strokes | 炭 | 岸 | 火 + 岸 | 炭 碳 |
-| 2 | no strokes | 為 | 又 象 | 又 + 象 | 偽 為 |
-| 2 | no strokes | 然 | 肰 | 肰 + 火 | 然 燃 |
-| 2 | no strokes | 畫 | 規 | 聿 + 規 | 劃 畫 |
-| 2 | no strokes | 睘 | 目 袁 | 目 + 袁 | 環 還 |
-| 2 | no strokes | 秃 | 毛 儿 | 毛 + 儿 | 秃 颓 |
-| 2 | no strokes | 索 | 𣎳 | 糸 + 𣎳 | 嗦 索 |
-| 2 | no strokes | 縣 | 木 | 目 + 木 + 糸 | 懸 縣 |
-| 2 | no strokes | 習 | 彗 | 彗 + 日 | 摺 習 |
-| 2 | no strokes | 聽 | 𡈼 㥁 | 𡈼 + 耳 + 㥁 | 廳 聽 |
-| 2 | no strokes | 肯 | 冎 肉 | 冎 + 肉 | 啃 肯 |
-| 2 | no strokes | 臺 | 喬 室 | 喬 + 室 | 檯 臺 |
-| 2 | no strokes | 菐 | 丵 廾 | 丵 + 廾 | 撲 樸 |
-| 2 | no strokes | 葬 | 茻 | 茻 + 死 | 葬 髒 |
-| 2 | no strokes | 表 | 衣 毛 | 衣 + 毛 | 表 錶 |
-| 2 | no strokes | 袁 | 衣 又 | 衣 + 又 | 園 遠 |
-| 2 | no strokes | 賴 | 剌 | 剌 + 貝 | 懶 賴 |
 | 2 | no strokes | 遀 | 隓 肉 | 隓 + 肉 | 隨 髓 |
-| 2 | no strokes | 隆 | 降 | 降 + 生 | 窿 隆 |
-| 2 | no strokes | 香 | 黍 口 | 黍 + 口 | 香 馨 |
 | 2 | no strokes | 𡱒 | ⺼ 殿 | ⺼ + 殿 | 殿 澱 |
-| 2 | no strokes | 𢇇 | 絲 卝 | 絲 + 卝 | 聯 關 |
-| 2 | no strokes | 𥄳 | 目 | 目 | 壞 懷 |
+| 2 | no strokes | 𰃮 | 𦥑 爻 | 𦥑 + 爻 | 搅 觉 |
+| 2 | too few strokes | 㗊 |  | 3/12 strokes | 器 鱷 |
+| 2 | too few strokes | 亭 |  | 2/9 strokes | 亭 停 |
 | 2 | too few strokes | 熏 |  | 4/14 strokes | 熏 薰 |
 | 2 | too few strokes | 累 |  | 0/11 strokes | 累 螺 |
 | 2 | too few strokes | 阴 |  | 0/6 strokes | 荫 阴 |
@@ -235,17 +86,17 @@ Gaps: 1112.
 | 2 | no parts | 備 |  | Phono-semantic (形聲 /形声, OC *brɯɡs) and ideogrammic compound (會意 /会意): a person ( | 備 憊 |
 | 2 | no parts | 兴 |  |  | 举 兴 |
 | 2 | no parts | 圣 |  | Unorthodox variant of 聖 found in the Ming dynasty orthographic dictionaries 《俗書刊 | 圣 怪 |
-| 2 | no parts | 太 |  | Phono-semantic compound (形聲 /形声): a differentiated form of 大 (OC *daːds, *daːds, | 太 汰 |
 | 2 | no parts | 奚 |  | Ideogrammic compound (會意 /会意): a hand (爪) grabbing a person (大) by their braids  | 溪 雞 |
 | 2 | no parts | 敢 |  | ideogrammic compound (會意 /会意): a hand (又) using a capturing tool (𰅱) to hunt a  | 嚴 敢 |
+| 2 | no parts | 昷 |  |  | 温 瘟 |
 | 2 | no parts | 猒 |  | In bronze inscriptions, ideogrammic compound (會意 /会意): a dog 犬 eating 口 (“mouth” | 厭 壓 |
-| 2 | no parts | 赫 |  | Phono-semantic compound (形聲 /形声, OC *qʰraːɡ): Duplication of 赤 (“red”), with 赤 ( | 嚇 赫 |
 | 2 | no parts | 頻 |  | Originally 瀕, ideogrammic compound (會意 /会意): a person 頁 near the water's edge 涉, | 蘋 頻 |
 | 2 | sound far | 你 | 尔 | nǐ vs ěr | 你 您 |
 | 2 | sound far | 匡 | 王 | kuāng vs wáng | 框 筐 |
 | 2 | sound far | 厓 | 圭 | yá vs guī | 崖 涯 |
 | 2 | sound far | 厨 | 豆 | chú vs dòu | 厨 橱 |
 | 2 | sound far | 壮 | 丬 | zhuàng vs qiáng | 壮 装 |
+| 2 | sound far | 太 | 大 | tài vs dà | 太 汰 |
 | 2 | sound far | 完 | 元 | wán vs yuán | 完 院 |
 | 2 | sound far | 宣 | 亘 | xuān vs gèn | 喧 宣 |
 | 2 | sound far | 察 | 祭 | chá vs jì | 察 擦 |
@@ -271,15 +122,12 @@ Gaps: 1112.
 | 2 | sound far | 賈 | 覀 | jiǎ vs xī | 價 賈 |
 | 2 | sound far | 贲 | 卉 | bì vs huì | 喷 愤 |
 | 2 | sound far | 赞 | 兟 | zàn vs shēn | 攒 赞 |
+| 2 | sound far | 赫 | 赤 | hè vs chì | 嚇 赫 |
 | 2 | sound far | 路 | 各 | lù vs gè | 路 露 |
 | 2 | sound far | 阿 | 可 | ā vs kě | 啊 阿 |
 | 2 | sound far | 顛 | 真 | diān vs zhēn | 巔 顛 |
 | 2 | sound far | 颠 | 真 | diān vs zhēn | 巅 颠 |
 | 2 | sound far | 養 | 𦍌 | yǎng vs rèn | 癢 養 |
-| 2 | no story | 为 | 爲 |  | 为 伪 |
-| 2 | no story | 為 | 爲 |  | 偽 為 |
-| 2 | no story | 率 | 率 |  | 摔 率 |
-| 2 | no story | 粦 | 粦 |  | 憐 鄰 |
 | 2 | simplification | 务 |  | Simplified from 務 (elimination of 矛) | 务 雾 |
 | 2 | simplification | 壳 |  | Simplified from 殻 (elimination of 殳). | 壳 殼 |
 | 2 | simplification | 备 |  | Simplified from 俻 (elimination of 亻), a variant of 備. Officially adopted as the simplified form of 備 in the Chinese Character Simplification Scheme (《漢字簡化方案》) in 1956. | 备 惫 |
@@ -303,7 +151,6 @@ Gaps: 1112.
 | 1 | no strokes | 修 | 攸 | 攸 + 彡 | 修 |
 | 1 | no strokes | 候 | 矦 | 亻 + 矦 | 候 |
 | 1 | no strokes | 倝 | 旦 㫃 | 旦 + 㫃 | 幹 |
-| 1 | no strokes | 先 | 止 儿 | 止 + 儿 | 鑽 |
 | 1 | no strokes | 兜 | 𠑹 皃 | 𠑹 + 皃 | 兜 |
 | 1 | no strokes | 典 | 冊 丌 | 冊 + 丌 | 典 |
 | 1 | no strokes | 兽 | 單 犬 | 單 + 犬 | 兽 |
@@ -328,7 +175,6 @@ Gaps: 1112.
 | 1 | no strokes | 奖 | 將 犬 | 將 + 犬 | 奖 |
 | 1 | no strokes | 奪 | 衣 雀 又 | 衣 + 雀 + 又 | 奪 |
 | 1 | no strokes | 嬰 | 癭 | 貝 + 癭 | 嬰 |
-| 1 | no strokes | 存 | 才 | 才 + 子 | 存 |
 | 1 | no strokes | 孰 | 𦎫 丮 | 𦎫 + 丮 | 熟 |
 | 1 | no strokes | 宪 | 心 𡩜 | 心 + 𡩜 | 宪 |
 | 1 | no strokes | 寢 | 𠬶 | 宀 + 爿 + 𠬶 | 寢 |
@@ -338,7 +184,6 @@ Gaps: 1112.
 | 1 | no strokes | 展 | 𧝑 | 尸 + 𧝑 | 展 |
 | 1 | no strokes | 岸 | 屵 | 屵 + 干 | 岸 |
 | 1 | no strokes | 年 | 禾 人 | 禾 + 人 | 年 |
-| 1 | no strokes | 庄 | 艸 壯 | 艸 + 壯 | 庄 |
 | 1 | no strokes | 庆 | 廌 心 | 廌 + 心 | 庆 |
 | 1 | no strokes | 应 | 䧹 心 | 䧹 + 心 | 应 |
 | 1 | no strokes | 庶 | 石 | 石 + 火 | 遮 |
@@ -390,7 +235,6 @@ Gaps: 1112.
 | 1 | no strokes | 瓣 | 辡 | 辡 + 瓜 | 瓣 |
 | 1 | no strokes | 產 | 彥 | 彥 + 生 | 產 |
 | 1 | no strokes | 畝 | 每 | 田 + 每 | 畝 |
-| 1 | no strokes | 畺 | 三 畕 | 三 + 畕 | 疆 |
 | 1 | no strokes | 疆 | 彊 | 土 + 彊 | 疆 |
 | 1 | no strokes | 疊 | 宜 | 畾 + 宜 | 疊 |
 | 1 | no strokes | 疌 | 屮 又 | 屮 + 又 + 止 | 捷 |
@@ -454,6 +298,7 @@ Gaps: 1112.
 | 1 | too few strokes | 䙴 |  | 2/11 strokes | 遷 |
 | 1 | too few strokes | 叠 |  | 0/13 strokes | 叠 |
 | 1 | too few strokes | 廛 |  | 3/15 strokes | 纏 |
+| 1 | too few strokes | 怱 |  | 4/9 strokes | 葱 |
 | 1 | too few strokes | 惱 |  | 3/12 strokes | 惱 |
 | 1 | too few strokes | 枣 |  | 0/8 strokes | 枣 |
 | 1 | too few strokes | 环 |  | 0/8 strokes | 环 |
@@ -694,6 +539,7 @@ Gaps: 1112.
 | 1 | sound far | 攜 | 巂 | xié vs guī | 攜 |
 | 1 | sound far | 攝 | 聶 | shè vs niè | 攝 |
 | 1 | sound far | 收 | 丩 | shōu vs jiū | 收 |
+| 1 | sound far | 数 | 娄 | shù vs lóu | 数 |
 | 1 | sound far | 敲 | 高 | qiāo vs gāo | 敲 |
 | 1 | sound far | 數 | 婁 | shù vs lóu | 數 |
 | 1 | sound far | 斜 | 余 | xié vs yú | 斜 |
