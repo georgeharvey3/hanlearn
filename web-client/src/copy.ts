@@ -2,6 +2,8 @@
 // `copy.test.showAnswer`, never a literal. A string with a run-time value is a
 // function. Screens move in here as they are restyled; `copy.test.ts` lists
 // the files that must read from it.
+import type { Tone } from './utils/tonePicker';
+
 export const copy = {
   shell: {
     brand: 'HanLearn',
@@ -192,6 +194,11 @@ export const copy = {
     answerInput: 'Your answer',
     placeholderMeaning: 'Type the meaning',
     placeholderPinyin: 'Pinyin with tone numbers',
+    // The tone picker of a spoken pinyin answer: one row of tones per syllable.
+    toneMarks: { 1: 'ˉ', 2: 'ˊ', 3: 'ˇ', 4: 'ˋ', 0: '·' },
+    toneButton: (tone: Tone) => (tone === 0 ? 'Neutral tone' : `Tone ${tone}`),
+    wrongTone: 'Incorrect tone',
+    useKeyboard: 'Use keyboard',
     recordSpeech: 'Record speech',
     stopRecording: 'Stop recording',
     check: 'Check',
@@ -204,6 +211,7 @@ export const copy = {
     gradePass: 'Yes',
     iDontKnow: "I don't know",
     hint: 'Hint',
+    outline: 'Outline',
     showHint: 'Show hint',
     hideHint: 'Hide hint',
     loadingHint: 'Loading hint',

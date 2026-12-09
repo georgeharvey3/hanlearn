@@ -37,6 +37,10 @@ const baseState = {
   outcome: null,
   gradeClicked: null,
   gradeCap: 'pass',
+  gradeList: [],
+  charHints: [],
+  loadedGlosses: null,
+  writingIndex: 0,
   awaitingContinue: false,
 } as unknown as TestState;
 
@@ -172,14 +176,16 @@ describe('TestActions — a flashcard', () => {
   });
 });
 
-// The stroke check can count a correct stroke as a miss. See issue #475.
+// The stroke check can count a correct stroke as a miss. See issues #475 and #631.
 describe('TestActions count as known', () => {
+  const highlighted = (strokes: number[]) => [{ glosses: false, outline: false, strokes }];
   const drawnLapse = {
     answerCategory: 'character',
     questionCategory: 'meaning',
     outcome: 'lapse',
     gradeCap: 'lapse',
     hintShown: false,
+    charHints: highlighted([2]),
     awaitingContinue: true,
   } as Partial<TestState>;
 
@@ -191,14 +197,63 @@ describe('TestActions count as known', () => {
     expect(handlers.onCountAsKnown).toHaveBeenCalledTimes(1);
   });
 
+  it('offers the button after a stroke-check fail', () => {
+    renderActions({ ...drawnLapse, outcome: 'fail', charHints: highlighted([2, 4]) });
+
+    expect(screen.getByRole('button', { name: 'Count as known' })).toBeInTheDocument();
+  });
+
   it.each([
     ['a hint', { hintShown: true }],
     ['a pass', { outcome: 'pass', gradeCap: 'pass' }],
-    ['a fail', { outcome: 'fail' }],
+    [
+      'the outline',
+      { outcome: 'fail', charHints: [{ glosses: false, outline: true, strokes: [2] }] },
+    ],
+    ['"I don\'t know"', { outcome: 'fail', gradeList: [{ result: 'fail', revealed: true }] }],
     ['a typed lapse', { answerCategory: 'meaning', questionCategory: 'character' }],
   ] as const)('offers no button after %s', (_, overrides) => {
     renderActions({ ...drawnLapse, ...(overrides as Partial<TestState>) });
 
     expect(screen.queryByRole('button', { name: 'Count as known' })).not.toBeInTheDocument();
+  });
+});
+
+// A drawn character has two hint steps, and the label names the next one. See issue #631.
+describe('TestActions — the hint of a drawn character', () => {
+  const drawing = {
+    answerCategory: 'character',
+    questionCategory: 'meaning',
+  } as Partial<TestState>;
+
+  it('names the glosses before the first press', () => {
+    renderActions(drawing);
+    expect(screen.getByRole('button', { name: 'Hint' })).toBeInTheDocument();
+  });
+
+  it('names the outline after the glosses', () => {
+    renderActions({
+      ...drawing,
+      charHints: [{ glosses: true, outline: false, strokes: [] }],
+      showHint: true,
+    });
+    expect(screen.getByRole('button', { name: 'Outline' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+  });
+
+  it('names the outline first on a character with no glosses', () => {
+    renderActions({ ...drawing, loadedGlosses: { index: 0, text: null } });
+    expect(screen.getByRole('button', { name: 'Outline' })).toBeInTheDocument();
+  });
+
+  it('names the glosses on the next character of the word', () => {
+    renderActions({
+      ...drawing,
+      writingIndex: 1,
+      charHints: [{ glosses: true, outline: true, strokes: [] }],
+    });
+    expect(screen.getByRole('button', { name: 'Hint' })).toBeInTheDocument();
   });
 });

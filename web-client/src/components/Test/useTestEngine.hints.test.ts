@@ -281,26 +281,32 @@ describe('useTestEngine — showSentenceHint when getHintSentence rejects', () =
 });
 
 // ---------------------------------------------------------------------------
-// onHint toggle-off with character writer (line 727-728)
+// onHint on a drawn character: no toggle-off (#631)
 // ---------------------------------------------------------------------------
 describe('useTestEngine — onHint dismiss hides character outline', () => {
-  it('calls writer.hideOutline when toggling hint off for character answer', () => {
-    mockWriter.hideOutline.mockClear();
+  it('keeps the glosses on the card and flashes the outline on the next press', () => {
+    mockWriter.showOutline.mockClear();
 
     const result = renderEngineWithState({
       answerCategory: 'character',
+      answer: '你',
+      writingIndex: 0,
       writer: mockWriter,
       showHint: true,
-      hint: 'some hint text',
+      hint: 'person + you',
+      charHints: [{ glosses: true, outline: false, strokes: [] }],
+      gradeList: [],
+      gradeCap: 'lapse',
+      missedCharIndices: [0],
     });
 
     act(() => {
       result.current.onHint();
     });
 
-    expect(mockWriter.hideOutline).toHaveBeenCalled();
-    expect(result.current.state.showHint).toBe(false);
-    expect(result.current.state.hint).toBeNull();
+    expect(mockWriter.showOutline).toHaveBeenCalled();
+    expect(result.current.state.showHint).toBe(true);
+    expect(result.current.state.hint).toBe('person + you');
   });
 
   it('does NOT call hideOutline when toggling hint off for non-character answer', () => {

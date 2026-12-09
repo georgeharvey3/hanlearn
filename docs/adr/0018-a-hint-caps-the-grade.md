@@ -1,6 +1,8 @@
 # 18. A hint caps the grade
 
-- Status: accepted
+- Status: accepted. Partly superseded by
+  [0022-the-character-outline-is-a-reveal.md](0022-the-character-outline-is-a-reveal.md):
+  the character hint and the rule "a hint has no second step"
 - Date: 2026-10-30
 - Issue: #396
 - Related: [0009-fsrs.md](0009-fsrs.md),

@@ -29,6 +29,10 @@ vi.mock('./constants', () => ({
     gradeList: [],
     gradeCap: 'pass',
     missedCharIndices: [],
+    charHints: [],
+    loadedGlosses: null,
+    writingIndex: 0,
+    outcome: null,
     toneErrorCount: 0,
     alternativesSent: [],
     alternatives: null,
@@ -79,6 +83,20 @@ vi.mock('../../services/ttsService', () => ({
   speak: vi.fn(() => ({ play: vi.fn(), stop: vi.fn() })),
   prefetch: vi.fn(),
   stopAll: vi.fn(),
+}));
+
+// Every character has two labelled parts, so the first press of Hint shows
+// its glosses. See issue #631.
+vi.mock('../../services/breakdownService', () => ({
+  breakdownOf: vi.fn((c: string) =>
+    Promise.resolve({
+      c,
+      p: [
+        { c: '亻', s: [0, 1], l: 'person' },
+        { c: '尔', s: [2, 3, 4, 5, 6], l: 'you' },
+      ],
+    }),
+  ),
 }));
 
 import { getHintSentence } from '../../services/sentenceService';
@@ -451,15 +469,24 @@ describe('useTestEngine — the grade of the first attempt', () => {
     expect(result.current.state.toneErrorCount).toBe(0);
   });
 
-  it('caps the question at a lapse when the learner asks for the stroke outline', () => {
-    const result = meaningQuestion({ answerCategory: 'character', writer: mockWriter });
-
-    act(() => {
-      result.current.onHint();
+  it('caps the question at a lapse on the glosses, and a fail on the outline', async () => {
+    const result = meaningQuestion({
+      answerCategory: 'character',
+      answer: '你好',
+      writer: mockWriter,
     });
 
-    expect(mockWriter.showOutline).toHaveBeenCalled();
+    await act(async () => {
+      result.current.onHint();
+    });
+    expect(mockWriter.showOutline).not.toHaveBeenCalled();
     expect(result.current.state.gradeCap).toBe('lapse');
+
+    await act(async () => {
+      result.current.onHint();
+    });
+    expect(mockWriter.showOutline).toHaveBeenCalled();
+    expect(result.current.state.gradeCap).toBe('fail');
   });
 });
 
@@ -639,8 +666,11 @@ describe('useTestEngine — character hint flash', () => {
     mockWriter.hideOutline.mockClear();
     const result = renderEngineWithState({
       answerCategory: 'character',
+      answer: '你',
       writer: mockWriter,
       showHint: false,
+      // The glosses are shown, so the next press is the outline.
+      charHints: [{ glosses: true, outline: false, strokes: [] }],
     });
 
     act(() => {
@@ -661,8 +691,11 @@ describe('useTestEngine — character hint flash', () => {
     mockWriter.showOutline.mockClear();
     const result = renderEngineWithState({
       answerCategory: 'character',
+      answer: '你',
       writer: mockWriter,
       showHint: false,
+      // The glosses are shown, so the next press is the outline.
+      charHints: [{ glosses: true, outline: false, strokes: [] }],
     });
 
     act(() => {
@@ -674,8 +707,9 @@ describe('useTestEngine — character hint flash', () => {
 });
 
 // ---------------------------------------------------------------------------
-// A transcript is not an attempt. It goes into the answer input and stays
-// there, and the learner sends it with Submit or the Enter key.
+// A transcript is not an attempt. A meaning transcript goes into the answer
+// input, and the learner sends it with Submit or the Enter key. A pinyin
+// transcript goes into the tone picker: see Test.tonePicker.test.tsx.
 // ---------------------------------------------------------------------------
 describe('useTestEngine — speech fills the answer input and sends nothing', () => {
   function setupSpeechRecognition() {
@@ -810,72 +844,6 @@ describe('useTestEngine — speech fills the answer input and sends nothing', ()
     expect(result.current.state.gradeList).toMatchObject([
       { wordId: 1, direction: 'MP', result: 'lapse', toneErrors: 0 },
     ]);
-  });
-
-  it('reads recognised hanzi as pinyin into the input, and sends nothing', () => {
-    const { speak } = setupSpeechRecognition();
-    const pair = { index: '0', aCategory: 'P' as any, qCategory: 'M' as any };
-    const sparePair = { index: '0', aCategory: 'M' as any, qCategory: 'P' as any };
-    const result = renderEngineWithState(
-      {
-        answerCategory: 'pinyin',
-        answer: 'ni3 hao3',
-        chosenCharacter: '你好',
-        pinyinQuizType: 'input',
-        useAutoRecord: false,
-        currentPair: pair,
-        testSet: [makeWord()],
-        queue: [pair, sparePair],
-        charSet: 'simp',
-      },
-      { speechAvailable: true },
-    );
-
-    act(() => {
-      result.current.onListen();
-    });
-    act(() => {
-      speak('你好');
-    });
-
-    expect(result.current.state.answerInput).not.toBe('');
-    expect(result.current.state.idkDisabled).toBe(false);
-    expect(result.current.state.gradeList).toEqual([]);
-  });
-
-  it('grades a pass when a spoken answer reads its neutral tone as 0', () => {
-    const { speak } = setupSpeechRecognition();
-    const pair = { index: '0', aCategory: 'P' as any, qCategory: 'M' as any };
-    const sparePair = { index: '0', aCategory: 'M' as any, qCategory: 'P' as any };
-    const result = renderEngineWithState(
-      {
-        answerCategory: 'pinyin',
-        answer: 'peng2 you5',
-        chosenCharacter: '朋友',
-        pinyinQuizType: 'input',
-        useAutoRecord: false,
-        currentPair: pair,
-        testSet: [makeWord()],
-        queue: [pair, sparePair],
-        charSet: 'simp',
-      },
-      { speechAvailable: true },
-    );
-    // pinyin-pro reads a neutral tone as 0.
-    vi.mocked(pinyin).mockReturnValueOnce(['peng2', 'you0'] as any);
-
-    act(() => {
-      result.current.onListen();
-    });
-    act(() => {
-      speak('朋友');
-    });
-    act(() => {
-      result.current.onSubmitAnswer();
-    });
-
-    expect(result.current.state.answerInput).toBe('peng2 you0');
-    expect(result.current.state.result).toBe('Correct');
   });
 });
 
@@ -1596,9 +1564,9 @@ describe('useTestEngine — how the learner got to the grade', () => {
         expect(canCountAsKnown(result.current.state)).toBe(false);
       });
 
-      it('is not offered after a hint, with or without five misses', () => {
+      it('is not offered after a hint, with or without five misses', async () => {
         const { result, quiz } = handwritingQuestion();
-        act(() => {
+        await act(async () => {
           result.current.onHint();
         });
         strokeCheckLapse(quiz);
