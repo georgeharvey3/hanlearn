@@ -6,7 +6,7 @@ import { CharacterGloss } from './characterGloss';
 import { glossLine, useCharacterGlosses } from './useCharacterGlosses';
 import { copy } from '../../../copy';
 import { colors } from '../../../theme';
-import { toneMarks } from '../../../utils/pinyinMarks';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 import { hanziSx } from '../Study/parts';
 import { FocusHeader, useFocusState } from '../../Characters/BreakdownFocus';
 import { TypeChip } from '../../Characters/BreakdownDetails';
@@ -86,7 +86,7 @@ const CharacterGlossRow: React.FC<CharacterGlossRowProps> = ({ char, gloss, last
                         lang="zh-Latn"
                         sx={{ fontSize: 15, fontWeight: 600, color: colors.primaryDark }}
                       >
-                        {gloss.pinyins.map(toneMarks).join(' / ')}
+                        {gloss.pinyins.map((p) => formatPinyin(p)).join(' / ')}
                       </Box>
                     )}
                     <Box

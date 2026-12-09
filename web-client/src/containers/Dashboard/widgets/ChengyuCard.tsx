@@ -18,6 +18,7 @@ import {
 import { reportError } from '../../../services/errorReporting';
 import { dayKey } from '../../../utils/retention';
 import { Card } from './parts';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 
 const text = copy.dashboard.chengyu;
 
@@ -160,7 +161,7 @@ const ChengyuCard: React.FC<Props> = ({ loading, userId, words, onSaveWord }) =>
                   aria-hidden={!pinyinShown}
                   sx={{ fontSize: 13, color: colors.textSecondary }}
                 >
-                  {pinyinShown ? c.pinyin : '\u00a0'}
+                  {pinyinShown ? formatPinyin(c.pinyin) : '\u00a0'}
                 </Typography>
                 {answer && c.meaning && (
                   <Typography sx={{ fontSize: 12, color: colors.textSecondary }}>

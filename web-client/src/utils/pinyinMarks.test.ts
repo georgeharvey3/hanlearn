@@ -1,6 +1,15 @@
 import { describe, it, expect } from 'vitest';
 
-import { checkTones, dropNeutralTone, sentencePinyin, toneMarks } from './pinyinMarks';
+import {
+  checkTones,
+  dropNeutralTone,
+  formatPinyin,
+  getPinyinStyle,
+  sentencePinyin,
+  setPinyinStyle,
+  toneMarks,
+  toneNumbers,
+} from './pinyinMarks';
 
 describe('sentencePinyin', () => {
   it('reads 苹果 as píng guǒ', () => {
@@ -82,5 +91,45 @@ describe('checkTones', () => {
 
   it('reads an attempt typed without spaces', () => {
     expect(checkTones('peng3you', 'peng2 you5').map((s) => s.wrongTone)).toEqual([true, false]);
+  });
+});
+
+describe('toneNumbers', () => {
+  it('numbers each syllable of a word, and leaves a neutral tone bare', () => {
+    expect(toneNumbers('wǒ de péngyou')).toBe('wo3 de peng2you');
+    expect(toneNumbers('Zhōngguó')).toBe('Zhong1guo2');
+  });
+
+  it('keeps ü, punctuation and words that are not pinyin', () => {
+    expect(toneNumbers('lǜ “nǚ”, iPhone hěn guì.')).toBe('lü4 “nü3”, iPhone hen3 gui4.');
+  });
+
+  it('drops the apostrophe that the numbers make needless', () => {
+    expect(toneNumbers("Xī'ān")).toBe('Xi1an1');
+  });
+
+  it('keeps an erhua r on its syllable', () => {
+    expect(toneNumbers('yīdiǎnr')).toBe('yi1dianr3');
+  });
+});
+
+describe('formatPinyin', () => {
+  it('writes numbered pinyin in marks or numbers', () => {
+    expect(formatPinyin('lu:4 peng2 you5', 'marks')).toBe('lǜ péng you');
+    expect(formatPinyin('lu:4 peng2 you5', 'numbers')).toBe('lü4 peng2 you');
+  });
+
+  it('writes marked pinyin in marks or numbers', () => {
+    expect(formatPinyin('tú shū guǎn', 'marks')).toBe('tú shū guǎn');
+    expect(formatPinyin('tú shū guǎn', 'numbers')).toBe('tu2 shu1 guan3');
+  });
+
+  it('reads the setting, marks by default', () => {
+    localStorage.removeItem('pinyinStyle');
+    expect(getPinyinStyle()).toBe('marks');
+    expect(formatPinyin('ni3 hao3')).toBe('nǐ hǎo');
+    setPinyinStyle('numbers');
+    expect(formatPinyin('nǐ hǎo')).toBe('ni3 hao3');
+    localStorage.removeItem('pinyinStyle');
   });
 });

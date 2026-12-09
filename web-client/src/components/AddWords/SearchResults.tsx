@@ -10,6 +10,7 @@ import { colors, fonts } from '../../theme';
 import { Word } from '../../types/models';
 import { Block } from './BankStates';
 import { wordPath } from '../Navigation/navLinks';
+import { formatPinyin } from '../../utils/pinyinMarks';
 
 export type SearchStatus = 'idle' | 'searching' | 'done' | 'error';
 
@@ -97,7 +98,7 @@ const ResultRow: React.FC<{
           }}
         >
           <Box lang="zh-Latn" sx={{ fontSize: 15 }}>
-            {entry.pinyin}
+            {formatPinyin(entry.pinyin)}
           </Box>
           <Box sx={{ fontSize: 13, color: colors.textSecondary }}>{entry.meaning}</Box>
         </Box>
@@ -119,7 +120,7 @@ const ResultRow: React.FC<{
     ) : (
       <ButtonBase
         onClick={() => onAdd(entry)}
-        aria-label={copy.wordBank.addEntry(entry[charSet], entry.pinyin)}
+        aria-label={copy.wordBank.addEntry(entry[charSet], formatPinyin(entry.pinyin))}
         sx={primarySx}
       >
         <AddRoundedIcon aria-hidden sx={{ fontSize: 16 }} />

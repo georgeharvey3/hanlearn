@@ -6,7 +6,7 @@ import { HeardSyllable, SyllableMatch, compareSpeech } from './speechMatch';
 import { MicButton, Overline, StatusLine, StatusTone } from '../Study/parts';
 import { copy } from '../../../copy';
 import { colors } from '../../../theme';
-import { toneMarks } from '../../../utils/pinyinMarks';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 import { Word } from '../../../types/models';
 
 const matchColor: Record<SyllableMatch, string> = {
@@ -125,7 +125,7 @@ const SpeakStep: React.FC<SpeakStepProps> = ({
                   lang="zh-Latn"
                   sx={{ color: matchColor[syllable.match], fontWeight: 600 }}
                 >
-                  {syllable.text ? toneMarks(syllable.text.replace(/0$/, '')) : '·'}
+                  {syllable.text ? formatPinyin(syllable.text.replace(/0$/, '')) : '·'}
                 </Box>
               ))}
             </Box>

@@ -18,6 +18,7 @@ import {
   getChengyuExampleSentence,
   ChengyuSentence,
 } from '../../../services/chengyuSentenceService';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 
 const mapStateToProps = (state: RootState) => ({
   userId: state.auth.userId,
@@ -131,7 +132,7 @@ const Chengyu: React.FC<PropsFromRedux> = ({ userId, words, onSaveWord }) => {
                   {c.char}
                 </Typography>
                 <Typography lang="zh-Latn" sx={{ fontSize: '0.9em', mb: '5px' }}>
-                  ({c.pinyin})
+                  ({formatPinyin(c.pinyin)})
                 </Typography>
                 {c.meaning && (
                   <Typography sx={{ fontSize: '0.85em', fontStyle: 'italic', opacity: 0.8 }}>
@@ -177,7 +178,7 @@ const Chengyu: React.FC<PropsFromRedux> = ({ userId, words, onSaveWord }) => {
               {exampleSentence.chinese}
             </Typography>
             <Typography lang="zh-Latn" sx={{ fontSize: '0.85em', mb: 0.5, opacity: 0.8 }}>
-              {exampleSentence.pinyin}
+              {formatPinyin(exampleSentence.pinyin)}
             </Typography>
             <Typography sx={{ fontSize: '0.85em', fontStyle: 'italic', opacity: 0.8 }}>
               {exampleSentence.english}

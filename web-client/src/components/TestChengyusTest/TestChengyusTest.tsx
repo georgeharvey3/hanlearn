@@ -10,6 +10,7 @@ import { Word } from '../../types/models';
 import { parseMeanings } from '../../utils/meaningUtils';
 import * as ttsService from '../../services/ttsService';
 import { reportError } from '../../services/errorReporting';
+import { formatPinyin } from '../../utils/pinyinMarks';
 
 interface CharData {
   simp: string;
@@ -164,7 +165,7 @@ const TestChengyusTest: React.FC<Props> = ({
       <>
         <Typography sx={{ fontSize: '3em', m: 0 }}>{state.charData.simp}</Typography>
         <Typography sx={{ fontSize: '1.5em', m: 0 }}>
-          ({state.charData.pinyins.join('/')})
+          ({state.charData.pinyins.map((p) => formatPinyin(p)).join('/')})
         </Typography>
         <Typography sx={{ fontSize: '1.1em', m: 0 }}>
           {state.charData.meanings.filter((m) => !m.startsWith('CL:')).join(' / ')}
@@ -230,7 +231,7 @@ const TestChengyusTest: React.FC<Props> = ({
         </Box>
         {state.showChengyuMeaning ? (
           <>
-            <p style={{ fontSize: '0.6em' }}>({words[state.wordIndex].pinyin})</p>
+            <p style={{ fontSize: '0.6em' }}>({formatPinyin(words[state.wordIndex].pinyin)})</p>
             <p style={{ fontSize: '1.1em' }}>
               {parseMeanings(words[state.wordIndex].meaning).join(' / ')}
             </p>
