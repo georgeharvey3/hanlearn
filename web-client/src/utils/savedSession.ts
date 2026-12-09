@@ -1,6 +1,7 @@
 import { DirectionGrade, DirectionResult, QueuePair, Word, WordScore } from '../types/models';
 import { dayKey } from './retention';
 import { RemoteAlternatives } from './alternativeAnswers';
+import { CharHint } from '../components/Test/charHint';
 
 /**
  * The unfinished session held in localStorage, so that a learner who closes the
@@ -42,8 +43,13 @@ export interface CurrentQuestion {
   pair: QueuePair;
   /** The engine state of the question, with the names the engine gives it. */
   aids: {
-    gradeCap: Exclude<DirectionResult, 'fail'>;
+    gradeCap: DirectionResult;
     hintShown: boolean;
+    /**
+     * The aids of each character of a drawn answer. Absent in a record from
+     * before #631.
+     */
+    charHints?: CharHint[];
     showDisambiguator: boolean;
     disambiguatorShown: boolean;
     alternativesSent: string[];
@@ -53,6 +59,15 @@ export interface CurrentQuestion {
   };
 }
 
+const isNumberArray = (value: unknown): value is number[] =>
+  Array.isArray(value) && value.every((entry) => typeof entry === 'number');
+
+const isCharHint = (value: unknown): value is CharHint => {
+  if (typeof value !== 'object' || value === null) return false;
+  const { glosses, outline, strokes } = value as Partial<CharHint>;
+  return typeof glosses === 'boolean' && typeof outline === 'boolean' && isNumberArray(strokes);
+};
+
 /** Whether a stored value is a current question this build can restore. */
 const isCurrentQuestion = (value: unknown): value is CurrentQuestion => {
   if (typeof value !== 'object' || value === null) return false;
@@ -61,14 +76,16 @@ const isCurrentQuestion = (value: unknown): value is CurrentQuestion => {
     typeof pair?.index === 'string' &&
     typeof pair.aCategory === 'string' &&
     typeof pair.qCategory === 'string' &&
-    (aids?.gradeCap === 'pass' || aids?.gradeCap === 'lapse') &&
+    (aids?.gradeCap === 'pass' || aids?.gradeCap === 'lapse' || aids?.gradeCap === 'fail') &&
     typeof aids.hintShown === 'boolean' &&
     typeof aids.showDisambiguator === 'boolean' &&
     typeof aids.disambiguatorShown === 'boolean' &&
     Array.isArray(aids.alternativesSent) &&
     typeof aids.missCount === 'number' &&
     typeof aids.toneErrorCount === 'number' &&
-    (aids.firstWrongAnswer === null || typeof aids.firstWrongAnswer === 'string')
+    (aids.firstWrongAnswer === null || typeof aids.firstWrongAnswer === 'string') &&
+    (aids.charHints === undefined ||
+      (Array.isArray(aids.charHints) && aids.charHints.every(isCharHint)))
   );
 };
 
@@ -115,9 +132,6 @@ export interface RestoredSession {
 }
 
 const isStage = (value: unknown): value is SavedStage => value === 'new' || value === 'vocab';
-
-const isNumberArray = (value: unknown): value is number[] =>
-  Array.isArray(value) && value.every((entry) => typeof entry === 'number');
 
 /**
  * Whether a parsed value is a session this build can read.

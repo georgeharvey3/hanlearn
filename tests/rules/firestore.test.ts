@@ -507,6 +507,21 @@ describe("reviewLog", () => {
     );
   });
 
+  // Version 3 records the outline and the stroke highlights of a CM entry (#631).
+  it("accepts a version 3 handwriting entry with the outline and the stroke highlights", async () => {
+    const { answer: _a, alternatives: _c, ...handwriting } = entry({
+      mode: "handwriting",
+      direction: "CM",
+      grade: "fail",
+      hint: true,
+      outline: true,
+      strokeHints: 2,
+    });
+    await assertSucceeds(
+      setDoc(ref(db, path), session([handwriting], { version: 3 })),
+    );
+  });
+
   // A stroke-check lapse that the learner counted as known (#475).
   it("accepts a handwriting entry counted as known", async () => {
     const { answer: _a, alternatives: _c, ...handwriting } = entry({
@@ -579,7 +594,7 @@ describe("reviewLog", () => {
 
   it("rejects a wrong type at the top level", async () => {
     await assertFails(
-      setDoc(ref(db, path), session([entry()], { version: 3 })),
+      setDoc(ref(db, path), session([entry()], { version: 4 })),
     );
     await assertFails(
       setDoc(ref(db, path), session([entry()], { date: 20261027 })),

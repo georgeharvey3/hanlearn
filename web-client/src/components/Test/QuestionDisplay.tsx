@@ -139,6 +139,15 @@ const Hint: React.FC<{ state: TestState; onPlaySentence: () => void }> = ({
     );
   }
 
+  // The glosses of the parts of the character the learner draws.
+  if (state.answerCategory === 'character') {
+    return (
+      <Box sx={{ ...dashed, maxWidth: 300, px: 1.75, py: 1, fontSize: 17, lineHeight: 1.4 }}>
+        {copy.test.hintLabel(state.hint)}
+      </Box>
+    );
+  }
+
   return null;
 };
 

@@ -938,8 +938,8 @@ describe('finishTest — the review log it writes', () => {
 
     const [ref, data] = logWrites()[0];
     expect(ref.path).toBe('users/user-1/reviewLog/auto-id');
-    // Version 2: `hint` is only a hint the learner asked for (#396).
-    expect(data.version).toBe(2);
+    // Version 3: a drawn answer records its outline and its stroke highlights (#631).
+    expect(data.version).toBe(3);
     expect(data.scheduler).toBe('fsrs-6-default');
     expect(data.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(data.reviewedAt.toDate()).toBeInstanceOf(Date);
@@ -1102,6 +1102,36 @@ describe('finishTest — the review log it writes', () => {
       alternatives: ['ni3 hao5'],
       disambiguator: true,
     });
+  });
+
+  // In version 3, `hint` of a CM entry is the gloss hint, and the entry
+  // records the outline and the stroke highlights. Other entries keep `hint`.
+  it('records the gloss hint, the outline and the stroke highlights of a CM entry', async () => {
+    mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
+
+    await finishTest('user-1', [
+      {
+        word_id: 1,
+        directions: { CM: 'fail', PM: 'lapse' },
+        details: {
+          CM: { mode: 'handwriting', hint: true, outline: true, strokeHints: 2, revealed: false },
+          PM: { mode: 'input', hint: true },
+        },
+      },
+    ]);
+
+    const entries = reviewLog().reviews;
+    const of = (d: string) => entries.find((e: { direction: string }) => e.direction === d);
+    expect(of('CM')).toMatchObject({
+      grade: 'fail',
+      hint: true,
+      outline: true,
+      strokeHints: 2,
+      revealed: false,
+    });
+    expect(of('PM')).toMatchObject({ grade: 'lapse', hint: true });
+    expect(of('PM')).not.toHaveProperty('outline');
+    expect(of('PM')).not.toHaveProperty('strokeHints');
   });
 
   it('leaves out the fields that a session saved before the release does not hold', async () => {
