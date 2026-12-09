@@ -34,7 +34,15 @@ describe('glossText', () => {
           l: 'a',
           p: [
             { c: 'B', s: [0], l: 'b' },
-            { c: 'C', s: [1, 2], l: 'c', p: [{ c: 'D', s: [1], l: 'd' }, { c: 'E', s: [2], l: 'e' }] },
+            {
+              c: 'C',
+              s: [1, 2],
+              l: 'c',
+              p: [
+                { c: 'D', s: [1], l: 'd' },
+                { c: 'E', s: [2], l: 'e' },
+              ],
+            },
           ],
         },
       ],
@@ -46,7 +54,15 @@ describe('glossText', () => {
     const breakdown: Breakdown = {
       c: 'X',
       p: [
-        { c: 'A', s: [0, 1], l: 'a', p: [{ c: null, s: [0], l: null }, { c: null, s: [1], l: null }] },
+        {
+          c: 'A',
+          s: [0, 1],
+          l: 'a',
+          p: [
+            { c: null, s: [0], l: null },
+            { c: null, s: [1], l: null },
+          ],
+        },
         { c: 'B', s: [2], l: 'b' },
       ],
     };
