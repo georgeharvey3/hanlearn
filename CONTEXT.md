@@ -581,9 +581,18 @@ See [Aid](#aid).
 An **attempt** is one answer that the learner sends. The learner sends it with
 the Submit button, or with the Enter key.
 
-Speech recognition does not send an attempt. The transcript goes into the input,
-and the learner reads it and sends it. A transcript that the learner did not send
+Speech recognition does not send an attempt. A pinyin transcript goes into the
+tone picker. Another transcript goes into the input. The learner reads it and
+sends it. A transcript that the learner did not send
 has no grade, because the grade would be a measure of the recognizer.
+
+## Tone picker
+
+The **tone picker** is the control that a speech transcript fills on a pinyin
+answer. It shows each heard syllable without a tone. The learner taps one of
+five tones on each syllable, the neutral tone included, before the answer can
+be sent. The recognizer hears characters, not tones, so the tones of a spoken
+answer come only from the learner.
 
 ## Tone error
 

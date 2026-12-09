@@ -707,8 +707,9 @@ describe('useTestEngine — character hint flash', () => {
 });
 
 // ---------------------------------------------------------------------------
-// A transcript is not an attempt. It goes into the answer input and stays
-// there, and the learner sends it with Submit or the Enter key.
+// A transcript is not an attempt. A meaning transcript goes into the answer
+// input, and the learner sends it with Submit or the Enter key. A pinyin
+// transcript goes into the tone picker: see Test.tonePicker.test.tsx.
 // ---------------------------------------------------------------------------
 describe('useTestEngine — speech fills the answer input and sends nothing', () => {
   function setupSpeechRecognition() {
@@ -843,72 +844,6 @@ describe('useTestEngine — speech fills the answer input and sends nothing', ()
     expect(result.current.state.gradeList).toMatchObject([
       { wordId: 1, direction: 'MP', result: 'lapse', toneErrors: 0 },
     ]);
-  });
-
-  it('reads recognised hanzi as pinyin into the input, and sends nothing', () => {
-    const { speak } = setupSpeechRecognition();
-    const pair = { index: '0', aCategory: 'P' as any, qCategory: 'M' as any };
-    const sparePair = { index: '0', aCategory: 'M' as any, qCategory: 'P' as any };
-    const result = renderEngineWithState(
-      {
-        answerCategory: 'pinyin',
-        answer: 'ni3 hao3',
-        chosenCharacter: '你好',
-        pinyinQuizType: 'input',
-        useAutoRecord: false,
-        currentPair: pair,
-        testSet: [makeWord()],
-        queue: [pair, sparePair],
-        charSet: 'simp',
-      },
-      { speechAvailable: true },
-    );
-
-    act(() => {
-      result.current.onListen();
-    });
-    act(() => {
-      speak('你好');
-    });
-
-    expect(result.current.state.answerInput).not.toBe('');
-    expect(result.current.state.idkDisabled).toBe(false);
-    expect(result.current.state.gradeList).toEqual([]);
-  });
-
-  it('grades a pass when a spoken answer reads its neutral tone as 0', () => {
-    const { speak } = setupSpeechRecognition();
-    const pair = { index: '0', aCategory: 'P' as any, qCategory: 'M' as any };
-    const sparePair = { index: '0', aCategory: 'M' as any, qCategory: 'P' as any };
-    const result = renderEngineWithState(
-      {
-        answerCategory: 'pinyin',
-        answer: 'peng2 you5',
-        chosenCharacter: '朋友',
-        pinyinQuizType: 'input',
-        useAutoRecord: false,
-        currentPair: pair,
-        testSet: [makeWord()],
-        queue: [pair, sparePair],
-        charSet: 'simp',
-      },
-      { speechAvailable: true },
-    );
-    // pinyin-pro reads a neutral tone as 0.
-    vi.mocked(pinyin).mockReturnValueOnce(['peng2', 'you0'] as any);
-
-    act(() => {
-      result.current.onListen();
-    });
-    act(() => {
-      speak('朋友');
-    });
-    act(() => {
-      result.current.onSubmitAnswer();
-    });
-
-    expect(result.current.state.answerInput).toBe('peng2 you0');
-    expect(result.current.state.result).toBe('Correct');
   });
 });
 

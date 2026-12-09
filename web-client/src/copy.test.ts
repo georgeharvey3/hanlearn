@@ -29,6 +29,7 @@ const FILES = [
   'components/Test/QuestionDisplay.tsx',
   'components/Test/TestActions.tsx',
   'components/Test/AnswerInput.tsx',
+  'components/Test/TonePicker.tsx',
   'components/Test/Study/parts.tsx',
   'components/Test/Study/StudyTop.tsx',
   'components/Test/AudioSettingsDrawer/AudioSettingsDrawer.tsx',

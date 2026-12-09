@@ -47,6 +47,8 @@ function makeProps(stateOverrides: Partial<TestState> = {}, speechAvailable = fa
     onInputChanged: vi.fn() as any,
     onFocusEntry: vi.fn() as any,
     onListen: vi.fn(),
+    onTapTone: vi.fn(),
+    onUseKeyboard: vi.fn(),
   };
 }
 
