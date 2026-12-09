@@ -40,6 +40,7 @@ import {
   getQuizType,
   setQuizType,
 } from '../../utils/audioSettings';
+import { PinyinStyle, getPinyinStyle, setPinyinStyle } from '../../utils/pinyinMarks';
 import { ChipGroup, FoldGroup, Trail, SegmentedRow, StepperRow, SwitchRow } from './controls';
 import { autoRecordBlock, ttsBlock, newWordsBlock, quizOptions } from './rules';
 
@@ -61,6 +62,7 @@ type Flag = keyof typeof FLAGS;
 
 interface Values extends Record<Flag, boolean> {
   charSet: 'simp' | 'trad';
+  pinyinStyle: PinyinStyle;
   questionsPerSession: number;
   comprehendPerSet: number;
   composePerSet: number;
@@ -92,6 +94,7 @@ const readValues = (): Values => {
   return {
     ...flags,
     charSet: localStorage.getItem('charSet') === 'simp' ? 'simp' : 'trad',
+    pinyinStyle: getPinyinStyle(),
     questionsPerSession: readQuestionsPerSession(),
     comprehendPerSet: readSetSize('comprehend'),
     composePerSet: readSetSize('compose'),
@@ -184,6 +187,11 @@ const Settings: React.FC<PropsFromRedux> = ({
   const setCharSet = useCallback((charSet: Values['charSet']) => {
     localStorage.setItem('charSet', charSet);
     setValues((prev) => ({ ...prev, charSet }));
+  }, []);
+
+  const setTones = useCallback((pinyinStyle: PinyinStyle) => {
+    setPinyinStyle(pinyinStyle);
+    setValues((prev) => ({ ...prev, pinyinStyle }));
   }, []);
 
   const setQuiz = useCallback(
@@ -318,6 +326,15 @@ const Settings: React.FC<PropsFromRedux> = ({
               { value: 'trad', label: text.trad },
             ]}
             onChange={setCharSet}
+          />
+          <SegmentedRow
+            label={text.pinyinStyle}
+            value={values.pinyinStyle}
+            options={[
+              { value: 'marks', label: text.toneMarks },
+              { value: 'numbers', label: text.toneNumbers },
+            ]}
+            onChange={setTones}
           />
         </>,
       )}

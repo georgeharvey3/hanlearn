@@ -7,7 +7,7 @@ import { Direction, DirectionResult, MissedQuestion, Word, WordScore } from '../
 import { wordsDueAhead } from '../../../utils/dashboard';
 import { parseDueDate } from '../../../utils/dueDate';
 import { parseMeanings } from '../../../utils/meaningUtils';
-import { toneMarks } from '../../../utils/pinyinMarks';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 
 /** One answered question, with its word's pinyin and meaning for the tile's back. */
 export interface SummaryRow {
@@ -43,7 +43,7 @@ export function summaryRows(scores: WordScore[], words: Word[]): SummaryRow[] {
       const meaning = word?.ammended_meaning || word?.meaning || '';
       return {
         char: score.char,
-        pinyin: word?.pinyin ? toneMarks(word.pinyin) : '',
+        pinyin: word?.pinyin ? formatPinyin(word.pinyin) : '',
         meaning: parseMeanings(meaning).join('; '),
         direction: score.direction,
         result: score.result,

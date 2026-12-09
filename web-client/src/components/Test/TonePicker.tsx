@@ -4,7 +4,7 @@ import KeyboardRoundedIcon from '@mui/icons-material/KeyboardRounded';
 
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
-import { toneMarks } from '../../utils/pinyinMarks';
+import { formatPinyin } from '../../utils/pinyinMarks';
 import { TONES, Tone } from '../../utils/tonePicker';
 
 interface TonePickerProps {
@@ -64,7 +64,7 @@ const TonePicker: React.FC<TonePickerProps> = ({
               textAlign: 'center',
             }}
           >
-            {tap === null ? syllable : toneMarks(`${syllable}${tap}`)}
+            {tap === null ? syllable : formatPinyin(`${syllable}${tap}`)}
           </Box>
           {marked && (
             <Box id={wrongId} sx={{ display: 'none' }}>

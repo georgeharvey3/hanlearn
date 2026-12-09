@@ -12,6 +12,7 @@ import { fiveWaysWord as WORD } from './demoData';
 import { CELADON } from './layout';
 import { span, useGutter, useSectionProgress, useStageScale } from './motion';
 import { StrokeChar, useStrokeData } from './StrokeChar';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 
 type Face = keyof typeof copy.landing.fiveWays.faces;
 
@@ -81,7 +82,7 @@ const FaceText: React.FC<{ face: Face; side?: Side; big?: boolean }> = ({ face, 
           alignItems: 'center',
         }}
       >
-        {WORD.pinyin}
+        {formatPinyin(WORD.pinyin)}
         {side && <SoundIcon side={side} size="0.75em" />}
       </Box>
     );
@@ -133,7 +134,7 @@ const FiveWays: React.FC = () => {
       {!started ? (
         <>
           <FaceText face="char" big />
-          <Box sx={{ color: colors.primaryDark, fontSize: 22 }}>{WORD.pinyin}</Box>
+          <Box sx={{ color: colors.primaryDark, fontSize: 22 }}>{formatPinyin(WORD.pinyin)}</Box>
         </>
       ) : (
         <Box

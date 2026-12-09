@@ -34,6 +34,7 @@ import {
   readUseSound,
   speak,
 } from './shared';
+import { formatPinyin } from '../../utils/pinyinMarks';
 
 const mapStateToProps = (state: RootState) => ({
   synthAvailable: state.settings.synthAvailable,
@@ -357,7 +358,7 @@ const ComprehendTask: React.FC<Props> = ({
               lang="zh-Latn"
               sx={{ m: 0, fontSize: 15, color: colors.textSecondary }}
             >
-              {sentence.chinese.pinyin}
+              {formatPinyin(sentence.chinese.pinyin)}
             </Box>
           )}
           {useSound && !hasPicked && (

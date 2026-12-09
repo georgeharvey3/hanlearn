@@ -5,7 +5,7 @@ import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
 import { Word } from '../../types/models';
-import { toneMarks } from '../../utils/pinyinMarks';
+import { formatPinyin } from '../../utils/pinyinMarks';
 import { ResolvedSentence, SentenceWord, resolveSentence } from '../../utils/sentenceUtils';
 import { isCustomWord, sensesOf } from '../../utils/wordPage';
 import { getSegmentedSentence } from '../../services/sentenceService';
@@ -107,7 +107,7 @@ const SentenceCard: React.FC<{
         />
       </Box>
       <Box lang="zh-Latn" sx={{ fontSize: 14, color: colors.textSecondary }}>
-        {sentence.chinese.pinyin}
+        {formatPinyin(sentence.chinese.pinyin)}
       </Box>
       <Box sx={{ fontSize: 15, color: colors.textSecondary }}>{sentence.english.sentence}</Box>
       <WordGlossPanel
@@ -210,7 +210,7 @@ const MeaningTab: React.FC<Props> = ({
                     lang="zh-Latn"
                     sx={{ fontSize: 15, fontWeight: 600, color: colors.primaryDark }}
                   >
-                    {line.pinyin}
+                    {formatPinyin(line.pinyin)}
                   </Box>
                   <Box sx={{ fontSize: 14, color: colors.textSecondary, overflowWrap: 'anywhere' }}>
                     {line.senses}
@@ -229,7 +229,7 @@ const MeaningTab: React.FC<Props> = ({
             <ButtonBase
               key={entry.id}
               onClick={() => onOpenReading(entry)}
-              aria-label={copy.wordPage.openReading(entry[charSet], toneMarks(entry.pinyin))}
+              aria-label={copy.wordPage.openReading(entry[charSet], formatPinyin(entry.pinyin))}
               sx={{
                 height: 36,
                 px: 1.5,
@@ -244,7 +244,7 @@ const MeaningTab: React.FC<Props> = ({
               <Box component="span" lang="zh" sx={hanziSx(18)}>
                 {entry[charSet]}
               </Box>
-              <span lang="zh-Latn">{toneMarks(entry.pinyin)}</span>
+              <span lang="zh-Latn">{formatPinyin(entry.pinyin)}</span>
             </ButtonBase>
           ))}
         </Box>

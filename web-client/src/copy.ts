@@ -126,6 +126,10 @@ export const copy = {
     characters: 'Characters',
     simp: 'Simplified',
     trad: 'Traditional',
+    // How pinyin is written everywhere in the app
+    pinyinStyle: 'Pinyin tones',
+    toneMarks: 'mǎ',
+    toneNumbers: 'ma3',
     // Answers
     meaning: 'Meaning',
     pinyin: 'Pinyin',

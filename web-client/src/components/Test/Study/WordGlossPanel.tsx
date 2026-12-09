@@ -6,7 +6,7 @@ import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 
 import { copy } from '../../../copy';
 import { colors } from '../../../theme';
-import { toneMarks } from '../../../utils/pinyinMarks';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 import { parseMeanings } from '../../../utils/meaningUtils';
 import { SentenceWord } from '../../../utils/sentenceUtils';
 import { hanziSx } from './parts';
@@ -63,7 +63,7 @@ const WordGlossPanel: React.FC<WordGlossPanelProps> = ({
       </Box>
       <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 0.25, minWidth: 0 }}>
         <Box lang="zh-Latn" sx={{ fontSize: 15 }}>
-          {word.pinyin ? toneMarks(word.pinyin) : ''}
+          {word.pinyin ? formatPinyin(word.pinyin) : ''}
         </Box>
         <Box sx={{ fontSize: 14, color: colors.textSecondary }}>
           {word.meaning ? parseMeanings(word.meaning).join(' · ') : copy.sentence.noDefinition}

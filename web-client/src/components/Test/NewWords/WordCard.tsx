@@ -4,7 +4,7 @@ import { Box } from '@mui/material';
 import { PlayButton, StudyCard, hanziSize, hanziSx } from '../Study/parts';
 import { colors } from '../../../theme';
 import { parseMeanings } from '../../../utils/meaningUtils';
-import { toneMarks } from '../../../utils/pinyinMarks';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 import { Word } from '../../../types/models';
 
 interface WordCardProps {
@@ -56,7 +56,7 @@ const WordCard: React.FC<WordCardProps> = ({
       <Box lang="zh-Latn" sx={{ fontSize: 20, display: 'flex', gap: 0.75 }}>
         {syllables.map((syllable, i) => (
           <Box component="span" key={i} sx={highlightSx(syllableHighlight, i)}>
-            {toneMarks(syllable)}
+            {formatPinyin(syllable)}
           </Box>
         ))}
       </Box>

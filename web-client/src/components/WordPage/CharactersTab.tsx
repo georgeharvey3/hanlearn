@@ -9,6 +9,7 @@ import { readingLine } from './readingLine';
 import { sensesLine } from '../../utils/wordPage';
 import { FocusHeader, useFocusState } from '../Characters/BreakdownFocus';
 import { TypeChip } from '../Characters/BreakdownDetails';
+import { formatPinyin } from '../../utils/pinyinMarks';
 
 interface Props {
   chars: string[];
@@ -104,7 +105,7 @@ const CharactersTab: React.FC<Props> = ({ chars, index, onSelect, readingsAt }) 
         >
           {line.pinyin && (
             <Box lang="zh-Latn" sx={{ fontSize: 20, fontWeight: 600, color: colors.primaryDark }}>
-              {line.pinyin}
+              {formatPinyin(line.pinyin)}
             </Box>
           )}
           <Box sx={{ fontSize: 15, overflowWrap: 'anywhere' }}>
@@ -116,7 +117,7 @@ const CharactersTab: React.FC<Props> = ({ chars, index, onSelect, readingsAt }) 
               sx={{ fontSize: 13, color: colors.textSecondary, overflowWrap: 'anywhere' }}
             >
               <Box component="span" lang="zh-Latn" sx={{ fontWeight: 600 }}>
-                {reading.pinyin}
+                {formatPinyin(reading.pinyin)}
               </Box>{' '}
               {sensesLine(reading)}
             </Box>

@@ -12,7 +12,7 @@ import { glossLine, useCharacterGlosses } from '../ComponentReview/useCharacterG
 import { CharacterGloss } from '../ComponentReview/characterGloss';
 import { copy } from '../../../copy';
 import { colors, fonts } from '../../../theme';
-import { toneMarks } from '../../../utils/pinyinMarks';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 import { Word } from '../../../types/models';
 
 const skeletonSx = { bgcolor: colors.skeleton, borderRadius: '3px' };
@@ -33,7 +33,9 @@ interface CharRowProps {
 const CharRow: React.FC<CharRowProps> = ({ char, syllable, gloss, open, onToggle }) => {
   const meaning = glossLine(gloss);
   // The word's own reading, so that 行 in 银行 reads háng, not every reading.
-  const pinyin = syllable ? toneMarks(syllable) : gloss?.pinyins.map(toneMarks).join(' / ');
+  const pinyin = syllable
+    ? formatPinyin(syllable)
+    : gloss?.pinyins.map((p) => formatPinyin(p)).join(' / ');
 
   return (
     <Box

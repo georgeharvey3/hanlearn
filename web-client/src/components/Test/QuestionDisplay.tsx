@@ -4,7 +4,7 @@ import VolumeUpRoundedIcon from '@mui/icons-material/VolumeUpRounded';
 
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
-import { toneMarks } from '../../utils/pinyinMarks';
+import { formatPinyin } from '../../utils/pinyinMarks';
 import { parseMeanings } from '../../utils/meaningUtils';
 import {
   CardRule,
@@ -77,7 +77,7 @@ const SpokenSentence: React.FC<{
       </Box>
       {shown && (
         <Box lang="zh-Latn" sx={{ fontSize: 17, lineHeight: 1.4 }}>
-          {pinyin}
+          {formatPinyin(pinyin)}
         </Box>
       )}
       <PillToggle pressed={shown} onClick={() => setShown(!shown)}>
@@ -134,7 +134,7 @@ const Hint: React.FC<{ state: TestState; onPlaySentence: () => void }> = ({
         lang="zh-Latn"
         sx={{ ...dashed, maxWidth: 300, px: 1.75, py: 1, fontSize: 17, lineHeight: 1.4 }}
       >
-        {state.hint}
+        {formatPinyin(state.hint)}
       </Box>
     );
   }
@@ -159,7 +159,7 @@ const Pinyin: React.FC<{ text: string; size: number; color?: string; bold?: bool
   bold,
 }) => (
   <Box lang="zh-Latn" sx={{ fontSize: size, color, fontWeight: bold ? 600 : 400 }}>
-    {toneMarks(text)}
+    {formatPinyin(text)}
   </Box>
 );
 
@@ -402,7 +402,7 @@ const QuestionDisplay: React.FC<QuestionDisplayProps> = ({
       content = (
         <>
           <Box lang="zh-Latn" sx={{ fontSize: 44, letterSpacing: '0.02em' }}>
-            {toneMarks(pinyin)}
+            {formatPinyin(pinyin)}
           </Box>
           {disambiguated && (
             <Box lang="zh" sx={hanziSx(64)}>

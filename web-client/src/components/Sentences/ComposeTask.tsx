@@ -22,7 +22,7 @@ import { Word } from '../../types/models';
 import { getSegmentedSentence } from '../../services/sentenceService';
 import { reportError } from '../../services/errorReporting';
 import * as ttsService from '../../services/ttsService';
-import { sentencePinyin, toneMarks } from '../../utils/pinyinMarks';
+import { formatPinyin, sentencePinyin } from '../../utils/pinyinMarks';
 import { parseMeanings } from '../../utils/meaningUtils';
 import {
   SentenceWord,
@@ -492,7 +492,7 @@ const ComposeTask: React.FC<Props> = ({
                   color: colors.textSecondary,
                 }}
               >
-                {sentence.pinyin}
+                {formatPinyin(sentence.pinyin)}
               </Box>
             </Box>
             {useSound && (
@@ -721,7 +721,7 @@ const ComposeTask: React.FC<Props> = ({
                     </Box>
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.25 }}>
                       <Box lang="zh-Latn" sx={{ fontSize: 15 }}>
-                        {toneMarks(hint.pinyin)}
+                        {formatPinyin(hint.pinyin)}
                       </Box>
                       <Box sx={{ fontSize: 14, color: colors.textSecondary }}>
                         {parseMeanings(hint.meaning).join(' · ')}
@@ -934,7 +934,7 @@ const ComposeTask: React.FC<Props> = ({
                         color: colors.textSecondary,
                       }}
                     >
-                      {segment.pinyin}
+                      {formatPinyin(segment.pinyin)}
                     </Box>
                     <Box
                       sx={hanziSx(28, {

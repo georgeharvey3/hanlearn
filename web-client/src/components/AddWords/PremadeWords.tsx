@@ -6,6 +6,7 @@ import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
 import { Word } from '../../types/models';
 import { EntryState } from './SearchResults';
+import { formatPinyin } from '../../utils/pinyinMarks';
 
 /** A word of a premade list, and whether the learner has it. */
 export interface PremadeWord {
@@ -70,7 +71,7 @@ const PremadeWords: React.FC<{ words: PremadeWord[]; charSet: 'simp' | 'trad' }>
         ) : (
           <span className="text">
             <span className="pinyin" lang="zh-Latn">
-              {entry.pinyin}
+              {formatPinyin(entry.pinyin)}
             </span>
             <span className="meaning">{entry.meaning}</span>
           </span>

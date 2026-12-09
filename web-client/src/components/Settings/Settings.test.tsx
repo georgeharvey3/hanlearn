@@ -157,6 +157,18 @@ describe('Settings — Session', () => {
     expect(localStorage.getItem('charSet')).toBe('simp');
     expect(within(characters).getByRole('radio', { name: 'Simplified' })).toBeChecked();
   });
+
+  it('switches the pinyin tones between marks and numbers, and stores the choice', async () => {
+    const user = userEvent.setup();
+    renderSettings();
+    await open(user, 'Study session');
+    const tones = screen.getByRole('radiogroup', { name: 'Pinyin tones' });
+    expect(within(tones).getByRole('radio', { name: 'mǎ' })).toBeChecked();
+
+    await user.click(within(tones).getByRole('radio', { name: 'ma3' }));
+    expect(localStorage.getItem('pinyinStyle')).toBe('numbers');
+    expect(within(tones).getByRole('radio', { name: 'ma3' })).toBeChecked();
+  });
 });
 
 describe('Settings — Answers', () => {
