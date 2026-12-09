@@ -119,7 +119,11 @@ export type AnswerMode = 'input' | 'flashcard' | 'handwriting';
  * `misses` counts the wrong submissions of a typed answer, or the missed
  * strokes of a drawn one. A spoken transcript is not an attempt, so it adds no
  * miss. `hint` is whether the learner asked for a hint, which caps the grade at
- * `lapse`; the outline after five misses on one stroke is not one. `revealed` is
+ * `lapse`. On a drawn answer (`CM`), the hint is the gloss hint, and the stroke
+ * highlight after five misses on one stroke is not one. `outline` is whether
+ * the learner asked for the outline of a drawn answer, which grades `fail`, and
+ * `strokeHints` counts the strokes on which the stroke highlight fired, over
+ * the characters of the word. See issue #631. `revealed` is
  * whether the grade came from "I don't know" or the handwriting reveal; a
  * flashcard self-grade of `fail` is not a reveal. `answerMs` runs from the
  * question on screen to the grade, hidden tab included. `answer` is the first
@@ -135,15 +139,18 @@ export interface GradeDetail {
   position?: number;
   misses?: number;
   hint?: boolean;
+  outline?: boolean;
+  strokeHints?: number;
   revealed?: boolean;
   answerMs?: number;
   answer?: string;
   alternatives?: string[];
   disambiguator?: boolean;
   /**
-   * True when the learner changed a stroke-check lapse of a drawn character to
-   * a pass with "Count as known". The grade is then `pass`, and `misses` keeps
-   * the misses. Absent means not overridden. See issue #475.
+   * True when the learner changed a stroke-check lapse or fail of a drawn
+   * character to a pass with "Count as known". The grade is then `pass`, and
+   * `misses` keeps the misses. Absent means not overridden. See issues #475
+   * and #631.
    */
   overridden?: boolean;
   /**

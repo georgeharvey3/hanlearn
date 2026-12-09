@@ -33,8 +33,13 @@ import { Memory, SCHEDULER_NAME, retrievability } from '../utils/scheduling';
  * it also covered the outline after five misses. In version 2, `hint` is only a
  * hint that the learner asked for, which caps the question at `lapse`, and
  * `disambiguator` records a free aid on every entry. See issue #396.
+ *
+ * In version 3, `hint` of a `CM` entry is the gloss hint, `outline` records
+ * the outline that the learner asked for, which grades `fail`, and
+ * `strokeHints` counts the strokes on which the stroke highlight fired. The
+ * other directions keep `hint` as in version 2. See issue #631.
  */
-export const REVIEW_LOG_VERSION = 2;
+export const REVIEW_LOG_VERSION = 3;
 
 /** The memory of a direction before a review, as FSRS read it. */
 export interface MemoryBefore {

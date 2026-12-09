@@ -36,6 +36,8 @@ const REVIEW_LOG_COLUMNS = [
   'tone_errors',
   'misses',
   'hint',
+  'outline',
+  'stroke_hints',
   'disambiguator',
   'overridden',
   'revealed',
@@ -79,12 +81,17 @@ function reviewLogRows(docs) {
         interval_after: cell(entry.after?.interval),
         scheduler: data.scheduler,
         // In version 1, `hint` was a free aid. In version 2, it caps the grade.
+        // In version 3, `hint` of a CM entry is the gloss hint (#631).
         log_version: data.version,
         session_id: id,
         position: cell(entry.position),
         tone_errors: cell(entry.toneErrors),
         misses: cell(entry.misses),
         hint: cell(entry.hint),
+        // The outline that the learner asked for, and the strokes on which the
+        // stroke highlight fired, of a CM entry. Empty before version 3 (#631).
+        outline: cell(entry.outline),
+        stroke_hints: cell(entry.strokeHints),
         disambiguator: cell(entry.disambiguator),
         // A stroke-check lapse that the learner counted as known (#475).
         overridden: cell(entry.overridden),

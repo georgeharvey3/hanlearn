@@ -211,6 +211,7 @@ export const copy = {
     gradePass: 'Yes',
     iDontKnow: "I don't know",
     hint: 'Hint',
+    outline: 'Outline',
     showHint: 'Show hint',
     hideHint: 'Hide hint',
     loadingHint: 'Loading hint',

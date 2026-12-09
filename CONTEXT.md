@@ -432,7 +432,7 @@ at that question, and one question gets one grade. There are three:
 | ------- | ---------------------------------------------------------------- | ------ | ------------------------------- |
 | `pass`  | answered correctly on the first attempt                          | Good   | the day FSRS gives              |
 | `lapse` | answered wrongly first, then answered correctly without a reveal | Again  | the day FSRS gives, capped at 3 |
-| `fail`  | selected "I don't know", or the handwriting reveal ran           | Again  | 0, so the next day              |
+| `fail`  | selected "I don't know", or a reveal ran                         | Again  | 0, so the next day              |
 
 The rating is what the app sends to FSRS. A lapse did not retrieve the answer on
 the graded attempt, so FSRS reads it as Again. A lapse and a failure give the
@@ -454,20 +454,24 @@ question is the first one that is not an alternative answer.
 The grade of a question comes from what the learner did, and each answer mode
 gives it in a different way:
 
-| Answer mode | `pass`                              | `lapse`                          | `fail`                 |
-| ----------- | ----------------------------------- | -------------------------------- | ---------------------- |
-| Input       | correct on first attempt            | wrong first, then correct        | "I don't know"         |
-| Flashcard   | the learner reports it              | the learner reports it           | the learner reports it |
-| Handwriting | drawn with no stroke missed 5 times | drawn after 5 misses on a stroke | the reveal ran         |
+| Answer mode | `pass`                                  | `lapse`                                                              | `fail`                                                                                        |
+| ----------- | --------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Input       | correct on first attempt                | wrong first, then correct                                            | "I don't know"                                                                                |
+| Flashcard   | the learner reports it                  | the learner reports it                                               | the learner reports it                                                                        |
+| Handwriting | drawn with no stroke highlight, no hint | drawn with the stroke highlight on 1 stroke, or after the gloss hint | the reveal ran, the outline was asked for, or the stroke highlight fired on 2 or more strokes |
 
 Flashcard is a recognition task with no attempt to read, so the learner grades
 the question. This is why the reveal shows three buttons and not two. After a
 hint, the learner can report only `lapse` or `fail`.
 
-The handwriting quiz counts the misses on each stroke, and it shows the stroke
-outline after five misses on one stroke. Five misses is the point where the app
-helps, so it is the point where a handwriting question stops being a `pass`. A
-word of more than one character takes the worst grade of its characters.
+The handwriting quiz counts the misses on each stroke. After five misses on one
+stroke, it shows the **stroke highlight**: the stroke that Hanzi Writer draws
+for the learner. The learner did not ask for it, so it is not a hint. The
+highlight on one stroke of a character caps that character at `lapse`. The
+highlight on 2 or more strokes of one character grades it `fail`, because the
+highlights drew the character. A word of more than one character takes the
+worst grade of its characters. See
+[docs/adr/0022-the-character-outline-is-a-reveal.md](docs/adr/0022-the-character-outline-is-a-reveal.md).
 
 ## Aid
 
@@ -479,13 +483,21 @@ disambiguator in another.
 
 A **hint** gives one step of the answer. A learner who needed it did not recall
 the answer alone, so a hint caps the question at `lapse`. Each answer category
-has one hint, and a hint has no second step:
+has one hint:
 
-| Answer    | Hint                                   |
-| --------- | -------------------------------------- |
-| Pinyin    | the initial of each syllable           |
-| Meaning   | the pinyin of an example sentence      |
-| Character | the stroke outline, shown for a moment |
+| Answer    | Hint                                       |
+| --------- | ------------------------------------------ |
+| Pinyin    | the initial of each syllable               |
+| Meaning   | the pinyin of an example sentence          |
+| Character | the glosses of the parts, then the outline |
+
+A hint of pinyin or meaning has no second step. The hint of a character has two
+steps for each character of the word. The first step is the **gloss hint**: the
+labels of the top-level parts of the character, in stroke order. It caps the
+character at `lapse`. The second step flashes the stroke outline. The outline is
+the whole answer, so it is a reveal and grades the character `fail`. A
+character with no parts starts at the outline. See
+[docs/adr/0022-the-character-outline-is-a-reveal.md](docs/adr/0022-the-character-outline-is-a-reveal.md).
 
 A hint that does not load shows nothing, so it costs nothing.
 

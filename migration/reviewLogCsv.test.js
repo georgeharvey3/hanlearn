@@ -87,6 +87,8 @@ describe('reviewLogRows', () => {
       tone_errors: 1,
       misses: 2,
       hint: false,
+      outline: '',
+      stroke_hints: '',
       disambiguator: '',
       overridden: '',
       revealed: false,
@@ -137,6 +139,25 @@ describe('reviewLogRows', () => {
     expect(row).toMatchObject({ grade: 'pass', review_rating: 3, misses: 2, overridden: true });
   });
 
+  // A version 3 CM entry tells a fail from the outline from a fail from the
+  // stroke highlight (#631).
+  it('records the outline and the stroke highlights of a version 3 CM entry', () => {
+    const drawn = { grade: 'fail', mode: 'handwriting', direction: 'CM' };
+    const [outline, strokes] = reviewLogRows([
+      session(
+        [
+          entry({ ...drawn, hint: true, outline: true, strokeHints: 0 }),
+          entry({ ...drawn, hint: false, outline: false, strokeHints: 2, position: 1 }),
+        ],
+        'session-1',
+        3,
+      ),
+    ]);
+
+    expect(outline).toMatchObject({ log_version: 3, hint: true, outline: true, stroke_hints: 0 });
+    expect(strokes).toMatchObject({ hint: false, outline: false, stroke_hints: 2 });
+  });
+
   it('leaves the mode and the design fields empty for an entry saved before the release', () => {
     const [row] = reviewLogRows([
       session([
@@ -156,6 +177,8 @@ describe('reviewLogRows', () => {
       position: '',
       misses: '',
       hint: '',
+      outline: '',
+      stroke_hints: '',
       revealed: '',
       answer_ms: '',
       answer: '',

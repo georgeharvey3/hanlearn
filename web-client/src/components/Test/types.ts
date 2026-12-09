@@ -13,6 +13,7 @@ import { VocabProgress } from '../../utils/savedSession';
 import { SessionPlan } from './Logic/TestLogic';
 import { RemoteAlternatives } from '../../utils/alternativeAnswers';
 import { Tone } from '../../utils/tonePicker';
+import { CharHint } from './charHint';
 
 export interface TestState {
   testSet: Word[];
@@ -37,12 +38,14 @@ export interface TestState {
    */
   gradeList: DirectionGrade[];
   /**
-   * The best grade the current question can still get. It starts at `pass` and
-   * a wrong first attempt, five misses on one stroke, or the stroke outline
-   * drops it to `lapse`. "I don't know" and the reveal grade `fail` outright,
-   * so they do not read this.
+   * The best grade the current question can still get. It starts at `pass`. A
+   * wrong first attempt, a hint, or the stroke highlight on one stroke drops it
+   * to `lapse`. On a drawn answer, the outline that the learner asks for, or
+   * the stroke highlight on two or more strokes of one character, drops it to
+   * `fail`. "I don't know" and the reveal grade `fail` outright, so they do not
+   * read this.
    */
-  gradeCap: Exclude<DirectionResult, 'fail'>;
+  gradeCap: DirectionResult;
   /** Tone errors collected on the current question. */
   toneErrorCount: number;
   /**
@@ -53,13 +56,14 @@ export interface TestState {
   missCount: number;
   /**
    * The positions of the characters of a drawn answer that the learner
-   * missed: five misses on one stroke, or the outline hint. The breakdown
-   * after a lapse shows only these.
+   * missed: the stroke highlight, the gloss hint or the outline. The breakdown
+   * after a miss shows only these.
    */
   missedCharIndices: number[];
   /**
-   * Whether the learner asked for a hint during the current question. The
-   * outline that the writer shows after five misses on one stroke is not one.
+   * Whether the learner asked for a hint during the current question. On a
+   * drawn answer, it is the gloss hint. The stroke highlight that the writer
+   * shows after five misses on one stroke is not one.
    */
   hintShown: boolean;
   /**
@@ -79,6 +83,16 @@ export interface TestState {
   answerSpoken: boolean;
   /** Whether the learner sent an attempt of the current question that started as a transcript. */
   spokenSent: boolean;
+  /**
+   * The aids of each character of a drawn answer, by position. A character
+   * with no entry has none.
+   */
+  charHints: CharHint[];
+  /**
+   * The gloss text of the character the learner draws now, once it loaded:
+   * null when the character has none. Null until then.
+   */
+  loadedGlosses: { index: number; text: string | null } | null;
   /** The first wrong typed answer of the current question, or null. */
   firstWrongAnswer: string | null;
   /** The alternative answers sent on the current question, in order. */
@@ -131,9 +145,9 @@ export interface TestState {
   /** The grade the current question got, or null while it is ungraded. */
   outcome: DirectionResult | null;
   /**
-   * The text the hint shows on the card: the initials of each syllable, or
-   * the pinyin of an example sentence. Null for a hint that has no text, such
-   * as a stroke outline.
+   * The text the hint shows on the card: the initials of each syllable, the
+   * pinyin of an example sentence, or the glosses of the parts of a character.
+   * Null when no hint shows.
    */
   hint: string | null;
   /**
