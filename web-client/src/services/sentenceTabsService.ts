@@ -2,13 +2,7 @@ import { Word } from '../types/models';
 import { getUserWords } from './wordService';
 import { loadPractice } from './sentencePracticeService';
 import { sentenceIndexOf } from './sentenceService';
-import {
-  PracticeByWord,
-  SentenceIndex,
-  buildSet,
-  gatedWords,
-  hasNeverPractised,
-} from '../utils/sentenceQueue';
+import { PracticeByWord, SentenceIndex, gatedWords, eligibleCount } from '../utils/sentenceQueue';
 import { SENTENCE_TABS, SentenceTab } from '../utils/sentenceSettings';
 
 /**
@@ -36,19 +30,19 @@ export async function loadQueueData(
   return { words, practice, index };
 }
 
-/** Whether a tab has something to practise, and whether some of it is new there. */
+/** Whether a tab has something to practise, and how many words it could practise now. */
 export interface TabStatus {
   ready: boolean;
-  fresh: boolean;
+  count: number;
 }
 
 export type TabStatuses = Record<SentenceTab, TabStatus>;
 
 export function tabStatuses(data: QueueData, now: Date): TabStatuses {
-  const status = (tab: SentenceTab): TabStatus => ({
-    ready: buildSet({ ...data, tab, size: 1, now }).length > 0,
-    fresh: hasNeverPractised({ ...data, tab, now }),
-  });
+  const status = (tab: SentenceTab): TabStatus => {
+    const count = eligibleCount({ ...data, tab, now });
+    return { ready: count > 0, count };
+  };
   return { comprehend: status('comprehend'), compose: status('compose') };
 }
 

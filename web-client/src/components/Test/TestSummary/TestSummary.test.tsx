@@ -184,7 +184,7 @@ describe('TestSummary — buttons', () => {
 });
 
 describe('TestSummary — sentence tabs', () => {
-  const status = (ready: boolean) => ({ ready, fresh: false });
+  const status = (ready: boolean) => ({ ready, count: ready ? 1 : 0 });
 
   it('goes to the Comprehend tab or the Compose tab in one tap', async () => {
     const user = userEvent.setup();
