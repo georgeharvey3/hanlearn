@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 
 import StudyButton, { useDueCount } from '../StudyButton/StudyButton';
-import TabDot from '../TabDot';
+import TabCount from '../TabCount';
 import { useSentenceTabs } from '../../../hooks/useSentenceTabs';
 import { sentenceLinks } from '../sentenceLinks';
 import {
@@ -152,7 +152,7 @@ const Sidebar: React.FC<Props> = ({ collapsed, onToggleCollapsed, onOpenShortcut
       </ButtonBase>
 
       {SENTENCE_LINKS.map((link) => {
-        const fresh = sentenceTabs?.[link.tab].fresh ?? false;
+        const count = sentenceTabs?.[link.tab].count ?? 0;
         const active = isActive(pathname, link.to);
         return (
           <ButtonBase
@@ -160,13 +160,14 @@ const Sidebar: React.FC<Props> = ({ collapsed, onToggleCollapsed, onOpenShortcut
             component={Link}
             to={link.to}
             aria-current={active ? 'page' : undefined}
-            aria-label={fresh ? copy.sentenceTabs.withNew(link.label) : link.label}
+            aria-label={count > 0 ? copy.sentenceTabs.withCount(link.label, count) : link.label}
             sx={{ ...itemSx(active), position: 'relative' }}
           >
             {link.icon}
             {!collapsed && link.label}
-            {fresh && (
-              <TabDot
+            {count > 0 && (
+              <TabCount
+                count={count}
                 sx={collapsed ? { position: 'absolute', top: 8, right: 8 } : { ml: 'auto' }}
               />
             )}

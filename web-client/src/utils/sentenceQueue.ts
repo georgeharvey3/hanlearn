@@ -254,9 +254,9 @@ export function buildSet(input: QueueInput & { size: number }): SentenceTask[] {
   );
 }
 
-/** Whether the tab holds an eligible word that the learner never practised there. */
-export function hasNeverPractised(input: QueueInput): boolean {
-  return eligibleWords(input).some((word) => !practiceOf(input.practice, word, input.tab));
+/** The number of words the tab could practise now, for the count on its tab. */
+export function eligibleCount(input: QueueInput): number {
+  return eligibleWords(input).length;
 }
 
 /** The practice after one grade, for the next set of the same visit. */

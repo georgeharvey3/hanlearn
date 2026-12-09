@@ -7,7 +7,7 @@ import {
   SentenceIndex,
   buildSet,
   gatedWords,
-  hasNeverPractised,
+  eligibleCount,
   lapseSnapshot,
   recordPractice,
 } from './sentenceQueue';
@@ -274,34 +274,36 @@ describe('the order of a set', () => {
   });
 });
 
-describe('whether a tab has a word never practised there', () => {
+describe('the number of words a tab could practise', () => {
   const index = { 学: both('a'), 书: both('b') };
 
-  it('is true for an eligible word with no practice in the tab', () => {
+  it('counts the eligible words of the tab, practised or not', () => {
     const study = word('学', 3);
+    const book = word('书', 3);
     const practice: PracticeByWord = {
       [study.id]: { compose: { lastPractised: at(-1), lastResult: 'right', seen: {} } },
+      [book.id]: { comprehend: { lastPractised: at(-1), lastResult: 'wrong', seen: {} } },
     };
     expect(
-      hasNeverPractised({ words: [study], practice, index, tab: 'comprehend', now: NOW }),
-    ).toBe(true);
-    expect(hasNeverPractised({ words: [study], practice, index, tab: 'compose', now: NOW })).toBe(
-      false,
+      eligibleCount({ words: [study, book], practice, index, tab: 'comprehend', now: NOW }),
+    ).toBe(2);
+    expect(eligibleCount({ words: [study, book], practice, index, tab: 'compose', now: NOW })).toBe(
+      1,
     );
   });
 
-  it('is false when the only fresh word is not eligible', () => {
+  it('does not count a word that is due or has no sentence', () => {
     const due = word('学', 3, 1);
     const noSentence = word('无', 3);
     expect(
-      hasNeverPractised({
+      eligibleCount({
         words: [due, noSentence],
         practice: {},
         index,
         tab: 'comprehend',
         now: NOW,
       }),
-    ).toBe(false);
+    ).toBe(0);
   });
 });
 
@@ -393,7 +395,7 @@ describe('a word that the other tab showed today', () => {
     expect(set).toEqual([{ word: study, sentenceId: 'only' }]);
   });
 
-  it('makes the tab neither ready nor fresh when it is the only word', () => {
+  it('leaves the tab with nothing to practise when it is the only word', () => {
     const study = word('学', 3);
     const input = {
       words: [study],
@@ -404,7 +406,7 @@ describe('a word that the other tab showed today', () => {
     };
 
     expect(buildSet({ ...input, size: 1 })).toEqual([]);
-    expect(hasNeverPractised(input)).toBe(false);
+    expect(eligibleCount(input)).toBe(0);
   });
 
   it('waits until tomorrow when the same tab graded the word today', () => {
@@ -510,14 +512,12 @@ describe('a word graded right', () => {
     expect(setOf(withLapses(w, { MC: 1 }), practice, 'comprehend')).toHaveLength(1);
   });
 
-  it('makes the tab neither ready nor fresh when it is the only word', () => {
+  it('leaves the tab with nothing to practise when it is the only word', () => {
     const w = word('学', 3);
     const practice: PracticeByWord = { [w.id]: { comprehend: right({ MC: 0, MP: 0 }) } };
 
     expect(setOf(w, practice, 'comprehend')).toEqual([]);
-    expect(hasNeverPractised({ words: [w], practice, index, tab: 'comprehend', now: NOW })).toBe(
-      false,
-    );
+    expect(eligibleCount({ words: [w], practice, index, tab: 'comprehend', now: NOW })).toBe(0);
   });
 
   it('snapshots the lapse counts of the trigger directions of the tab', () => {

@@ -11,14 +11,14 @@ import { renderWithProviders, authenticatedState, createTestStore } from '../tes
 
 const Probe: React.FC<{ name: string }> = ({ name }) => {
   const statuses = useSentenceTabs();
-  return <div>{`${name}: ${statuses?.comprehend.fresh ? 'dot' : 'none'}`}</div>;
+  return <div>{`${name}: ${statuses?.comprehend.count ? 'some' : 'none'}`}</div>;
 };
 
 describe('useSentenceTabs', () => {
   it('shares one load between the sidebar and the finish screen, and loads again on refresh', async () => {
     loadTabStatuses.mockResolvedValue({
-      comprehend: { ready: true, fresh: true },
-      compose: { ready: false, fresh: false },
+      comprehend: { ready: true, count: 1 },
+      compose: { ready: false, count: 0 },
     });
     renderWithProviders(
       <>
@@ -28,14 +28,14 @@ describe('useSentenceTabs', () => {
       { store: createTestStore(authenticatedState('user-1')) },
     );
 
-    expect(await screen.findByText('sidebar: dot')).toBeInTheDocument();
-    expect(screen.getByText('summary: dot')).toBeInTheDocument();
+    expect(await screen.findByText('sidebar: some')).toBeInTheDocument();
+    expect(screen.getByText('summary: some')).toBeInTheDocument();
     expect(loadTabStatuses).toHaveBeenCalledTimes(1);
 
-    // The end of a set clears the dot of the tab.
+    // The end of a set clears the count of the tab.
     loadTabStatuses.mockResolvedValue({
-      comprehend: { ready: true, fresh: false },
-      compose: { ready: false, fresh: false },
+      comprehend: { ready: false, count: 0 },
+      compose: { ready: false, count: 0 },
     });
     act(() => refreshSentenceTabs());
 

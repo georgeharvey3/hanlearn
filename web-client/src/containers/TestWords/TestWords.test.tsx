@@ -48,8 +48,8 @@ vi.mock('../../components/Test/NewWords/NewWords', () => ({
 }));
 vi.mock('../../services/sentenceTabsService', () => ({
   loadTabStatuses: vi.fn().mockResolvedValue({
-    comprehend: { ready: true, fresh: false },
-    compose: { ready: false, fresh: false },
+    comprehend: { ready: true, count: 1 },
+    compose: { ready: false, count: 0 },
   }),
 }));
 vi.mock('../../components/Test/TestSummary/TestSummary', () => ({
@@ -438,8 +438,8 @@ describe('TestWords — summary', () => {
 
     await waitFor(() => {
       expect(capturedSummaryProps.sentenceTabs).toEqual({
-        comprehend: { ready: true, fresh: false },
-        compose: { ready: false, fresh: false },
+        comprehend: { ready: true, count: 1 },
+        compose: { ready: false, count: 0 },
       });
     });
     act(() => {
