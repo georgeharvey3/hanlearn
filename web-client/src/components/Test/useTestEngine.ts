@@ -40,6 +40,7 @@ import { CurrentQuestion } from '../../utils/savedSession';
 import { canCountAsKnown } from './countAsKnown';
 import { Tone, heardSyllables, toneAnswer, tonedText } from '../../utils/tonePicker';
 import { checkTones } from '../../utils/pinyinMarks';
+import { sandhiAnswers } from '../../utils/toneSandhi';
 import { breakdownOf } from '../../services/breakdownService';
 import {
   CharHint,
@@ -190,7 +191,9 @@ const FRESH_QUESTION = {
 /** The answer the current question asks for, as the matching reads it. */
 const typedAnswer = (state: TestState): { answers: string[]; category: AnswerCategory } | null => {
   if (state.answerCategory === 'pinyin' && typeof state.answer === 'string') {
-    return { answers: [state.answer], category: 'pinyin' };
+    // The spoken tones of sandhi are right too: 不 bu4 before a 4th tone is
+    // bu2, and so on (see utils/toneSandhi.ts).
+    return { answers: sandhiAnswers(state.answer, state.chosenCharacter), category: 'pinyin' };
   }
   if (state.answerCategory === 'meaning' && Array.isArray(state.answer)) {
     return { answers: state.answer, category: 'meaning' };
