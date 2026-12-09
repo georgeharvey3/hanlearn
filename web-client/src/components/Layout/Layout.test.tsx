@@ -51,17 +51,17 @@ const signedIn = () => {
   };
 };
 
-/** The status of the sentence tabs: Comprehend holds a word never practised there. */
+/** The status of the sentence tabs: Comprehend holds 3 words to practise. */
 const freshComprehend = {
-  comprehend: { ready: true, fresh: true },
-  compose: { ready: true, fresh: false },
+  comprehend: { ready: true, count: 3 },
+  compose: { ready: false, count: 0 },
 };
 
 beforeEach(() => {
   loadTabStatuses.mockReset();
   loadTabStatuses.mockResolvedValue({
-    comprehend: { ready: false, fresh: false },
-    compose: { ready: false, fresh: false },
+    comprehend: { ready: false, count: 0 },
+    compose: { ready: false, count: 0 },
   });
 });
 
@@ -91,15 +91,14 @@ describe('Layout on a phone', () => {
     expect(within(nav).queryByRole('link', { name: 'Stats' })).not.toBeInTheDocument();
   });
 
-  it('lists the sentence tabs under Sentences, with a dot on a tab that holds a new word', async () => {
+  it('lists the sentence tabs under Sentences, with a count on a tab that has words to practise', async () => {
     loadTabStatuses.mockResolvedValue(freshComprehend);
     renderShell();
-    fireEvent.click(await screen.findByRole('button', { name: 'Sentences, new words' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Sentences, 3 to practise' }));
     const menu = screen.getByRole('menu');
-    expect(within(menu).getByRole('menuitem', { name: 'Comprehend, new words' })).toHaveAttribute(
-      'href',
-      '/comprehend',
-    );
+    expect(
+      within(menu).getByRole('menuitem', { name: 'Comprehend, 3 to practise' }),
+    ).toHaveAttribute('href', '/comprehend');
     expect(within(menu).getByRole('menuitem', { name: 'Compose' })).toHaveAttribute(
       'href',
       '/compose',
@@ -163,16 +162,15 @@ describe('Layout on a desktop', () => {
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
   });
 
-  it('puts a dot and no count on a sentence tab that holds a new word', async () => {
+  it('puts the count on a sentence tab that has words to practise', async () => {
     loadTabStatuses.mockResolvedValue(freshComprehend);
     renderShell();
     const nav = screen.getByRole('navigation', { name: 'Main' });
-    expect(await within(nav).findByRole('link', { name: 'Comprehend, new words' })).toHaveAttribute(
-      'href',
-      '/comprehend',
-    );
+    expect(
+      await within(nav).findByRole('link', { name: 'Comprehend, 3 to practise' }),
+    ).toHaveAttribute('href', '/comprehend');
     expect(within(nav).getByRole('link', { name: 'Compose' })).toHaveTextContent(/^Compose$/);
-    expect(within(nav).getAllByTestId('tab-dot')).toHaveLength(1);
+    expect(within(nav).getAllByTestId('tab-count')).toHaveLength(1);
   });
 
   it('collapses the sidebar to a rail and remembers it', () => {

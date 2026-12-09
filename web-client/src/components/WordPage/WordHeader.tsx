@@ -7,7 +7,7 @@ import VolumeUpOutlinedIcon from '@mui/icons-material/VolumeUpOutlined';
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
 import { Word } from '../../types/models';
-import { toneMarks } from '../../utils/pinyinMarks';
+import { formatPinyin } from '../../utils/pinyinMarks';
 import { isCustomWord, sensesOf } from '../../utils/wordPage';
 import { hanziSx } from '../Test/Study/parts';
 import * as ttsService from '../../services/ttsService';
@@ -159,7 +159,7 @@ const WordHeader: React.FC<Props> = ({
         </Box>
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Box sx={{ fontSize: 17, fontWeight: 600, color: colors.primaryDark }}>
-            <span lang="zh-Latn">{toneMarks(word.pinyin)}</span>
+            <span lang="zh-Latn">{formatPinyin(word.pinyin)}</span>
             {isCustomWord(word) && <OwnWordTag />}
           </Box>
           <Box

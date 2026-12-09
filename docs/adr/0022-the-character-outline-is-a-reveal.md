@@ -23,7 +23,7 @@ on it, and a learner can get every stroke this way.
 On a `CM` question, the outline that the learner asks for is a reveal. It
 grades the character `fail`.
 
-The hint of a `CM` question is the gloss hint: the labels of the top-level
+The hint of a `CM` question is the gloss hint: the labels of the bottom
 parts of the character, in stroke order. It caps the character at `lapse`.
 
 The Hint button of a `CM` question has two steps for each character: the gloss

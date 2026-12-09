@@ -493,7 +493,7 @@ has one hint:
 
 A hint of pinyin or meaning has no second step. The hint of a character has two
 steps for each character of the word. The first step is the **gloss hint**: the
-labels of the top-level parts of the character, in stroke order. It caps the
+labels of the bottom parts of the character, in stroke order. It caps the
 character at `lapse`. The second step flashes the stroke outline. The outline is
 the whole answer, so it is a reveal and grades the character `fail`. A
 character with no parts starts at the outline. See

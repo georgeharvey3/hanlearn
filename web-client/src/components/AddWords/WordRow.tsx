@@ -17,6 +17,7 @@ import { isCovered, listIdsOf, removalDeletes } from '../../utils/wordBank';
 import { Block } from './BankStates';
 import { wordPath } from '../Navigation/navLinks';
 import * as ttsService from '../../services/ttsService';
+import { formatPinyin } from '../../utils/pinyinMarks';
 
 interface Props {
   word: Word;
@@ -159,7 +160,7 @@ const WordRow: React.FC<Props> = ({
             sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}
           >
             <Box component="span" lang="zh-Latn" sx={{ fontSize: 15 }}>
-              {word.pinyin}
+              {formatPinyin(word.pinyin)}
             </Box>
             <Box
               component="span"

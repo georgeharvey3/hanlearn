@@ -15,6 +15,7 @@ import { BreakdownPart, Origin, breakdownOf } from '../../services/breakdownServ
 import { colors, fonts, partInk } from '../../theme';
 import ReportPartButton from './ReportPartButton';
 import { hasFont, useFocusHost } from './BreakdownFocus';
+import { formatPinyin } from '../../utils/pinyinMarks';
 
 const inkOf = (index: number) => partInk[index % partInk.length];
 
@@ -281,7 +282,7 @@ const LabelPinyin: React.FC<{ part: BreakdownPart; size?: number }> = ({ part, s
     </Box>
     {part.y && (
       <Box lang="zh-Latn" sx={{ color: colors.primaryDark, fontWeight: 600 }}>
-        {part.y}
+        {formatPinyin(part.y)}
       </Box>
     )}
   </Box>

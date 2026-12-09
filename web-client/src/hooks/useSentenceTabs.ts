@@ -22,7 +22,7 @@ const listeners = new Set<() => void>();
 
 /**
  * Load the tab status again, for example at the end of a set: a sentence grade
- * does not change the list stats, but it can clear the dot of a tab.
+ * does not change the list stats, but it changes the count of a tab.
  */
 export function refreshSentenceTabs(): void {
   version += 1;
@@ -47,7 +47,7 @@ function statusesFor(userId: string, listStats: unknown): Promise<TabStatuses> {
 }
 
 /**
- * The status of the Comprehend and Compose tabs, for the dot on each tab and
+ * The status of the Comprehend and Compose tabs, for the count on each tab and
  * the buttons of the finish screen of a study session. Null until it loads,
  * and for a visitor who is not signed in.
  *

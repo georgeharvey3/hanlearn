@@ -49,7 +49,7 @@ export const copy = {
     comprehend: 'Comprehend',
     compose: 'Compose',
     // The name of a tab with a dot, for a screen reader.
-    withNew: (tab: string) => `${tab}, new words`,
+    withCount: (tab: string, count: number) => `${tab}, ${count} to practise`,
     nothing: 'Nothing to practise',
     toStudy: 'Go to Study',
     right: 'Right',
@@ -126,6 +126,10 @@ export const copy = {
     characters: 'Characters',
     simp: 'Simplified',
     trad: 'Traditional',
+    // How pinyin is written everywhere in the app
+    pinyinStyle: 'Pinyin tones',
+    toneMarks: 'mǎ',
+    toneNumbers: 'ma3',
     // Answers
     meaning: 'Meaning',
     pinyin: 'Pinyin',

@@ -23,6 +23,7 @@ import {
 import { DemoCard, missedDue, phoneCards as cards } from './demoData';
 import { useLandingActions } from './layout';
 import { StrokeChar, useStrokeData } from './StrokeChar';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 
 // The handwriting card's character.
 const writeChar = cards.find((c) => c.kind === 'write')?.answer ?? '';
@@ -301,7 +302,7 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
           <>
             <CardRule />
             <Box sx={{ fontSize: 20 }}>{card.answer}</Box>
-            <Box sx={{ fontSize: 15, color: colors.primaryDark }}>{card.pinyin}</Box>
+            <Box sx={{ fontSize: 15, color: colors.primaryDark }}>{formatPinyin(card.pinyin)}</Box>
           </>
         )}
         {phase === 'graded' && card.kind === 'type' && (

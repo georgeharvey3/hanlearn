@@ -1,11 +1,11 @@
 import { DirectionResult } from '../../types/models';
-import { Breakdown } from '../../services/breakdownService';
+import { Breakdown, BreakdownPart } from '../../services/breakdownService';
 
 /**
  * The aids of one character of a drawn answer (`CM`). See
  * docs/adr/0022-the-character-outline-is-a-reveal.md.
  *
- * `glosses` is the gloss hint: the labels of the top-level parts. `outline` is
+ * `glosses` is the gloss hint: the labels of the bottom parts. `outline` is
  * the outline that the learner asked for, which is a reveal. `strokes` holds
  * the strokes on which the stroke highlight of Hanzi Writer fired. The
  * learner did not ask for the highlight, so it is not a hint.
@@ -40,14 +40,25 @@ export const worseGrade = (a: DirectionResult, b: DirectionResult): DirectionRes
   SEVERITY[b] > SEVERITY[a] ? b : a;
 
 /**
- * The gloss hint of a character: the label of each top-level part, in stroke
+ * The labelled bottom parts under `part`, each with its first stroke. A part
+ * that splits gives the labels of its own parts, down to the atoms, so a part
+ * with no label (𠩺 in 釐) still gives the parts the learner draws. A split
+ * part with no label below it gives its own label.
+ */
+const bottomLabels = (part: BreakdownPart): { label: string; first: number }[] => {
+  const below = (part.p ?? []).flatMap(bottomLabels);
+  if (below.length > 0) return below;
+  return part.l ? [{ label: part.l, first: Math.min(...part.s) }] : [];
+};
+
+/**
+ * The gloss hint of a character: the label of each bottom part, in stroke
  * order, joined with " + ". No part characters and no pinyin. Null when the
  * character has no labelled parts.
  */
 export const glossText = (breakdown: Breakdown): string | null => {
   const labels = (breakdown.p ?? [])
-    .filter((part) => part.l !== null && part.l !== '')
-    .map((part) => ({ label: part.l!, first: Math.min(...part.s) }))
+    .flatMap(bottomLabels)
     .sort((a, b) => a.first - b.first)
     .map((part) => part.label);
   return labels.length > 0 ? labels.join(' + ') : null;

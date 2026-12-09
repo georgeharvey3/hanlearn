@@ -30,9 +30,9 @@ const renderAt = (path: string) => {
 
 const tabBar = () => screen.getByRole('navigation', { name: 'Main' });
 
-const statuses = (comprehend: boolean, compose: boolean): TabStatuses => ({
-  comprehend: { ready: true, fresh: comprehend },
-  compose: { ready: true, fresh: compose },
+const statuses = (comprehend: number, compose: number): TabStatuses => ({
+  comprehend: { ready: comprehend > 0, count: comprehend },
+  compose: { ready: compose > 0, count: compose },
 });
 
 describe('TabBar', () => {
@@ -78,23 +78,29 @@ describe('TabBar', () => {
     expect(window.location.pathname).toBe('/');
   });
 
-  it('puts the dot on Sentences, and on the row of the fresh tab only', () => {
-    sentenceTabs.current = statuses(false, true);
+  it('puts the total count on Sentences, and its own count on each row that has one', () => {
+    sentenceTabs.current = statuses(0, 4);
     renderAt('/');
 
-    const sentences = within(tabBar()).getByRole('button', { name: 'Sentences, new words' });
-    expect(within(sentences).getByTestId('tab-dot')).toBeInTheDocument();
-    expect(within(tabBar()).getByRole('button', { name: 'More' })).toBeInTheDocument();
-    expect(within(tabBar()).queryAllByTestId('tab-dot')).toHaveLength(1);
+    const sentences = within(tabBar()).getByRole('button', { name: 'Sentences, 4 to practise' });
+    expect(within(sentences).getByTestId('tab-count')).toHaveTextContent('4');
+    expect(within(tabBar()).queryAllByTestId('tab-count')).toHaveLength(1);
 
     fireEvent.click(sentences);
     const menu = screen.getByRole('menu');
     expect(within(menu).getByRole('menuitem', { name: 'Comprehend' })).not.toContainElement(
-      within(menu).queryByTestId('tab-dot'),
+      within(menu).queryByTestId('tab-count'),
     );
-    const compose = within(menu).getByRole('menuitem', { name: 'Compose, new words' });
-    expect(within(compose).getByTestId('tab-dot')).toBeInTheDocument();
-    expect(within(menu).getAllByTestId('tab-dot')).toHaveLength(1);
+    const compose = within(menu).getByRole('menuitem', { name: 'Compose, 4 to practise' });
+    expect(within(compose).getByTestId('tab-count')).toHaveTextContent('4');
+    expect(within(menu).getAllByTestId('tab-count')).toHaveLength(1);
+  });
+
+  it('adds the counts of the two tabs on Sentences, and caps the badge at 99+', () => {
+    sentenceTabs.current = statuses(60, 50);
+    renderAt('/');
+    const sentences = within(tabBar()).getByRole('button', { name: 'Sentences, 110 to practise' });
+    expect(within(sentences).getByTestId('tab-count')).toHaveTextContent('99+');
   });
 
   it.each(['/comprehend', '/compose'])('marks Sentences as the current page on %s', (path) => {
@@ -117,10 +123,10 @@ describe('TabBar', () => {
     );
   });
 
-  it('shows no dot when neither sentence tab is fresh', () => {
-    sentenceTabs.current = statuses(false, false);
+  it('shows no count when neither sentence tab has a word to practise', () => {
+    sentenceTabs.current = statuses(0, 0);
     renderAt('/');
     expect(within(tabBar()).getByRole('button', { name: 'Sentences' })).toBeInTheDocument();
-    expect(within(tabBar()).queryAllByTestId('tab-dot')).toHaveLength(0);
+    expect(within(tabBar()).queryAllByTestId('tab-count')).toHaveLength(0);
   });
 });

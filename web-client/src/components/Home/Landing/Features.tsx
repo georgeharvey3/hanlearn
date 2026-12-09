@@ -17,6 +17,7 @@ import {
   useStageScale,
 } from './motion';
 import { StrokeChar, useStrokeData } from './StrokeChar';
+import { formatPinyin } from '../../../utils/pinyinMarks';
 
 // The four features as tabs on a pinned stage. The scroll drives it all: each
 // feature takes an equal share, in which its character is traced, its words
@@ -89,7 +90,9 @@ const SearchDemo: React.FC<{ t: number }> = ({ t }) => {
         <Box sx={{ fontFamily: fonts.hanzi, fontSize: 24, color: colors.text }}>
           {demo.result.char}
         </Box>
-        <Box sx={{ fontSize: 14, color: colors.primaryDark }}>{demo.result.pinyin}</Box>
+        <Box sx={{ fontSize: 14, color: colors.primaryDark }}>
+          {formatPinyin(demo.result.pinyin)}
+        </Box>
         <Box sx={{ fontSize: 14, color: colors.textSecondary, fontStyle: 'italic' }}>
           {demo.result.meaning}
         </Box>
@@ -137,7 +140,7 @@ const BreakdownDemo: React.FC<{ t: number }> = ({ t }) => {
                 {part.char}
               </Box>
               <Box sx={{ fontSize: { xs: 12, md: 14 }, color: colors.primaryDark }}>
-                {part.pinyin}
+                {formatPinyin(part.pinyin)}
               </Box>
               <Box
                 sx={{
@@ -173,7 +176,9 @@ const ChengyuDemo: React.FC<{ t: number }> = ({ t }) => {
       >
         {chars}
       </Box>
-      <Box sx={{ fontSize: { xs: 13, md: 15 }, color: colors.primaryDark }}>{pinyin}</Box>
+      <Box sx={{ fontSize: { xs: 13, md: 15 }, color: colors.primaryDark }}>
+        {formatPinyin(pinyin)}
+      </Box>
       <Box sx={{ mt: { xs: 0.75, md: 1.5 }, display: 'flex', flexDirection: 'column', gap: 0.5 }}>
         {options.map((op, i) => {
           const wrong = i === miss && missed;

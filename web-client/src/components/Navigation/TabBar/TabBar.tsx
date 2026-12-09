@@ -7,7 +7,7 @@ import MenuItem from '@mui/material/MenuItem';
 
 import StudyButton, { useDueCount } from '../StudyButton/StudyButton';
 import MoreSheet from './MoreSheet';
-import TabDot from '../TabDot';
+import TabCount from '../TabCount';
 import { useSentenceTabs } from '../../../hooks/useSentenceTabs';
 import { HomeIcon, AddIcon, ComprehendIcon, MoreIcon } from '../icons';
 import { routes, isActive } from '../navLinks';
@@ -23,7 +23,7 @@ interface Props {
   onOpenShortcuts: () => void;
 }
 
-const dotSx = { position: 'absolute', top: 10, left: 'calc(50% + 10px)' };
+const countSx = { position: 'absolute', top: 4, left: 'calc(50% + 8px)' };
 
 const menuRowSx = {
   minHeight: 48,
@@ -63,7 +63,7 @@ const TabBar: React.FC<Props> = ({ onOpenShortcuts }) => {
   const onSentences = SENTENCE_LINKS.some((link) => isActive(pathname, link.to));
   const onMore = isActive(pathname, routes.settings);
   const sentenceTabs = useSentenceTabs();
-  const fresh = Boolean(sentenceTabs?.comprehend.fresh || sentenceTabs?.compose.fresh);
+  const total = (sentenceTabs?.comprehend.count ?? 0) + (sentenceTabs?.compose.count ?? 0);
 
   const tab = (to: string, label: string, icon: React.ReactNode) => (
     <ButtonBase
@@ -120,12 +120,14 @@ const TabBar: React.FC<Props> = ({ onOpenShortcuts }) => {
           aria-haspopup="menu"
           aria-expanded={sentencesOpen}
           aria-current={onSentences ? 'page' : undefined}
-          aria-label={fresh ? copy.sentenceTabs.withNew(copy.shell.sentences) : undefined}
+          aria-label={
+            total > 0 ? copy.sentenceTabs.withCount(copy.shell.sentences, total) : undefined
+          }
           sx={{ ...tabSx(sentencesOpen || onSentences), position: 'relative' }}
         >
           <ComprehendIcon />
           <span>{copy.shell.sentences}</span>
-          {fresh && <TabDot sx={dotSx} />}
+          {total > 0 && <TabCount count={total} sx={countSx} />}
         </ButtonBase>
         <ButtonBase
           onClick={() => setMoreOpen(true)}
@@ -144,19 +146,21 @@ const TabBar: React.FC<Props> = ({ onOpenShortcuts }) => {
         transformOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
         {SENTENCE_LINKS.map((link) => {
-          const rowFresh = sentenceTabs?.[link.tab].fresh ?? false;
+          const rowCount = sentenceTabs?.[link.tab].count ?? 0;
           return (
             <MenuItem
               key={link.to}
               component={Link}
               to={link.to}
               onClick={closeSentences}
-              aria-label={rowFresh ? copy.sentenceTabs.withNew(link.label) : undefined}
+              aria-label={
+                rowCount > 0 ? copy.sentenceTabs.withCount(link.label, rowCount) : undefined
+              }
               sx={menuRowSx}
             >
               {link.icon}
               {link.label}
-              {rowFresh && <TabDot />}
+              {rowCount > 0 && <TabCount count={rowCount} />}
             </MenuItem>
           );
         })}

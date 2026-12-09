@@ -104,7 +104,7 @@ const SentencePractice: React.FC<Props> = ({ tab }) => {
     setPosition(next);
     if (next >= set.length) {
       setPhase('done');
-      // A grade does not change the list stats, so the dots load again here.
+      // A grade does not change the list stats, so the counts load again here.
       refreshSentenceTabs();
     }
   }, [position, set.length]);
