@@ -96,6 +96,17 @@ const HandwritingPad: React.FC<Props> = ({ onCandidate, onDeleteChar, onKeyboard
 
   useEffect(() => redraw(strokes), [strokes, redraw]);
 
+  // iOS Safari starts a text selection, with its Copy menu, on a slow or held
+  // stroke: preventDefault on pointerdown does not stop it. A non-passive
+  // touchstart does. React adds touch listeners as passive, so add it here.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const onTouchStart = (event: TouchEvent) => event.preventDefault();
+    canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+    return () => canvas.removeEventListener('touchstart', onTouchStart);
+  }, []);
+
   // A rotation or a new window size changes the box: draw the ink again at
   // the new size.
   useEffect(() => {
@@ -177,6 +188,10 @@ const HandwritingPad: React.FC<Props> = ({ onCandidate, onDeleteChar, onKeyboard
         border: `1px solid ${colors.borderStrong}`,
         borderRadius: 1,
         overflow: 'hidden',
+        // No text selection and no callout menu from a stroke on iOS.
+        userSelect: 'none',
+        WebkitUserSelect: 'none',
+        WebkitTouchCallout: 'none',
         ...(docked
           ? {}
           : {
