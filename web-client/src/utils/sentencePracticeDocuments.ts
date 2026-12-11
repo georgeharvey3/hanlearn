@@ -15,10 +15,12 @@ import type { SentenceResult } from './sentenceQueue';
 export const SENTENCE_LOG_VERSION = 4;
 
 /**
- * The version of a Compose entry: 3 since #597. It logs each attempt, and no
- * single answer. A tile answer names its input and logs its tiles (#386).
+ * The version of a Compose entry: 4 since #645. It logs each attempt, and no
+ * single answer (#597). A tile answer names its input and logs its tiles
+ * (#386), each with its kind (#645). The rules still accept version 3, whose
+ * tiles are plain strings.
  */
-export const ATTEMPTS_LOG_VERSION = 3;
+export const ATTEMPTS_LOG_VERSION = 4;
 
 /**
  * The most attempts that one entry logs. The rules allow no more, because one
@@ -31,6 +33,20 @@ export type SentenceMode = 'audio' | 'text';
 
 /** How the learner gave a Compose answer: keyboard or mic (`free`), or tiles (#386). */
 export type ComposeInput = 'free' | 'tiles';
+
+/**
+ * The source of a tile (#645): `answer`, or the kind of a distractor tile. A
+ * target character has `homophone`, `lookalike` and `common` distractors. An
+ * other segment has `list` (a measure word or an aspect word) and `word` (a
+ * homophone word or a common HSK word).
+ */
+export type TileKind = 'answer' | 'homophone' | 'lookalike' | 'common' | 'list' | 'word';
+
+/** One tile of tile mode: its text in the character set of the learner, and its kind. */
+export interface Tile {
+  text: string;
+  kind: TileKind;
+}
 
 /** One checked answer of a Compose task (#597). */
 export interface ComposeAttempt {
@@ -66,7 +82,7 @@ export interface AttemptsGrade extends GradeBase {
    * The tiles of a tile answer, in screen order. A rebuild can change the
    * tile set of a sentence, so only the log keeps the tiles that the learner saw.
    */
-  tiles?: string[];
+  tiles?: Tile[];
 }
 
 /** The grade of a Comprehend task: right only when the pick is the sentence's own English. */
@@ -130,7 +146,12 @@ export function sentenceLogDocument<T>(grade: SentenceGrade, at: T) {
       gaveUp: grade.gaveUp,
       lookups: grade.lookups,
       attempts: loggedAttempts(grade.attempts),
-      ...(grade.input === 'tiles' ? { input: grade.input, tiles: grade.tiles ?? [] } : {}),
+      ...(grade.input === 'tiles'
+        ? {
+            input: grade.input,
+            tiles: (grade.tiles ?? []).map(({ text, kind }) => ({ text, kind })),
+          }
+        : {}),
     };
   }
   return {
