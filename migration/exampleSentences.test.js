@@ -104,8 +104,8 @@ const HSK = [
   hskWord('树', 3, 2200),
 ];
 
-/** The committed lists of the near-miss tiles (#386). */
-const NEAR_MISS = JSON.parse(fs.readFileSync(path.join(__dirname, 'sentences', 'near-miss-lists.json'), 'utf8'));
+/** The committed lists of the distractor tiles (#386). */
+const DISTRACTOR_LISTS = JSON.parse(fs.readFileSync(path.join(__dirname, 'sentences', 'near-miss-lists.json'), 'utf8'));
 
 let nextId = 1;
 /** A record of the generated file: a sentence for one HSK word. */
@@ -143,17 +143,27 @@ const tatoeba = (simp, overrides = {}) => {
 
 const build = (
   records,
-  { hsk = HSK, unfilled = [], human = [], glossOverrides, blocked, nearMiss = NEAR_MISS } = {},
+  {
+    hsk = HSK,
+    unfilled = [],
+    human = [],
+    glossOverrides,
+    blocked,
+    distractorLists = DISTRACTOR_LISTS,
+    parts,
+    extraEntries = [],
+  } = {},
 ) =>
   buildExampleSentences({
-    dictionary,
+    dictionary: [...dictionary, ...extraEntries],
     hsk,
     generated: records,
     tatoeba: human,
     unfilled,
     glossOverrides,
     blocked,
-    nearMiss,
+    distractorLists,
+    parts,
   });
 
 /** The sentences that a build gives a word. */
@@ -521,7 +531,7 @@ describe('the output', () => {
       source: { name: 'generated', id: sentenceId('我在图书馆看书。') },
       origin: { chinese: 'machine', english: 'machine' },
       pool: 'intro',
-      tiles: expect.any(Object),
+      tiles: expect.any(Array),
     });
     expect(result.count).toBe(1);
   });
@@ -530,56 +540,103 @@ describe('the output', () => {
 describe('the tiles', () => {
   /** The tiles of the one sentence that a build of one record gives its word. */
   const tilesFor = (word, simp, options) => sentenceFor(word, simp, options).tiles;
-  /** The near-miss tiles: the tiles after the answer tiles. */
-  const nearMissOf = (tiles, answer) => ({
-    s: [...tiles.s].slice(answer).join(''),
-    t: [...tiles.t].slice(answer).join(''),
+  const answerOf = (tiles) => tiles.filter((tile) => tile.kind === 'answer');
+  const distractorsOf = (tiles) => tiles.filter((tile) => tile.kind !== 'answer');
+  /** The first-level parts of a few characters, as the breakdowns give them. */
+  const PARTS = { 他: ['亻', '也'], 你: ['亻', '尔'], 她: ['女', '也'], 好: ['女', '子'], 书: ['书'] };
+
+  it('gives each other segment as one tile, and the target word as one tile per character', () => {
+    const tiles = tilesFor('图书馆', '我们在图书馆看书。');
+    expect(answerOf(tiles)).toEqual([
+      { s: '我们', t: '我們', kind: 'answer' },
+      { s: '在', t: '在', kind: 'answer' },
+      { s: '图', t: '圖', kind: 'answer' },
+      { s: '书', t: '書', kind: 'answer' },
+      { s: '馆', t: '館', kind: 'answer' },
+      { s: '看', t: '看', kind: 'answer' },
+      { s: '书', t: '書', kind: 'answer' },
+    ]);
   });
 
-  it('starts with the characters of the sentence, in both character sets, without punctuation', () => {
-    const tiles = tilesFor('图书馆', '我在图书馆看书。');
-    expect([...tiles.s].slice(0, 7).join('')).toBe('我在图书馆看书');
-    expect([...tiles.t].slice(0, 7).join('')).toBe('我在圖書館看書');
+  it('gives a single-character target 3 distractor tiles: a homophone, a look-alike and a common character', () => {
+    const tiles = tilesFor('他', '他看书。', { parts: PARTS });
+    expect(answerOf(tiles).map((tile) => tile.s)).toEqual(['他', '看', '书']);
+    const forTarget = distractorsOf(tiles).filter((tile) => ['homophone', 'lookalike', 'common'].includes(tile.kind));
+    // 她 (tā) is the homophone. 你 shares 亻 and reads nǐ: the look-alike.
+    expect(forTarget.map((tile) => tile.kind).sort()).toEqual(['common', 'homophone', 'lookalike']);
+    expect(forTarget.find((tile) => tile.kind === 'homophone')).toEqual({ s: '她', t: '她', kind: 'homophone' });
+    expect(forTarget.find((tile) => tile.kind === 'lookalike')).toEqual({ s: '你', t: '你', kind: 'lookalike' });
+    const common = forTarget.find((tile) => tile.kind === 'common');
+    expect(HSK.some((w) => w.level <= 3 && w.simp.includes(common.s))).toBe(true);
   });
 
-  it('keeps a character that the sentence holds twice as two answer tiles', () => {
-    const tiles = tilesFor('书', '我看书，他看书。');
-    expect([...tiles.s].slice(0, 6).join('')).toBe('我看书他看书');
+  it('never gives a look-alike with the syllable of the character', () => {
+    // 她 shares 也 with 他, but it reads tā: it is a homophone, not a look-alike.
+    const tiles = tilesFor('他', '他看书。', { parts: { 他: ['亻', '也'], 她: ['女', '也'] } });
+    expect(tiles.filter((tile) => tile.kind === 'lookalike')).toEqual([]);
   });
 
-  it('orders the near-miss tiles: the target word, then the lists, then the other characters', () => {
-    // 输 (shū) has the tone of 书 and comes before 树 (shù). 了 gives 过 and
-    // 着. 她 is the homophone of 他.
-    const tiles = tilesFor('书', '他们看了书。');
-    expect(nearMissOf(tiles, 5)).toEqual({ s: '输树过着她', t: '輸樹過著她' });
-  });
-
-  it('gives at most twice the answer tiles', () => {
-    const tiles = tilesFor('书', '他看了书。');
-    expect(nearMissOf(tiles, 4).s).toBe('输树过着');
-  });
-
-  it('gives at most 28 tiles, and the list words in sentence order', () => {
-    const tiles = tilesFor('安慰', '我们今天安慰了一个老师，他们很喜欢在家看书。');
-    expect([...tiles.s]).toHaveLength(28);
-    expect(nearMissOf(tiles, 20).s).toBe('过着本张只条件位');
-  });
-
-  it('gives fewer tiles when the near-miss kinds run out', () => {
+  it('fills the place of a kind with no candidate from another kind', () => {
+    // 书 has no look-alike, so the second homophone 树 fills its place.
     const tiles = tilesFor('书', '我看书。');
-    expect(tiles.s).toBe('我看书输树');
+    const forTarget = distractorsOf(tiles).filter((tile) => ['homophone', 'lookalike', 'common'].includes(tile.kind));
+    expect(forTarget).toHaveLength(3);
+    expect(forTarget.filter((tile) => tile.kind === 'homophone').map((tile) => tile.s)).toEqual(['输', '树']);
+    expect(forTarget.filter((tile) => tile.kind === 'common')).toHaveLength(1);
   });
 
-  it('never gives a near-miss tile that is a character of the answer', () => {
-    // 国 (guó, from 中国) is the homophone of 过. 过 and 了 are the answer, so
-    // the aspect list gives only 着.
+  it('gives no target distractor that makes a word with the same pinyin and gloss', () => {
+    // A made-up entry: 输 read shū with the meaning of 书 would be a fair answer.
+    const same = { id: 999001, simp: '输', trad: '輸', pinyin: 'shu1', meaning: entry('书').meaning };
+    const tiles = tilesFor('书', '我看书。', { extraEntries: [same] });
+    expect(tiles.some((tile) => tile.s === '输')).toBe(false);
+    expect(tiles.some((tile) => tile.s === '树' && tile.kind === 'homophone')).toBe(true);
+  });
+
+  it('gives a list word for a segment on a list, and a homophone word for another segment', () => {
+    const tiles = tilesFor('书', '他看了书。');
+    // 了 is on the aspect list. 她 is the homophone word of 他.
+    expect(tiles).toContainEqual({ s: '过', t: '過', kind: 'list' });
+    expect(tiles).toContainEqual({ s: '她', t: '她', kind: 'word' });
+  });
+
+  it('gives a common HSK word of the same length when a segment has no other candidate', () => {
+    const tiles = tilesFor('书', '我们看书。');
+    const words = tiles.filter((tile) => tile.kind === 'word');
+    // 我们 has no homophone word, so a common two-character word stands in.
+    expect(words.some((tile) => [...tile.s].length === 2 && HSK.some((w) => w.simp === tile.s))).toBe(true);
+  });
+
+  it('leaves out a distractor word with the gloss of a segment of the sentence', () => {
+    // 过 here means "to look": the gloss of 看. The list then gives 着.
+    const hsk = HSK.map((w) => (w.simp === '过' ? { ...w, entry: { ...w.entry, meaning: entry('看', 'kan4').meaning } } : w));
+    const tiles = tilesFor('书', '他看了书。', { hsk });
+    expect(tiles.some((tile) => tile.s === '过')).toBe(false);
+    expect(tiles).toContainEqual({ s: '着', t: '著', kind: 'list' });
+  });
+
+  it('never gives a distractor that is the text of an answer tile', () => {
     const tiles = tilesFor('过', '我看过了书。');
-    expect(nearMissOf(tiles, 5).s).toBe('国着输树');
+    const answers = new Set(answerOf(tiles).map((tile) => tile.s));
+    expect(distractorsOf(tiles).filter((tile) => answers.has(tile.s))).toEqual([]);
+    // 过 and 了 are the answer, so the aspect list gives 着.
+    expect(tiles).toContainEqual({ s: '着', t: '著', kind: 'list' });
+  });
+
+  it('gives at most 24 tiles, and at least one distractor for each target character', () => {
+    const tiles = tilesFor('安慰', '我们今天安慰了一个老师，他们很喜欢在家看书。');
+    expect(tiles.length).toBeLessThanOrEqual(24);
+    expect(answerOf(tiles).map((tile) => tile.s).join('')).toBe('我们今天安慰了一个老师他们很喜欢在家看书');
+    expect(distractorsOf(tiles).filter((tile) => ['homophone', 'lookalike', 'common'].includes(tile.kind)).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('gives the same tiles on each build', () => {
+    expect(tilesFor('书', '我们看书。')).toEqual(tilesFor('书', '我们看书。'));
   });
 
   it('fails the build on a list word that is not one character', () => {
-    const nearMiss = { ...NEAR_MISS, aspectWords: [{ s: '了过', t: '了過' }] };
-    expect(() => build([generated('书', '我看书。')], { nearMiss })).toThrow(/near-miss list/);
+    const distractorLists = { ...DISTRACTOR_LISTS, aspectWords: [{ s: '了过', t: '了過' }] };
+    expect(() => build([generated('书', '我看书。')], { distractorLists })).toThrow(/distractor list/);
   });
 });
 
@@ -774,7 +831,7 @@ describe('build failures', () => {
   });
 
   it('fails when the sentence of the Comprehend tab has no distractors (#601)', () => {
-    const inputs = { dictionary, hsk: HSK, generated: [generated('书', '我看书。')], nearMiss: NEAR_MISS };
+    const inputs = { dictionary, hsk: HSK, generated: [generated('书', '我看书。')], distractorLists: DISTRACTOR_LISTS };
     expect(() => buildExampleSentences({ ...inputs, distractors: {} })).toThrow(
       /of 书: 0 distractors, 3 needed. Run: node migration\/write-distractors.js/,
     );

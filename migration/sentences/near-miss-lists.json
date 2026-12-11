@@ -1,5 +1,5 @@
 {
-  "about": "The near-miss tiles of tile mode (#386). When a segment of a sentence is a word of a list, the other words of the same list become near-miss tiles. Each word gives its simplified form `s` and its traditional form `t`.",
+  "about": "The lists of the distractor tiles of tile mode (#386, #645). When a segment of a sentence is a word of a list, another word of the same list can be its distractor tile. Each word gives its simplified form `s` and its traditional form `t`.",
   "measureWords": [
     { "s": "个", "t": "個" },
     { "s": "本", "t": "本" },

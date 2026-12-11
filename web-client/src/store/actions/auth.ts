@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/react';
+import { reportError } from '../../services/errorReporting';
 import * as actionTypes from './actionTypes';
 import {
   AuthStartAction,
@@ -107,7 +108,7 @@ export const logout = (): AppThunk => {
       } as AuthLogoutAction);
     } catch (error) {
       console.error('Logout error:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'auth' });
       // Still dispatch logout even if Firebase call fails
       dispatch({
         type: actionTypes.AUTH_LOGOUT,
@@ -139,11 +140,11 @@ const reportUnexpectedAuthError = (error: unknown): void => {
   if (error instanceof Error && 'code' in error) {
     const code = (error as FirebaseError).code;
     if (!KNOWN_AUTH_ERROR_CODES.has(code)) {
-      Sentry.captureException(error);
+      reportError(error, { feature: 'auth' });
     }
     return;
   }
-  Sentry.captureException(error);
+  reportError(error, { feature: 'auth' });
 };
 
 /**

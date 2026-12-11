@@ -11,16 +11,19 @@ import { PageLoading } from './components/UI/PageState/PageState';
 import * as actions from './store/actions/index';
 import { trackPageView } from './services/analyticsService';
 import { useVersionCheck } from './hooks/useVersionCheck';
+import { lazyRoute } from './utils/staleChunk';
 
-const Home = React.lazy(() => import('./containers/Home/Home'));
-const Dashboard = React.lazy(() => import('./containers/Dashboard/Dashboard'));
-const AddWords = React.lazy(() => import('./containers/AddWords/AddWords'));
-const PremadeList = React.lazy(() => import('./containers/PremadeList/PremadeList'));
-const TestWords = React.lazy(() => import('./containers/TestWords/TestWords'));
-const SettingsPage = React.lazy(() => import('./containers/SettingsPage/SettingsPage'));
-const Credits = React.lazy(() => import('./containers/Credits/Credits'));
-const WordPage = React.lazy(() => import('./containers/WordPage/WordPage'));
-const SentencePractice = React.lazy(() => import('./containers/SentencePractice/SentencePractice'));
+const Home = React.lazy(lazyRoute(() => import('./containers/Home/Home')));
+const Dashboard = React.lazy(lazyRoute(() => import('./containers/Dashboard/Dashboard')));
+const AddWords = React.lazy(lazyRoute(() => import('./containers/AddWords/AddWords')));
+const PremadeList = React.lazy(lazyRoute(() => import('./containers/PremadeList/PremadeList')));
+const TestWords = React.lazy(lazyRoute(() => import('./containers/TestWords/TestWords')));
+const SettingsPage = React.lazy(lazyRoute(() => import('./containers/SettingsPage/SettingsPage')));
+const Credits = React.lazy(lazyRoute(() => import('./containers/Credits/Credits')));
+const WordPage = React.lazy(lazyRoute(() => import('./containers/WordPage/WordPage')));
+const SentencePractice = React.lazy(
+  lazyRoute(() => import('./containers/SentencePractice/SentencePractice')),
+);
 
 const mapDispatchToProps = {
   onTryAutoLogin: actions.authCheckState,

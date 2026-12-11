@@ -2,18 +2,18 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createTestStore } from '../../test/utils';
 import * as authActions from './auth';
 import * as firebaseAuth from '../../firebase/auth';
-import * as Sentry from '@sentry/react';
+import * as errorReporting from '../../services/errorReporting';
 import { FirebaseError } from 'firebase/app';
 
 vi.mock('../../firebase/config', () => ({ auth: {}, db: {}, functions: {} }));
 vi.mock('../../firebase/auth');
 vi.mock('@sentry/react', () => ({
-  captureException: vi.fn(),
   setUser: vi.fn(),
 }));
+vi.mock('../../services/errorReporting', () => ({ reportError: vi.fn() }));
 
 const mockedAuth = vi.mocked(firebaseAuth);
-const mockedSentry = vi.mocked(Sentry);
+const mockedReportError = vi.mocked(errorReporting.reportError);
 
 function makeUser(uid: string) {
   return { uid } as firebaseAuth.User;
@@ -468,16 +468,13 @@ describe('auth action thunks', () => {
       ];
 
       for (const code of knownCodes) {
-        mockedSentry.captureException.mockClear();
+        mockedReportError.mockClear();
         mockedAuth.loginUser.mockRejectedValue(new FirebaseError(code, 'msg'));
         const store = createTestStore(defaultStoreState);
 
         await store.dispatch(authActions.auth('e@e.com', 'pw') as any);
 
-        expect(
-          mockedSentry.captureException,
-          `expected no Sentry report for ${code}`,
-        ).not.toHaveBeenCalled();
+        expect(mockedReportError, `expected no Sentry report for ${code}`).not.toHaveBeenCalled();
       }
     });
 
@@ -488,7 +485,7 @@ describe('auth action thunks', () => {
 
       await store.dispatch(authActions.auth('e@e.com', 'pw') as any);
 
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(unknownError);
+      expect(mockedReportError).toHaveBeenCalledWith(unknownError, { feature: 'auth' });
     });
 
     it('reports non-Firebase errors to Sentry from login', async () => {
@@ -498,7 +495,7 @@ describe('auth action thunks', () => {
 
       await store.dispatch(authActions.auth('e@e.com', 'pw') as any);
 
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(networkErr);
+      expect(mockedReportError).toHaveBeenCalledWith(networkErr, { feature: 'auth' });
     });
 
     it('reports non-Firebase errors to Sentry from register', async () => {
@@ -508,7 +505,7 @@ describe('auth action thunks', () => {
 
       await store.dispatch(authActions.register('e@e.com', 'pw') as any);
 
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(err);
+      expect(mockedReportError).toHaveBeenCalledWith(err, { feature: 'auth' });
     });
 
     it('reports non-Firebase errors to Sentry from googleSignIn', async () => {
@@ -518,7 +515,7 @@ describe('auth action thunks', () => {
 
       await store.dispatch(authActions.googleSignIn() as any);
 
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(err);
+      expect(mockedReportError).toHaveBeenCalledWith(err, { feature: 'auth' });
     });
 
     it('reports non-Firebase errors to Sentry from sendPasswordReset', async () => {
@@ -528,7 +525,7 @@ describe('auth action thunks', () => {
 
       await store.dispatch(authActions.sendPasswordReset('e@e.com') as any);
 
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(err);
+      expect(mockedReportError).toHaveBeenCalledWith(err, { feature: 'auth' });
     });
 
     it('reports logout failures to Sentry (should never happen in practice)', async () => {
@@ -541,7 +538,7 @@ describe('auth action thunks', () => {
 
       await store.dispatch(authActions.logout() as any);
 
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(err);
+      expect(mockedReportError).toHaveBeenCalledWith(err, { feature: 'auth' });
     });
   });
 });

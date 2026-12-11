@@ -1,7 +1,7 @@
 {
   "hosting": {
     "public": "web-client/dist",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.map"],
     "headers": [
       {
         "source": "index.html",

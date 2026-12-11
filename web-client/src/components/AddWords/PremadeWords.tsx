@@ -45,7 +45,6 @@ const listSx = {
     textOverflow: 'ellipsis',
   },
   '& .added': { flex: 'none', fontSize: 13, fontWeight: 600, color: colors.primaryDark },
-  '& .block': { height: 10, borderRadius: '2px', bgcolor: colors.skeleton },
 } as const;
 
 /**
@@ -64,9 +63,8 @@ const PremadeWords: React.FC<{ words: PremadeWord[]; charSet: 'simp' | 'trad' }>
           {entry[charSet]}
         </span>
         {state === 'covered' ? (
-          <span className="text" aria-hidden>
-            <span className="block" style={{ width: 72 }} />
-            <span className="block" style={{ width: 140 }} />
+          <span className="text">
+            <span className="pinyin">{copy.wordBank.dueSoon}</span>
           </span>
         ) : (
           <span className="text">

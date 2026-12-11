@@ -1,6 +1,6 @@
 # 1. Error reporting for the Cloud Functions
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-08-25
 - Issue: #312
 - Related: #282, #311

@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/react';
+import { reportError } from '../../services/errorReporting';
 import * as actionTypes from './actionTypes';
 import { Word, WordDirectionResults, WordList } from '../../types/models';
 import {
@@ -99,7 +99,7 @@ const refreshListStats = (): AppThunk => {
       dispatch(setListStats(await wordService.getListStats(auth.userId)));
     } catch (error) {
       console.error('Failed to refresh list stats:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
     }
   };
 };
@@ -183,7 +183,7 @@ export const initWords = (): AppThunk => {
       dispatch(setListStats(stats));
     } catch (error) {
       console.error('Failed to fetch words:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(fetchWordsFailed());
     }
   };
@@ -209,7 +209,7 @@ export const initWordLists = (): AppThunk => {
       dispatch(setListStats(stats));
     } catch (error) {
       console.error('Failed to fetch word lists:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
     }
   };
 };
@@ -236,7 +236,7 @@ export const switchActiveList = (listId: string): AppThunk => {
       dispatch(setWords(words));
     } catch (error) {
       console.error('Failed to fetch words for list:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(fetchWordsFailed());
     }
   };
@@ -257,7 +257,7 @@ export const postCreateWordList = (name: string): AppThunk => {
       dispatch(showNotification(`List "${name}" created`));
     } catch (error) {
       console.error('Failed to create word list:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification('Failed to create list', 'error'));
     }
   };
@@ -283,7 +283,7 @@ export const postAddPremadeList = (premade: PremadeList): AppThunk<Promise<boole
       return true;
     } catch (error) {
       console.error('Failed to add premade list:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification(copy.premadeLists.toastFailed, 'error'));
       return false;
     }
@@ -304,7 +304,7 @@ export const postRenameWordList = (listId: string, newName: string): AppThunk =>
       dispatch(showNotification(`List renamed to "${newName}"`));
     } catch (error) {
       console.error('Failed to rename word list:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification('Failed to rename list', 'error'));
     }
   };
@@ -331,7 +331,7 @@ export const postDeleteWordList = (listId: string): AppThunk => {
       dispatch(showNotification('List deleted'));
     } catch (error) {
       console.error('Failed to delete word list:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification('Failed to delete list', 'error'));
     }
   };
@@ -356,7 +356,7 @@ export const postWord = (word: Word): AppThunk => {
       trackFeatureUsage('word_added');
     } catch (error) {
       console.error('Failed to add word:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification('Failed to add word', 'error'));
     }
   };
@@ -387,7 +387,7 @@ export const postCustomWord = (word: {
       dispatch(showNotification(copy.wordBank.toastAdded(word.text)));
     } catch (error) {
       console.error('Failed to add custom word:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification('Failed to add word', 'error'));
     }
   };
@@ -421,7 +421,7 @@ export const deleteWord = (wordID: number): AppThunk => {
       );
     } catch (error) {
       console.error('Failed to delete word:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification('Failed to remove word', 'error'));
     }
   };
@@ -441,7 +441,7 @@ export const postUpdateMeaning = (wordID: number, newMeaning: string): AppThunk 
       dispatch(showNotification('Meaning updated'));
     } catch (error) {
       console.error('Failed to update meaning:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification('Failed to update meaning', 'error'));
     }
   };
@@ -463,7 +463,7 @@ export const postListsOfWord = (wordID: number, listIds: string[]): AppThunk => 
       dispatch(showNotification(copy.wordBank.toastListsSaved));
     } catch (error) {
       console.error('Failed to set the lists of a word:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification(copy.wordBank.listsFailed, 'error'));
     }
   };
@@ -501,18 +501,18 @@ export const finishTest = (results: WordDirectionResults[]): AppThunk => {
             await recordLevelSnapshot(auth.userId!, levelCounts(allWords), new Date());
           } catch (snapshotError) {
             console.error('Failed to record level snapshot:', snapshotError);
-            Sentry.captureException(snapshotError);
+            reportError(snapshotError, { feature: 'words' });
           }
         } catch (fetchError) {
           console.error('Failed to refresh words after test:', fetchError);
-          Sentry.captureException(fetchError);
+          reportError(fetchError, { feature: 'words' });
         }
 
         try {
           await recordTestCompletion(auth.userId!);
         } catch (streakError) {
           console.error('Failed to record streak:', streakError);
-          Sentry.captureException(streakError);
+          reportError(streakError, { feature: 'words' });
         }
       });
 
@@ -520,7 +520,7 @@ export const finishTest = (results: WordDirectionResults[]): AppThunk => {
       trackFeatureUsage('test_completed', { word_count: String(results.length) });
     } catch (error) {
       console.error('Failed to finish test:', error);
-      Sentry.captureException(error);
+      reportError(error, { feature: 'words' });
       dispatch(showNotification('Failed to save test results', 'error'));
     }
   };

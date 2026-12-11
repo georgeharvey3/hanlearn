@@ -67,9 +67,9 @@ test.describe('Word management', () => {
     // Put the word into General too.
     await page.getByText('你好', { exact: true }).click();
     await page.getByRole('button', { name: 'Edit lists' }).click();
-    const lists = page.getByRole('dialog', { name: 'Lists for 你好' });
-    await lists.getByRole('checkbox', { name: 'General' }).check();
-    await lists.getByRole('button', { name: 'Save' }).click();
+    // The dropdown saves when it closes.
+    await page.getByRole('menuitemcheckbox', { name: 'General' }).click();
+    await page.keyboard.press('Escape');
     await expect(page.getByText('General, HSK 1')).toBeVisible();
 
     // Delete HSK 1. The word is in General, so the delete removes no word.

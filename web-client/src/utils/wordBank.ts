@@ -5,6 +5,17 @@
 import { Word } from '../types/models';
 import { isNewWord } from './directions';
 import { ALL_LISTS_ID, DEFAULT_LIST_ID } from './activeList';
+import { isNumbered, toneNumbers } from './pinyinMarks';
+import { searchKind } from './searchQuery';
+import { SearchMode } from './searchMode';
+// The dictionary search itself, so the bank obeys the same rule (#643).
+import {
+  createEnglishIndex,
+  createSearchIndex,
+  EnglishIndex,
+  SearchIndex,
+  searchDictionary,
+} from '../../../functions/src/dictionarySearch';
 
 /**
  * A word due within this many days shows no characters, pinyin or meaning on
@@ -32,28 +43,51 @@ export function isCovered(word: Word, today: Date = new Date()): boolean {
   return daysUntilDue(word.due_date, today) < COVER_WITHIN_DAYS;
 }
 
-/** Lower case, with no tone marks and no spaces: "Tú shū" reads "tushu". */
-const fold = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f\s]/g, '')
-    .toLowerCase();
+/** The bank as the dictionary search reads it: one entry for each word. */
+export interface BankIndex {
+  words: Word[];
+  index: SearchIndex;
+  english: EnglishIndex;
+}
 
 /**
- * Whether a bank word matches the search text, by characters, pinyin or
- * meaning. A covered word matches by its characters only: a match on its
- * pinyin or meaning would tell the learner what it is.
+ * Index the words of the bank for the dictionary search. The entry id is the
+ * place of the word in the bank, and the pinyin is numbered, as in CC-CEDICT.
  */
-export function matchesBank(word: Word, query: string, today: Date = new Date()): boolean {
-  const q = query.trim();
-  if (!q) return false;
-  if (word.simp.includes(q) || word.trad.includes(q)) return true;
-  if (isCovered(word, today)) return false;
-  const folded = fold(q);
-  return (
-    fold(word.pinyin).includes(folded) ||
-    fold(word.ammended_meaning || word.meaning).includes(folded)
-  );
+export function indexBank(words: Word[]): BankIndex {
+  const entries = words.map((w, id) => {
+    const pinyin = isNumbered(w.pinyin) ? w.pinyin : toneNumbers(w.pinyin);
+    return {
+      id,
+      simp: w.simp,
+      trad: w.trad,
+      pinyin: pinyin.replace(/ü/g, 'u:').replace(/Ü/g, 'U:'),
+      meaning: w.ammended_meaning || w.meaning,
+    };
+  });
+  return { words, index: createSearchIndex(entries), english: createEnglishIndex(entries) };
+}
+
+/**
+ * The bank words that match the search text, by the rule of the dictionary
+ * search and in its order, so the bank and the dictionary give the same
+ * matches. A covered word matches a search in hanzi or pinyin, and its row
+ * stays covered: the learner typed the word, so the match tells them nothing.
+ * It does not match an English search, because the match would give its
+ * meaning.
+ */
+export function searchBank(
+  bank: BankIndex,
+  query: string,
+  charSet: 'simp' | 'trad',
+  mode: SearchMode,
+  today: Date = new Date(),
+): Word[] {
+  const search = mode === 'english' ? { mode, english: bank.english } : { mode };
+  const byMeaning = mode === 'english' && searchKind(query.trim()) === 'latin';
+  return searchDictionary(bank.index, query, charSet, search, Infinity)
+    .map((entry) => bank.words[entry.id])
+    .filter((w) => !byMeaning || !isCovered(w, today));
 }
 
 /**

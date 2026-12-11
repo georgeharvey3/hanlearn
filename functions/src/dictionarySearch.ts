@@ -3,10 +3,14 @@
  * and one ranked list of entries back. See issue #425.
  *
  * The search mode decides how a Latin query reads: pinyin in Chinese mode,
- * English in English mode (#577). A hanzi query reads the same in both.
+ * English in English mode (#577). A hanzi query reads the same in both. A
+ * query that mixes hanzi and pinyin, such as "中guo", reads the same in both
+ * too: each character and each run of pinyin must match its place in the entry.
  *
  * Pure: dictionaryStore.ts builds each index once per instance, and the
- * callable asks them.
+ * callable asks them. The Add Words screen also runs it on the learner's own
+ * words, so both lists obey one rule. The web client compiles it to ES5, so it
+ * spreads no Set, Map or string.
  */
 
 /** How the search reads a Latin query. */
@@ -51,13 +55,16 @@ const enum Tier {
  * case, text in parentheses and a leading "to " do not count, so "eat" matches
  * "to eat (a meal)".
  */
+// Built at run time: the ES5 build has no `u` flag in a literal.
+const NOT_A_WORD = new RegExp('[^\\p{L}\\p{N}]+', 'u');
+
 function wordsOf(text: string): string[] {
   return text
     .toLowerCase()
     .replace(/\([^)]*\)/g, ' ')
     .trim()
     .replace(/^to\s+/, '')
-    .split(/[^\p{L}\p{N}]+/u)
+    .split(NOT_A_WORD)
     .filter(Boolean);
 }
 
@@ -82,7 +89,8 @@ function glossTier(gloss: string[], query: string[]): Tier | null {
   return null;
 }
 
-const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2ffff}]/u;
+// U+20000 to U+2FFFF are surrogate pairs, because the ES5 build has no `u` flag.
+const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]|[\ud840-\ud87f][\udc00-\udfff]/;
 
 /** One syllable of an entry: its letters, with ü as v, and its tone, 5 for neutral. */
 interface Syllable {
@@ -117,7 +125,7 @@ for (const [vowel, marks] of Object.entries({
   u: 'ūúǔù',
   v: 'ǖǘǚǜ',
 })) {
-  [...marks].forEach((mark, i) => (TONE_MARKS[mark] = [vowel, i + 1]));
+  Array.from(marks).forEach((mark, i) => (TONE_MARKS[mark] = [vowel, i + 1]));
 }
 
 /**
@@ -261,7 +269,7 @@ export function createSearchIndex(entries: DictionaryEntry[]): SearchIndex {
 export function createEnglishIndex(entries: DictionaryEntry[]): EnglishIndex {
   const glossWords = new Map<string, number[]>();
   entries.forEach((entry, i) => {
-    for (const word of new Set(glossesOf(entry).flatMap(wordsOf))) {
+    for (const word of Array.from(new Set(glossesOf(entry).flatMap(wordsOf)))) {
       if (!glossWords.has(word)) glossWords.set(word, []);
       glossWords.get(word)!.push(i);
     }
@@ -285,7 +293,11 @@ function matchHanzi(index: SearchIndex, query: string, charSet: 'simp' | 'trad',
   const other = charSet === 'simp' ? 'trad' : 'simp';
   for (const form of [charSet, other] as const) {
     for (const entry of withPrefix(index[form], query)) {
-      add(matches, entry, index.entries[entry][form] === query ? Tier.ExactHanzi : Tier.HanziPrefix);
+      add(
+        matches,
+        entry,
+        index.entries[entry][form] === query ? Tier.ExactHanzi : Tier.HanziPrefix,
+      );
     }
   }
 }
@@ -312,6 +324,85 @@ function matchPinyin(index: SearchIndex, query: PinyinQuery, matches: Matches) {
 }
 
 const firstLetter = (s: Syllable): Syllable => ({ letters: s.letters[0], tone: s.tone });
+
+/** One piece of a mixed query: one Han character, or one run of pinyin. */
+type Piece = { han: string } | { pinyin: PinyinQuery };
+
+/** The pieces of a mixed query, or null when a run is not pinyin. */
+function piecesOf(query: string): Piece[] | null {
+  const pieces: Piece[] = [];
+  for (const part of query.match(new RegExp(`${HAN.source}|(?:(?!${HAN.source})[^])+`, 'g')) ??
+    []) {
+    if (HAN.test(part)) {
+      pieces.push({ han: part });
+    } else if (part.trim()) {
+      const pinyin = readPinyin(part);
+      if (!pinyin) return null;
+      pieces.push({ pinyin });
+    }
+  }
+  return pieces;
+}
+
+/**
+ * How the pieces of a mixed query match one form of an entry from syllable
+ * `at`: null for no match, else whether the query is the whole entry. A
+ * character matches its own syllable. A run of pinyin matches whole
+ * syllables, and the last run can also stop inside a syllable.
+ */
+function matchPieces(
+  pieces: Piece[],
+  chars: string[],
+  syllables: Syllable[],
+  at = 0,
+): 'full' | 'partial' | null {
+  if (pieces.length === 0) return at === syllables.length ? 'full' : 'partial';
+  const [piece, ...rest] = pieces;
+  if ('han' in piece) {
+    return chars[at] === piece.han ? matchPieces(rest, chars, syllables, at + 1) : null;
+  }
+  const key = fold(piece.pinyin.letters);
+  let spelled = '';
+  let best: 'full' | 'partial' | null = null;
+  for (let end = at + 1; end <= syllables.length; end++) {
+    spelled += fold(syllables[end - 1].letters);
+    const taken = syllables.slice(at, end);
+    if (spelled === key && agrees(taken, piece.pinyin)) {
+      const result = matchPieces(rest, chars, syllables, end);
+      if (result === 'full') return 'full';
+      best = best ?? result;
+    } else if (rest.length === 0 && spelled.startsWith(key) && spelled !== key) {
+      if (agrees(taken, piece.pinyin)) best = best ?? 'partial';
+    }
+    if (spelled.length >= key.length) break;
+  }
+  return best;
+}
+
+/**
+ * A query that mixes hanzi and pinyin: the entries whose characters and
+ * syllables match it in place, the whole entry first. Only an entry with one
+ * syllable for each character can match.
+ */
+function matchMixed(index: SearchIndex, query: string, charSet: 'simp' | 'trad', matches: Matches) {
+  const pieces = piecesOf(query);
+  if (!pieces) return;
+  const first = pieces[0];
+  const candidates =
+    'han' in first
+      ? [...withPrefix(index.simp, first.han), ...withPrefix(index.trad, first.han)]
+      : withPrefix(index.pinyin, fold(first.pinyin.letters));
+  const other = charSet === 'simp' ? 'trad' : 'simp';
+  for (const entry of Array.from(new Set(candidates))) {
+    const syllables = syllablesOf(index.entries[entry].pinyin);
+    for (const form of [charSet, other] as const) {
+      const chars = Array.from(index.entries[entry][form]);
+      if (chars.length !== syllables.length) continue;
+      const result = matchPieces(pieces, chars, syllables);
+      if (result) add(matches, entry, result === 'full' ? Tier.FullPinyin : Tier.PartialPinyin);
+    }
+  }
+}
 
 /**
  * An English query: the best gloss of each entry decides its tier. An entry
@@ -348,7 +439,8 @@ function compare(index: SearchIndex, matches: Matches, charSet: 'simp' | 'trad')
       if (qb === undefined) return -1;
       if (qa !== qb) return qa - qb;
     }
-    const length = [...index.entries[a][charSet]].length - [...index.entries[b][charSet]].length;
+    const length =
+      Array.from(index.entries[a][charSet]).length - Array.from(index.entries[b][charSet]).length;
     return length !== 0 ? length : a - b;
   };
 }
@@ -361,11 +453,15 @@ export function searchDictionary(
   rawQuery: string,
   charSet: 'simp' | 'trad',
   search: SearchModeIndex,
+  limit = SEARCH_LIMIT,
 ): WordResult[] {
   const query = rawQuery.trim();
   if (!query) return [];
   const matches: Matches = new Map();
-  if (HAN.test(query)) {
+  const latin = /[a-zA-Z\u00c0-\u024f]/.test(query);
+  if (HAN.test(query) && latin) {
+    matchMixed(index, query, charSet, matches);
+  } else if (HAN.test(query)) {
     matchHanzi(index, query, charSet, matches);
   } else if (search.mode === 'english') {
     matchEnglish(search.english, query, matches);
@@ -374,9 +470,9 @@ export function searchDictionary(
     if (pinyin) matchPinyin(index, pinyin, matches);
   }
 
-  return [...matches.keys()]
+  return Array.from(matches.keys())
     .sort(compare(index, matches, charSet))
-    .slice(0, SEARCH_LIMIT)
+    .slice(0, limit)
     .map((i) => {
       const { id, simp, trad, pinyin, meaning } = index.entries[i];
       return { id, simp, trad, pinyin, meaning };

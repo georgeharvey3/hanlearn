@@ -16,6 +16,7 @@ import App from './App';
 import * as serviceWorker from './serviceWorker';
 import { initPerformanceMonitoring } from './services/performanceService';
 import { applyAudioSession } from './utils/audioSettings';
+import { installStaleChunkRecovery } from './utils/staleChunk';
 import { RootState } from './types/store';
 import { AppAction } from './types/actions';
 
@@ -31,6 +32,9 @@ const store: Store<RootState, AppAction> = createStore<RootState, AppAction>(
   rootReducer,
   composeEnhancers(applyMiddleware(thunk)) as StoreEnhancer,
 );
+
+// Before the first render, which starts the import of the route chunk.
+installStaleChunkRecovery();
 
 const root = createRoot(document.getElementById('root')!);
 root.render(

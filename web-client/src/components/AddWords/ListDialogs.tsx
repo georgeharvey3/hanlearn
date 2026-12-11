@@ -1,9 +1,8 @@
 import React, { useId, useState } from 'react';
-import { Box, ButtonBase, Checkbox, Dialog, FormControlLabel, InputBase } from '@mui/material';
+import { Box, ButtonBase, Dialog, InputBase } from '@mui/material';
 
 import { copy } from '../../copy';
 import { colors, fonts, scrim, shadows } from '../../theme';
-import { WordList } from '../../types/models';
 
 const buttonSx = {
   height: 44,
@@ -180,72 +179,4 @@ export const DeleteWordDialog: React.FC<{
     title={copy.wordBank.deleteWord(label)}
     body={copy.wordBank.deleteWordBody}
   />
-);
-
-interface ListsFormProps {
-  lists: WordList[];
-  initial: string[];
-  onClose: () => void;
-  onSave: (listIds: string[]) => void;
-}
-
-const ListsForm: React.FC<ListsFormProps> = ({ lists, initial, onClose, onSave }) => {
-  const [checked, setChecked] = useState<string[]>(initial);
-  const toggle = (id: string) =>
-    setChecked((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
-  return (
-    <Box
-      component="form"
-      onSubmit={(e: React.FormEvent) => {
-        e.preventDefault();
-        onSave(lists.map((l) => l.id).filter((id) => checked.includes(id)));
-      }}
-      sx={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
-    >
-      <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-        {lists.map((list) => {
-          const on = checked.includes(list.id);
-          return (
-            <FormControlLabel
-              key={list.id}
-              label={list.name}
-              control={
-                <Checkbox
-                  checked={on}
-                  // Every word is in at least one list, so the last box stays.
-                  disabled={on && checked.length === 1}
-                  onChange={() => toggle(list.id)}
-                />
-              }
-              sx={{
-                minHeight: 44,
-                m: 0,
-                '& .MuiFormControlLabel-label': { fontFamily: fonts.body, fontSize: 16 },
-              }}
-            />
-          );
-        })}
-      </Box>
-      <Box sx={{ display: 'flex', gap: 1.25, justifyContent: 'flex-end' }}>
-        <ButtonBase onClick={onClose} sx={cancelSx}>
-          {copy.wordBank.cancel}
-        </ButtonBase>
-        <ButtonBase type="submit" disabled={checked.length === 0} sx={actionSx(false)}>
-          {copy.wordBank.save}
-        </ButtonBase>
-      </Box>
-    </Box>
-  );
-};
-
-/** The lists that hold one word, one box for each list. */
-export const ListsOfWordDialog: React.FC<ListsFormProps & { open: boolean; label: string }> = ({
-  open,
-  label,
-  ...form
-}) => (
-  <Frame open={open} title={copy.wordBank.listsOf(label)} onClose={form.onClose}>
-    {/* Each opening starts from the lists the word is in now. */}
-    <ListsForm key={`${open}-${form.initial.join()}`} {...form} />
-  </Frame>
 );

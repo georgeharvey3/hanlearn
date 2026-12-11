@@ -96,7 +96,7 @@ describe('saveGrade', () => {
     });
   });
 
-  it('logs each attempt of a free Compose answer, at version 3', async () => {
+  it('logs each attempt of a free Compose answer, at version 4', async () => {
     setDocSpy.mockResolvedValue(undefined);
     const attempts = [
       { answer: '我在学中文', answerMs: 8200, lookups: 1 },
@@ -120,7 +120,7 @@ describe('saveGrade', () => {
       compose: expect.objectContaining({ lastResult: 'wrong' }),
     });
     expect(setDocSpy.mock.calls[1][1]).toEqual({
-      version: 3,
+      version: 4,
       date: '2026-11-04',
       reviewedAt: expect.objectContaining({ __ts: NOW.toISOString() }),
       wordId: 42,
@@ -151,9 +151,16 @@ describe('saveGrade', () => {
     expect(setDocSpy.mock.calls[1][1].attempts).toEqual([...attempts.slice(0, 9), attempts[11]]);
   });
 
-  it('logs the input and the tiles shown of a tile answer', async () => {
+  it('logs the input and the tiles shown of a tile answer, with their kinds, in screen order', async () => {
     setDocSpy.mockResolvedValue(undefined);
-    const tiles = ['书', '我', '输', '看', '树', '吃'];
+    const tiles = [
+      { text: '书', kind: 'answer' },
+      { text: '我', kind: 'answer' },
+      { text: '输', kind: 'homophone' },
+      { text: '看', kind: 'answer' },
+      { text: '他们', kind: 'word' },
+      { text: '过', kind: 'list' },
+    ] as const;
     const attempts = [{ answer: '我看书', answerMs: 4000, lookups: 0 }];
 
     await saveGrade('user-1', {
@@ -167,14 +174,21 @@ describe('saveGrade', () => {
       lookups: 0,
       attempts,
       input: 'tiles',
-      tiles,
+      tiles: [...tiles],
       at: NOW,
     });
 
     expect(setDocSpy.mock.calls[1][1]).toMatchObject({
-      version: 3,
+      version: 4,
       input: 'tiles',
-      tiles,
+      tiles: [
+        { text: '书', kind: 'answer' },
+        { text: '我', kind: 'answer' },
+        { text: '输', kind: 'homophone' },
+        { text: '看', kind: 'answer' },
+        { text: '他们', kind: 'word' },
+        { text: '过', kind: 'list' },
+      ],
       attempts,
     });
   });
@@ -188,6 +202,7 @@ describe('saveGrade', () => {
       attempts: [{ answer: '我', answerMs: 1, lookups: 0 }],
     });
 
+    expect(setDocSpy.mock.calls[1][1]).toMatchObject({ version: 4 });
     expect(setDocSpy.mock.calls[1][1]).not.toHaveProperty('input');
     expect(setDocSpy.mock.calls[1][1]).not.toHaveProperty('tiles');
   });

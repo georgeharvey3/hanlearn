@@ -150,8 +150,8 @@ const GLOSS_OVERRIDES_PATH = path.join(__dirname, 'sentences', 'gloss-overrides.
  */
 const BLOCKED_PATH = path.join(__dirname, 'sentences', 'blocked.json');
 
-/** The committed measure word and aspect word lists of the near-miss tiles (#386). */
-const NEAR_MISS_PATH = path.join(__dirname, 'sentences', 'near-miss-lists.json');
+/** The committed measure word and aspect word lists of the distractor tiles (#386). */
+const DISTRACTOR_LISTS_PATH = path.join(__dirname, 'sentences', 'near-miss-lists.json');
 
 /**
  * The committed distractors of the Comprehend tab, and their block list
@@ -172,7 +172,7 @@ function sentenceInputs(words, catalogue, ranks) {
   const tatoebaFile = JSON.parse(fs.readFileSync(TATOEBA_PATH, 'utf8'));
   const glossOverrides = JSON.parse(fs.readFileSync(GLOSS_OVERRIDES_PATH, 'utf8')).overrides;
   const blocked = JSON.parse(fs.readFileSync(BLOCKED_PATH, 'utf8')).entries;
-  const nearMiss = JSON.parse(fs.readFileSync(NEAR_MISS_PATH, 'utf8'));
+  const distractorLists = JSON.parse(fs.readFileSync(DISTRACTOR_LISTS_PATH, 'utf8'));
 
   const hsk = catalogue.flatMap((list, i) =>
     list.entries.map((entry) => ({
@@ -191,7 +191,7 @@ function sentenceInputs(words, catalogue, ranks) {
       unfilled: unfilledOf(generatedFile),
       glossOverrides,
       blocked,
-      nearMiss,
+      distractorLists,
     },
     generatedFile,
     tatoebaFile,
@@ -207,12 +207,13 @@ function sentenceInputs(words, catalogue, ranks) {
  * sentence that fails the grader, on a sentence file over 2 MB, and on a stale
  * or blocked distractor (#601).
  */
-function buildSentences(words, catalogue, ranks, outputDir) {
+function buildSentences(words, catalogue, ranks, outputDir, parts) {
   const { inputs, tatoebaFile } = sentenceInputs(words, catalogue, ranks);
   // Only the build reads the distractors: the scripts that add sentences run
   // before write-distractors.js chooses theirs.
   const result = buildExampleSentences({
     ...inputs,
+    parts,
     distractors: JSON.parse(fs.readFileSync(DISTRACTORS_PATH, 'utf8')).distractors,
     blockedDistractors: JSON.parse(fs.readFileSync(BLOCKED_DISTRACTORS_PATH, 'utf8')).entries,
   });
@@ -453,7 +454,21 @@ function buildComponentBreakdowns(words, catalogue, outputDir) {
     'Nodes of the meaning trees (#618): ' + reviewed + ' reviewed, ' + stale + ' stale, ' +
       (unreviewed + flagged) + ' unreviewed (' + flagged + ' flagged).',
   );
+  return result.files;
 }
+
+/**
+ * The first-level parts of each character of the breakdown files, for the
+ * look-alike tiles of the Compose tab (#645). A part of one stroke does not
+ * count: every character shares a stroke with many others.
+ */
+const firstPartsOf = (files) =>
+  Object.fromEntries(
+    Object.values(files).map((file) => [
+      file.c,
+      [...new Set((file.p ?? []).filter((part) => part.s.length > 1).map((part) => part.c))],
+    ]),
+  );
 
 /** The report of the gaps of the origin data (#613). */
 const ORIGIN_GAPS_PATH = path.join(COMPONENTS_DIR, 'origin-gaps.md');
@@ -842,11 +857,12 @@ function buildDictionary() {
   console.log('Writing the premade lists...');
   const { catalogue, ranks } = buildCatalogue(words, path.join(outputDir, 'premade-lists'));
 
-  console.log('Writing the example sentences...');
-  buildSentences(words, catalogue, ranks, path.join(outputDir, 'sentences'));
-
+  // The breakdowns come first: the tiles of the sentences read their parts.
   console.log('Writing the component breakdowns...');
-  buildComponentBreakdowns(words, catalogue, path.join(outputDir, 'breakdowns'));
+  const breakdowns = buildComponentBreakdowns(words, catalogue, path.join(outputDir, 'breakdowns'));
+
+  console.log('Writing the example sentences...');
+  buildSentences(words, catalogue, ranks, path.join(outputDir, 'sentences'), firstPartsOf(breakdowns));
 
 
   console.log('Writing the handwriting templates...');

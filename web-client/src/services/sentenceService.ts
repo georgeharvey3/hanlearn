@@ -15,6 +15,7 @@ import {
   reportedSentenceIds,
 } from '../utils/reportedSentences';
 import { SentenceTab } from '../utils/sentenceSettings';
+import type { TileKind } from '../utils/sentencePracticeDocuments';
 
 /**
  * The pool of a sentence in the list of one word (#581). The intro pool serves
@@ -31,8 +32,11 @@ interface FileSentence {
   segments: SentenceSegment[];
   targetIndex: number;
   pool: SentencePool;
-  /** The tiles of tile mode, one character each, in both character sets (#386). */
-  tiles?: { s: string; t: string };
+  /**
+   * The tiles of tile mode in both character sets, each with its kind: the
+   * answer tiles, then the distractor tiles (#386, #645).
+   */
+  tiles?: { s: string; t: string; kind: TileKind }[];
   /** The false English readings of the Comprehend options (#601). */
   distractors?: SentenceOption[];
 }
@@ -233,8 +237,14 @@ export async function getSegmentedSentence(
       id: example.id,
       chinese: { sentence: text, simplified: example.simp, highlight, segments, targetIndex },
       english: { sentence: example.english, highlight: [] },
-      ...(example.tiles
-        ? { tiles: Array.from(charSet === 'trad' ? example.tiles.t : example.tiles.s) }
+      // A file from before #645 holds the tiles as one string: it gives no tile mode.
+      ...(Array.isArray(example.tiles)
+        ? {
+            tiles: example.tiles.map((tile) => ({
+              text: charSet === 'trad' ? tile.t : tile.s,
+              kind: tile.kind,
+            })),
+          }
         : {}),
       distractors: (example.distractors ?? []).filter(
         (option) => !isOptionReported(reportedOptions, example.id, option.id),
