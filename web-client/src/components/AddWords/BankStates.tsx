@@ -1,11 +1,37 @@
 import React from 'react';
 import { Box, ButtonBase } from '@mui/material';
+import VisibilityOffRoundedIcon from '@mui/icons-material/VisibilityOffRounded';
 
 import { hanziSx } from '../Test/Study/parts';
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
 
-/** A pale block in place of text that loads, or that the bank covers. */
+/**
+ * The mark of a word that the bank covers, in place of its characters. It is
+ * an outline with an icon, so it does not look like a row that still loads.
+ */
+export const CoverMark: React.FC<{ size: number }> = ({ size }) => (
+  <Box
+    component="span"
+    aria-hidden
+    sx={{
+      width: size,
+      height: size,
+      flex: 'none',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      boxSizing: 'border-box',
+      border: `1px dashed ${colors.borderStrong}`,
+      borderRadius: 1,
+      color: colors.textSecondary,
+    }}
+  >
+    <VisibilityOffRoundedIcon sx={{ fontSize: Math.round(size * 0.5) }} />
+  </Box>
+);
+
+/** A pale block in place of text that loads. */
 export const Block: React.FC<{ width: number; height: number }> = ({ width, height }) => (
   <Box
     component="span"

@@ -402,6 +402,9 @@ export const copy = {
     added: 'Added',
     toastAdded: (char: string) => `Added ${char}`,
     inBank: 'In your bank',
+    inDictionary: 'Dictionary',
+    // "In HSK 1, Food": the other lists that hold a search result
+    inLists: (names: string) => `In ${names}`,
     noMatch: 'No match',
     // "No entry for 囧"
     noEntry: 'No entry for ',
@@ -426,6 +429,7 @@ export const copy = {
     study: 'Study',
     studyDue: (n: number) => `Study · ${n} due`,
     dueSoon: 'Due soon',
+    tapToShow: 'Tap to show',
     showWord: 'Due soon. Show the word',
     leech: 'Hard to recall',
     leechDirections: (directions: string) => `Hard to recall: ${directions}`,

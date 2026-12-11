@@ -39,7 +39,8 @@ import {
   findInBank,
   isCovered,
   listIdsOf,
-  matchesBank,
+  indexBank,
+  searchBank,
   removalDeletes,
 } from '../../utils/wordBank';
 import { premadePath } from '../../components/Navigation/navLinks';
@@ -332,6 +333,7 @@ const AddWords: React.FC<Props> = ({
   const totalWords = listStats[ALL_LISTS_ID]?.total ?? 0;
   const totalDue = listStats[ALL_LISTS_ID]?.due ?? 0;
 
+  const bank = useMemo(() => indexBank(words), [words]);
   const chips: Chip[] = useMemo(() => {
     // The active list counts its loaded words, which are fresher than the
     // stats after an add or a remove.
@@ -344,6 +346,23 @@ const AddWords: React.FC<Props> = ({
   }, [lists, listStats, activeListId, words.length, loading, totalWords]);
 
   const searching = query.trim().length > 0;
+
+  // The words of every list, so a result that another list holds says so.
+  // The store holds the active list only. A search loads them again, because
+  // the rows on this page can move a word between lists.
+  const [collection, setCollection] = useState<Word[] | null>(null);
+  const needsCollection = searching && activeListId !== ALL_LISTS_ID && !!userId;
+  useEffect(() => {
+    if (!needsCollection) return;
+    let live = true;
+    wordService
+      .getUserWords(userId!)
+      .then((all) => live && setCollection(all))
+      .catch((err) => reportError(err, { feature: 'add-words-collection' }));
+    return () => {
+      live = false;
+    };
+  }, [needsCollection, userId, activeListId]);
   // Each visit loads the words again, and the list shows grey rows while it
   // loads. The scroll position comes back after that load, not before it.
   const [loadSeen, setLoadSeen] = useState(loading);
@@ -358,8 +377,15 @@ const AddWords: React.FC<Props> = ({
   const kind = searchKind(query);
   // A Latin search with no entry says No match; the own-word form is for hanzi.
   const noEntry = status === 'done' && results.length === 0;
-  const nothingAbove = status === 'idle' || (noEntry && kind !== 'hanzi');
-  const bankMatches = searching ? words.filter((w) => matchesBank(w, query)) : [];
+  // The bank section above shows the words the learner holds, so the
+  // dictionary leaves them out. When it holds every entry, the dictionary
+  // shows nothing, and offers no own-word form.
+  const newResults = results.filter((entry) => !findInBank(entry, words));
+  const allInBank = status === 'done' && results.length > 0 && newResults.length === 0;
+  // The dictionary shows nothing: no search yet, no entry for a query that
+  // offers no own-word form, or only entries the bank holds.
+  const nothingAbove = status === 'idle' || (noEntry && kind !== 'hanzi') || allInBank;
+  const bankMatches = searching ? searchBank(bank, query, charSet, mode) : [];
   const activeList = lists.find((l) => l.id === activeListId);
   const listName =
     activeListId === ALL_LISTS_ID ? copy.wordBank.allLists : (activeList?.name ?? '');
@@ -388,31 +414,45 @@ const AddWords: React.FC<Props> = ({
   if (searching) {
     body = (
       <Box sx={{ mt: 0.5 }}>
-        <SearchResults
-          query={query.trim()}
-          status={status}
-          results={results}
-          charSet={charSet}
-          stateOf={(entry): EntryState => {
-            const held = findInBank(entry, words);
-            return !held ? 'new' : isCovered(held) ? 'covered' : 'added';
-          }}
-          onAdd={onPostWord}
-          onAddOwn={kind === 'hanzi' ? addOwnWord : undefined}
-          onRetry={() => runSearch(query)}
-        />
-        {nothingAbove && bankMatches.length === 0 && (
-          <Box component="p" sx={{ my: 1, fontSize: 15, color: colors.textSecondary }}>
-            {copy.wordBank.noMatch}
-          </Box>
-        )}
+        {/* The learner's own words come first, then the dictionary. */}
         {bankMatches.length > 0 && (
           <>
-            <Overline component="h2" sx={{ m: 0, mt: nothingAbove ? 0 : 3, mb: 0.5 }}>
+            <Overline component="h2" sx={{ m: 0, mb: 0.5 }}>
               {copy.wordBank.inBank}
             </Overline>
             {bankMatches.map(row)}
           </>
+        )}
+        {bankMatches.length > 0 && !nothingAbove && (
+          <Overline component="h2" sx={{ m: 0, mt: 3, mb: 0.5 }}>
+            {copy.wordBank.inDictionary}
+          </Overline>
+        )}
+        {!allInBank && (
+          <SearchResults
+            query={query.trim()}
+            status={status}
+            results={newResults}
+            charSet={charSet}
+            stateOf={(entry): EntryState => {
+              const other = collection && findInBank(entry, collection);
+              return other && isCovered(other) ? 'coveredElsewhere' : 'new';
+            }}
+            listsOf={(entry) => {
+              if (activeListId === ALL_LISTS_ID) return [];
+              const other = collection && findInBank(entry, collection);
+              const ids = other?.listIds ?? [];
+              return lists.filter((l) => ids.includes(l.id)).map((l) => l.name);
+            }}
+            onAdd={onPostWord}
+            onAddOwn={kind === 'hanzi' ? addOwnWord : undefined}
+            onRetry={() => runSearch(query)}
+          />
+        )}
+        {nothingAbove && bankMatches.length === 0 && (
+          <Box component="p" sx={{ my: 1, fontSize: 15, color: colors.textSecondary }}>
+            {copy.wordBank.noMatch}
+          </Box>
         )}
       </Box>
     );

@@ -79,6 +79,9 @@ export default defineConfig(async () => {
     },
     server: {
       port: 3000,
+      // The word bank runs the dictionary search of the Cloud Functions. Only
+      // that one file is open to the dev server outside web-client/.
+      fs: { allow: ['.', '../functions/src/dictionarySearch.ts'] },
     },
     test: {
       testTimeout: 15000,

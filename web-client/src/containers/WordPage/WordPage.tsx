@@ -17,7 +17,7 @@ import { hanziOf, isCustomWord } from '../../utils/wordPage';
 import { routes, wordPath } from '../../components/Navigation/navLinks';
 import { useStickyTop } from '../../components/Layout/stickyTop';
 import { PageError, PageLoading } from '../../components/UI/PageState/PageState';
-import { Block } from '../../components/AddWords/BankStates';
+import { CoverMark } from '../../components/AddWords/BankStates';
 import WordHeader from '../../components/WordPage/WordHeader';
 import MeaningTab from '../../components/WordPage/MeaningTab';
 import CharactersTab from '../../components/WordPage/CharactersTab';
@@ -59,7 +59,7 @@ const EMPTY_WORD: Word = { id: 0, simp: '', trad: '', pinyin: '', meaning: '' };
 
 const readCharSet = (): CharSet => (localStorage.getItem('charSet') === 'simp' ? 'simp' : 'trad');
 
-/** The cover of a word due soon: grey blocks in place of the page, and one control. */
+/** The cover of a word due soon: a cover mark in place of the page, and one control. */
 const WordCover: React.FC<{ onShow: () => void }> = ({ onShow }) => (
   <ButtonBase
     onClick={onShow}
@@ -73,10 +73,8 @@ const WordCover: React.FC<{ onShow: () => void }> = ({ onShow }) => (
       fontFamily: fonts.body,
     }}
   >
-    <Block width={140} height={56} />
-    <Block width={96} height={14} />
-    <Block width={200} height={12} />
-    <Box component="span" sx={{ fontSize: 13, color: colors.textSecondary }}>
+    <CoverMark size={72} />
+    <Box component="span" sx={{ fontSize: 15, color: colors.textSecondary }}>
       {copy.wordBank.dueSoon}
     </Box>
     <Box

@@ -109,6 +109,11 @@ const SearchField: React.FC<Props> = ({
           maxLength: 100,
           lang: mode === 'chinese' ? 'zh' : 'en',
           inputMode: noKeyboard ? 'none' : undefined,
+          // No keyboard fixes: they turn pinyin such as "shi" into English.
+          autoComplete: 'off',
+          autoCorrect: 'off',
+          autoCapitalize: 'off',
+          spellCheck: false,
         }}
         sx={{ flex: 1, minWidth: 0, fontFamily: fonts.body, fontSize: 17, color: colors.text }}
       />

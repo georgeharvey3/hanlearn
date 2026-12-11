@@ -18,7 +18,13 @@ const DICTIONARY: Omit<DictionaryEntry, 'id'>[] = [
   { trad: '中國人', simp: '中国人', pinyin: 'Zhong1 guo2 ren2', meaning: 'Chinese person' },
   { trad: '女', simp: '女', pinyin: 'nu:3', meaning: 'female/woman' },
   { trad: '努', simp: '努', pinyin: 'nu3', meaning: 'to exert' },
-  { trad: '吃', simp: '吃', pinyin: 'chi1', meaning: 'to eat; to consume/to eat at (a cafeteria etc)', q: 10 },
+  {
+    trad: '吃',
+    simp: '吃',
+    pinyin: 'chi1',
+    meaning: 'to eat; to consume/to eat at (a cafeteria etc)',
+    q: 10,
+  },
   { trad: '吃飯', simp: '吃饭', pinyin: 'chi1 fan4', meaning: 'to have a meal/to eat (a meal)' },
   { trad: '喫', simp: '吃', pinyin: 'chi1', meaning: 'variant of 吃[chi1]' },
   { trad: '創造', simp: '创造', pinyin: 'chuang4 zao4', meaning: 'to create' },
@@ -52,8 +58,19 @@ describe('searchDictionary: hanzi', () => {
     expect(search('中國', 'trad')).toEqual(['中国 Zhong1 guo2', '中国人 Zhong1 guo2 ren2']);
   });
 
-  it('searches mixed input as typed, with no pinyin match', () => {
-    expect(search('你hao')).toEqual([]);
+  it('matches mixed hanzi and pinyin in place', () => {
+    expect(search('你hao')).toEqual(['你好 ni3 hao3']);
+    expect(search('ni好')).toEqual(['你好 ni3 hao3']);
+    expect(search('中guo')).toEqual(['中国 Zhong1 guo2', '中国人 Zhong1 guo2 ren2']);
+    expect(search('zhong国ren')).toEqual(['中国人 Zhong1 guo2 ren2']);
+    expect(search('中國ren', 'trad')).toEqual(['中国人 Zhong1 guo2 ren2']);
+  });
+
+  it('reads tones and a partial last syllable in a mixed query', () => {
+    expect(search('东xi1')).toEqual(['东西 dong1 xi1']);
+    expect(search('吃f')).toEqual(['吃饭 chi1 fan4']);
+    expect(search('你hao4')).toEqual([]);
+    expect(search('你?')).toEqual([]);
   });
 });
 
