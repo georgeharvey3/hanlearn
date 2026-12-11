@@ -14,7 +14,8 @@ import ComprehendTask from '../../../Sentences/ComprehendTask';
 import ComposeTask from '../../../Sentences/ComposeTask';
 import HeroPhone from '../HeroPhone';
 import { CELADON, FullBleed, LandingGlobals } from '../layout';
-import { easeInOut, easeOut, span, useGutter, useSectionProgress, useStageScale } from '../motion';
+import { easeInOut, span, useGutter, useSectionProgress, useStageScale } from '../motion';
+import ProductHero from '../ProductHero';
 import { CharStrokes, StrokeChar, useStrokeData } from '../StrokeChar';
 
 const text = copy.landing.screens;
@@ -188,12 +189,10 @@ const screens: React.FC<{ width: number }>[] = [TestScreen, BreakdownScreen, Sen
 
 // ---------------------------------------------------------------------------
 // One full-screen section for each screen, pinned while the scroll plays it,
-// as the five-ways and features sections do today: its character is traced,
-// its words come in, then the live phone rises into place and holds.
+// as the five-ways and features sections do today. The scroll traces only the
+// character; the phone is live from the start and plays on its own clock.
 
-const TRACE = [0.0, 0.28] as const;
-const WORDS_IN = [0.18, 0.34] as const;
-const PHONE_IN = [0.3, 0.5] as const;
+const TRACE = [0.0, 0.45] as const;
 
 const sectionBg = [CELADON, colors.paper, CELADON];
 
@@ -203,13 +202,11 @@ const ScreenSection: React.FC<{ i: number; strokes: CharStrokes | null }> = ({ i
   const { ref, progress: p } = useSectionProgress(topBar);
   const item = text.items[i];
   const Screen = screens[i];
-  const wordsIn = easeOut(span(p, WORDS_IN[0], WORDS_IN[1]));
-  const phoneIn = easeOut(span(p, PHONE_IN[0], PHONE_IN[1]));
   // Phone first on a phone; on a wide screen the phone alternates sides.
   const reverse = i % 2 === 1;
 
   return (
-    <Box ref={ref} sx={{ height: '220vh', position: 'relative', bgcolor: sectionBg[i] }}>
+    <Box ref={ref} sx={{ height: '160vh', position: 'relative', bgcolor: sectionBg[i] }}>
       <Box
         sx={{
           position: 'sticky',
@@ -251,7 +248,7 @@ const ScreenSection: React.FC<{ i: number; strokes: CharStrokes | null }> = ({ i
               ink={colors.primaryLight}
               progress={easeInOut(span(p, TRACE[0], TRACE[1]))}
             />
-            <Box style={{ opacity: wordsIn, transform: `translateY(${(1 - wordsIn) * 10}px)` }}>
+            <Box>
               <Box
                 component="h2"
                 sx={{
@@ -275,14 +272,7 @@ const ScreenSection: React.FC<{ i: number; strokes: CharStrokes | null }> = ({ i
               </Box>
             </Box>
           </Box>
-          <Box
-            sx={{ zoom: phone ? 0.78 : 1 }}
-            style={{
-              opacity: phoneIn,
-              transform: `translateY(${(1 - phoneIn) * 80}px)`,
-              pointerEvents: phoneIn > 0.5 ? 'auto' : 'none',
-            }}
-          >
+          <Box sx={{ zoom: phone ? 0.78 : 1 }}>
             <Screen width={phone ? 290 : 330} />
           </Box>
         </Box>
@@ -298,15 +288,16 @@ export const prototypeVariants = [
   { key: 'current', name: 'Today' },
 ];
 
-/** The three screen sections, then the same painting finale as today. */
+/** Today's first view, the three screen sections, then today's painting finale. */
 const ScreensPrototype: React.FC<{ finale: React.ReactNode }> = ({ finale }) => {
   const { gutter } = useGutter();
   const strokes = useStrokeData(text.items.map((item) => item.glyph));
   return (
     <>
       <LandingGlobals />
+      <ProductHero />
       {text.items.map((item, i) => (
-        <FullBleed key={item.glyph} cancelTop={i === 0}>
+        <FullBleed key={item.glyph}>
           <ScreenSection i={i} strokes={strokes[i]} />
         </FullBleed>
       ))}
