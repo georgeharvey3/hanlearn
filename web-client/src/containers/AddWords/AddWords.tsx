@@ -380,6 +380,8 @@ const AddWords: React.FC<Props> = ({
   const kind = searchKind(query);
   // A Latin search with no entry says No match; the own-word form is for hanzi.
   const noEntry = status === 'done' && results.length === 0;
+  // The dictionary shows nothing: no search yet, or no entry for a query
+  // that offers no own-word form.
   const nothingAbove = status === 'idle' || (noEntry && kind !== 'hanzi');
   const bankMatches = searching ? searchBank(bank, query, charSet, mode) : [];
   const activeList = lists.find((l) => l.id === activeListId);
@@ -410,6 +412,20 @@ const AddWords: React.FC<Props> = ({
   if (searching) {
     body = (
       <Box sx={{ mt: 0.5 }}>
+        {/* The learner's own words come first, then the dictionary. */}
+        {bankMatches.length > 0 && (
+          <>
+            <Overline component="h2" sx={{ m: 0, mb: 0.5 }}>
+              {copy.wordBank.inBank}
+            </Overline>
+            {bankMatches.map(row)}
+          </>
+        )}
+        {bankMatches.length > 0 && !nothingAbove && (
+          <Overline component="h2" sx={{ m: 0, mt: 3, mb: 0.5 }}>
+            {copy.wordBank.inDictionary}
+          </Overline>
+        )}
         <SearchResults
           query={query.trim()}
           status={status}
@@ -435,14 +451,6 @@ const AddWords: React.FC<Props> = ({
           <Box component="p" sx={{ my: 1, fontSize: 15, color: colors.textSecondary }}>
             {copy.wordBank.noMatch}
           </Box>
-        )}
-        {bankMatches.length > 0 && (
-          <>
-            <Overline component="h2" sx={{ m: 0, mt: nothingAbove ? 0 : 3, mb: 0.5 }}>
-              {copy.wordBank.inBank}
-            </Overline>
-            {bankMatches.map(row)}
-          </>
         )}
       </Box>
     );

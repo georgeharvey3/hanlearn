@@ -441,6 +441,20 @@ describe('AddWords — the search', () => {
     expect(screen.getByText('附近')).toBeInTheDocument();
   });
 
+  it('puts the bank words above the dictionary entries', async () => {
+    const entry = word('附近', 'fù jìn', 'nearby', 1, 0);
+    renderBank([farWord]);
+    await screen.findByText('附近');
+    mockedWordService.searchWord.mockResolvedValue([entry]);
+
+    await searchFor('附');
+    const dictionary = await screen.findByRole('heading', { name: 'Dictionary' });
+    const bank = screen.getByRole('heading', { name: 'In your bank' });
+    expect(
+      bank.compareDocumentPosition(dictionary) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it('offers a meaning field when the dictionary has no entry', async () => {
     mockedWordService.addCustomWord.mockResolvedValue(word('囧', '', 'awkward', 1, 0));
     renderBank([farWord]);
