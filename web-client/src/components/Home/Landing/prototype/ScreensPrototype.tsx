@@ -476,9 +476,8 @@ const MiniSentence: React.FC = () => (
 
 const FanVisual: React.FC = () => {
   const { phone } = useGutter();
-  // The phone under the pointer, or null. Hovering the fan spreads it; the
-  // hovered phone lifts and straightens a little, the others dim. No phone
-  // changes its place in the stack.
+  // The phone under the pointer, or null. Only that phone moves: a small lift,
+  // a little further out, and its name shows under it.
   const [hover, setHover] = React.useState<number | null>(null);
   const jump = (i: number) =>
     document.getElementById(`screen-${i}`)?.scrollIntoView({ behavior: 'smooth' });
@@ -488,7 +487,6 @@ const FanVisual: React.FC = () => {
     { i: 2, El: MiniSentence, x: 140, r: 9, z: 1 },
     { i: 0, El: MiniTest, x: 0, r: 0, z: 2 },
   ];
-  const open = hover !== null;
   return (
     <Box
       onMouseLeave={() => setHover(null)}
@@ -502,9 +500,8 @@ const FanVisual: React.FC = () => {
     >
       {fan.map(({ i, El, x, r, z }) => {
         const on = hover === i;
-        const spread = open ? 1.18 : 1;
-        const tilt = on ? r * 0.4 : open ? r * 1.25 : r;
-        const lift = on ? -18 : 0;
+        const out = on ? 1.08 : 1;
+        const lift = on ? -8 : 0;
         return (
           <ButtonBase
             key={i}
@@ -520,15 +517,14 @@ const FanVisual: React.FC = () => {
               zIndex: z,
               borderRadius: '44px',
               flexDirection: 'column',
-              transition: 'transform 350ms cubic-bezier(.2,.8,.2,1), filter 250ms',
+              transition: 'transform 250ms ease-out',
               '@keyframes fanIn': {
                 from: { transform: 'translateX(-50%) rotate(0deg)', opacity: z === 2 ? 1 : 0 },
               },
               animation: 'fanIn 700ms cubic-bezier(.2,.8,.2,1) 200ms backwards',
             }}
             style={{
-              transform: `translateX(calc(-50% + ${x * spread}px)) translateY(${lift}px) rotate(${tilt}deg)`,
-              filter: open && !on ? 'saturate(0.6) brightness(0.96)' : 'none',
+              transform: `translateX(calc(-50% + ${x * out}px)) rotate(${r}deg) translateY(${lift}px)`,
             }}
           >
             <El />
