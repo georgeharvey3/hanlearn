@@ -17,6 +17,24 @@ import HandwritingPad from '../../components/AddWords/HandwritingPad';
 import { PAD_HEIGHT } from '../../components/AddWords/padSize';
 import ListChips, { Chip } from '../../components/AddWords/ListChips';
 import WordRow from '../../components/AddWords/WordRow';
+// PROTOTYPE: word row variants. Remove with WordRowVariants.prototype.tsx.
+import {
+  VariantA,
+  VariantB,
+  VariantC,
+  WORD_ROW_VARIANTS,
+  WORD_ROW_VARIANT_NAMES,
+} from '../../components/AddWords/WordRowVariants.prototype';
+import PrototypeSwitcher, {
+  useVariant,
+} from '../../components/UI/PrototypeSwitcher/PrototypeSwitcher';
+
+const ROW_BY_VARIANT: Record<string, typeof WordRow> = {
+  current: WordRow,
+  A: VariantA,
+  B: VariantB,
+  C: VariantC,
+};
 import SearchResults, { EntryState, SearchStatus } from '../../components/AddWords/SearchResults';
 import {
   DeleteListDialog,
@@ -116,6 +134,7 @@ const AddWords: React.FC<Props> = ({
   onDeleteList,
 }) => {
   const history = useHistory();
+  const RowVariant = ROW_BY_VARIANT[useVariant(WORD_ROW_VARIANTS)];
   const location = useLocation();
   const theme = useTheme();
   const desktop = useMediaQuery(theme.breakpoints.up('sm'), { noSsr: true });
@@ -373,7 +392,7 @@ const AddWords: React.FC<Props> = ({
   const firstLoad = loading && Object.keys(listStats).length === 0;
 
   const row = (w: Word) => (
-    <WordRow
+    <RowVariant
       key={w.id}
       word={w}
       charSet={charSet}
@@ -663,6 +682,7 @@ const AddWords: React.FC<Props> = ({
           {pad}
         </>
       )}
+      <PrototypeSwitcher variants={WORD_ROW_VARIANTS} names={WORD_ROW_VARIANT_NAMES} />
     </Box>
   );
 };

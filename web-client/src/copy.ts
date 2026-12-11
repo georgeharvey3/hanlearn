@@ -432,6 +432,21 @@ export const copy = {
     levelDue: (level: string, due: string) => (due ? `${level} · ${due}` : level),
     editLists: 'Edit lists',
     details: 'Details',
+    // PROTOTYPE (word row variants): labels of the throwaway variants.
+    proto: {
+      more: 'More actions',
+      level: 'Level',
+      due: 'Next review',
+      lists: 'Lists',
+      meanings: 'Meanings',
+      open: 'Open word page',
+      previous: 'Previous variant',
+      next: 'Next variant',
+      names: { current: 'Current', A: 'Toolbar', B: 'Settings rows', C: 'Card + menu' } as Record<
+        string,
+        string
+      >,
+    },
     listsOf: (char: string) => `Lists for ${char}`,
     toastListsSaved: 'Lists saved',
     toastDeleted: 'Word deleted',
