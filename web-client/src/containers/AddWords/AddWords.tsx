@@ -226,7 +226,12 @@ const AddWords: React.FC<Props> = ({
     if (searchKind(initial.query) && !initial.kept) runSearch(initial.query);
   }, [initial, runSearch]);
 
-  const search = addWordsSearch({ query, open: openId });
+  // PROTOTYPE: keep `?variant=` through the URL sync below.
+  const protoVariant = new URLSearchParams(location.search).get('variant');
+  const baseSearch = addWordsSearch({ query, open: openId });
+  const search = protoVariant
+    ? `${baseSearch ? `${baseSearch}&` : '?'}variant=${protoVariant}`
+    : baseSearch;
   useEffect(() => {
     if (history.location.search === search) return;
     history.replace({ pathname: history.location.pathname, search, state: history.location.state });

@@ -230,7 +230,7 @@ export const VariantA: React.FC<WordRowProps> = (p) => {
       {r.covered ? <CoveredRow r={r} /> : <Header p={p} r={r} hideMeaning />}
       {p.open && !r.covered && (
         <Box sx={{ pb: 1, pl: '68px', display: 'flex', flexDirection: 'column', gap: 1.25 }}>
-          <Box sx={{ mt: -1, fontSize: 13, color: colors.textSecondary }}>
+          <Box sx={{ mt: -1, textAlign: 'left', fontSize: 13, color: colors.textSecondary }}>
             {t.levelDue(r.levelName, r.due)}
           </Box>
           <Meanings p={p} />
@@ -243,7 +243,7 @@ export const VariantA: React.FC<WordRowProps> = (p) => {
               ml: '-8px',
               pt: 0.5,
               borderTop: `1px dashed ${colors.divider}`,
-              flexWrap: 'wrap',
+              flexWrap: 'nowrap',
             }}
           >
             <ButtonBase onClick={r.play} disabled={r.playing} sx={toolSx}>
@@ -251,7 +251,10 @@ export const VariantA: React.FC<WordRowProps> = (p) => {
               {t.play}
             </ButtonBase>
             {p.lists.length > 1 && (
-              <ButtonBase onClick={() => p.onEditLists(p.word)} sx={{ ...toolSx, maxWidth: 160 }}>
+              <ButtonBase
+                onClick={() => p.onEditLists(p.word)}
+                sx={{ ...toolSx, minWidth: 0, flexShrink: 1 }}
+              >
                 <FolderOutlinedIcon sx={{ fontSize: 18 }} />
                 <Box
                   component="span"
@@ -509,6 +512,7 @@ export const VariantC: React.FC<WordRowProps> = (p) => {
             fontFamily: fonts.body,
             fontSize: 15,
             bgcolor: colors.primaryDark,
+            color: colors.white,
           }}
         >
           {t.proto.open}
