@@ -3,7 +3,9 @@
  * and one ranked list of entries back. See issue #425.
  *
  * The search mode decides how a Latin query reads: pinyin in Chinese mode,
- * English in English mode (#577). A hanzi query reads the same in both.
+ * English in English mode (#577). A hanzi query reads the same in both. A
+ * query that mixes hanzi and pinyin, such as "中guo", reads the same in both
+ * too: each character and each run of pinyin must match its place in the entry.
  *
  * Pure: dictionaryStore.ts builds each index once per instance, and the
  * callable asks them.
@@ -285,7 +287,11 @@ function matchHanzi(index: SearchIndex, query: string, charSet: 'simp' | 'trad',
   const other = charSet === 'simp' ? 'trad' : 'simp';
   for (const form of [charSet, other] as const) {
     for (const entry of withPrefix(index[form], query)) {
-      add(matches, entry, index.entries[entry][form] === query ? Tier.ExactHanzi : Tier.HanziPrefix);
+      add(
+        matches,
+        entry,
+        index.entries[entry][form] === query ? Tier.ExactHanzi : Tier.HanziPrefix,
+      );
     }
   }
 }
@@ -312,6 +318,84 @@ function matchPinyin(index: SearchIndex, query: PinyinQuery, matches: Matches) {
 }
 
 const firstLetter = (s: Syllable): Syllable => ({ letters: s.letters[0], tone: s.tone });
+
+/** One piece of a mixed query: one Han character, or one run of pinyin. */
+type Piece = { han: string } | { pinyin: PinyinQuery };
+
+/** The pieces of a mixed query, or null when a run is not pinyin. */
+function piecesOf(query: string): Piece[] | null {
+  const pieces: Piece[] = [];
+  for (const part of query.match(new RegExp(`${HAN.source}|(?:(?!${HAN.source}).)+`, 'gu')) ?? []) {
+    if (HAN.test(part)) {
+      pieces.push({ han: part });
+    } else if (part.trim()) {
+      const pinyin = readPinyin(part);
+      if (!pinyin) return null;
+      pieces.push({ pinyin });
+    }
+  }
+  return pieces;
+}
+
+/**
+ * How the pieces of a mixed query match one form of an entry from syllable
+ * `at`: null for no match, else whether the query is the whole entry. A
+ * character matches its own syllable. A run of pinyin matches whole
+ * syllables, and the last run can also stop inside a syllable.
+ */
+function matchPieces(
+  pieces: Piece[],
+  chars: string[],
+  syllables: Syllable[],
+  at = 0,
+): 'full' | 'partial' | null {
+  if (pieces.length === 0) return at === syllables.length ? 'full' : 'partial';
+  const [piece, ...rest] = pieces;
+  if ('han' in piece) {
+    return chars[at] === piece.han ? matchPieces(rest, chars, syllables, at + 1) : null;
+  }
+  const key = fold(piece.pinyin.letters);
+  let spelled = '';
+  let best: 'full' | 'partial' | null = null;
+  for (let end = at + 1; end <= syllables.length; end++) {
+    spelled += fold(syllables[end - 1].letters);
+    const taken = syllables.slice(at, end);
+    if (spelled === key && agrees(taken, piece.pinyin)) {
+      const result = matchPieces(rest, chars, syllables, end);
+      if (result === 'full') return 'full';
+      best = best ?? result;
+    } else if (rest.length === 0 && spelled.startsWith(key) && spelled !== key) {
+      if (agrees(taken, piece.pinyin)) best = best ?? 'partial';
+    }
+    if (spelled.length >= key.length) break;
+  }
+  return best;
+}
+
+/**
+ * A query that mixes hanzi and pinyin: the entries whose characters and
+ * syllables match it in place, the whole entry first. Only an entry with one
+ * syllable for each character can match.
+ */
+function matchMixed(index: SearchIndex, query: string, charSet: 'simp' | 'trad', matches: Matches) {
+  const pieces = piecesOf(query);
+  if (!pieces) return;
+  const first = pieces[0];
+  const candidates =
+    'han' in first
+      ? [...withPrefix(index.simp, first.han), ...withPrefix(index.trad, first.han)]
+      : withPrefix(index.pinyin, fold(first.pinyin.letters));
+  const other = charSet === 'simp' ? 'trad' : 'simp';
+  for (const entry of new Set(candidates)) {
+    const syllables = syllablesOf(index.entries[entry].pinyin);
+    for (const form of [charSet, other] as const) {
+      const chars = [...index.entries[entry][form]];
+      if (chars.length !== syllables.length) continue;
+      const result = matchPieces(pieces, chars, syllables);
+      if (result) add(matches, entry, result === 'full' ? Tier.FullPinyin : Tier.PartialPinyin);
+    }
+  }
+}
 
 /**
  * An English query: the best gloss of each entry decides its tier. An entry
@@ -365,7 +449,10 @@ export function searchDictionary(
   const query = rawQuery.trim();
   if (!query) return [];
   const matches: Matches = new Map();
-  if (HAN.test(query)) {
+  const latin = /[a-zA-Z\u00c0-\u024f]/.test(query);
+  if (HAN.test(query) && latin) {
+    matchMixed(index, query, charSet, matches);
+  } else if (HAN.test(query)) {
     matchHanzi(index, query, charSet, matches);
   } else if (search.mode === 'english') {
     matchEnglish(search.english, query, matches);

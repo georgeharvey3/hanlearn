@@ -254,6 +254,31 @@ describe('AddWords — the search', () => {
     expect(screen.queryByText('附近')).not.toBeInTheDocument();
   });
 
+  it('turns off the keyboard fixes that change pinyin', async () => {
+    renderBank([farWord]);
+    const input = await screen.findByRole('textbox', { name: 'Search a Chinese word' });
+    expect(input).toHaveAttribute('autocorrect', 'off');
+    expect(input).toHaveAttribute('autocapitalize', 'off');
+    expect(input).toHaveAttribute('autocomplete', 'off');
+    expect(input).toHaveAttribute('spellcheck', 'false');
+  });
+
+  it('sends hanzi mixed with pinyin to the dictionary, with no own-word form', async () => {
+    renderBank([farWord]);
+    await screen.findByText('附近');
+    mockedWordService.searchWord.mockResolvedValue([]);
+
+    await searchFor('好xue');
+    await waitFor(() =>
+      expect(mockedWordService.searchWord).toHaveBeenCalledWith(
+        '好xue',
+        expect.anything(),
+        'chinese',
+      ),
+    );
+    expect(screen.queryByRole('textbox', { name: 'Add as your own word' })).not.toBeInTheDocument();
+  });
+
   it('opens the word page of an entry on a tap of its text, with the entry', async () => {
     renderBank([farWord]);
     await screen.findByText('附近');

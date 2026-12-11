@@ -57,6 +57,14 @@ describe('matchesBank', () => {
     expect(matchesBank(w, 'shū guǎn', today)).toBe(true);
   });
 
+  it('finds a word by hanzi and pinyin mixed, each in its place', () => {
+    expect(matchesBank(w, '图shu', today)).toBe(true);
+    expect(matchesBank(w, 'shū馆', today)).toBe(true);
+    expect(matchesBank(w, '圖shuguan', today)).toBe(true);
+    expect(matchesBank(w, '书g', today)).toBe(true);
+    expect(matchesBank(w, '图guan', today)).toBe(false);
+  });
+
   it('finds a word by its meaning, in any case', () => {
     expect(matchesBank(w, 'Libr', today)).toBe(true);
   });
@@ -65,6 +73,7 @@ describe('matchesBank', () => {
     const due = { ...w, due_date: '2026/10/24' };
     expect(matchesBank(due, '书', today)).toBe(true);
     expect(matchesBank(due, 'tushu', today)).toBe(false);
+    expect(matchesBank(due, '图shu', today)).toBe(false);
     expect(matchesBank(due, 'library', today)).toBe(false);
   });
 
