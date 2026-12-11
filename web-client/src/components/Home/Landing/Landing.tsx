@@ -16,6 +16,9 @@ import InkPainting, { FULL_RADIUS, IH, IW } from './InkPainting';
 import { Ctas, FullBleed, LandingGlobals } from './layout';
 import { easeInOut, easeOut, span, useGutter, useSectionProgress, useStageScale } from './motion';
 import ProductHero from './ProductHero';
+import { useLocation } from 'react-router-dom';
+import PrototypeSwitcher from '../../UI/PrototypeSwitcher';
+import ScreensPrototype, { prototypeVariants } from './prototype/ScreensPrototype';
 
 const PaintingFinale: React.FC = () => {
   const { topBar } = useGutter();
@@ -157,8 +160,20 @@ const PaintingFinale: React.FC = () => {
 
 const Landing: React.FC = () => {
   const { gutter } = useGutter();
+  // PROTOTYPE: ?variant=A|B|C shows the landing page as three app screens.
+  const variant = new URLSearchParams(useLocation().search).get('variant');
+  const switcher = <PrototypeSwitcher variants={prototypeVariants} />;
+  if (!import.meta.env.PROD && variant && variant !== 'current') {
+    return (
+      <>
+        <ScreensPrototype key={variant} variant={variant} finale={<PaintingFinale />} />
+        {switcher}
+      </>
+    );
+  }
   return (
     <>
+      {variant && switcher}
       <LandingGlobals />
       <ProductHero />
       <FullBleed bg={colors.paper}>

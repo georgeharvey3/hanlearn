@@ -677,6 +677,17 @@ export const copy = {
         body: 'A new four-character idiom every day.',
       },
     ],
+    // PROTOTYPE: the landing page as three app screens (?variant=A|B|C).
+    screens: {
+      headline: 'Three screens. Try them.',
+      items: [
+        { glyph: '测', title: 'Test', body: 'Each word comes back just before you forget it.' },
+        { glyph: '拆', title: 'Character breakdown', body: 'Tap a part to see what it means.' },
+        { glyph: '句', title: 'Comprehend and compose', body: 'Read and write sentences.' },
+      ],
+      comprehend: 'Comprehend',
+      compose: 'Compose',
+    },
     // The Analects' opening line: learn, and review in time.
     proverb: '学而时习之',
     proverbGloss: 'Learn, and review it often.',
