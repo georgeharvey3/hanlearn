@@ -120,6 +120,17 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   in prose, and a first line that the parser cannot read get no build
   correction. The review corrects them one node at a time (REVIEW.md rule
   21). A part drawn as another form has a build correction (#624).
+- **A simplified form with no Wiktionary text.** Found by batch 4. The
+  Wiktionary entry of a simplified form is empty, and the node takes the
+  story of its traditional form, with no committed file that links the two:
+  带 条 诸 贞 规 间 贱 黾 齿 聂 镸. Flagged. Possible build correction: read
+  the traditional form from CC-CEDICT, as the side forms read `formOf`.
+- **A collapsed leaf shows the type ideographic.** Found by batch 4. A
+  compound node that a tree draws as one part, with no parts of its own,
+  shows the type ideographic, because `typeOf` finds no sound part: 唯 材
+  (pictophonetic in their own trees). Batches 2 and 3 accepted 9 such nodes.
+  The batch accepts them too, because the story is right. A build correction
+  can keep the type of the node's own origin.
 - **Open questions for the maintainer.** (1) A node with competing theories
   (言 凶 司 告 乃 乙 兆 永) has a story that names each theory and takes no
   side. The `about` line of `stories.json` says "A hedged origin gets no
@@ -127,6 +138,171 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   the build. Should it have one?
 
 ## Entries
+
+### Batch 4 flags (#618)
+
+The 159 nodes that batch 4 flagged, with the doubt of each. Most have no
+source, or break rule 6 with no source for the shapes.
+
+- **𡈼:** No source: no Wiktionary text and no Make Me a Hanzi entry. It shows the labels of the look-alike drawn forms 壬 "carry" and 王 "king or jade".
+- **商:** No type: Wiktionary: "The formation is unclear. The base component is consistently 丙". The type pictophonetic and the sound 章 come from Make Me a Hanzi, and no source names the shapes 亠 丷 冏.
+- **亾:** No own source: the Wiktionary text is empty, and the story is the one of 亡. No committed file names 亾 a form of 亡.
+- **㫃:** No source: no Wiktionary entry and no Make Me a Hanzi entry. The label "flag" has no support.
+- **皀:** No source: no Wiktionary entry and no Make Me a Hanzi entry. Two labels ("bowl of rice", "food vessel") with no support.
+- **𠯑:** No source: no Wiktionary entry and no Make Me a Hanzi entry. It is drawn as 舌 and shows "tongue".
+- **𡿪:** No source: no Wiktionary entry and no Make Me a Hanzi entry. The label "bones" has no support.
+- **夊:** No source: no Wiktionary entry; Make Me a Hanzi gives no origin. The label "to go slowly" is a dictionary sense.
+- **夨:** No source: no Wiktionary entry and no Make Me a Hanzi entry. The label "tilted head" has no support.
+- **暵:** No source: no Wiktionary entry and no Make Me a Hanzi entry. The label "clay (old form)" has no support.
+- **𧮫:** No source: no Wiktionary entry and no Make Me a Hanzi entry. It is drawn as 去 ("go") and as 谷 ("valley"); see 却 and 卻.
+- **𧶠:** Wiktionary: "phonetic 𡍬 + semantic 貝". 𡍬 is not drawn, and no source says what the shapes 士 and 四 were (rule 6).
+- **嚴:** Wiktionary: "semantic 喦 (“talkative”) + phonetic 敢". 喦 is not drawn, and no source says what the shapes 吅 and 厂 were (rule 6).
+- **獄:** Look-alike name: AnimCJK draws 訧 "fault" for 言 + 犬, and Wiktionary gives 㹜 (犭 + 犬) + 言. See the pattern "AnimCJK split by stroke count".
+- **絕:** Wiktionary: "刀 (“knife”) + 幺 (“silk”) … to cut silk threads". The sound part 巴 comes from Make Me a Hanzi only, and 刀 is drawn as 力 with the label "knife".
+- **縕:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi, and strokes 6-10 have no character.
+- **羲:** Wiktionary: "semantic 𫤫 + phonetic 義". Neither is drawn, and no source says what the shapes 𦍌 禾 戈 丂 were (rule 6).
+- **雍:** Wiktionary: "Variant form of 雝 … the phonetic component 邕 corrupted into 玄". No source says what the shapes 亠 乡 隹 were in 雝 (rule 6).
+- **𰃮:** No own source: the Wiktionary text is empty. The story is the one of 𦥯, and the node draws 𭕄 and 冖.
+- **啻:** No source: no Wiktionary entry. Make Me a Hanzi alone gives "phonetic 帝, semantic 口".
+- **寧:** Wiktionary: "宀 (“house”) + 皿 + 丂 … The 心 component was added … the 丂 component was sometimes omitted to yield 寍". The tree gives 寍 the role sound with a dictionary gloss, and 丁 the label "breath".
+- **茲:** No glyph origin: Wiktionary gives only cognates (Schuessler, 2007). The shapes 艹 幺 幺 have no source.
+- **螾:** No source: no Wiktionary entry. It is drawn as 勹 in 旬 and shows "wrap"; see 旬.
+- **𢀜:** No source: no Wiktionary entry and no Make Me a Hanzi entry. The label "secure" has no support.
+- **𢑓:** No source: no Wiktionary entry and no Make Me a Hanzi entry. The label "pig" has no support.
+- **𤼽:** No own source: no Wiktionary entry. Wiktionary for 皇 gives "a single plume", but not for 𤼽 itself; it is drawn as 白.
+- **㕚:** No source: no Wiktionary entry and no Make Me a Hanzi entry. The label "fork" has no support.
+- **㕞:** No source: no Wiktionary entry, no label and no reading; see 刷.
+- **㞷:** No source: no Wiktionary entry. It is drawn as 王 and shows "king or jade".
+- **丯:** No own source: no Wiktionary entry. Wiktionary for 㓞 names it, but gives it no origin; it is drawn as 丰.
+- **启:** No source: the Wiktionary text is empty. The story and the shapes 户 口 come from Make Me a Hanzi only.
+- **啚:** Rule 6: the story names 㐭 and 囗, which are not drawn, and no source says what the shapes 口 十 回 were.
+- **噩:** No type: Wiktionary: "The same character as 咢, both ultimately derived from or identical to 喪". The shapes 王 and 㗊 have no source.
+- **囘:** No source: no Wiktionary entry. It is drawn as 日 and shows "sun"; see 亘.
+- **寍:** No source: the Wiktionary text is empty. The label is a dictionary gloss ("used as a term of comparison:-rather"), and the shapes 宀 心 皿 have no source.
+- **对:** No source: the Wiktionary text is empty. The story and the parts come from Make Me a Hanzi only.
+- **尝:** No source: the Wiktionary text is empty. The roles (尚 sound, 云 meaning) come from Make Me a Hanzi only.
+- **尺:** Contested: Wiktionary: "Uncertain. Various explanations include:". Rule 5 keeps "Not explained", so the node gets no story line (open question 1).
+- **岂:** No source: the Wiktionary text is empty. The sound 己 comes from Make Me a Hanzi, and strokes 0-2 have no character.
+- **巽:** Rule 6: Wiktionary: "𠨎 (“people kneeling”) + 丌 (“table”)". Neither is drawn, and no source says what the shapes 巳 巳 共 were.
+- **巿:** No source: the Wiktionary text is empty. Make Me a Hanzi alone gives "A belt 一 made of cloth 巾".
+- **希:** Rule 6: Wiktionary: "Originally 𢁫 … 爻 + 巾 (“cloth”)". The story names 爻 and 巾, which are not drawn, and no source says what the shapes 㐅 and 布 were.
+- **带:** No own source: the Wiktionary text is empty. The story is the one of 帶, and no committed file says 带 is simplified from 帶.
+- **弍:** No source: the Wiktionary text is empty and Make Me a Hanzi has no entry. The shapes 弋 and 二 have no source.
+- **彖:** No source: the Wiktionary text is only ";running pig". The story comes from Make Me a Hanzi only.
+- **愈:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **敖:** History read as a dispute: Wiktionary: "Originally 𫠤, a pictogram … 攴 was added … making it a phono-semantic compound", but it names no sound part. The type and roles have no source.
+- **敞:** No glyph origin: Wiktionary gives only a Tibetan cognate (Coblin, 1986). The roles come from Make Me a Hanzi only.
+- **敦:** Wiktionary tells only 𦎫 (亯 + 羊) and three scholars' readings; no source explains 享 + 攵, and the roles come from Make Me a Hanzi.
+- **斯:** No type: Wiktionary: 斤 and "possibly a phonetic element similar to ⿱凶二, unrelated to 其". The shape 其 has no source.
+- **无:** No glyph origin: Wiktionary tells only the use of 无 for "no" and its history. The type and the story have no source.
+- **显:** No source: the Wiktionary text is empty. The story names 絲 and 頁, which are not drawn, and strokes 4-8 have no character.
+- **曳:** Contested: Wiktionary: "Possibly ideogrammic compound: 𦥑 + 人". Rule 5 keeps "Not explained" (open question 1).
+- **朮:** No source: no Wiktionary entry. Make Me a Hanzi gives only "Variant of 术".
+- **朵:** Wrong type: Wiktionary: "Originally a Ideogram (指事) depicting a stalk of a plant 禾 with something drooping", but the tree shows the type loan. origins.json has no indicative type.
+- **条:** No own source: the Wiktionary text is empty. The story is the one of 條, and no committed file says 条 is simplified from 條.
+- **歺:** No own source: the Wiktionary text is empty. The story is the one of 歹.
+- **毄:** No source: no Wiktionary entry. The roles come from Make Me a Hanzi only.
+- **異:** Contested: Wiktionary gives a man with a mask, and "Alternatively … a person carrying something on his head". Rule 5 keeps "Not explained", but the Make Me a Hanzi story shows (open question 1).
+- **県:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi, and stroke 5 has no character.
+- **眔:** No source: no Wiktionary entry. The type comes from Make Me a Hanzi only.
+- **耶:** No type: Wiktionary gives only "Corruption of 邪." The roles (耳 meaning, 阝 sound) come from Make Me a Hanzi.
+- **聂:** No source: the Wiktionary text is empty. The story is the one of 聶, and strokes 6-9 have no character.
+- **蔑:** Rule 6: the story names 戈, which is not drawn. Wiktionary: "𦰋 (“person”) + 戈 (“dagger-axe”)", and no source says what the shapes 艹 罒 戍 were.
+- **蠆:** No source: no Wiktionary entry. It shows "ten thousand" from the drawn 萬; see 厲.
+- **規:** Contested: Wiktionary gives a compass pictogram, then 夫 + 見, Smith (2011) phonetic 癸, and Chen (2021) the side of 矩. Rule 5 keeps "Not explained" (open question 1).
+- **规:** No source: the Wiktionary text is empty. The type contested comes from 規, and the shapes 夫 见 have no source.
+- **诸:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **豈:** Contested: Wiktionary: "Possibly a variation of 壴 with the top part modified." The shapes 山 豆 have no source.
+- **贞:** No source: the Wiktionary text is empty. The story is the one of 貞.
+- **贱:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **退:** Rule 6: the story names 夊, which is not drawn. Wiktionary: "皀 (“food vessel”) + 夊 (“downward foot”) … Bronze inscriptions added 彳", and no source says what the shapes 艮 and 辶 were.
+- **造:** No origin: Wiktionary: "Unclear. Generally considered to be unrelated to 告 in its original form." The tree shows the type contested.
+- **道:** Contested: Wiktionary: "Possibly an Ideogrammic compound: 辵 (“walk”) + 首 (“head”)". Rule 5 keeps "Not explained" (open question 1).
+- **量:** Contested: Wiktionary: "Inconclusive … Here are a few proposed interpretations". Rule 5 keeps "Not explained" (open question 1).
+- **镸:** No own source: the Wiktionary text is empty. The story is the one of 長.
+- **间:** No source: the Wiktionary text is empty. The story is the one of 間.
+- **靡:** No source: no Wiktionary entry. The roles come from Make Me a Hanzi only.
+- **黄:** No source: the Wiktionary text is empty. The story comes from Make Me a Hanzi only.
+- **黾:** No source: the Wiktionary text is empty. The story is the one of 黽.
+- **齿:** No source: the Wiktionary text is empty. The type comes from 齒.
+- **𠃜:** No own source: the Wiktionary text is empty. Wiktionary for 眉 calls it the hair component, but gives 𠃜 no origin.
+- **𠩺:** No source: the Wiktionary text is empty and Make Me a Hanzi has no entry. The shapes 未 攵 厂 have no source.
+- **𡱂:** No source: no Wiktionary entry, no label and no reading; see 殿.
+- **𢎘:** No source: no Wiktionary entry. The label "kneeling person" has no support.
+- **𣦼:** No source: the Wiktionary text is empty and Make Me a Hanzi has no entry. The shapes 歺 and 又 have no source.
+- **𤔔:** Rule 6: the story names 糸, which is not drawn. Wiktionary: "糸 + 冂 (“beater, heddle, comb”) + 𠬪 (“two hands”)", and no source says what the shapes 龴 and 厶 were.
+- **𥥍:** No source: no Wiktionary entry. The label "deep" has no support.
+- **𦎫:** No own source: no Wiktionary entry. Wiktionary for 敦 names it (亯 + 羊), but it is drawn as 享 and shows "enjoy".
+- **𫥎:** No source: no Wiktionary entry, no label and no reading.
+- **羽:** No source: no Wiktionary entry for this form. The story is the one of 羽.
+- **䙴:** No source: the Wiktionary text is empty. The sound 㔾 comes from Make Me a Hanzi, and the shapes 覀 大 have no source.
+- **严:** No source: the Wiktionary text is empty. Five shapes and the type come from Make Me a Hanzi.
+- **丧:** No source: the Wiktionary text is empty. The type comes from Make Me a Hanzi only.
+- **丱:** No source: the Wiktionary text is empty. The type comes from Make Me a Hanzi only.
+- **临:** No source: the Wiktionary text is empty. The type comes from Make Me a Hanzi only.
+- **举:** No source: the Wiktionary text is empty. The origins.json line "Simplified form of 舉" names a part that is not drawn, and no source says what the shapes 兴 一 十 were (rule 6).
+- **些:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **侃:** Contested: Wiktionary: "Multiple explanations. Most consider the character an Ideogrammic compound", with no parts. The story and shapes come from Make Me a Hanzi.
+- **修:** Rule 6: Wiktionary: "phonetic 攸 + semantic 彡". 攸 is not drawn, and the shapes 亻 丨 夂 draw its 攵 as 夂; no source names them.
+- **债:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **兜:** Rule 6: Wiktionary: "𠑹 (“cover”) + 皃 (“head”): a helmet". Neither is drawn, and no source says what the six shapes 丿 𠃋 白 𠃍 一 儿 were.
+- **典:** Rule 6: the story names 冊, which is not drawn. Wiktionary: "冊 (“books”) + 丌 (“table”)", and no source says what the shapes 曲 and 八 were.
+- **决:** No source: the Wiktionary text is empty. The sound 夬 has no source.
+- **净:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **凉:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **凱:** Contested: Wiktionary: "Two possibilities:". Rule 5 keeps "Not explained" (open question 1).
+- **创:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **剛:** Wiktionary: "semantic 山 (shān) and phonetic 刚, an oracle bone script form of 网 and 刀". Neither is drawn, and no source says what the shapes 岡 and 刂 were (rule 6).
+- **剷:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **勋:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **勝:** Rule 6: Wiktionary: "phonetic 朕 + semantic 力 (“strength”)". 朕 is not drawn, and no source says what the shapes 月 and 劵 were.
+- **匠:** Contested: Wiktionary: "Traditionally thought to be an ideogrammic compound: 匚 + 斤", and the tree gives 匚 a sound role from no source. Rule 5 (open question 1).
+- **厦:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **収:** No source: the Wiktionary text is empty and Make Me a Hanzi has no entry.
+- **叒:** Wiktionary gives only "Pictogram (象形)." with no image, and Make Me a Hanzi reads three hands. No source says what the picture shows.
+- **听:** Wiktionary gives only "From 𠯸 (phonetic 厅 (tīng))", with no type, and no source says what the shapes 口 and 斤 were.
+- **呕:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **呛:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **命:** Rule 6: Wiktionary: "semantic 口 (“mouth”) + phonetic 令". 令 is not drawn, and no source says what the shapes 亼 and 叩 were.
+- **响:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only, and the gap names 鄉 + 音.
+- **哨:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **啬:** No source: the Wiktionary text is empty. The story names 來 and 㐭, which are not drawn, and the shapes 土 丷 回 have no source.
+- **啸:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **喷:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **埋:** Wiktionary tells only the old form: "Originally written 薶: semantic 艸 + phonetic 貍". No source explains 土 + 里, and the roles come from Make Me a Hanzi.
+- **够:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **奔:** Rule 6: Wiktionary: "人 (“person”) + 止 (“foot”)". Neither is drawn, and no source says what the shapes 大 and 卉 were.
+- **奖:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **奪:** Rule 6: the story names 大 and 隹, which are not drawn. Wiktionary: "衣 (“clothing”) + 雀 (“bird”) + 又 (“hand”)", and no source says what the shapes 奞 and 寸 were.
+- **妆:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **嫩:** No type: Wiktionary gives only "Corrupted form of 㜛." The roles come from Make Me a Hanzi.
+- **嬰:** Rule 6: Wiktionary: "semantic 貝 + phonetic 癭 … in its protoform". Neither is drawn, and no source says what the shapes 賏 and 女 were.
+- **宪:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **對:** Rule 6: Wiktionary: "丵 (“tool for digging”) + 土 (“earth”) + 又 (“hand”)", and no source says what the shapes 业 𦍌 寸 were. The story is the Make Me a Hanzi candelabrum.
+- **尽:** No source: the Wiktionary text is empty. The story is the one of 盡.
+- **局:** Rule 6: Wiktionary: "semantic 尸 + phonetic 句". 句 is not drawn, and no source says what the shapes 𠃌 and 口 were.
+- **嵒:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **幢:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **庞:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **庶:** Rule 6: Wiktionary: "phonetic 石 + semantic 火 … 石 has corrupted into 𲟁". 石 is not drawn, and no source says what the shapes 广 and 廿 were.
+- **廛:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **彙:** Rule 6: Wiktionary: "semantic 㣇 + abbreviated phonetic 胃". Neither is drawn, and no source says what the shapes 彑 冖 果 were.
+- **彦:** No source: the Wiktionary text is empty. The shapes 产 彡 have no source.
+- **彻:** No source: the Wiktionary text is empty. The story names 鬲, which is not drawn.
+- **徘:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **恶:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **惱:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **愛:** Rule 6: Wiktionary: "Originally written as 㤅: phonetic 旡 + semantic 心". 旡 is not drawn, and no source says what the shapes ⺤ 冖 夂 were.
+- **慑:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **慶:** Rule 6: Wiktionary: "廌 (“antelope”) + 心". 廌 is not drawn, and no source says what the shapes 广 𠃍 丨 丨 一 乛 夂 were.
+- **截:** Rule 6: Wiktionary: "phonetic 雀 + semantic 戈". Neither is drawn, and no source says what the shapes 𢦏 and 隹 were.
+- **戳:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **承:** Rule 6: Wiktionary: "卩 (“kneeling person”) + 廾 (“both hands”) … an additional hand 手 was added". 卩 and 廾 are not drawn, and no source says what the shapes 乛 and 水 were.
+- **抠:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **拋:** Contested: Wiktionary: "Described as an Ideogrammic compound: 手 + 尤 + 力 and/or" another reading. Rule 5 (open question 1).
+- **拜:** Rule 6: Wiktionary: "Originally 𢱭: 扌 (“hand”) + 𠦪 (“herbs”)". 𠦪 is not drawn, and no source says what the shapes 一 and 丰 were.
+- **拨:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **拽:** No glyph origin: Wiktionary gives only a word etymology ("Possibly a contraction of 遮的"). The roles come from Make Me a Hanzi.
 
 ### Flag pass flags (#618)
 
