@@ -3,22 +3,14 @@ import { vi, describe, it, expect, beforeEach } from 'vitest';
 const { mockReportError } = vi.hoisted(() => ({ mockReportError: vi.fn() }));
 vi.mock('../services/errorReporting', () => ({ reportError: mockReportError }));
 
-import {
-  CHUNK_RELOAD_KEY,
-  clearChunkReloadGuard,
-  createPreloadErrorHandler,
-  lazyRoute,
-} from './staleChunk';
+import { CHUNK_RELOAD_KEY, clearChunkReloadGuard, createStaleChunkRecovery } from './staleChunk';
 
-function memoryStorage(): Storage {
+type GuardStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+function memoryStorage(): GuardStorage {
   const values = new Map<string, string>();
   return {
-    get length() {
-      return values.size;
-    },
-    clear: () => values.clear(),
     getItem: (key) => values.get(key) ?? null,
-    key: (index) => Array.from(values.keys())[index] ?? null,
     removeItem: (key) => void values.delete(key),
     setItem: (key, value) => void values.set(key, value),
   };
@@ -28,9 +20,18 @@ function preloadError(payload: Error) {
   return { payload, preventDefault: vi.fn() };
 }
 
-describe('createPreloadErrorHandler', () => {
-  let storage: Storage;
+/** Resolves when the promise settles, or with 'pending' when it does not. */
+function settled<T>(promise: Promise<T>): Promise<T | 'pending'> {
+  return Promise.race([promise, new Promise<'pending'>((r) => setTimeout(() => r('pending'), 10))]);
+}
+
+const route = { default: () => null };
+
+describe('stale chunk recovery', () => {
+  let storage: GuardStorage;
   let reload: ReturnType<typeof vi.fn<() => void>>;
+  // Each call is one page load on the same tab storage.
+  const page = () => createStaleChunkRecovery({ storage, reload });
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -39,10 +40,9 @@ describe('createPreloadErrorHandler', () => {
   });
 
   it('reloads on the first error and sends no report', () => {
-    const handle = createPreloadErrorHandler({ storage, reload });
     const event = preloadError(new Error('Failed to fetch dynamically imported module'));
 
-    handle(event);
+    page().handlePreloadError(event);
 
     expect(event.preventDefault).toHaveBeenCalled();
     expect(reload).toHaveBeenCalledTimes(1);
@@ -50,36 +50,36 @@ describe('createPreloadErrorHandler', () => {
   });
 
   it('reports an error that occurs again after the reload, and does not reload', () => {
-    createPreloadErrorHandler({ storage, reload })(preloadError(new Error('first')));
+    page().handlePreloadError(preloadError(new Error('first')));
     reload.mockClear();
 
-    // The page after the reload: a new handler on the same tab storage.
     const error = new Error('Failed to fetch dynamically imported module');
     const event = preloadError(error);
-    createPreloadErrorHandler({ storage, reload })(event);
+    page().handlePreloadError(event);
 
     expect(reload).not.toHaveBeenCalled();
     expect(event.preventDefault).not.toHaveBeenCalled();
     expect(mockReportError).toHaveBeenCalledWith(error, { feature: 'chunk-load' });
   });
 
-  it('reloads again after a successful load cleared the guard', () => {
-    createPreloadErrorHandler({ storage, reload })(preloadError(new Error('first')));
-    clearChunkReloadGuard(storage);
+  it('reloads again after a route loaded and cleared the guard', async () => {
+    page().handlePreloadError(preloadError(new Error('first')));
     reload.mockClear();
 
-    createPreloadErrorHandler({ storage, reload })(preloadError(new Error('next deploy')));
+    const repaired = page();
+    await repaired.lazyRoute(() => Promise.resolve(route))();
+    repaired.handlePreloadError(preloadError(new Error('next deploy')));
 
     expect(reload).toHaveBeenCalledTimes(1);
     expect(mockReportError).not.toHaveBeenCalled();
   });
 
   it('sends no report for a second error before the reload happens', () => {
-    const handle = createPreloadErrorHandler({ storage, reload });
-    handle(preloadError(new Error('the chunk')));
+    const recovery = page();
+    recovery.handlePreloadError(preloadError(new Error('the chunk')));
     const event = preloadError(new Error('its stylesheet'));
 
-    handle(event);
+    recovery.handlePreloadError(event);
 
     expect(event.preventDefault).toHaveBeenCalled();
     expect(reload).toHaveBeenCalledTimes(1);
@@ -87,7 +87,7 @@ describe('createPreloadErrorHandler', () => {
   });
 
   it('reports and does not reload when the storage is unavailable', () => {
-    const broken: Storage = {
+    storage = {
       ...memoryStorage(),
       getItem: () => {
         throw new Error('SecurityError');
@@ -98,10 +98,42 @@ describe('createPreloadErrorHandler', () => {
     };
     const error = new Error('Failed to fetch dynamically imported module');
 
-    createPreloadErrorHandler({ storage: broken, reload })(preloadError(error));
+    page().handlePreloadError(preloadError(error));
 
     expect(reload).not.toHaveBeenCalled();
     expect(mockReportError).toHaveBeenCalledWith(error, { feature: 'chunk-load' });
+  });
+
+  describe('lazyRoute', () => {
+    it('returns the route and clears the guard', async () => {
+      storage.setItem(CHUNK_RELOAD_KEY, '1');
+
+      await expect(page().lazyRoute(() => Promise.resolve(route))()).resolves.toBe(route);
+
+      expect(storage.getItem(CHUNK_RELOAD_KEY)).toBeNull();
+    });
+
+    it('waits for the reload when a prevented error left the import empty', async () => {
+      const recovery = page();
+      const load = recovery.lazyRoute(() => {
+        recovery.handlePreloadError(preloadError(new Error('the chunk')));
+        return Promise.resolve(undefined);
+      });
+
+      expect(await settled(load())).toBe('pending');
+      expect(storage.getItem(CHUNK_RELOAD_KEY)).toBe('1');
+    });
+
+    it('keeps the guard when the route loads after its stylesheet failed', async () => {
+      const recovery = page();
+      const load = recovery.lazyRoute(() => {
+        recovery.handlePreloadError(preloadError(new Error('the stylesheet')));
+        return Promise.resolve(route);
+      });
+
+      expect(await settled(load())).toBe('pending');
+      expect(storage.getItem(CHUNK_RELOAD_KEY)).toBe('1');
+    });
   });
 });
 
@@ -111,28 +143,5 @@ describe('clearChunkReloadGuard', () => {
     storage.setItem(CHUNK_RELOAD_KEY, '1');
     clearChunkReloadGuard(storage);
     expect(storage.getItem(CHUNK_RELOAD_KEY)).toBeNull();
-  });
-});
-
-describe('lazyRoute', () => {
-  beforeEach(() => {
-    sessionStorage.clear();
-  });
-
-  it('clears the guard when the route loads', async () => {
-    sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
-    const route = { default: () => null };
-
-    await expect(lazyRoute(() => Promise.resolve(route))()).resolves.toBe(route);
-
-    expect(sessionStorage.getItem(CHUNK_RELOAD_KEY)).toBeNull();
-  });
-
-  it('keeps the guard when a prevented error left the import empty', async () => {
-    sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
-
-    await lazyRoute(() => Promise.resolve(undefined))();
-
-    expect(sessionStorage.getItem(CHUNK_RELOAD_KEY)).toBe('1');
   });
 });

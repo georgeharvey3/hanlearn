@@ -12,10 +12,12 @@ import { reportError } from '../services/errorReporting';
  * again after the reload, the deploy itself is broken: the app does not reload
  * again, and it reports the error. A stale chunk that the reload repaired is
  * not a fault, so it sends no report. A route chunk that loads clears the
- * guard (`lazyRoute`), so the next deploy can reload again (#646).
+ * guard, so the next deploy can reload again (#646).
  */
 
 export const CHUNK_RELOAD_KEY = 'chunkReloadAttempt';
+
+type GuardStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 interface PreloadErrorEvent {
   payload: unknown;
@@ -23,12 +25,12 @@ interface PreloadErrorEvent {
 }
 
 interface Dependencies {
-  storage: Storage;
+  storage: GuardStorage;
   reload: () => void;
 }
 
 /** Whether a reload was already tried in this tab, or null when storage fails. */
-function readGuard(storage: Storage): boolean | null {
+function readGuard(storage: GuardStorage): boolean | null {
   try {
     return storage.getItem(CHUNK_RELOAD_KEY) !== null;
   } catch {
@@ -36,7 +38,7 @@ function readGuard(storage: Storage): boolean | null {
   }
 }
 
-function writeGuard(storage: Storage): boolean {
+function writeGuard(storage: GuardStorage): boolean {
   try {
     storage.setItem(CHUNK_RELOAD_KEY, '1');
     return true;
@@ -45,12 +47,21 @@ function writeGuard(storage: Storage): boolean {
   }
 }
 
-export function createPreloadErrorHandler({ storage, reload }: Dependencies) {
-  // One failed import can fire more than one event (the chunk and its
-  // stylesheet). All of them before the reload belong to the first error.
+export function clearChunkReloadGuard(storage: GuardStorage): void {
+  try {
+    storage.removeItem(CHUNK_RELOAD_KEY);
+  } catch {
+    // Nothing to clear when storage is unavailable: no guard was written.
+  }
+}
+
+export function createStaleChunkRecovery({ storage, reload }: Dependencies) {
+  // Set from the first error until the page unloads. One failed import can
+  // fire more than one event (the chunk and its stylesheet), and all of them
+  // belong to the first error.
   let reloading = false;
 
-  return (event: PreloadErrorEvent): void => {
+  function handlePreloadError(event: PreloadErrorEvent): void {
     if (reloading) {
       event.preventDefault();
       return;
@@ -65,35 +76,41 @@ export function createPreloadErrorHandler({ storage, reload }: Dependencies) {
     }
 
     reportError(event.payload, { feature: 'chunk-load' });
-  };
-}
-
-export function clearChunkReloadGuard(storage: Storage): void {
-  try {
-    storage.removeItem(CHUNK_RELOAD_KEY);
-  } catch {
-    // Nothing to clear when storage is unavailable: no guard was written.
   }
+
+  /** Wraps the import of a lazy route, so that a successful load clears the guard. */
+  function lazyRoute<T>(load: () => Promise<T>): () => Promise<T> {
+    return () =>
+      load().then((module) => {
+        // While the reload is pending, the guard must stay: a route that
+        // loads without its stylesheet is no repair. A prevented error also
+        // resolves the import to undefined, which React.lazy cannot render,
+        // so the route waits in Suspense for the reload.
+        if (reloading) return new Promise<T>(() => {});
+        if (module) clearChunkReloadGuard(storage);
+        return module;
+      });
+  }
+
+  return { handlePreloadError, lazyRoute };
 }
 
-/** Wraps the import of a lazy route, so that a successful load clears the guard. */
-export function lazyRoute<T>(load: () => Promise<T>): () => Promise<T> {
-  return () =>
-    load().then((module) => {
-      // A prevented preload error resolves the import to undefined while the
-      // reload is pending. That is no load, and the guard must stay.
-      if (module) clearChunkReloadGuard(sessionStorage);
-      return module;
-    });
-}
+// Reads sessionStorage only when it is used: in some browsers the property
+// itself throws, and the module must still load.
+const tabStorage: GuardStorage = {
+  getItem: (key) => sessionStorage.getItem(key),
+  setItem: (key, value) => sessionStorage.setItem(key, value),
+  removeItem: (key) => sessionStorage.removeItem(key),
+};
+
+const recovery = createStaleChunkRecovery({
+  storage: tabStorage,
+  reload: () => window.location.reload(),
+});
+
+export const lazyRoute = recovery.lazyRoute;
 
 /** Listens for stale chunks for the life of the page. */
 export function installStaleChunkRecovery(): void {
-  window.addEventListener(
-    'vite:preloadError',
-    createPreloadErrorHandler({
-      storage: sessionStorage,
-      reload: () => window.location.reload(),
-    }),
-  );
+  window.addEventListener('vite:preloadError', recovery.handlePreloadError);
 }
