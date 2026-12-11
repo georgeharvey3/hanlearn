@@ -1,10 +1,7 @@
 // PROTOTYPE — throwaway. The landing page as the app's three main screens,
 // each live and playable, then the ink painting finale.
-// Three layouts on `/` (signed out), switchable via `?variant=`:
-//   A  Stacked: one section per screen, phone and caption side by side.
-//   B  Pinned: one phone stays on screen; the scroll (or a tab) swaps its screen.
-//   C  Gallery: the three phones in one row, swipeable on a phone.
-// `?variant=current` shows the landing page as it is today.
+// On `/` (signed out): `?variant=sections` shows it, `?variant=current` the
+// landing page as it is today.
 import React from 'react';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -16,8 +13,9 @@ import CharacterPanel from '../../../Characters/CharacterPanel';
 import ComprehendTask from '../../../Sentences/ComprehendTask';
 import ComposeTask from '../../../Sentences/ComposeTask';
 import HeroPhone from '../HeroPhone';
-import { Ctas, FullBleed, LandingGlobals } from '../layout';
-import { useGutter, useSectionProgress } from '../motion';
+import { CELADON, FullBleed, LandingGlobals } from '../layout';
+import { easeInOut, easeOut, span, useGutter, useSectionProgress, useStageScale } from '../motion';
+import { CharStrokes, StrokeChar, useStrokeData } from '../StrokeChar';
 
 const text = copy.landing.screens;
 
@@ -188,237 +186,106 @@ const SentenceScreen: React.FC<{ width: number }> = ({ width }) => {
 
 const screens: React.FC<{ width: number }>[] = [TestScreen, BreakdownScreen, SentenceScreen];
 
-const usePhoneWidth = () => {
-  const { phone } = useGutter();
-  return phone ? 290 : 330;
-};
-
 // ---------------------------------------------------------------------------
-// Captions.
+// One full-screen section for each screen, pinned while the scroll plays it,
+// as the five-ways and features sections do today: its character is traced,
+// its words come in, then the live phone rises into place and holds.
 
-const Glyph: React.FC<{ children: React.ReactNode; size?: number }> = ({ children, size = 96 }) => (
-  <Box
-    lang="zh"
-    aria-hidden
-    sx={{ fontFamily: fonts.hanzi, fontSize: size, lineHeight: 1, color: colors.primaryLight }}
-  >
-    {children}
-  </Box>
-);
+const TRACE = [0.0, 0.28] as const;
+const WORDS_IN = [0.18, 0.34] as const;
+const PHONE_IN = [0.3, 0.5] as const;
 
-const Caption: React.FC<{ i: number; align?: 'left' | 'center' }> = ({ i, align = 'left' }) => (
-  <Box sx={{ maxWidth: 380, textAlign: { xs: 'center', md: align } }}>
-    <Box
-      sx={{
-        display: 'flex',
-        justifyContent: { xs: 'center', md: align === 'left' ? 'flex-start' : 'center' },
-      }}
-    >
-      <Glyph>{text.items[i].glyph}</Glyph>
-    </Box>
-    <Box
-      component="h2"
-      sx={{ m: 0, mt: 2, fontSize: { xs: 28, sm: 40 }, fontWeight: 700, color: colors.text }}
-    >
-      {text.items[i].title}
-    </Box>
-    <Box sx={{ mt: 1, fontSize: { xs: 16, sm: 19 }, color: colors.textSecondary }}>
-      {text.items[i].body}
-    </Box>
-  </Box>
-);
+const sectionBg = [CELADON, colors.paper, CELADON];
 
-const Intro: React.FC = () => (
-  <Box sx={{ textAlign: 'center', px: 2, pt: { xs: 4, md: 8 }, pb: { xs: 2, md: 4 } }}>
-    <Box
-      component="h1"
-      sx={{
-        m: 0,
-        fontSize: { xs: 34, sm: 56 },
-        lineHeight: 1.05,
-        fontWeight: 700,
-        letterSpacing: '-0.02em',
-        color: colors.text,
-      }}
-    >
-      {copy.landing.headline}
-    </Box>
-    <Box sx={{ mt: 3 }}>
-      <Ctas />
-    </Box>
-  </Box>
-);
+const ScreenSection: React.FC<{ i: number; strokes: CharStrokes | null }> = ({ i, strokes }) => {
+  const { phone, topBar } = useGutter();
+  const scale = useStageScale();
+  const { ref, progress: p } = useSectionProgress(topBar);
+  const item = text.items[i];
+  const Screen = screens[i];
+  const wordsIn = easeOut(span(p, WORDS_IN[0], WORDS_IN[1]));
+  const phoneIn = easeOut(span(p, PHONE_IN[0], PHONE_IN[1]));
+  // Phone first on a phone; on a wide screen the phone alternates sides.
+  const reverse = i % 2 === 1;
 
-// ---------------------------------------------------------------------------
-// A: stacked sections.
-
-const VariantA: React.FC = () => {
-  const w = usePhoneWidth();
   return (
-    <>
-      <Intro />
-      {screens.map((Screen, i) => (
-        <Box
-          key={i}
-          sx={{
-            minHeight: '90vh',
-            maxWidth: 1000,
-            mx: 'auto',
-            px: 2,
-            py: { xs: 6, md: 8 },
-            boxSizing: 'border-box',
-            display: 'flex',
-            flexDirection: { xs: 'column', md: i % 2 ? 'row-reverse' : 'row' },
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: { xs: 5, md: 8 },
-          }}
-        >
-          <Caption i={i} />
-          <Screen width={w} />
-        </Box>
-      ))}
-    </>
-  );
-};
-
-// ---------------------------------------------------------------------------
-// B: one pinned phone; the scroll or a tab picks its screen.
-
-const VariantB: React.FC = () => {
-  const w = usePhoneWidth();
-  const { topBar, phone } = useGutter();
-  const { ref, progress } = useSectionProgress(topBar);
-  const active = Math.min(2, Math.floor(progress * 3));
-  const jump = (i: number) => {
-    const el = ref.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - topBar;
-    const distance = el.offsetHeight - (window.innerHeight - topBar);
-    window.scrollTo({ top: top + distance * ((i + 0.5) / 3), behavior: 'smooth' });
-  };
-  const Screen = screens[active];
-  return (
-    <>
-      <Intro />
-      <Box ref={ref} sx={{ height: '300vh', position: 'relative' }}>
-        <Box
-          sx={{
-            position: 'sticky',
-            top: topBar,
-            height: `calc(100svh - ${topBar}px)`,
-            display: 'flex',
-            flexDirection: { xs: 'column', md: 'row' },
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: { xs: 2, md: 8 },
-            px: 2,
-            boxSizing: 'border-box',
-          }}
-        >
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: { xs: 'row', md: 'column' },
-              gap: { xs: 1, md: 3 },
-              maxWidth: 380,
-            }}
-          >
-            {text.items.map((item, i) => (
-              <ButtonBase
-                key={item.title}
-                onClick={() => jump(i)}
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 2,
-                  textAlign: 'left',
-                  justifyContent: 'flex-start',
-                  opacity: i === active ? 1 : 0.4,
-                  transition: 'opacity 300ms',
-                  fontFamily: fonts.body,
-                  p: { xs: 0.5, md: 0 },
-                }}
-              >
-                <Glyph size={phone ? 32 : 56}>{item.glyph}</Glyph>
-                <Box sx={{ display: { xs: 'none', md: 'block' } }}>
-                  <Box sx={{ fontSize: 24, fontWeight: 700, color: colors.text }}>{item.title}</Box>
-                  <Box sx={{ fontSize: 16, color: colors.textSecondary }}>{item.body}</Box>
-                </Box>
-              </ButtonBase>
-            ))}
-          </Box>
-          <Box sx={{ zoom: phone ? 0.82 : 1 }}>
-            <Screen key={active} width={w} />
-          </Box>
-          <Box sx={{ display: { xs: 'block', md: 'none' }, fontWeight: 700, fontSize: 18 }}>
-            {text.items[active].title}
-          </Box>
-        </Box>
-      </Box>
-    </>
-  );
-};
-
-// ---------------------------------------------------------------------------
-// C: the three phones in one row.
-
-const VariantC: React.FC = () => {
-  const w = usePhoneWidth();
-  return (
-    <Box sx={{ pb: 8 }}>
-      <Box sx={{ textAlign: 'center', px: 2, pt: { xs: 4, md: 8 } }}>
-        <Box
-          component="h1"
-          sx={{ m: 0, fontSize: { xs: 34, sm: 56 }, fontWeight: 700, color: colors.text }}
-        >
-          {text.headline}
-        </Box>
-      </Box>
+    <Box ref={ref} sx={{ height: '220vh', position: 'relative', bgcolor: sectionBg[i] }}>
       <Box
         sx={{
-          mt: { xs: 4, md: 6 },
+          position: 'sticky',
+          top: topBar,
+          height: `calc(100svh - ${topBar}px)`,
           display: 'flex',
-          gap: { xs: 3, md: 5 },
-          justifyContent: { xs: 'flex-start', lg: 'center' },
-          overflowX: 'auto',
-          scrollSnapType: 'x mandatory',
-          px: { xs: `calc(50vw - ${w / 2}px)`, lg: 4 },
-          pb: 4,
+          alignItems: 'center',
+          justifyContent: 'center',
+          px: 2,
+          overflow: 'hidden',
         }}
       >
-        {screens.map((Screen, i) => (
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', md: reverse ? 'row-reverse' : 'row' },
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: { xs: 2, md: 10 },
+            width: { xs: '100%', md: 'auto' },
+          }}
+          style={{ zoom: scale }}
+        >
           <Box
-            key={i}
             sx={{
-              scrollSnapAlign: 'center',
+              width: { xs: 'min(100%, 340px)', md: 400 },
               display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 3,
+              flexDirection: { xs: 'row', md: 'column' },
+              alignItems: { xs: 'center', md: 'flex-start' },
+              gap: { xs: 2, md: 3 },
+              textAlign: 'left',
             }}
           >
-            <Screen width={w} />
-            <Box sx={{ mt: 2, textAlign: 'center', maxWidth: w }}>
-              <Box sx={{ fontSize: 22, fontWeight: 700, color: colors.text }}>
-                <Box
-                  component="span"
-                  lang="zh"
-                  sx={{ fontFamily: fonts.hanzi, color: colors.primaryLight, mr: 1 }}
-                >
-                  {text.items[i].glyph}
-                </Box>
-                {text.items[i].title}
+            <StrokeChar
+              char={item.glyph}
+              data={strokes}
+              id={`screen-${i}`}
+              size={phone ? 64 : 180}
+              ink={colors.primaryLight}
+              progress={easeInOut(span(p, TRACE[0], TRACE[1]))}
+            />
+            <Box style={{ opacity: wordsIn, transform: `translateY(${(1 - wordsIn) * 10}px)` }}>
+              <Box
+                component="h2"
+                sx={{
+                  m: 0,
+                  fontSize: { xs: 22, sm: 44 },
+                  lineHeight: 1.1,
+                  fontWeight: 700,
+                  color: colors.text,
+                }}
+              >
+                {item.title}
               </Box>
-              <Box sx={{ mt: 0.5, fontSize: 15, color: colors.textSecondary }}>
-                {text.items[i].body}
+              <Box
+                sx={{
+                  mt: { xs: 0.5, sm: 1.5 },
+                  fontSize: { xs: 15, sm: 18 },
+                  color: colors.textSecondary,
+                }}
+              >
+                {item.body}
               </Box>
             </Box>
           </Box>
-        ))}
-      </Box>
-      <Box sx={{ mt: 2 }}>
-        <Ctas />
+          <Box
+            sx={{ zoom: phone ? 0.78 : 1 }}
+            style={{
+              opacity: phoneIn,
+              transform: `translateY(${(1 - phoneIn) * 80}px)`,
+              pointerEvents: phoneIn > 0.5 ? 'auto' : 'none',
+            }}
+          >
+            <Screen width={phone ? 290 : 330} />
+          </Box>
+        </Box>
       </Box>
     </Box>
   );
@@ -427,27 +294,22 @@ const VariantC: React.FC = () => {
 // ---------------------------------------------------------------------------
 
 export const prototypeVariants = [
-  { key: 'A', name: 'Stacked' },
-  { key: 'B', name: 'Pinned phone' },
-  { key: 'C', name: 'Gallery' },
+  { key: 'sections', name: 'Screen sections' },
   { key: 'current', name: 'Today' },
 ];
 
-const bodies: Record<string, React.FC> = { A: VariantA, B: VariantB, C: VariantC };
-
-/** One variant, then the same painting finale as today. */
-const ScreensPrototype: React.FC<{ variant: string; finale: React.ReactNode }> = ({
-  variant,
-  finale,
-}) => {
+/** The three screen sections, then the same painting finale as today. */
+const ScreensPrototype: React.FC<{ finale: React.ReactNode }> = ({ finale }) => {
   const { gutter } = useGutter();
-  const Body = bodies[variant] ?? VariantA;
+  const strokes = useStrokeData(text.items.map((item) => item.glyph));
   return (
     <>
       <LandingGlobals />
-      <FullBleed cancelTop bg={colors.paper}>
-        <Body />
-      </FullBleed>
+      {text.items.map((item, i) => (
+        <FullBleed key={item.glyph} cancelTop={i === 0}>
+          <ScreenSection i={i} strokes={strokes[i]} />
+        </FullBleed>
+      ))}
       <FullBleed sx={{ mb: `-${gutter}px` }}>{finale}</FullBleed>
     </>
   );

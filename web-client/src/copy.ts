@@ -679,7 +679,6 @@ export const copy = {
     ],
     // PROTOTYPE: the landing page as three app screens (?variant=A|B|C).
     screens: {
-      headline: 'Three screens. Try them.',
       items: [
         { glyph: '测', title: 'Test', body: 'Each word comes back just before you forget it.' },
         { glyph: '拆', title: 'Character breakdown', body: 'Tap a part to see what it means.' },
