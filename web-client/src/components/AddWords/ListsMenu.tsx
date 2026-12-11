@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, ButtonBase, Checkbox, Menu, MenuItem } from '@mui/material';
+import { Box, ButtonBase, Checkbox, Menu, MenuItem, SxProps, Theme } from '@mui/material';
 import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 
@@ -13,7 +13,7 @@ interface Props {
   listIds: string[];
   onSave: (listIds: string[]) => void;
   /** The look of the button, so it matches the other buttons of its row. */
-  buttonSx: object;
+  buttonSx: SxProps<Theme>;
 }
 
 const sameSet = (a: string[], b: string[]) =>
@@ -49,17 +49,19 @@ const ListsMenu: React.FC<Props> = ({ lists, listIds, onSave, buttonSx }) => {
         aria-label={copy.wordBank.editLists}
         aria-haspopup="menu"
         aria-expanded={!!anchor}
-        sx={{
-          ...buttonSx,
-          width: 'auto',
-          minWidth: 0,
-          flexShrink: 1,
-          pl: 1.25,
-          pr: 0.5,
-          gap: 0.75,
-          fontFamily: fonts.body,
-          fontSize: 14,
-        }}
+        sx={[
+          ...(Array.isArray(buttonSx) ? buttonSx : [buttonSx]),
+          {
+            width: 'auto',
+            minWidth: 0,
+            flexShrink: 1,
+            pl: 1.25,
+            pr: 0.5,
+            gap: 0.75,
+            fontFamily: fonts.body,
+            fontSize: 14,
+          },
+        ]}
       >
         <FolderOutlinedIcon sx={{ fontSize: 18, flexShrink: 0 }} />
         <Box
@@ -89,7 +91,14 @@ const ListsMenu: React.FC<Props> = ({ lists, listIds, onSave, buttonSx }) => {
               onClick={() => toggle(list.id)}
               sx={{ fontFamily: fonts.body, fontSize: 15, minHeight: 44, pl: 0.5, pr: 2 }}
             >
-              <Checkbox checked={on} tabIndex={-1} disableRipple size="small" />
+              {/* The menu item carries the state, so the box is only a picture of it. */}
+              <Checkbox
+                checked={on}
+                tabIndex={-1}
+                disableRipple
+                size="small"
+                inputProps={{ 'aria-hidden': true }}
+              />
               {list.name}
             </MenuItem>
           );

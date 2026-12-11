@@ -9,7 +9,7 @@ import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import MeaningEditor from '../UI/MeaningEditor/MeaningEditor';
 import { Overline, hanziSx } from '../Test/Study/parts';
 import { copy } from '../../copy';
-import { colors, fonts, levelInk, shadows } from '../../theme';
+import { colors, fonts, levelInk } from '../../theme';
 import { Word, WordList } from '../../types/models';
 import { DIRECTION_LABELS, leechDirections } from '../../utils/directions';
 import { BANK_LABELS } from '../../utils/scheduling';
@@ -53,7 +53,7 @@ const cardSx = {
   p: 2,
   bgcolor: colors.card,
   borderRadius: 3,
-  boxShadow: shadows.card,
+  boxShadow: '0 2px 12px rgba(43, 38, 34, 0.10)',
 } as const;
 
 /** Five small squares, filled to the word's level in the level's ink. */
