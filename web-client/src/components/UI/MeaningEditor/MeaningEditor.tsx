@@ -13,6 +13,18 @@ interface MeaningEditorProps {
   addLabel?: string;
 }
 
+// The meaning chips wrap a long meaning onto more lines, so their height is
+// auto. The add chip takes the same label box, so a one-line row is even.
+const chipSx = {
+  height: 'auto',
+  '& .MuiChip-label': {
+    whiteSpace: 'normal',
+    lineHeight: 1.3,
+    py: 0.75,
+    display: 'block',
+  },
+} as const;
+
 const MeaningEditor: React.FC<MeaningEditorProps> = ({
   value,
   onChange,
@@ -142,16 +154,7 @@ const MeaningEditor: React.FC<MeaningEditorProps> = ({
             variant="outlined"
             onClick={readOnly ? undefined : () => startEditing(index)}
             onDelete={!readOnly && meanings.length > 1 ? () => deleteMeaning(index) : undefined}
-            sx={{
-              cursor: readOnly ? 'default' : 'pointer',
-              height: 'auto',
-              '& .MuiChip-label': {
-                whiteSpace: 'normal',
-                lineHeight: 1.3,
-                py: 0.75,
-                display: 'block',
-              },
-            }}
+            sx={{ ...chipSx, cursor: readOnly ? 'default' : 'pointer' }}
           />
         ),
       )}
@@ -187,7 +190,7 @@ const MeaningEditor: React.FC<MeaningEditorProps> = ({
             size={chipSize}
             variant="outlined"
             onClick={() => setIsAdding(true)}
-            sx={{ cursor: 'pointer', borderStyle: 'dashed' }}
+            sx={{ ...chipSx, cursor: 'pointer', borderStyle: 'dashed' }}
           />
         ))}
     </Box>
