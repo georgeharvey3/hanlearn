@@ -357,12 +357,15 @@ service cloud.firestore {
           && data.keys().hasAll(['version', 'date', 'reviewedAt', 'wordId', 'sentenceId', 'tab', 'grade', 'mode', 'gaveUp', 'lookups', 'attempts'])
           && data.tab == 'compose'
           // A tile answer names its input and logs the tiles shown: at most
-          // 28 at version 3 (#386), and 24 at version 4 (#645). The rules do
-          // not check each tile: 24 more checks pass the limit of 1000.
+          // 28 strings at version 3 (#386), and 24 { text, kind } maps at
+          // version 4 (#645). The rules check the first tile only: 24 more
+          // checks pass the limit of 1000.
           && ('input' in data) == ('tiles' in data)
           && (!('input' in data)
             || (data.input == 'tiles' && data.tiles is list
-              && data.tiles.size() <= (data.version == 3 ? 28 : 24)))
+              && (data.version == 3
+                ? data.tiles.size() <= 28 && (data.tiles.size() == 0 || data.tiles[0] is string)
+                : data.tiles.size() <= 24 && (data.tiles.size() == 0 || validTile(data.tiles[0])))))
           && data.gaveUp is bool
           && data.attempts is list
           && data.attempts.size() >= 1
@@ -372,6 +375,13 @@ service cloud.firestore {
           && attemptAt(data.attempts, 4) && attemptAt(data.attempts, 5)
           && attemptAt(data.attempts, 6) && attemptAt(data.attempts, 7)
           && attemptAt(data.attempts, 8) && attemptAt(data.attempts, 9);
+      }
+
+      function validTile(tile) {
+        return tile is map
+          && tile.keys().hasOnly(['text', 'kind'])
+          && tile.text is string
+          && tile.kind in ['answer', 'homophone', 'lookalike', 'common', 'list', 'word'];
       }
 
       function attemptAt(attempts, i) {

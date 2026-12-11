@@ -1080,7 +1080,7 @@ describe("sentenceLog", () => {
     );
   });
 
-  it("rejects a bad input, tiles with no input, too many tiles, or a version 2 tile answer", async () => {
+  it("rejects a bad input, tiles with no input, too many tiles, a tile of the other version, or a version 2 tile answer", async () => {
     const tileEntry = attemptsEntry({ input: "tiles", tiles: [{ text: "我", kind: "answer" }] });
     await assertFails(setDoc(ref(db, path), { ...tileEntry, input: "voice" }));
     const { input: _input, ...noInput } = tileEntry;
@@ -1096,6 +1096,10 @@ describe("sentenceLog", () => {
     await assertFails(
       setDoc(ref(db, path), { ...tileEntry, version: 3, tiles: Array.from({ length: 29 }, () => "我") }),
     );
+    // The first tile shows the shape of its version.
+    await assertFails(setDoc(ref(db, path), { ...tileEntry, tiles: ["我"] }));
+    await assertFails(setDoc(ref(db, path), { ...tileEntry, tiles: [{ text: "我", kind: "guess" }] }));
+    await assertFails(setDoc(ref(db, path), { ...tileEntry, version: 3 }));
     await assertFails(
       setDoc(ref(db, path), {
         ...entry({ tab: "compose" }),

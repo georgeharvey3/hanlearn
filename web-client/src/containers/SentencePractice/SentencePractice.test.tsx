@@ -810,6 +810,19 @@ describe('the Compose tab', () => {
       expect(cue()).toHaveTextContent('学习');
     });
 
+    it('shows the hanzi of the target after Give up, in the reference', async () => {
+      const user = userEvent.setup();
+      setQueue([LEARN]);
+      renderTab('compose', false);
+
+      await user.type(await screen.findByLabelText('Your answer'), '我学中文');
+      await user.click(screen.getByRole('button', { name: 'Check' }));
+      await user.click(await screen.findByRole('button', { name: 'Give up' }));
+
+      const reference = screen.getByText('Original').nextElementSibling as HTMLElement;
+      expect(within(reference).getByText('学习')).toBeInTheDocument();
+    });
+
     it('leaves the target out of the hint panel, and keeps the other words', async () => {
       const user = userEvent.setup();
       // The sentence holds the target twice: 我学习中文，你也学习。

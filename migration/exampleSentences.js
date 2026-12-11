@@ -561,6 +561,9 @@ function homophonesOf(hskBySimp) {
   return bySound;
 }
 
+/** A CC-CEDICT syllable with no tone number: "shu1" is "shu". */
+const toneless = (syllable) => syllable.replace(/[1-5]$/, '');
+
 /** A number from the SHA-1 of a text: the seed of a seeded pick. */
 const seedOf = (text) => parseInt(crypto.createHash('sha1').update(text, 'utf8').digest('hex').slice(0, 8), 16);
 
@@ -600,7 +603,7 @@ const sensesOf = (gloss) =>
  *
  * A part with one stroke is not in `parts`: every character shares a stroke.
  */
-function distractorIndexOf(hskBySimp, parts) {
+function tileCandidatesOf(hskBySimp, parts) {
   const chars = new Map();
   const ranked = [...hskBySimp.values()].sort((a, b) => (a.q ?? Infinity) - (b.q ?? Infinity));
   const commonChars = new Set();
@@ -616,7 +619,7 @@ function distractorIndexOf(hskBySimp, parts) {
       if (!commonWords.has(length)) commonWords.set(length, []);
       commonWords.get(length).push(word);
     }
-    const sound = syllables.map((syllable) => syllable.replace(/[1-5]$/, '')).join(' ');
+    const sound = syllables.map(toneless).join(' ');
     if (!homophoneWords.has(sound)) homophoneWords.set(sound, []);
     homophoneWords.get(sound).push(word);
     if (trads.length !== simps.length) continue;
@@ -624,7 +627,7 @@ function distractorIndexOf(hskBySimp, parts) {
       if (!HAN.test(char)) return;
       if (!chars.has(char)) chars.set(char, { s: char, t: trads[i], rank: q ?? Infinity, sounds: new Set() });
       if (syllables.length === simps.length && !syllables[i].endsWith('5')) {
-        chars.get(char).sounds.add(syllables[i].slice(0, -1));
+        chars.get(char).sounds.add(toneless(syllables[i]));
       }
       if (level <= COMMON_LEVEL) commonChars.add(char);
     });
@@ -706,7 +709,7 @@ function tilesOf(sentence, targetIndex, index) {
     usedT.add(candidate.t);
     return { s: candidate.s, t: candidate.t, kind };
   };
-  const d = index.distractors;
+  const d = index.tileCandidates;
 
   // The distractors of each character of the target.
   const targetChars = [...word];
@@ -723,7 +726,7 @@ function tilesOf(sentence, targetIndex, index) {
   };
   const perChar = targetChars.map((char, i) => {
     const syllable = syllables.length === targetChars.length ? syllables[i] : null;
-    const sound = syllable ? syllable.replace(/[1-5]$/, '') : null;
+    const sound = syllable ? toneless(syllable) : null;
     const homophones = sound ? (index.homophones.get(sound) ?? []) : [];
     const tone = syllable ? syllable.slice(-1) : null;
     const shared = new Map();
@@ -731,7 +734,11 @@ function tilesOf(sentence, targetIndex, index) {
       for (const other of d.byPart.get(part) ?? []) shared.set(other, (shared.get(other) ?? 0) + 1);
     }
     const lookalikes = [...shared]
-      .filter(([other]) => other !== char && !(sound && d.chars.get(other).sounds.has(sound)))
+      // A character with no known syllable can be a homophone, so it is no look-alike.
+      .filter(([other]) => {
+        const { sounds } = d.chars.get(other);
+        return other !== char && sounds.size > 0 && !(sound && sounds.has(sound));
+      })
       .sort((a, b) => b[1] - a[1] || d.chars.get(a[0]).rank - d.chars.get(b[0]).rank)
       .map(([other]) => d.chars.get(other));
     const sources = {
@@ -778,7 +785,7 @@ function tilesOf(sentence, targetIndex, index) {
     const list = index.distractorLists.find((words) => words.some((w) => w.s === segment.text)) ?? [];
     const listWords = list.map((w) => ({ ...w, entry: entryOf(w.s, index) ?? { meaning: '' } }));
     const sound = segment.entry
-      ? segment.entry.pinyin.toLowerCase().split(' ').map((y) => y.replace(/[1-5]$/, '')).join(' ')
+      ? segment.entry.pinyin.toLowerCase().split(' ').map(toneless).join(' ')
       : null;
     const homophoneWords = sound ? (d.homophoneWords.get(sound) ?? []) : [];
     const common = d.commonWords.get(segment.length) ?? [];
@@ -1219,7 +1226,7 @@ function buildAll({
   index.overrides = overridesOf(glossOverrides, index.bySimp, problems);
   index.distractorLists = distractorListsOf(distractorLists, problems);
   index.homophones = homophonesOf(index.hskBySimp);
-  index.distractors = distractorIndexOf(index.hskBySimp, parts);
+  index.tileCandidates = tileCandidatesOf(index.hskBySimp, parts);
   const sentences = uniqueSentences([...generated, ...tatoeba], problems);
   const ids = new Set(sentences.map((sentence) => sentence.id));
   const tatoebaIds = new Set(sentences.filter((s) => s.record.source === 'tatoeba').map((s) => s.id));
