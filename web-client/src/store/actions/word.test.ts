@@ -3,7 +3,7 @@ import { createTestStore, authenticatedState } from '../../test/utils';
 import * as wordActions from './word';
 import * as wordService from '../../services/wordService';
 import * as streakService from '../../services/streakService';
-import * as Sentry from '@sentry/react';
+import * as errorReporting from '../../services/errorReporting';
 import { Word } from '../../types/models';
 
 vi.mock('../../firebase/config', () => ({
@@ -21,14 +21,11 @@ vi.mock('../../services/performanceService', () => ({
 vi.mock('../../services/analyticsService', () => ({
   trackFeatureUsage: vi.fn(),
 }));
-vi.mock('@sentry/react', () => ({
-  captureException: vi.fn(),
-  setUser: vi.fn(),
-}));
+vi.mock('../../services/errorReporting', () => ({ reportError: vi.fn() }));
 
 const mockedWordService = vi.mocked(wordService);
 const mockedStreakService = vi.mocked(streakService);
-const mockedSentry = vi.mocked(Sentry);
+const mockedReportError = vi.mocked(errorReporting.reportError);
 
 const sampleWord: Word = {
   id: 1,
@@ -438,7 +435,7 @@ describe('word action thunks', () => {
 
       await store.dispatch(wordActions.postListsOfWord(1, ['list-b']) as any);
 
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(error);
+      expect(mockedReportError).toHaveBeenCalledWith(error, { feature: 'words' });
       expect(store.getState().addWords.words).toEqual([word]);
     });
   });
@@ -479,7 +476,7 @@ describe('word action thunks', () => {
 
       expect(mockedWordService.finishTest).toHaveBeenCalled();
       expect(mockedStreakService.recordTestCompletion).toHaveBeenCalled();
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(streakError);
+      expect(mockedReportError).toHaveBeenCalledWith(streakError, { feature: 'words' });
     });
 
     it('still records streak if word refresh fails, and reports to Sentry', async () => {
@@ -494,7 +491,7 @@ describe('word action thunks', () => {
       expect(mockedWordService.finishTest).toHaveBeenCalled();
       expect(mockedWordService.getUserWords).toHaveBeenCalled();
       expect(mockedStreakService.recordTestCompletion).toHaveBeenCalled();
-      expect(mockedSentry.captureException).toHaveBeenCalledWith(fetchError);
+      expect(mockedReportError).toHaveBeenCalledWith(fetchError, { feature: 'words' });
     });
 
     it('does nothing when no userId', async () => {

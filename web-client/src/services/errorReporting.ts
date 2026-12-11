@@ -10,8 +10,9 @@ import { isTransientError } from '../utils/retry';
  * can be told apart from the `layer: functions` event that the Cloud Function
  * raises for the same failure.
  *
- * Use this for a catch block that recovers. A catch block that already has a
- * Sentry call and needs no feature tag can keep it.
+ * Every client report goes through this function, so that each event has a
+ * `feature` tag and a dropped request is a warning. A test fails when another
+ * file calls `captureException` (reportPath.test.ts, #646).
  */
 
 interface ReportOptions {
