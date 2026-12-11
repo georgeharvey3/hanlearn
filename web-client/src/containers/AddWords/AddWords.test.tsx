@@ -162,22 +162,37 @@ describe('AddWords — the word rows', () => {
     expect(ttsService.speak).toHaveBeenCalledWith('附近', expect.anything());
 
     await userEvent.click(screen.getByRole('button', { name: 'Edit lists' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Lists for 附近' });
-    await userEvent.click(within(dialog).getByRole('checkbox', { name: 'HSK 3' }));
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    const menu = await screen.findByRole('menu');
+    await userEvent.click(within(menu).getByRole('menuitemcheckbox', { name: 'HSK 3' }));
+    expect(mockedWordService.setListsOfWord).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
     await waitFor(() =>
       expect(mockedWordService.setListsOfWord).toHaveBeenCalledWith('test-user-123', farWord.id, [
         'default',
         'hsk3',
       ]),
     );
+    expect(mockedWordService.setListsOfWord).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves nothing when the lists dropdown closes unchanged', async () => {
+    renderBank([farWord]);
+    await userEvent.click(await screen.findByText('附近'));
+    await userEvent.click(screen.getByRole('button', { name: 'Edit lists' }));
+    const menu = await screen.findByRole('menu');
+    const hsk = within(menu).getByRole('menuitemcheckbox', { name: 'HSK 3' });
+    await userEvent.click(hsk);
+    await userEvent.click(hsk);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+    expect(mockedWordService.setListsOfWord).not.toHaveBeenCalled();
   });
 
   it('links an open row to its word page', async () => {
     renderBank([farWord]);
     await userEvent.click(await screen.findByText('附近'));
 
-    await userEvent.click(screen.getByRole('link', { name: 'Details' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Open word page' }));
 
     expect(window.location.pathname).toBe(`/word/${farWord.id}`);
     expect(window.history.state.state).toEqual({ shown: false });
@@ -188,7 +203,7 @@ describe('AddWords — the word rows', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Due soon. Show the word' }));
     await userEvent.click(screen.getByText('认识'));
 
-    await userEvent.click(screen.getByRole('link', { name: 'Details' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Open word page' }));
 
     expect(window.location.pathname).toBe(`/word/${dueWord.id}`);
     expect(window.history.state.state).toEqual({ shown: true });
@@ -198,8 +213,11 @@ describe('AddWords — the word rows', () => {
     renderBank([farWord]);
     await userEvent.click(await screen.findByText('附近'));
     await userEvent.click(screen.getByRole('button', { name: 'Edit lists' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Lists for 附近' });
-    expect(within(dialog).getByRole('checkbox', { name: 'General' })).toBeDisabled();
+    const menu = await screen.findByRole('menu');
+    expect(within(menu).getByRole('menuitemcheckbox', { name: 'General' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('asks before it deletes a word that no other list holds', async () => {

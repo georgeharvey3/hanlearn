@@ -22,7 +22,6 @@ import {
   DeleteListDialog,
   DeleteWordDialog,
   ListNameDialog,
-  ListsOfWordDialog,
 } from '../../components/AddWords/ListDialogs';
 import PageTabs from '../../components/AddWords/PageTabs';
 import { useStickyTop } from '../../components/Layout/stickyTop';
@@ -56,7 +55,7 @@ import {
   searchInputSchema,
 } from '../../validation/schemas';
 
-type DialogKind = 'new' | 'rename' | 'delete' | 'lists' | 'deleteWord';
+type DialogKind = 'new' | 'rename' | 'delete' | 'deleteWord';
 
 // The pause after typing before the dictionary is asked. Enter asks at once.
 const SEARCH_DELAY_MS = 400;
@@ -316,8 +315,6 @@ const AddWords: React.FC<Props> = ({
 
   const toggle = useCallback((id: number) => setOpenId((open) => (open === id ? null : id)), []);
 
-  const editLists = useCallback((word: Word) => openDialog('lists', word), [openDialog]);
-
   const removeWord = useCallback(
     (word: Word) => {
       // A removal that deletes the word asks first; one that keeps it in
@@ -408,7 +405,7 @@ const AddWords: React.FC<Props> = ({
       open={openId === w.id}
       onToggle={() => toggle(w.id)}
       onMeaningChange={onPostMeaningUpdate}
-      onEditLists={editLists}
+      onSetLists={(w, listIds) => onSetListsOfWord(w.id, listIds)}
       onRemove={removeWord}
     />
   );
@@ -669,17 +666,6 @@ const AddWords: React.FC<Props> = ({
         onClose={() => closeDialog()}
         onDelete={() => {
           onDeleteList(activeListId);
-          closeDialog();
-        }}
-      />
-      <ListsOfWordDialog
-        open={dialogOpen && dialogKind === 'lists'}
-        label={dialogWord?.[charSet] ?? ''}
-        lists={lists}
-        initial={dialogWord ? listIdsOf(dialogWord) : []}
-        onClose={() => closeDialog()}
-        onSave={(listIds) => {
-          if (dialogWord) onSetListsOfWord(dialogWord.id, listIds);
           closeDialog();
         }}
       />
