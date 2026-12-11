@@ -71,8 +71,10 @@ export function indexBank(words: Word[]): BankIndex {
 /**
  * The bank words that match the search text, by the rule of the dictionary
  * search and in its order, so the bank and the dictionary give the same
- * matches. A covered word matches a hanzi query only: a match on its pinyin
- * or meaning would tell the learner what it is.
+ * matches. A covered word matches a search in hanzi or pinyin, and its row
+ * stays covered: the learner typed the word, so the match tells them nothing.
+ * It does not match an English search, because the match would give its
+ * meaning.
  */
 export function searchBank(
   bank: BankIndex,
@@ -82,10 +84,10 @@ export function searchBank(
   today: Date = new Date(),
 ): Word[] {
   const search = mode === 'english' ? { mode, english: bank.english } : { mode };
-  const byHanzi = searchKind(query.trim()) === 'hanzi';
+  const byMeaning = mode === 'english' && searchKind(query.trim()) === 'latin';
   return searchDictionary(bank.index, query, charSet, search, Infinity)
     .map((entry) => bank.words[entry.id])
-    .filter((w) => byHanzi || !isCovered(w, today));
+    .filter((w) => !byMeaning || !isCovered(w, today));
 }
 
 /**

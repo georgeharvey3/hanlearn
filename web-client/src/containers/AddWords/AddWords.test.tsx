@@ -352,6 +352,17 @@ describe('AddWords — the search', () => {
     expect(screen.queryByText('to know')).not.toBeInTheDocument();
   });
 
+  it('finds a word due soon by its pinyin, and keeps it covered', async () => {
+    renderBank([dueWord, farWord]);
+    await screen.findByText('附近');
+
+    await searchFor('renshi');
+    expect(await screen.findByText('In your bank')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Due soon. Show the word' })).toBeInTheDocument();
+    expect(screen.queryByText('to know')).not.toBeInTheDocument();
+    expect(screen.queryByText('No match')).not.toBeInTheDocument();
+  });
+
   it('does not find a word due soon by its meaning', async () => {
     renderBank([dueWord, farWord]);
     await screen.findByText('附近');

@@ -87,11 +87,12 @@ describe('searchBank', () => {
     expect(find('library')).toEqual([]);
   });
 
-  it('finds a word due soon by its characters only', () => {
+  it('finds a word due soon by hanzi or pinyin, never by its meaning', () => {
     const due = indexBank([{ ...library, due_date: '2026/10/24' }]);
     expect(find('图书', 'chinese', due)).toEqual(['图书馆']);
-    expect(find('tushu', 'chinese', due)).toEqual([]);
-    expect(find('图shu', 'chinese', due)).toEqual([]);
+    expect(find('tushu', 'chinese', due)).toEqual(['图书馆']);
+    expect(find('图shu', 'chinese', due)).toEqual(['图书馆']);
+    expect(find('图书', 'english', due)).toEqual(['图书馆']);
     expect(find('library', 'english', due)).toEqual([]);
   });
 

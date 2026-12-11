@@ -428,6 +428,7 @@ export const copy = {
     study: 'Study',
     studyDue: (n: number) => `Study · ${n} due`,
     dueSoon: 'Due soon',
+    tapToShow: 'Tap to show',
     showWord: 'Due soon. Show the word',
     leech: 'Hard to recall',
     leechDirections: (directions: string) => `Hard to recall: ${directions}`,

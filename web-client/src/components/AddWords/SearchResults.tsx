@@ -8,7 +8,7 @@ import { Overline, hanziSx } from '../Test/Study/parts';
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
 import { Word } from '../../types/models';
-import { Block } from './BankStates';
+import { CoverMark } from './BankStates';
 import { wordPath } from '../Navigation/navLinks';
 import { formatPinyin } from '../../utils/pinyinMarks';
 
@@ -90,11 +90,8 @@ const ResultRow: React.FC<{
         {entry[charSet]}
       </Box>
       {state === 'covered' || state === 'coveredElsewhere' ? (
-        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
-          <Box aria-hidden sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-            <Block width={72} height={12} />
-            <Block width={140} height={10} />
-          </Box>
+        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <Box sx={{ fontSize: 15 }}>{copy.wordBank.dueSoon}</Box>
           {lists.length > 0 && <InLists lists={lists} />}
         </Box>
       ) : (

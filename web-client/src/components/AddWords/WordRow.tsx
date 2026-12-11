@@ -14,7 +14,7 @@ import { DIRECTION_LABELS, leechDirections } from '../../utils/directions';
 import { BANK_LABELS } from '../../utils/scheduling';
 import { formatRelativeDueDate } from '../../utils/formatRelativeDueDate';
 import { isCovered, listIdsOf, removalDeletes } from '../../utils/wordBank';
-import { Block } from './BankStates';
+import { CoverMark } from './BankStates';
 import { wordPath } from '../Navigation/navLinks';
 import * as ttsService from '../../services/ttsService';
 import { formatPinyin } from '../../utils/pinyinMarks';
@@ -141,13 +141,20 @@ const WordRow: React.FC<Props> = ({
     <Box sx={{ borderBottom: `1px solid ${colors.divider}` }}>
       {covered ? (
         <ButtonBase onClick={() => setShown(true)} aria-label={copy.wordBank.showWord} sx={rowSx}>
-          <Block width={56} height={28} />
-          <Box component="span" sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
-            <Block width={72} height={12} />
-            <Block width={140} height={10} />
+          <Box component="span" sx={{ minWidth: 56, display: 'flex' }}>
+            <CoverMark size={40} />
           </Box>
-          <Box component="span" aria-hidden sx={{ fontSize: 12, color: colors.textSecondary }}>
-            {copy.wordBank.dueSoon}
+          <Box
+            component="span"
+            aria-hidden
+            sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '2px' }}
+          >
+            <Box component="span" sx={{ fontSize: 15 }}>
+              {copy.wordBank.dueSoon}
+            </Box>
+            <Box component="span" sx={{ fontSize: 13, color: colors.textSecondary }}>
+              {copy.wordBank.tapToShow}
+            </Box>
           </Box>
         </ButtonBase>
       ) : (
