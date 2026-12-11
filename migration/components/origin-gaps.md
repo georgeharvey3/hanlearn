@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 958.
+Gaps: 918.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -82,6 +82,7 @@ Gaps: 958.
 | 2 | too few strokes | 熏 |  | 4/14 strokes | 熏 薰 |
 | 2 | too few strokes | 累 |  | 0/11 strokes | 累 螺 |
 | 2 | too few strokes | 阴 |  | 0/6 strokes | 荫 阴 |
+| 2 | too few strokes | 齒 |  | 4/15 strokes | 齒 齡 |
 | 2 | no parts | 乎 |  | Ideogrammic compound (會意 /会意) and phono-semantic compound (形聲 /形声, OC *ɢaː): sem | 乎 呼 |
 | 2 | no parts | 備 |  | Phono-semantic (形聲 /形声, OC *brɯɡs) and ideogrammic compound (會意 /会意): a person ( | 備 憊 |
 | 2 | no parts | 兴 |  |  | 举 兴 |
@@ -136,72 +137,35 @@ Gaps: 958.
 | 2 | simplification | 罢 |  | Simplified from 𮊒 (elimination of 䏍). Officially adopted as the simplified form of 罷 in the Chinese Character Simplification Scheme (《漢字簡化方案》) in 1956. | 摆 罢 |
 | 2 | simplification | 虑 |  | Simplified from 慮 (elimination of 田). | 滤 虑 |
 | 1 | no strokes | 㐌 | 爪 卩 | 爪 + 卩 | 拖 |
-| 1 | no strokes | 丝 | 糸 糸 | 糸 + 糸 | 丝 |
 | 1 | no strokes | 严 | 喦 敢 | 喦 + 敢 | 严 |
 | 1 | no strokes | 丧 | 桑 㗊 | 桑 + 㗊 | 丧 |
 | 1 | no strokes | 丱 | 石 廣 | 石 + 廣 | 虛 |
 | 1 | no strokes | 临 | 臣 人 品 | 臣 + 人 + 品 | 临 |
 | 1 | no strokes | 举 | 舉 | 舉 | 举 |
-| 1 | no strokes | 习 | 彗 日 | 彗 + 日 | 习 |
-| 1 | no strokes | 书 | 聿 者 | 聿 + 者 | 书 |
-| 1 | no strokes | 乾 | 倝 | 倝 + 乙 | 乾 |
-| 1 | no strokes | 亮 | 人 京 | 人 + 京 | 亮 |
-| 1 | no strokes | 伙 | 火 | 人 + 火 + 火 | 伙 |
-| 1 | no strokes | 佩 | 凡 | 人 + 凡 + 巾 | 佩 |
 | 1 | no strokes | 修 | 攸 | 攸 + 彡 | 修 |
-| 1 | no strokes | 候 | 矦 | 亻 + 矦 | 候 |
-| 1 | no strokes | 倝 | 旦 㫃 | 旦 + 㫃 | 幹 |
 | 1 | no strokes | 兜 | 𠑹 皃 | 𠑹 + 皃 | 兜 |
 | 1 | no strokes | 典 | 冊 丌 | 冊 + 丌 | 典 |
-| 1 | no strokes | 兽 | 單 犬 | 單 + 犬 | 兽 |
-| 1 | no strokes | 刚 | 山 刚 | 山 + 刚 | 刚 |
-| 1 | no strokes | 剎 | 殺 | 殺 + 刂 | 剎 |
 | 1 | no strokes | 剛 | 刚 | 山 + 刚 | 剛 |
 | 1 | no strokes | 剷 | 金 產 | 金 + 產 | 剷 |
 | 1 | no strokes | 勝 | 朕 | 朕 + 力 | 勝 |
-| 1 | no strokes | 勻 | 螾 呂 | 螾 + 呂 | 勻 |
 | 1 | no strokes | 命 | 令 | 口 + 令 | 命 |
-| 1 | no strokes | 哀 | 衣 | 衣 + 口 | 哀 |
 | 1 | no strokes | 响 | 鄉 音 | 鄉 + 音 | 响 |
 | 1 | no strokes | 商 | 章 | 冏 + 章 | 商 |
-| 1 | no strokes | 啟 | 又 | 戶 + 又 | 啟 |
 | 1 | no strokes | 啬 | 來 㐭 | 來 + 㐭 | 墙 |
-| 1 | no strokes | 喪 | 桑 㗊 | 桑 + 㗊 | 喪 |
 | 1 | no strokes | 嚴 | 喦 | 喦 + 敢 | 嚴 |
-| 1 | no strokes | 囊 | 㯻 襄 | 㯻 + 襄 | 囊 |
-| 1 | no strokes | 头 | 豆 頁 | 豆 + 頁 | 头 |
-| 1 | no strokes | 夺 | 衣 雀 又 | 衣 + 雀 + 又 | 夺 |
 | 1 | no strokes | 奔 | 止 | 人 + 止 | 奔 |
 | 1 | no strokes | 奖 | 將 犬 | 將 + 犬 | 奖 |
 | 1 | no strokes | 奪 | 衣 雀 又 | 衣 + 雀 + 又 | 奪 |
 | 1 | no strokes | 嬰 | 癭 | 貝 + 癭 | 嬰 |
-| 1 | no strokes | 孰 | 𦎫 丮 | 𦎫 + 丮 | 熟 |
 | 1 | no strokes | 宪 | 心 𡩜 | 心 + 𡩜 | 宪 |
-| 1 | no strokes | 寢 | 𠬶 | 宀 + 爿 + 𠬶 | 寢 |
 | 1 | no strokes | 對 | 丵 又 | 丵 + 土 + 又 | 對 |
 | 1 | no strokes | 尽 | 聿 灬 皿 | 聿 + 灬 + 皿 | 尽 |
 | 1 | no strokes | 局 | 句 | 尸 + 句 | 局 |
-| 1 | no strokes | 展 | 𧝑 | 尸 + 𧝑 | 展 |
-| 1 | no strokes | 岸 | 屵 | 屵 + 干 | 岸 |
-| 1 | no strokes | 年 | 禾 人 | 禾 + 人 | 年 |
-| 1 | no strokes | 庆 | 廌 心 | 廌 + 心 | 庆 |
-| 1 | no strokes | 应 | 䧹 心 | 䧹 + 心 | 应 |
 | 1 | no strokes | 庶 | 石 | 石 + 火 | 遮 |
-| 1 | no strokes | 強 | 𪪺 | 虫 + 𪪺 | 強 |
-| 1 | no strokes | 强 | 𪪺 | 虫 + 𪪺 | 强 |
-| 1 | no strokes | 归 | 𠂤 帚 | 𠂤 + 帚 | 归 |
-| 1 | no strokes | 彗 | 甡 又 | 甡 + 又 | 慧 |
 | 1 | no strokes | 彙 | 㣇 胃 | 㣇 + 胃 | 彙 |
-| 1 | no strokes | 彥 | 彣 | 厂 + 彣 | 顏 |
 | 1 | no strokes | 彦 | 厂 彣 | 厂 + 彣 | 颜 |
 | 1 | no strokes | 彻 | 鬲 又 | 鬲 + 又 | 彻 |
-| 1 | no strokes | 往 | 止 | 止 + 王 | 往 |
-| 1 | no strokes | 後 | 夊 | 幺 + 夊 | 後 |
-| 1 | no strokes | 徒 | 辵 | 辵 + 土 | 徒 |
-| 1 | no strokes | 徽 | 微 | 微 + 糸 | 徽 |
-| 1 | no strokes | 惰 | 隋 | 忄 + 隋 | 惰 |
 | 1 | no strokes | 愛 | 旡 | 旡 + 心 | 愛 |
-| 1 | no strokes | 愣 | 楞 | 忄 + 楞 | 愣 |
 | 1 | no strokes | 慶 | 廌 | 廌 + 心 | 慶 |
 | 1 | no strokes | 截 | 雀 | 雀 + 戈 | 截 |
 | 1 | no strokes | 承 | 卩 廾 | 卩 + 廾 | 承 |
@@ -233,7 +197,6 @@ Gaps: 958.
 | 1 | no strokes | 班 | 珏 | 珏 + 刀 | 班 |
 | 1 | no strokes | 瑩 | 熒 | 熒 + 玉 | 瑩 |
 | 1 | no strokes | 瓣 | 辡 | 辡 + 瓜 | 瓣 |
-| 1 | no strokes | 產 | 彥 | 彥 + 生 | 產 |
 | 1 | no strokes | 畝 | 每 | 田 + 每 | 畝 |
 | 1 | no strokes | 疆 | 彊 | 土 + 彊 | 疆 |
 | 1 | no strokes | 疊 | 宜 | 畾 + 宜 | 疊 |
@@ -268,7 +231,6 @@ Gaps: 958.
 | 1 | no strokes | 营 | 熒 宮 | 熒 + 宮 | 营 |
 | 1 | no strokes | 藹 | 葛 | 言 + 葛 | 藹 |
 | 1 | no strokes | 虐 | 虎 人 | 虎 + 人 | 虐 |
-| 1 | no strokes | 虛 | 丘 | 虍 + 丘 | 虛 |
 | 1 | no strokes | 衡 | 角 | 行 + 角 + 大 | 衡 |
 | 1 | no strokes | 豁 | 戈 刀 | 戈 + 刀 | 豁 |
 | 1 | no strokes | 豪 | 高 | 高 + 豕 | 豪 |
@@ -309,11 +271,9 @@ Gaps: 958.
 | 1 | no parts | 侃 |  | Multiple explanations. Most consider the character an Ideogrammic compound (會意). | 侃 |
 | 1 | no parts | 凿 |  | Ideogrammic compound (會意 /会意) – (⿱丵臼*) A chisel inside of a mortar, an ancient f | 凿 |
 | 1 | no parts | 听 |  | From 𠯸 (phonetic 厅 (tīng)). | 听 |
-| 1 | no parts | 墾 |  | Phono-semantic compound (形聲 /形声, OC *kʰɯːnʔ): phonetic 貇 + 土 (“earth/soil”). | 墾 |
+| 1 | no parts | 寻 |  | Simplified from 尋 (elimination of 工 and 口) | 寻 |
 | 1 | no parts | 尋 |  | Ideogrammic compound (會意 /会意): two hands (now 彐 and 寸 ) stretched out measuring  | 尋 |
-| 1 | no parts | 床 |  | Originally an unorthodox variant of 牀. Now made up of 广 (“house”) + 木 (“tree”),  | 床 |
 | 1 | no parts | 得 |  | Ideogrammic compound (會意 /会意). The ancient form of 得 is 㝵, composed of 貝 (“cowry | 得 |
-| 1 | no parts | 戾 |  | Ideogrammic compound (會意 /会意): a dog 犬 bending to enter through a door 戶 – to be | 淚 |
 | 1 | no parts | 扫 |  | Simplified from 掃 (冖 → ∅ and 巾 → ∅). Compare 妇 from 婦. | 扫 |
 | 1 | no parts | 掃 |  | Ideogrammic compound (會意 /会意) – a 手 (“hand”) with a 帚 (“broomstick”). | 掃 |
 | 1 | no parts | 歌 |  |  | 歌 |

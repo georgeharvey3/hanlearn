@@ -803,10 +803,12 @@
     },
     "大": {
       "因": {"label": "person", "reason": "Wiktionary for 因: \"囗 (“sheet”) + 大 (“person”)\". The part shows \"big\"."},
-      "奚": {"label": "person", "reason": "Wiktionary: for 奚: \"a hand (爪) grabbing a person (大)\"."}
+      "奚": {"label": "person", "reason": "Wiktionary: for 奚: \"a hand (爪) grabbing a person (大)\"."},
+      "夷": {"label": "arrow", "reason": "Wiktionary for 夷: \"矢 (“arrow”) + 弓 (“rope”)\". The arrow is drawn as 大."}
     },
     "艮": {
-      "既": {"label": "bowl of rice", "reason": "Wiktionary for 既: \"皀 (“bowl of rice”) + 旡 (“kneeling figure”)\". The part is drawn as 艮 and shows \"stubborn\"."}
+      "既": {"label": "bowl of rice", "reason": "Wiktionary for 既: \"皀 (“bowl of rice”) + 旡 (“kneeling figure”)\". The part is drawn as 艮 and shows \"stubborn\"."},
+      "爵": {"label": "vessel legs", "reason": "Wiktionary for 爵: \"the legs have corrupted into 鬯 … similar to 艮 is a simplification of 鬯\"."}
     },
     "旡": {
       "既": {"label": "kneeling person", "reason": "Wiktionary for 既: \"旡 (“kneeling figure”)\". The part shows \"choke\"."}
@@ -883,7 +885,8 @@
     },
     "殳": {
       "般": {"label": "strike", "reason": "Wiktionary: for 般: \"攴 evolved into 殳\". labels.json gives 攴 \"strike\"."},
-      "段": {"label": "hammer in hand", "reason": "Wiktionary: for 段: \"a hammer in hand … 殳 was the pictogram of a hammer\"."}
+      "段": {"label": "hammer in hand", "reason": "Wiktionary: for 段: \"a hammer in hand … 殳 was the pictogram of a hammer\"."},
+      "殸": {"label": "mallet", "reason": "Wiktionary for 殸: \"殳 (“hand holding a hammer or a mallet”)\"."}
     },
     "苟": {
       "敬": {"label": "kneeling figure", "reason": "Wiktionary: for 敬: \"茍 (“kneeling person or sitting dog”)\". The drawn 苟 \"careless\" is a look-alike of 茍 (rule 21). The pinyin gǒu is still that of 苟: CC-CEDICT 茍 is jí."}
@@ -911,7 +914,8 @@
       "羅": {"label": "bird on a string", "reason": "Wiktionary: for 羅: \"維 (“bird (tied with string)”)\". Not \"to preserve\"."}
     },
     "罒": {
-      "羅": {"label": "net", "reason": "Wiktionary: for 羅: \"网 (“net”)\"."}
+      "羅": {"label": "net", "reason": "Wiktionary: for 羅: \"网 (“net”)\"."},
+      "爵": {"label": "vessel middle", "reason": "Wiktionary for 爵: \"the top and middle sections of the vessel are separated into 爫 and 罒\"."}
     },
     "臣": {
       "臧": {"label": "eye", "reason": "Wiktionary: for 臧: \"臣 (“eye”) … slaves in ancient China were blinded\"."}
@@ -941,13 +945,56 @@
       "登": {"label": "raised stand", "reason": "Wiktionary for 登: \"豆 (“pictogrammic of raised object; stepping stone”)\". \"bean\" is a later meaning."}
     },
     "日": {
-      "星": {"label": "stars", "reason": "Wiktionary for 星: \"phonetic 晶 (“twinkling stars”) … 晶 was later simplified into 日.\" The part shows \"sun\" with the pinyin jīng."}
+      "星": {"label": "stars", "reason": "Wiktionary for 星: \"phonetic 晶 (“twinkling stars”) … 晶 was later simplified into 日.\" The part shows \"sun\" with the pinyin jīng."},
+      "間": {"label": "sun", "reason": "Wiktionary for 間: \"*月 (“moon”) replaced by *日 (“day”)\". The part is 日, not 月."}
     },
     "匕": {
       "尼": {"label": "person", "reason": "Wiktionary: for 尼: \"another man (匕)\". The part showed \"spoon or person\"."}
     },
     "尸": {
       "尼": {"label": "person", "reason": "Wiktionary: for 尼: \"a man (尸)\". The part showed \"body\"."}
+    },
+    "灬": {
+      "盡": {"label": "bristles", "reason": "Wiktionary for 盡: \"灬 (“bristles”)\". Here 灬 is not fire."}
+    },
+    "能": {
+      "罷": {"label": "bear", "reason": "Wiktionary for 罷: \"网 + 能 - catch a bear with a web\"."}
+    },
+    "弓": {
+      "夷": {"label": "rope", "reason": "Wiktionary for 夷: \"弓 (“rope”)\"."}
+    },
+    "声": {
+      "殸": {"label": "stone chime", "reason": "Wiktionary for 殸: \"声 (“stone chime”)\"."}
+    },
+    "冉": {
+      "爯": {"label": "fish", "reason": "Wiktionary for 爯: \"冉 (“fish”)\"."}
+    },
+    "爫": {
+      "爵": {"label": "vessel top", "reason": "Wiktionary for 爵: \"the top and middle sections of the vessel are separated into 爫 and 罒\"."}
+    },
+    "玄": {
+      "畜": {"label": "rope", "reason": "Wiktionary for 畜: \"玄 (“rope tying the bag of feed”)\"."}
+    },
+    "田": {
+      "畜": {"label": "bag of feed", "reason": "Wiktionary for 畜: \"田 (“bag of feed”)\"."}
+    },
+    "勹": {
+      "芻": {"label": "hand", "reason": "Wiktionary for 芻: \"勹 (“hand”)\"."}
+    },
+    "叉": {
+      "蚤": {"label": "claw", "reason": "Wiktionary for 蚤: \"㕚 (“claw”) + 虫 (“insect”) – a scratching insect\". 㕚 is drawn as 叉."}
+    },
+    "貝": {
+      "貞": {"label": "cauldron", "reason": "Wiktionary for 貞: \"The bottom component was stylized into the unrelated 貝\"; it was a ding (tripod cauldron)."}
+    },
+    "辰": {
+      "農": {"label": "hoe", "reason": "Wiktionary for 農: \"辰 (“hoe”)\"."}
+    },
+    "而": {
+      "需": {"label": "person", "reason": "Wiktionary for 需: \"天 (“person”) … The component 天 corrupted into 而\"."}
+    },
+    "革": {
+      "霸": {"label": "change", "reason": "Wiktionary for 霸: \"革 (“change”)\"."}
     }
   },
   "groups": {
