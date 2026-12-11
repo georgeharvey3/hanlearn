@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 867.
+Gaps: 861.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -194,12 +194,6 @@ Gaps: 867.
 | 1 | no strokes | 陣 | 東 東 攴 | 東 + 東 + 攴 | 陣 |
 | 1 | no strokes | 隨 | 𡐦 | 辵 + 𡐦 | 隨 |
 | 1 | no strokes | 雍 | 邕 | 邕 | 擁 |
-| 1 | no strokes | 雖 | 唯 | 虫 + 唯 | 雖 |
-| 1 | no strokes | 雜 | 衣 集 | 衣 + 集 | 雜 |
-| 1 | no strokes | 類 | 頪 | 頪 + 犬 | 類 |
-| 1 | no strokes | 飾 | 飤 | 飤 + 巾 | 飾 |
-| 1 | no strokes | 騰 | 朕 | 朕 + 馬 | 騰 |
-| 1 | no strokes | 鹽 | 監 | 監 + 鹵 | 鹽 |
 | 1 | no strokes | 麦 | 麥 來 | 麥 + 來 + 夂 | 麦 |
 | 1 | no strokes | 黎 | 黍 利 | 黍 + 利 | 黎 |
 | 1 | no strokes | 龸 | 八 向 | 八 + 向 | 尝 |
