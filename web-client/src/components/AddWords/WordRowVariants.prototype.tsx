@@ -484,14 +484,14 @@ export const VariantC: React.FC<WordRowProps> = (p) => {
         <Meanings p={p} />
       </Box>
       <LeechLine r={r} />
-      <Box sx={{ display: 'flex', gap: 1 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <IconButton
           onClick={r.play}
           disabled={r.playing}
           aria-label={t.play}
           sx={{
-            width: 44,
-            height: 44,
+            width: 40,
+            height: 40,
             borderRadius: 2,
             border: `1px solid ${colors.borderStrong}`,
             color: colors.text,
@@ -505,12 +505,13 @@ export const VariantC: React.FC<WordRowProps> = (p) => {
           variant="contained"
           disableElevation
           sx={{
-            flex: 1,
-            height: 44,
+            ml: 'auto',
+            height: 40,
+            px: 2,
             borderRadius: 2,
             textTransform: 'none',
             fontFamily: fonts.body,
-            fontSize: 15,
+            fontSize: 14,
             bgcolor: colors.primaryDark,
             color: colors.white,
           }}
@@ -521,8 +522,8 @@ export const VariantC: React.FC<WordRowProps> = (p) => {
           onClick={(e) => setAnchor(e.currentTarget)}
           aria-label={t.proto.more}
           sx={{
-            width: 44,
-            height: 44,
+            width: 40,
+            height: 40,
             borderRadius: 2,
             border: `1px solid ${colors.borderStrong}`,
             color: colors.text,
