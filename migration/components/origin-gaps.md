@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 918.
+Gaps: 867.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -171,79 +171,27 @@ Gaps: 918.
 | 1 | no strokes | 承 | 卩 廾 | 卩 + 廾 | 承 |
 | 1 | no strokes | 拋 | 𡯄 | 手 + 𡯄 | 拋 |
 | 1 | no strokes | 拜 | 𠦪 | 扌 + 𠦪 | 拜 |
-| 1 | no strokes | 撤 | 徹 | 扌 + 徹 | 撤 |
-| 1 | no strokes | 斑 | 班 | 文 + 班 | 斑 |
-| 1 | no strokes | 旅 | 㫃 从 | 㫃 + 从 | 旅 |
 | 1 | no strokes | 旉 | 尃 攵 | 尃 + 攵 | 敷 |
-| 1 | no strokes | 旋 | 㫃 〇 | 㫃 + 止 + 〇 | 旋 |
-| 1 | no strokes | 旧 | 雈 臼 | 雈 + 臼 | 旧 |
-| 1 | no strokes | 晉 | 臸 | 臸 + 日 | 晉 |
 | 1 | no strokes | 智 | 子 | 大 + 口 + 子 | 智 |
 | 1 | no strokes | 来 | 來 | 來 | 来 |
-| 1 | no strokes | 桌 | 卓 | 卓 + 木 | 桌 |
-| 1 | no strokes | 款 | 柰 | 柰 + 欠 | 款 |
 | 1 | no strokes | 殼 | 㱿 | 几 + 㱿 | 殼 |
 | 1 | no strokes | 毕 | 田 𠦒 | 田 + 𠦒 | 毕 |
-| 1 | no strokes | 法 | 廌 盍 | 氵 + 廌 + 盍 | 法 |
 | 1 | no strokes | 渠 | 榘 | 水 + 榘 | 渠 |
-| 1 | no strokes | 準 | 隼 | 水 + 隼 | 準 |
-| 1 | no strokes | 滕 | 朕 | 朕 + 水 | 藤 |
-| 1 | no strokes | 灭 | 氵 烕 | 氵 + 烕 | 灭 |
 | 1 | no strokes | 灵 | 霝 玉 | 霝 + 玉 | 灵 |
-| 1 | no strokes | 營 | 熒 宮 | 熒 + 宮 | 營 |
-| 1 | no strokes | 爱 | 旡 心 | 旡 + 心 | 爱 |
-| 1 | no strokes | 犀 | 尾 | 尾 + 牛 | 遲 |
 | 1 | no strokes | 獄 | 㹜 | 㹜 + 言 | 獄 |
-| 1 | no strokes | 班 | 珏 | 珏 + 刀 | 班 |
-| 1 | no strokes | 瑩 | 熒 | 熒 + 玉 | 瑩 |
-| 1 | no strokes | 瓣 | 辡 | 辡 + 瓜 | 瓣 |
-| 1 | no strokes | 畝 | 每 | 田 + 每 | 畝 |
-| 1 | no strokes | 疆 | 彊 | 土 + 彊 | 疆 |
-| 1 | no strokes | 疊 | 宜 | 畾 + 宜 | 疊 |
 | 1 | no strokes | 疌 | 屮 又 | 屮 + 又 + 止 | 捷 |
 | 1 | no strokes | 盐 | 監 鹵 | 監 + 鹵 | 盐 |
-| 1 | no strokes | 着 | 艸 者 | 艸 + 者 | 着 |
-| 1 | no strokes | 瞿 | 䀠 | 䀠 + 隹 | 懼 |
-| 1 | no strokes | 稽 | 頁 | 旨 + 頁 | 稽 |
-| 1 | no strokes | 競 | 誩 | 誩 + 儿 + 儿 | 競 |
-| 1 | no strokes | 範 | 笵 | 車 + 笵 | 範 |
-| 1 | no strokes | 籲 | 籥 | 籥 + 頁 | 籲 |
 | 1 | no strokes | 类 | 頪 犬 | 頪 + 犬 | 类 |
-| 1 | no strokes | 罔 | 网 | 网 + 亡 | 網 |
-| 1 | no strokes | 罰 | 詈 | 詈 + 刀 | 罰 |
 | 1 | no strokes | 羲 | 𫤫 義 | 𫤫 + 義 | 犧 |
-| 1 | no strokes | 聖 | 呈 | 耳 + 呈 | 聖 |
-| 1 | no strokes | 肇 | 肁 | 肁 + 攵 | 肇 |
-| 1 | no strokes | 股 | 肉 夃 | 肉 + 夃 | 股 |
 | 1 | no strokes | 肥 | 肉 妃 | 肉 + 妃 | 肥 |
-| 1 | no strokes | 肴 | 爻 | 爻 + ⺼ | 淆 |
 | 1 | no strokes | 肿 | 肉 重 | 肉 + 重 | 肿 |
-| 1 | no strokes | 胜 | 朕 力 | 朕 + 力 | 胜 |
-| 1 | no strokes | 脑 | 匕 巛 囟 | 匕 + 巛 + 囟 | 脑 |
 | 1 | no strokes | 膚 | 肉 盧 | 肉 + 盧 | 膚 |
 | 1 | no strokes | 臱 | 丙 | 自 + 丙 | 邊 |
-| 1 | no strokes | 舞 | 無 | 無 + 舛 | 舞 |
-| 1 | no strokes | 船 | 㕣 | 舟 + 㕣 | 船 |
 | 1 | no strokes | 节 | 竹 即 | 竹 + 即 | 节 |
-| 1 | no strokes | 茶 | 余 | 艹 + 余 | 茶 |
-| 1 | no strokes | 荊 | 井 刅 | 艹 + 井 + 刅 | 荊 |
-| 1 | no strokes | 莽 | 茻 茻 犬 | 茻 + 犬 + 茻 + 犬 | 莽 |
-| 1 | no strokes | 营 | 熒 宮 | 熒 + 宮 | 营 |
-| 1 | no strokes | 藹 | 葛 | 言 + 葛 | 藹 |
 | 1 | no strokes | 虐 | 虎 人 | 虎 + 人 | 虐 |
-| 1 | no strokes | 衡 | 角 | 行 + 角 + 大 | 衡 |
 | 1 | no strokes | 豁 | 戈 刀 | 戈 + 刀 | 豁 |
-| 1 | no strokes | 豪 | 高 | 高 + 豕 | 豪 |
-| 1 | no strokes | 賊 | 則 | 則 + 戈 | 賊 |
-| 1 | no strokes | 輿 | 舁 | 舁 + 車 | 輿 |
-| 1 | no strokes | 轍 | 徹 | 車 + 徹 | 轍 |
-| 1 | no strokes | 辨 | 辡 | 辡 + 刀 | 辨 |
 | 1 | no strokes | 还 | 土 烏 | 土 + 烏 | 还 |
-| 1 | no strokes | 逸 | 止 㚔 | 止 + 㚔 | 逸 |
-| 1 | no strokes | 鑿 | 𥽿 | 金 + 𥽿 | 鑿 |
-| 1 | no strokes | 阵 | 東 東 攴 | 東 + 東 + 攴 | 阵 |
 | 1 | no strokes | 陣 | 東 東 攴 | 東 + 東 + 攴 | 陣 |
-| 1 | no strokes | 隋 | 隓 肉 | 隓 + 肉 | 墮 |
 | 1 | no strokes | 隨 | 𡐦 | 辵 + 𡐦 | 隨 |
 | 1 | no strokes | 雍 | 邕 | 邕 | 擁 |
 | 1 | no strokes | 雖 | 唯 | 虫 + 唯 | 雖 |
@@ -278,6 +226,7 @@ Gaps: 918.
 | 1 | no parts | 掃 |  | Ideogrammic compound (會意 /会意) – a 手 (“hand”) with a 帚 (“broomstick”). | 掃 |
 | 1 | no parts | 歌 |  |  | 歌 |
 | 1 | no parts | 毫 |  | Phono-semantic compound (形聲 /形声, OC *ɡaːw): abbreviated 高 + 毛. | 毫 |
+| 1 | no parts | 温 |  | An unorthodox variant Simplified from 溫 (𥁕 → 昷) which can be found in various h | 温 |
 | 1 | no parts | 溫 |  | Originally written as 𥁕 (OC *quːn), later a phono-semantic compound (形聲 /形声) wi | 溫 |
 | 1 | no parts | 甦 |  | Variant form of 蘇. Ideogrammic compound (會意 /会意): from 更生 (“to be reborn”). | 甦 |
 | 1 | no parts | 省 |  | Originally 眚. In oracle bone script, an phono-semantic compound (形聲 /形声, OC *sre | 省 |

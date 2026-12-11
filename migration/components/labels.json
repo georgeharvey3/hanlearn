@@ -774,6 +774,12 @@
     }
   },
   "inOrigin": {
+    "月": {
+      "胥": {"label": "flesh", "reason": "Wiktionary for 胥: \"phonetic 疋 + semantic 月 (“flesh”)\". The part showed \"moon\", because the origin names 月 and not ⺼."}
+    },
+    "阝": {
+      "限": {"label": "mound", "reason": "Wiktionary for 限: \"semantic ⻖ (“mound”) + phonetic 艮\". The part showed \"mound or town\", because the origin names the side form ⻖."}
+    },
     "口": {
       "韋": {"label": "enclosure", "reason": "Wiktionary for 韋: \"舛 + 囗 – footsteps around an enclosure\". The drawn 口 stands for 囗 and showed \"mouth\"."},
       "右": {"label": "mark", "reason": "Wiktionary: for 右: \"in bronze inscriptions, a meaningless 口 component was added as a distinguishing mark\". The part showed \"mouth\". The type stays as tagged, \"phonetic 又 + semantic 口\": one reading, not two."},
