@@ -40,7 +40,8 @@ import {
   findInBank,
   isCovered,
   listIdsOf,
-  matchesBank,
+  indexBank,
+  searchBank,
   removalDeletes,
 } from '../../utils/wordBank';
 import { premadePath } from '../../components/Navigation/navLinks';
@@ -335,6 +336,7 @@ const AddWords: React.FC<Props> = ({
   const totalWords = listStats[ALL_LISTS_ID]?.total ?? 0;
   const totalDue = listStats[ALL_LISTS_ID]?.due ?? 0;
 
+  const bank = useMemo(() => indexBank(words), [words]);
   const chips: Chip[] = useMemo(() => {
     // The active list counts its loaded words, which are fresher than the
     // stats after an add or a remove.
@@ -347,6 +349,23 @@ const AddWords: React.FC<Props> = ({
   }, [lists, listStats, activeListId, words.length, loading, totalWords]);
 
   const searching = query.trim().length > 0;
+
+  // The words of every list, so a result that another list holds says so.
+  // The store holds the active list only. A search loads them again, because
+  // the rows on this page can move a word between lists.
+  const [collection, setCollection] = useState<Word[] | null>(null);
+  const needsCollection = searching && activeListId !== ALL_LISTS_ID && !!userId;
+  useEffect(() => {
+    if (!needsCollection) return;
+    let live = true;
+    wordService
+      .getUserWords(userId!)
+      .then((all) => live && setCollection(all))
+      .catch((err) => reportError(err, { feature: 'add-words-collection' }));
+    return () => {
+      live = false;
+    };
+  }, [needsCollection, userId, activeListId]);
   // Each visit loads the words again, and the list shows grey rows while it
   // loads. The scroll position comes back after that load, not before it.
   const [loadSeen, setLoadSeen] = useState(loading);
@@ -362,7 +381,7 @@ const AddWords: React.FC<Props> = ({
   // A Latin search with no entry says No match; the own-word form is for hanzi.
   const noEntry = status === 'done' && results.length === 0;
   const nothingAbove = status === 'idle' || (noEntry && kind !== 'hanzi');
-  const bankMatches = searching ? words.filter((w) => matchesBank(w, query)) : [];
+  const bankMatches = searching ? searchBank(bank, query, charSet, mode) : [];
   const activeList = lists.find((l) => l.id === activeListId);
   const listName =
     activeListId === ALL_LISTS_ID ? copy.wordBank.allLists : (activeList?.name ?? '');
@@ -398,7 +417,15 @@ const AddWords: React.FC<Props> = ({
           charSet={charSet}
           stateOf={(entry): EntryState => {
             const held = findInBank(entry, words);
-            return !held ? 'new' : isCovered(held) ? 'covered' : 'added';
+            if (held) return isCovered(held) ? 'covered' : 'added';
+            const other = collection && findInBank(entry, collection);
+            return other && isCovered(other) ? 'coveredElsewhere' : 'new';
+          }}
+          listsOf={(entry) => {
+            if (activeListId === ALL_LISTS_ID || findInBank(entry, words)) return [];
+            const other = collection && findInBank(entry, collection);
+            const ids = other?.listIds ?? [];
+            return lists.filter((l) => ids.includes(l.id)).map((l) => l.name);
           }}
           onAdd={onPostWord}
           onAddOwn={kind === 'hanzi' ? addOwnWord : undefined}

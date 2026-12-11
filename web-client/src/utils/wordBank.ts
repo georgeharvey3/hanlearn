@@ -5,7 +5,17 @@
 import { Word } from '../types/models';
 import { isNewWord } from './directions';
 import { ALL_LISTS_ID, DEFAULT_LIST_ID } from './activeList';
-import { PinyinQuery, readPinyin, runEnds, syllablesOf } from './pinyinMatch';
+import { isNumbered, toneNumbers } from './pinyinMarks';
+import { searchKind } from './searchQuery';
+import { SearchMode } from './searchMode';
+// The dictionary search itself, so the bank obeys the same rule (#643).
+import {
+  createEnglishIndex,
+  createSearchIndex,
+  EnglishIndex,
+  SearchIndex,
+  searchDictionary,
+} from '../../../functions/src/dictionarySearch';
 
 /**
  * A word due within this many days shows no characters, pinyin or meaning on
@@ -33,78 +43,49 @@ export function isCovered(word: Word, today: Date = new Date()): boolean {
   return daysUntilDue(word.due_date, today) < COVER_WITHIN_DAYS;
 }
 
-/** Lower case, with no tone marks and no spaces: "Tú shū" reads "tushu". */
-const fold = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f\s]/g, '')
-    .toLowerCase();
-
-// The same ranges as searchQuery.ts.
-const HAN_PART = /[㐀-䶿一-鿿豈-﫿]|[\ud840-\ud87f][\udc00-\udfff]/;
-const PARTS = new RegExp(`${HAN_PART.source}|(?:(?!${HAN_PART.source})[^])+`, 'g');
-
-type Part = { han: string } | { pinyin: PinyinQuery };
-
-/** The parts of a query: each Han character, and each run of pinyin. */
-function partsOf(query: string): Part[] | null {
-  const parts: Part[] = [];
-  for (const part of query.match(PARTS) ?? []) {
-    if (HAN_PART.test(part)) {
-      parts.push({ han: part });
-    } else if (part.trim()) {
-      const pinyin = readPinyin(part);
-      if (!pinyin) return null;
-      parts.push({ pinyin });
-    }
-  }
-  return parts;
+/** The bank as the dictionary search reads it: one entry for each word. */
+export interface BankIndex {
+  words: Word[];
+  index: SearchIndex;
+  english: EnglishIndex;
 }
 
 /**
- * Whether the parts match the word somewhere in it, by the rule of the
- * dictionary search: each character matches its own syllable, each run of
- * pinyin matches whole syllables, and the last run can stop inside one.
- * Tones count when the query gives them.
+ * Index the words of the bank for the dictionary search. The entry id is the
+ * place of the word in the bank, and the pinyin is numbered, as in CC-CEDICT.
  */
-function matchesParts(word: Word, parts: Part[]): boolean {
-  const syllables = syllablesOf(word.pinyin);
-  const fits = (chars: string[], at: number, i: number): boolean => {
-    if (i === parts.length) return true;
-    const part = parts[i];
-    if ('han' in part) return chars[at] === part.han && fits(chars, at + 1, i + 1);
-    const last = i === parts.length - 1;
-    return runEnds(syllables, at, part.pinyin, last).some(
-      (end) => end === -1 || fits(chars, end, i + 1),
-    );
-  };
-  return [word.simp, word.trad].some((form) => {
-    const chars = Array.from(form);
-    if (chars.length !== syllables.length) return false;
-    return chars.some((_, at) => fits(chars, at, 0));
+export function indexBank(words: Word[]): BankIndex {
+  const entries = words.map((w, id) => {
+    const pinyin = isNumbered(w.pinyin) ? w.pinyin : toneNumbers(w.pinyin);
+    return {
+      id,
+      simp: w.simp,
+      trad: w.trad,
+      pinyin: pinyin.replace(/ü/g, 'u:').replace(/Ü/g, 'U:'),
+      meaning: w.ammended_meaning || w.meaning,
+    };
   });
+  return { words, index: createSearchIndex(entries), english: createEnglishIndex(entries) };
 }
 
 /**
- * Whether a bank word matches the search text, by characters, pinyin or
- * meaning. A covered word matches by its characters only: a match on its
- * pinyin or meaning would tell the learner what it is.
+ * The bank words that match the search text, by the rule of the dictionary
+ * search and in its order, so the bank and the dictionary give the same
+ * matches. A covered word matches a hanzi query only: a match on its pinyin
+ * or meaning would tell the learner what it is.
  */
-export function matchesBank(word: Word, query: string, today: Date = new Date()): boolean {
-  const q = query.trim();
-  if (!q) return false;
-  if (word.simp.includes(q) || word.trad.includes(q)) return true;
-  if (isCovered(word, today)) return false;
-  const folded = fold(q);
-  if (fold(word.ammended_meaning || word.meaning).includes(folded)) return true;
-  if (HAN_PART.test(q)) {
-    const parts = partsOf(q);
-    return !!parts && matchesParts(word, parts);
-  }
-  // A pinyin query with a tone obeys the tone, as the dictionary search does.
-  const pinyin = readPinyin(q);
-  if (pinyin && pinyin.tones.length > 0) return matchesParts(word, [{ pinyin }]);
-  return fold(word.pinyin).includes(folded);
+export function searchBank(
+  bank: BankIndex,
+  query: string,
+  charSet: 'simp' | 'trad',
+  mode: SearchMode,
+  today: Date = new Date(),
+): Word[] {
+  const search = mode === 'english' ? { mode, english: bank.english } : { mode };
+  const byHanzi = searchKind(query.trim()) === 'hanzi';
+  return searchDictionary(bank.index, query, charSet, search, Infinity)
+    .map((entry) => bank.words[entry.id])
+    .filter((w) => byHanzi || !isCovered(w, today));
 }
 
 /**

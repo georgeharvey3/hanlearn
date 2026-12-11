@@ -402,6 +402,8 @@ export const copy = {
     added: 'Added',
     toastAdded: (char: string) => `Added ${char}`,
     inBank: 'In your bank',
+    // "In HSK 1, Food": the other lists that hold a search result
+    inLists: (names: string) => `In ${names}`,
     noMatch: 'No match',
     // "No entry for 囧"
     noEntry: 'No entry for ',

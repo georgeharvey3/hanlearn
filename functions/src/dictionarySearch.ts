@@ -8,7 +8,9 @@
  * too: each character and each run of pinyin must match its place in the entry.
  *
  * Pure: dictionaryStore.ts builds each index once per instance, and the
- * callable asks them.
+ * callable asks them. The Add Words screen also runs it on the learner's own
+ * words, so both lists obey one rule. The web client compiles it to ES5, so it
+ * spreads no Set, Map or string.
  */
 
 /** How the search reads a Latin query. */
@@ -53,13 +55,16 @@ const enum Tier {
  * case, text in parentheses and a leading "to " do not count, so "eat" matches
  * "to eat (a meal)".
  */
+// Built at run time: the ES5 build has no `u` flag in a literal.
+const NOT_A_WORD = new RegExp('[^\\p{L}\\p{N}]+', 'u');
+
 function wordsOf(text: string): string[] {
   return text
     .toLowerCase()
     .replace(/\([^)]*\)/g, ' ')
     .trim()
     .replace(/^to\s+/, '')
-    .split(/[^\p{L}\p{N}]+/u)
+    .split(NOT_A_WORD)
     .filter(Boolean);
 }
 
@@ -84,7 +89,8 @@ function glossTier(gloss: string[], query: string[]): Tier | null {
   return null;
 }
 
-const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2ffff}]/u;
+// U+20000 to U+2FFFF are surrogate pairs, because the ES5 build has no `u` flag.
+const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]|[\ud840-\ud87f][\udc00-\udfff]/;
 
 /** One syllable of an entry: its letters, with ü as v, and its tone, 5 for neutral. */
 interface Syllable {
@@ -119,7 +125,7 @@ for (const [vowel, marks] of Object.entries({
   u: 'ūúǔù',
   v: 'ǖǘǚǜ',
 })) {
-  [...marks].forEach((mark, i) => (TONE_MARKS[mark] = [vowel, i + 1]));
+  Array.from(marks).forEach((mark, i) => (TONE_MARKS[mark] = [vowel, i + 1]));
 }
 
 /**
@@ -263,7 +269,7 @@ export function createSearchIndex(entries: DictionaryEntry[]): SearchIndex {
 export function createEnglishIndex(entries: DictionaryEntry[]): EnglishIndex {
   const glossWords = new Map<string, number[]>();
   entries.forEach((entry, i) => {
-    for (const word of new Set(glossesOf(entry).flatMap(wordsOf))) {
+    for (const word of Array.from(new Set(glossesOf(entry).flatMap(wordsOf)))) {
       if (!glossWords.has(word)) glossWords.set(word, []);
       glossWords.get(word)!.push(i);
     }
@@ -325,7 +331,8 @@ type Piece = { han: string } | { pinyin: PinyinQuery };
 /** The pieces of a mixed query, or null when a run is not pinyin. */
 function piecesOf(query: string): Piece[] | null {
   const pieces: Piece[] = [];
-  for (const part of query.match(new RegExp(`${HAN.source}|(?:(?!${HAN.source}).)+`, 'gu')) ?? []) {
+  for (const part of query.match(new RegExp(`${HAN.source}|(?:(?!${HAN.source})[^])+`, 'g')) ??
+    []) {
     if (HAN.test(part)) {
       pieces.push({ han: part });
     } else if (part.trim()) {
@@ -386,10 +393,10 @@ function matchMixed(index: SearchIndex, query: string, charSet: 'simp' | 'trad',
       ? [...withPrefix(index.simp, first.han), ...withPrefix(index.trad, first.han)]
       : withPrefix(index.pinyin, fold(first.pinyin.letters));
   const other = charSet === 'simp' ? 'trad' : 'simp';
-  for (const entry of new Set(candidates)) {
+  for (const entry of Array.from(new Set(candidates))) {
     const syllables = syllablesOf(index.entries[entry].pinyin);
     for (const form of [charSet, other] as const) {
-      const chars = [...index.entries[entry][form]];
+      const chars = Array.from(index.entries[entry][form]);
       if (chars.length !== syllables.length) continue;
       const result = matchPieces(pieces, chars, syllables);
       if (result) add(matches, entry, result === 'full' ? Tier.FullPinyin : Tier.PartialPinyin);
@@ -432,7 +439,8 @@ function compare(index: SearchIndex, matches: Matches, charSet: 'simp' | 'trad')
       if (qb === undefined) return -1;
       if (qa !== qb) return qa - qb;
     }
-    const length = [...index.entries[a][charSet]].length - [...index.entries[b][charSet]].length;
+    const length =
+      Array.from(index.entries[a][charSet]).length - Array.from(index.entries[b][charSet]).length;
     return length !== 0 ? length : a - b;
   };
 }
@@ -445,6 +453,7 @@ export function searchDictionary(
   rawQuery: string,
   charSet: 'simp' | 'trad',
   search: SearchModeIndex,
+  limit = SEARCH_LIMIT,
 ): WordResult[] {
   const query = rawQuery.trim();
   if (!query) return [];
@@ -461,9 +470,9 @@ export function searchDictionary(
     if (pinyin) matchPinyin(index, pinyin, matches);
   }
 
-  return [...matches.keys()]
+  return Array.from(matches.keys())
     .sort(compare(index, matches, charSet))
-    .slice(0, SEARCH_LIMIT)
+    .slice(0, limit)
     .map((i) => {
       const { id, simp, trad, pinyin, meaning } = index.entries[i];
       return { id, simp, trad, pinyin, meaning };

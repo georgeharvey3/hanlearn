@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isCovered, isInBank, matchesBank, removalDeletes } from './wordBank';
+import { indexBank, isCovered, isInBank, removalDeletes, searchBank } from './wordBank';
 import { makeDirections } from './directions';
 import { Word } from '../types/models';
 
@@ -37,67 +37,66 @@ describe('isCovered', () => {
   });
 });
 
-describe('matchesBank', () => {
-  const w = {
+describe('searchBank', () => {
+  const w = (simp: string, trad: string, pinyin: string, meaning: string, id: number) => ({
     ...word(3, '2026/11/01'),
-    simp: '图书馆',
-    trad: '圖書館',
-    pinyin: 'tú shū guǎn',
-    meaning: 'library',
-  };
+    id,
+    simp,
+    trad,
+    pinyin,
+    meaning,
+  });
+  const library = w('图书馆', '圖書館', 'tu2 shu1 guan3', 'library', 1);
+  const book = w('书', '書', 'shu1', 'book', 2);
+  const woman = w('女人', '女人', 'nǚ rén', 'woman', 3);
+  const effort = w('努力', '努力', 'nu3 li4', 'great effort', 4);
+  const bank = indexBank([library, book, woman, effort]);
 
-  it('finds a word by its characters in either set', () => {
-    expect(matchesBank(w, '书', today)).toBe(true);
-    expect(matchesBank(w, '書館', today)).toBe(true);
-    expect(matchesBank(w, '好', today)).toBe(false);
+  /** The simplified forms of the matches, in order. */
+  const find = (query: string, mode: 'chinese' | 'english' = 'chinese', words = bank) =>
+    searchBank(words, query, 'simp', mode, today).map((m) => m.simp);
+
+  it('finds a word by the start of its characters, in either set', () => {
+    expect(find('书')).toEqual(['书']);
+    expect(find('圖書')).toEqual(['图书馆']);
+    expect(find('馆')).toEqual([]);
   });
 
-  it('finds a word by its pinyin, without tone marks or spaces', () => {
-    expect(matchesBank(w, 'tushu', today)).toBe(true);
-    expect(matchesBank(w, 'shū guǎn', today)).toBe(true);
+  it('finds a word by its pinyin, its initials, and its tones', () => {
+    expect(find('tushu')).toEqual(['图书馆']);
+    expect(find('tsg')).toEqual(['图书馆']);
+    expect(find('shu1')).toEqual(['书']);
+    expect(find('shu4')).toEqual([]);
+    expect(find('nǚ')).toEqual(['女人']);
+    expect(find('nu3')).toEqual(['女人', '努力']);
+  });
+
+  it('reads marked pinyin in the bank as well as numbered pinyin', () => {
+    expect(find('nü3ren2')).toEqual(['女人']);
   });
 
   it('finds a word by hanzi and pinyin mixed, each in its place', () => {
-    expect(matchesBank(w, '图shu', today)).toBe(true);
-    expect(matchesBank(w, 'shū馆', today)).toBe(true);
-    expect(matchesBank(w, '圖shuguan', today)).toBe(true);
-    expect(matchesBank(w, '书g', today)).toBe(true);
-    expect(matchesBank(w, '图guan', today)).toBe(false);
+    expect(find('图shu')).toEqual(['图书馆']);
+    expect(find('tu书guan3')).toEqual(['图书馆']);
+    expect(find('图shu4')).toEqual([]);
   });
 
-  it('obeys the tones of the query, as the dictionary search does', () => {
-    expect(matchesBank(w, '图shu1', today)).toBe(true);
-    expect(matchesBank(w, '图shu4', today)).toBe(false);
-    expect(matchesBank(w, 'shū guǎn', today)).toBe(true);
-    expect(matchesBank(w, 'shu1guan3', today)).toBe(true);
-    expect(matchesBank(w, 'shu4', today)).toBe(false);
-    expect(matchesBank(w, 'tú', today)).toBe(true);
-    expect(matchesBank(w, 'tù', today)).toBe(false);
-  });
-
-  it('matches ü only with ü, and a bare u with both', () => {
-    const nv = { ...w, simp: '女人', trad: '女人', pinyin: 'nǚ rén', meaning: 'woman' };
-    expect(matchesBank(nv, 'nü3', today)).toBe(true);
-    expect(matchesBank(nv, 'nu3', today)).toBe(true);
-    expect(matchesBank(nv, '女ren2', today)).toBe(true);
-    const nu = { ...nv, simp: '努力', trad: '努力', pinyin: 'nǔ lì' };
-    expect(matchesBank(nu, 'nü3', today)).toBe(false);
-  });
-
-  it('finds a word by its meaning, in any case', () => {
-    expect(matchesBank(w, 'Libr', today)).toBe(true);
+  it('finds a word by its meaning in English mode only', () => {
+    expect(find('library', 'english')).toEqual(['图书馆']);
+    expect(find('effort', 'english')).toEqual(['努力']);
+    expect(find('library')).toEqual([]);
   });
 
   it('finds a word due soon by its characters only', () => {
-    const due = { ...w, due_date: '2026/10/24' };
-    expect(matchesBank(due, '书', today)).toBe(true);
-    expect(matchesBank(due, 'tushu', today)).toBe(false);
-    expect(matchesBank(due, '图shu', today)).toBe(false);
-    expect(matchesBank(due, 'library', today)).toBe(false);
+    const due = indexBank([{ ...library, due_date: '2026/10/24' }]);
+    expect(find('图书', 'chinese', due)).toEqual(['图书馆']);
+    expect(find('tushu', 'chinese', due)).toEqual([]);
+    expect(find('图shu', 'chinese', due)).toEqual([]);
+    expect(find('library', 'english', due)).toEqual([]);
   });
 
   it('matches nothing on a blank query', () => {
-    expect(matchesBank(w, '  ', today)).toBe(false);
+    expect(find('  ')).toEqual([]);
   });
 });
 

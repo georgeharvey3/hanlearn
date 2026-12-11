@@ -254,6 +254,22 @@ describe('AddWords — the search', () => {
     expect(screen.queryByText('附近')).not.toBeInTheDocument();
   });
 
+  it('names the other list that holds a result, and still offers Add', async () => {
+    const elsewhere = { ...hao, listIds: ['hsk3'] };
+    renderBank([farWord]);
+    await screen.findByText('附近');
+    // The active list holds 附近 only; the whole collection also holds 好.
+    mockedWordService.getUserWords.mockImplementation(async (_uid, listId) =>
+      listId ? [farWord] : [farWord, elsewhere],
+    );
+    mockedWordService.searchWord.mockResolvedValue([hao, hao4]);
+
+    await searchFor('好');
+    expect(await screen.findByText('In HSK 3')).toBeInTheDocument();
+    expect(screen.getAllByText(/^In /)).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Add 好, hǎo' })).toBeInTheDocument();
+  });
+
   it('turns off the keyboard fixes that change pinyin', async () => {
     renderBank([farWord]);
     const input = await screen.findByRole('textbox', { name: 'Search a Chinese word' });

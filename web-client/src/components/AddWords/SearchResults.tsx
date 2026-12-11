@@ -16,9 +16,11 @@ export type SearchStatus = 'idle' | 'searching' | 'done' | 'error';
 
 /**
  * An entry the bank does not hold, one it holds, or one it holds and covers.
- * A covered entry shows no pinyin or meaning, as its bank row does.
+ * A covered entry shows no pinyin or meaning, as its bank row does. An entry
+ * that only another list holds and covers is `coveredElsewhere`: it is covered
+ * and can still be added to the active list.
  */
-export type EntryState = 'new' | 'added' | 'covered';
+export type EntryState = 'new' | 'added' | 'covered' | 'coveredElsewhere';
 
 const buttonSx = {
   flex: 'none',
@@ -39,13 +41,22 @@ const primarySx = {
   '&.Mui-disabled': { bgcolor: colors.divider, color: colors.textSecondary },
 } as const;
 
+/** The other lists that hold an entry. */
+const InLists: React.FC<{ lists: string[] }> = ({ lists }) => (
+  <Box sx={{ fontSize: 13, fontWeight: 600, color: colors.primaryDark }}>
+    {copy.wordBank.inLists(lists.join(', '))}
+  </Box>
+);
+
 /** One dictionary entry, with its Add button. A clash is several of these. */
 const ResultRow: React.FC<{
   entry: Word;
   charSet: 'simp' | 'trad';
   state: EntryState;
+  /** The other lists that hold the entry, when the active list does not. */
+  lists: string[];
   onAdd: (entry: Word) => void;
-}> = ({ entry, charSet, state, onAdd }) => (
+}> = ({ entry, charSet, state, lists, onAdd }) => (
   <Box
     sx={{
       minHeight: 72,
@@ -78,10 +89,13 @@ const ResultRow: React.FC<{
       <Box lang="zh" sx={hanziSx(32, { minWidth: 56 })}>
         {entry[charSet]}
       </Box>
-      {state === 'covered' ? (
-        <Box aria-hidden sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
-          <Block width={72} height={12} />
-          <Block width={140} height={10} />
+      {state === 'covered' || state === 'coveredElsewhere' ? (
+        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <Box aria-hidden sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+            <Block width={72} height={12} />
+            <Block width={140} height={10} />
+          </Box>
+          {lists.length > 0 && <InLists lists={lists} />}
         </Box>
       ) : (
         // overflowWrap breaks a meaning such as 'with/coordinated/collaborate',
@@ -101,10 +115,11 @@ const ResultRow: React.FC<{
             {formatPinyin(entry.pinyin)}
           </Box>
           <Box sx={{ fontSize: 13, color: colors.textSecondary }}>{entry.meaning}</Box>
+          {lists.length > 0 && <InLists lists={lists} />}
         </Box>
       )}
     </ButtonBase>
-    {state !== 'new' ? (
+    {state === 'added' || state === 'covered' ? (
       <Box
         sx={{
           ...buttonSx,
@@ -188,6 +203,7 @@ interface Props {
   results: Word[];
   charSet: 'simp' | 'trad';
   stateOf: (entry: Word) => EntryState;
+  listsOf?: (entry: Word) => string[];
   onAdd: (entry: Word) => void;
   /** Absent for a search in pinyin or English, which offers no own-word form. */
   onAddOwn?: (meaning: string) => void;
@@ -201,6 +217,7 @@ const SearchResults: React.FC<Props> = ({
   results,
   charSet,
   stateOf,
+  listsOf,
   onAdd,
   onAddOwn,
   onRetry,
@@ -244,6 +261,7 @@ const SearchResults: React.FC<Props> = ({
           entry={entry}
           charSet={charSet}
           state={stateOf(entry)}
+          lists={listsOf?.(entry) ?? []}
           onAdd={onAdd}
         />
       ))}
