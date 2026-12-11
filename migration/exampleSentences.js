@@ -90,14 +90,26 @@ const FRAME_SHARE = 0.01;
 const FRAME_MIN = 20;
 
 /**
- * The most tiles that a sentence shows in tile mode, and the most answer
- * tiles: a sentence with more characters has no tile mode (#386).
+ * The most tiles that a sentence shows in tile mode, and the most Han
+ * characters and digits of a sentence with tile mode (#386, #645).
  */
-const MAX_TILES = 28;
-const MAX_ANSWER_TILES = 20;
+const MAX_TILES = 24;
+const MAX_TILE_CHARS = 20;
 
-/** The lists of the committed near-miss file, in the order that the tiles use them. */
-const NEAR_MISS_LISTS = ['measureWords', 'aspectWords'];
+/** The distractor tiles of each character of the target word (#645). */
+const TARGET_DISTRACTORS = 3;
+
+/** The most distractor tiles of the other segments, one for each segment (#645). */
+const SEGMENT_DISTRACTORS = 8;
+
+/** A common character or a common word is of an HSK word at this level or lower. */
+const COMMON_LEVEL = 3;
+
+/** The kinds of the distractor tiles of a target character, in the order that they fill. */
+const TARGET_KINDS = ['homophone', 'lookalike', 'common'];
+
+/** The lists of the committed distractor file, near-miss-lists.json, in the order that the tiles use them. */
+const DISTRACTOR_LISTS = ['measureWords', 'aspectWords'];
 
 const HAN = /\p{Script=Han}/u;
 const DIGIT = /\p{Nd}/u;
@@ -491,21 +503,21 @@ function splitSentence(simp, index, english = '') {
 }
 
 /**
- * The committed near-miss lists of #386, as arrays of { s, t }. A word that is
+ * The committed distractor lists of #386 (near-miss-lists.json), as arrays of { s, t }. A word that is
  * not one Han character in each form, or that is on two lists, is a problem
  * of the build.
  */
-function nearMissListsOf(nearMiss, problems) {
+function distractorListsOf(distractorLists, problems) {
   const seen = new Set();
   const oneHan = (text) => typeof text === 'string' && [...text].length === 1 && HAN.test(text);
-  return NEAR_MISS_LISTS.map((name) =>
-    (nearMiss[name] ?? []).filter(({ s, t } = {}) => {
+  return DISTRACTOR_LISTS.map((name) =>
+    (distractorLists[name] ?? []).filter(({ s, t } = {}) => {
       if (!oneHan(s) || !oneHan(t)) {
-        problems.push(`near-miss list ${name}: ${s}/${t} is not one character`);
+        problems.push(`distractor list ${name}: ${s}/${t} is not one character`);
         return false;
       }
       if (seen.has(s)) {
-        problems.push(`near-miss list ${name}: ${s} is on a list twice`);
+        problems.push(`distractor list ${name}: ${s} is on a list twice`);
         return false;
       }
       seen.add(s);
@@ -549,73 +561,251 @@ function homophonesOf(hskBySimp) {
   return bySound;
 }
 
+/** A number from the SHA-1 of a text: the seed of a seeded pick. */
+const seedOf = (text) => parseInt(crypto.createHash('sha1').update(text, 'utf8').digest('hex').slice(0, 8), 16);
+
+/** A list in the order of the SHA-1 of each key: a shuffle that is the same on each build. */
+const seededOrder = (list, keyOf) =>
+  list
+    .map((item) => ({ item, key: crypto.createHash('sha1').update(keyOf(item), 'utf8').digest('hex') }))
+    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+    .map(({ item }) => item);
+
+/** The items of a list from `start`, round to the item before it. */
+function* rotation(list, start) {
+  for (let k = 0; k < list.length; k++) yield list[(start + k) % list.length];
+}
+
+/** The senses of a gloss, in lower case. */
+const sensesOf = (gloss) =>
+  gloss
+    .split(';')
+    .map((sense) => sense.trim().toLowerCase())
+    .filter((sense) => sense !== '');
+
 /**
- * The tiles of tile mode for one word of a sentence (#386), as two strings of
- * equal length: { s, t }, one character per tile. First come the answer
- * tiles, the characters of the sentence without punctuation. Then the
- * near-miss tiles fill the space up to twice the answer tiles, at most 28:
+ * The candidates of the distractor tiles of #645, from the HSK words and the
+ * first-level parts of the breakdowns:
  *
- *   1. the homophones of the characters of the target word
- *   2. the other words of a near-miss list that holds a segment, in sentence order
- *   3. the homophones of the other characters, in sentence order
+ *   chars          { char: { s, t, rank, sounds } }: each character of the
+ *                  HSK words, with the traditional form of its most common
+ *                  word and its syllables with no tone
+ *   byPart         { part: [char] }: the HSK characters that hold each part,
+ *                  the most common first
+ *   partsOf        { char: [part] }
+ *   commonChars    the characters of the HSK 1–3 words, in a seeded order
+ *   commonWords    { length: [{ s, t, entry }] }: the HSK 1–3 words, in a seeded order
+ *   homophoneWords { pinyin with no tones: [{ s, t, entry }] }: the HSK words,
+ *                  the most common first
  *
- * A homophone has the syllable of the character in any tone, the same tone
- * first. The syllable comes from the entry of the segment, so a character
- * with two readings uses the reading of this sentence. Each kind takes one
- * homophone of each character in turn, so one character does not fill the
- * space. A near-miss tile is never a character of the answer in either form.
+ * A part with one stroke is not in `parts`: every character shares a stroke.
+ */
+function distractorIndexOf(hskBySimp, parts) {
+  const chars = new Map();
+  const ranked = [...hskBySimp.values()].sort((a, b) => (a.q ?? Infinity) - (b.q ?? Infinity));
+  const commonChars = new Set();
+  const commonWords = new Map();
+  const homophoneWords = new Map();
+  for (const { simp, entry, q, level } of ranked) {
+    const simps = [...simp];
+    const trads = [...entry.trad];
+    const syllables = entry.pinyin.toLowerCase().split(' ');
+    const word = { s: simp, t: entry.trad, entry };
+    if (level <= COMMON_LEVEL) {
+      const length = simps.length;
+      if (!commonWords.has(length)) commonWords.set(length, []);
+      commonWords.get(length).push(word);
+    }
+    const sound = syllables.map((syllable) => syllable.replace(/[1-5]$/, '')).join(' ');
+    if (!homophoneWords.has(sound)) homophoneWords.set(sound, []);
+    homophoneWords.get(sound).push(word);
+    if (trads.length !== simps.length) continue;
+    simps.forEach((char, i) => {
+      if (!HAN.test(char)) return;
+      if (!chars.has(char)) chars.set(char, { s: char, t: trads[i], rank: q ?? Infinity, sounds: new Set() });
+      if (syllables.length === simps.length && !syllables[i].endsWith('5')) {
+        chars.get(char).sounds.add(syllables[i].slice(0, -1));
+      }
+      if (level <= COMMON_LEVEL) commonChars.add(char);
+    });
+  }
+  const partsOf = new Map();
+  const byPart = new Map();
+  for (const [char, list] of Object.entries(parts)) {
+    partsOf.set(char, list);
+    if (!chars.has(char)) continue;
+    for (const part of list) {
+      if (!byPart.has(part)) byPart.set(part, []);
+      byPart.get(part).push(char);
+    }
+  }
+  for (const list of byPart.values()) list.sort((a, b) => chars.get(a).rank - chars.get(b).rank);
+  for (const [length, list] of commonWords) commonWords.set(length, seededOrder(list, (w) => w.s));
+  return {
+    chars,
+    byPart,
+    partsOf,
+    commonChars: seededOrder([...commonChars], (c) => c),
+    commonWords,
+    homophoneWords,
+  };
+}
+
+/**
+ * The tiles of tile mode for one word of a sentence (#386, #645), as a list of
+ * { s, t, kind } in the simplified and the traditional set. First come the
+ * answer tiles in sentence order: each segment as one tile, and the target
+ * word as one tile for each character.
  *
- * Null for a sentence with more than 20 answer tiles: it has no tile mode.
+ * Only the target is split into characters, because the target is what the
+ * task tests. Character tiles for the words that the learner already knows add
+ * work and test nothing: the learner built 工厂 from 工 + 厂 to show that they
+ * know 工作.
+ *
+ * Then come the distractor tiles, a tile that the answer does not use:
+ *
+ *   - 3 for each character of the target: a homophone, a look-alike and a
+ *     common character. When a kind has no candidate, the next candidate of
+ *     the other kinds, in that order, fills its place. The tiles go in rounds,
+ *     the first of each character first, so the cap leaves each character one.
+ *   - 1 for each other segment, up to 8, in sentence order: another word of a
+ *     distractor list that holds the segment (`list`), else a homophone word,
+ *     else a common HSK word of the same length (`word`).
+ *
+ * No distractor is the text of an answer tile. No target distractor makes a
+ * word, with the other target characters, that has the pinyin and the gloss
+ * of the target: that answer would be fair. No distractor word shares a sense
+ * with a segment of the sentence, so a synonym is never a trap. A common pick
+ * is a seeded shuffle, so the same inputs give the same tiles.
+ *
+ * At most 24 tiles. Null for a sentence with more than 20 Han characters and
+ * digits: it has no tile mode.
  */
 function tilesOf(sentence, targetIndex, index) {
-  const simp = [...sentence.simp];
+  if (lengthOf(sentence.simp) > MAX_TILE_CHARS) return null;
+  const segments = sentence.shown;
   const trad = [...sentence.trad];
-  const answer = [];
-  simp.forEach((char, i) => {
-    if (HAN.test(char) || DIGIT.test(char)) answer.push({ s: char, t: trad[i] });
-  });
-  if (answer.length > MAX_ANSWER_TILES) return null;
+  const tradOf = (segment) => trad.slice(segment.at, segment.at + segment.length).join('');
+  const target = segments[targetIndex];
+  const word = target.text;
 
-  const total = Math.min(2 * answer.length, MAX_TILES);
+  const answer = [];
+  for (const segment of segments) {
+    if (segment.text === word) {
+      const t = [...tradOf(segment)];
+      [...segment.text].forEach((char, i) => answer.push({ s: char, t: t[i], kind: 'answer' }));
+    } else {
+      answer.push({ s: segment.text, t: tradOf(segment), kind: 'answer' });
+    }
+  }
   const usedS = new Set(answer.map((tile) => tile.s));
   const usedT = new Set(answer.map((tile) => tile.t));
-  const nearMiss = [];
-  const add = (tile) => {
-    if (answer.length + nearMiss.length >= total || usedS.has(tile.s) || usedT.has(tile.t)) return;
-    nearMiss.push({ s: tile.s, t: tile.t });
-    usedS.add(tile.s);
-    usedT.add(tile.t);
+  const free = (candidate) => !usedS.has(candidate.s) && !usedT.has(candidate.t);
+  const use = (candidate, kind) => {
+    usedS.add(candidate.s);
+    usedT.add(candidate.t);
+    return { s: candidate.s, t: candidate.t, kind };
   };
-  // One candidate of each list in turn, until all are used.
-  const inTurn = (lists) => {
-    for (let i = 0; lists.some((list) => i < list.length); i++) {
-      for (const list of lists) if (i < list.length) add(list[i]);
+  const d = index.distractors;
+
+  // The distractors of each character of the target.
+  const targetChars = [...word];
+  const targetEntry = target.entry;
+  const targetPinyin = targetEntry ? targetEntry.pinyin.toLowerCase() : null;
+  const targetGloss = targetEntry ? glossOf(targetEntry) : null;
+  const syllables = targetPinyin ? targetPinyin.split(' ') : [];
+  const makesTarget = (i, candidate) => {
+    if (!targetEntry) return false;
+    const text = targetChars.map((char, j) => (j === i ? candidate.s : char)).join('');
+    return (index.bySimp.get(text) ?? []).some(
+      (e) => e.pinyin.toLowerCase() === targetPinyin && glossOf(e) === targetGloss,
+    );
+  };
+  const perChar = targetChars.map((char, i) => {
+    const syllable = syllables.length === targetChars.length ? syllables[i] : null;
+    const sound = syllable ? syllable.replace(/[1-5]$/, '') : null;
+    const homophones = sound ? (index.homophones.get(sound) ?? []) : [];
+    const tone = syllable ? syllable.slice(-1) : null;
+    const shared = new Map();
+    for (const part of d.partsOf.get(char) ?? []) {
+      for (const other of d.byPart.get(part) ?? []) shared.set(other, (shared.get(other) ?? 0) + 1);
     }
-  };
-  const homophonesOfSegment = (segment) => {
-    const chars = [...segment.text];
-    const syllables = segment.entry ? segment.entry.pinyin.toLowerCase().split(' ') : [];
-    if (syllables.length !== chars.length) return [];
-    return chars.map((char, i) => {
-      const tone = syllables[i].slice(-1);
-      const candidates = index.homophones.get(syllables[i].slice(0, -1)) ?? [];
-      return [
-        ...candidates.filter((c) => c.tone === tone),
-        ...candidates.filter((c) => c.tone !== tone),
-      ].filter((c) => c.s !== char);
-    });
-  };
-
-  const segments = sentence.shown;
-  inTurn(homophonesOfSegment(segments[targetIndex]));
-  for (const segment of segments) {
-    const list = index.nearMissLists.find((words) => words.some((w) => w.s === segment.text));
-    if (list) list.forEach(add);
+    const lookalikes = [...shared]
+      .filter(([other]) => other !== char && !(sound && d.chars.get(other).sounds.has(sound)))
+      .sort((a, b) => b[1] - a[1] || d.chars.get(a[0]).rank - d.chars.get(b[0]).rank)
+      .map(([other]) => d.chars.get(other));
+    const sources = {
+      homophone: [
+        ...homophones.filter((c) => c.tone === tone),
+        ...homophones.filter((c) => c.tone !== tone),
+      ][Symbol.iterator](),
+      lookalike: lookalikes[Symbol.iterator](),
+      common: (function* () {
+        const start = seedOf(`${sentence.id}\n${word}\n${i}`) % Math.max(d.commonChars.length, 1);
+        for (const c of rotation(d.commonChars, start)) yield d.chars.get(c);
+      })(),
+    };
+    const next = (kind) => {
+      for (const candidate of sources[kind]) {
+        if (free(candidate) && !makesTarget(i, candidate)) return use(candidate, kind);
+      }
+      return null;
+    };
+    const picked = TARGET_KINDS.map(next).filter(Boolean);
+    for (const kind of TARGET_KINDS) {
+      while (picked.length < TARGET_DISTRACTORS) {
+        const tile = next(kind);
+        if (!tile) break;
+        picked.push(tile);
+      }
+    }
+    return picked;
+  });
+  const forTarget = [];
+  for (let round = 0; round < TARGET_DISTRACTORS; round++) {
+    for (const picked of perChar) if (picked[round]) forTarget.push(picked[round]);
   }
-  inTurn(segments.flatMap((segment, i) => (i === targetIndex ? [] : homophonesOfSegment(segment))));
 
-  const tiles = [...answer, ...nearMiss];
-  return { s: tiles.map((tile) => tile.s).join(''), t: tiles.map((tile) => tile.t).join('') };
+  // One distractor for each other segment.
+  const senses = new Set(sentence.output.flatMap((segment) => sensesOf(segment.e)));
+  const fair = (candidate) =>
+    free(candidate) && !sensesOf(glossOf(candidate.entry)).some((sense) => senses.has(sense));
+  const forSegments = [];
+  const seen = new Set([word]);
+  segments.forEach((segment, i) => {
+    if (forSegments.length >= SEGMENT_DISTRACTORS || seen.has(segment.text)) return;
+    seen.add(segment.text);
+    const list = index.distractorLists.find((words) => words.some((w) => w.s === segment.text)) ?? [];
+    const listWords = list.map((w) => ({ ...w, entry: entryOf(w.s, index) ?? { meaning: '' } }));
+    const sound = segment.entry
+      ? segment.entry.pinyin.toLowerCase().split(' ').map((y) => y.replace(/[1-5]$/, '')).join(' ')
+      : null;
+    const homophoneWords = sound ? (d.homophoneWords.get(sound) ?? []) : [];
+    const common = d.commonWords.get(segment.length) ?? [];
+    const start = seedOf(`${sentence.id}\n${segment.text}\n${i}`) % Math.max(common.length, 1);
+    const candidates = [
+      ...listWords.map((w) => [w, 'list']),
+      ...homophoneWords.map((w) => [w, 'word']),
+    ];
+    let tile = null;
+    for (const [candidate, kind] of candidates) {
+      if (fair(candidate)) {
+        tile = use(candidate, kind);
+        break;
+      }
+    }
+    if (!tile) {
+      for (const candidate of rotation(common, start)) {
+        if (fair(candidate)) {
+          tile = use(candidate, 'word');
+          break;
+        }
+      }
+    }
+    if (tile) forSegments.push(tile);
+  });
+
+  return [...answer, ...forTarget, ...forSegments].slice(0, MAX_TILES);
 }
 
 /** The HSK level at which the grader counts a segment, or null when it does not count. */
@@ -976,8 +1166,11 @@ function reportOf(rows, largest, blocks) {
  *   glossOverrides  { [segment text]: { pinyin, trad?, gloss? } }: the entry and the
  *                 gloss that a segment shows, from sentences/gloss-overrides.json
  *   blocked       [{ id, word?, reason }]: the block list of sentences/blocked.json
- *   nearMiss      { measureWords, aspectWords }: the lists of [{ s, t }] of
+ *   distractorLists      { measureWords, aspectWords }: the lists of [{ s, t }] of
  *                 sentences/near-miss-lists.json, for the tiles (#386)
+ *   parts         { char: [part] }: the first-level parts of the breakdown of
+ *                 each HSK character, with no part of one stroke, for the
+ *                 look-alike tiles (#645)
  *
  * Each sentence goes to every HSK word that it holds and passes the grader
  * for. A generated sentence must pass for its headword, or the build fails.
@@ -995,7 +1188,7 @@ function reportOf(rows, largest, blocks) {
  *
  * Each sentence of a word carries the tiles of tile mode (see tilesOf).
  *
- * Throws on a bad gloss override, on a bad near-miss list, on a bad block entry, on a malformed record, on a generated
+ * Throws on a bad gloss override, on a bad distractor list, on a bad block entry, on a malformed record, on a generated
  * sentence that fails the grader, and on a sentence file over 2 MB. Never
  * throws on coverage.
  */
@@ -1016,15 +1209,17 @@ function buildAll({
   unfilled = [],
   glossOverrides = {},
   blocked = [],
-  nearMiss = {},
+  distractorLists = {},
+  parts = {},
   distractors,
   blockedDistractors = [],
 }) {
   const problems = [];
   const index = indexInputs(dictionary, hsk);
   index.overrides = overridesOf(glossOverrides, index.bySimp, problems);
-  index.nearMissLists = nearMissListsOf(nearMiss, problems);
+  index.distractorLists = distractorListsOf(distractorLists, problems);
   index.homophones = homophonesOf(index.hskBySimp);
+  index.distractors = distractorIndexOf(index.hskBySimp, parts);
   const sentences = uniqueSentences([...generated, ...tatoeba], problems);
   const ids = new Set(sentences.map((sentence) => sentence.id));
   const tatoebaIds = new Set(sentences.filter((s) => s.record.source === 'tatoeba').map((s) => s.id));

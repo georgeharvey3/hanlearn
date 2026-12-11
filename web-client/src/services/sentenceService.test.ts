@@ -65,19 +65,34 @@ describe('sentenceService', () => {
       expect(result.sentence?.chinese.highlight).toEqual([[0, 2]]);
     });
 
-    it('gives the tiles of tile mode in the character set, and none when the build wrote none', async () => {
+    it('gives the tiles of tile mode in the character set with their kinds, and none when the build wrote none', async () => {
       const withTiles = {
-        学生: [{ ...fixture['学生'][0], tiles: { s: '学生们听好了门', t: '學生們聽好了門' } }],
+        学生: [
+          {
+            ...fixture['学生'][0],
+            tiles: [
+              { s: '学', t: '學', kind: 'answer' },
+              { s: '生', t: '生', kind: 'answer' },
+              { s: '们', t: '們', kind: 'answer' },
+              { s: '雪', t: '雪', kind: 'homophone' },
+              { s: '听说', t: '聽說', kind: 'word' },
+            ],
+          },
+        ],
       };
       fetchMock.mockImplementation(async () => jsonResponse(withTiles));
       const { getSegmentedSentence } = await loadService();
 
-      expect((await getSegmentedSentence('学生', 'simp')).sentence?.tiles).toEqual(
-        Array.from('学生们听好了门'),
-      );
-      expect((await getSegmentedSentence('学生', 'trad')).sentence?.tiles).toEqual(
-        Array.from('學生們聽好了門'),
-      );
+      expect((await getSegmentedSentence('学生', 'simp')).sentence?.tiles).toEqual([
+        { text: '学', kind: 'answer' },
+        { text: '生', kind: 'answer' },
+        { text: '们', kind: 'answer' },
+        { text: '雪', kind: 'homophone' },
+        { text: '听说', kind: 'word' },
+      ]);
+      expect(
+        (await getSegmentedSentence('学生', 'trad')).sentence?.tiles?.map((tile) => tile.text),
+      ).toEqual(['學', '生', '們', '雪', '聽說']);
 
       fetchMock.mockImplementation(async () => jsonResponse(fixture));
       const fresh = await loadService();

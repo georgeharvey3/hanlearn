@@ -297,13 +297,26 @@ sound off, Comprehend shows the Chinese, and Compose takes the keyboard.
 
 In **tile mode**, the learner builds the Compose answer from **tiles**. A
 switch on the Compose screen selects the **free answer** (keyboard or mic) or
-tile mode, and `localStorage` keeps the choice. A **tile** holds one character
-in the character set of the learner. The build writes the tiles of each
-sentence. A sentence with more than 20 characters, not counting punctuation, has no tile mode.
+tile mode, and `localStorage` keeps the choice. A **tile** is one segment of
+the sentence or one character of the target word, in the character set of the
+learner. The build writes the tiles of each sentence. A sentence with more than
+20 characters, not counting punctuation, has no tile mode. A board holds at most
+24 tiles.
 
-The **answer tiles** are the characters of the sentence. A **near-miss tile**
-is a character that the answer does not hold: a homophone, or another word of
-the measure word list or the aspect word list.
+An **answer tile** is a tile that the answer uses: one segment of the sentence,
+as the splitter cuts it, or one character of the target word. A **distractor
+tile** is a tile that the answer does not use. Each one has a kind:
+
+- A target character gets a `homophone` (the same syllable in any tone), a
+  `lookalike` (an HSK character that shares a part of the breakdown and has
+  another syllable) and a `common` character (from HSK 1–3).
+- Each other segment gets a `list` word (from the measure word list or the
+  aspect word list), or a `word` (a homophone word or a common HSK word).
+
+The **cue** names the target word on the Compose task: its pinyin and the first
+sense of the meaning of the learner. The hanzi of the target shows only after
+the task ends. The **hint panel** of the Compose tab never shows the target
+word.
 
 An **attempt** is one answer that the learner checks in the Compose tab: a free
 answer or a tile answer.

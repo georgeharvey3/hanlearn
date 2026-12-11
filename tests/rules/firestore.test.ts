@@ -979,9 +979,9 @@ describe("sentenceLog", () => {
     await assertFails(setDoc(ref(db, path), noPick));
   });
 
-  it("accepts the version 3 entry of a free Compose answer, with its attempts", async () => {
+  it("accepts the version 4 entry of a free Compose answer, with its attempts", async () => {
     const free = attemptsEntry();
-    expect(free).toMatchObject({ version: 3, gaveUp: false });
+    expect(free).toMatchObject({ version: 4, gaveUp: false });
     expect(free).not.toHaveProperty("answer");
     await assertSucceeds(setDoc(ref(db, path), free));
     await assertSucceeds(
@@ -1006,7 +1006,7 @@ describe("sentenceLog", () => {
     await assertFails(setDoc(ref(db, path), noInput));
   });
 
-  it("rejects a version 3 entry with no attempt, too many, or a bad attempt", async () => {
+  it("rejects a version 4 entry with no attempt, too many, or a bad attempt", async () => {
     const free = attemptsEntry();
     const attempt = { answer: "我", answerMs: 1200, lookups: 0 };
     await assertFails(setDoc(ref(db, path), { ...free, attempts: [] }));
@@ -1034,7 +1034,7 @@ describe("sentenceLog", () => {
     await assertFails(setDoc(ref(db, path), { ...free, attempts: ["我"] }));
   });
 
-  it("rejects a version 3 entry with a wrong field type, an old field, or another tab", async () => {
+  it("rejects a version 4 entry with a wrong field type, an old field, or another tab", async () => {
     const free = attemptsEntry();
     await assertFails(setDoc(ref(db, path), { ...free, gaveUp: "no" }));
     await assertFails(setDoc(ref(db, path), { ...free, lookups: 1.5 }));
@@ -1043,10 +1043,18 @@ describe("sentenceLog", () => {
     await assertFails(setDoc(ref(db, path), { ...free, version: 2 }));
   });
 
-  it("accepts the version 3 entry of a tile answer, with its input and its tiles", async () => {
-    const tiles = "书我输看树吃".split("");
-    const tileEntry = attemptsEntry({ input: "tiles", tiles });
-    expect(tileEntry).toMatchObject({ version: 3, input: "tiles", tiles });
+  it("accepts the version 4 entry of a tile answer, with its input and its tiles with their kinds", async () => {
+    const tiles = [
+      { text: "我", kind: "answer" },
+      { text: "书", kind: "answer" },
+      { text: "输", kind: "homophone" },
+      { text: "你", kind: "lookalike" },
+      { text: "吃", kind: "common" },
+      { text: "过", kind: "list" },
+      { text: "他们", kind: "word" },
+    ] as const;
+    const tileEntry = attemptsEntry({ input: "tiles", tiles: [...tiles] });
+    expect(tileEntry).toMatchObject({ version: 4, input: "tiles", tiles });
     await assertSucceeds(setDoc(ref(db, path), tileEntry));
     // The longest entry stays inside the limit of 1000 expressions.
     await assertSucceeds(
@@ -1054,15 +1062,26 @@ describe("sentenceLog", () => {
         ref(db, "users/user-1/sentenceLog/log-2"),
         attemptsEntry({
           input: "tiles",
-          tiles: Array.from({ length: 28 }, () => "我"),
+          tiles: Array.from({ length: 24 }, () => ({ text: "我们", kind: "answer" as const })),
           attempts: Array.from({ length: 10 }, () => ({ answer: "我".repeat(20), answerMs: 1, lookups: 0 })),
         }),
       ),
     );
   });
 
-  it("rejects a bad input, tiles with no input, more than 28 tiles, or a version 2 tile answer", async () => {
-    const tileEntry = attemptsEntry({ input: "tiles", tiles: ["我"] });
+  it("still accepts the version 3 entry of a tile answer, with plain tiles, from a bundle before #645", async () => {
+    const tileEntry = { ...attemptsEntry(), version: 3, input: "tiles", tiles: "书我输看树吃".split("") };
+    await assertSucceeds(setDoc(ref(db, path), tileEntry));
+    await assertSucceeds(
+      setDoc(ref(db, "users/user-1/sentenceLog/log-2"), {
+        ...tileEntry,
+        tiles: Array.from({ length: 28 }, () => "我"),
+      }),
+    );
+  });
+
+  it("rejects a bad input, tiles with no input, too many tiles, or a version 2 tile answer", async () => {
+    const tileEntry = attemptsEntry({ input: "tiles", tiles: [{ text: "我", kind: "answer" }] });
     await assertFails(setDoc(ref(db, path), { ...tileEntry, input: "voice" }));
     const { input: _input, ...noInput } = tileEntry;
     await assertFails(setDoc(ref(db, path), noInput));
@@ -1071,8 +1090,11 @@ describe("sentenceLog", () => {
     await assertFails(
       setDoc(ref(db, path), {
         ...tileEntry,
-        tiles: Array.from({ length: 29 }, () => "我"),
+        tiles: Array.from({ length: 25 }, () => ({ text: "我", kind: "answer" })),
       }),
+    );
+    await assertFails(
+      setDoc(ref(db, path), { ...tileEntry, version: 3, tiles: Array.from({ length: 29 }, () => "我") }),
     );
     await assertFails(
       setDoc(ref(db, path), {

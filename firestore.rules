@@ -346,18 +346,23 @@ service cloud.firestore {
           && data.revealed is bool;
       }
 
-      // Version 3: a Compose grade, with each attempt (#597). Rules have
-      // no loop, so each of the at most 10 attempts is checked by its index. The
-      // limit of 1000 expressions in one evaluation allows no more than about 10.
+      // Version 3: a Compose grade, with each attempt (#597). Version 4 logs
+      // the kind of each tile (#645). A bundle from before #645 still writes
+      // version 3. Rules have no loop, so each of the at most 10 attempts is
+      // checked by its index. The limit of 1000 expressions in one evaluation
+      // allows no more than about 10.
       function isAttemptsLogEntry(data) {
-        return data.version == 3
+        return data.version in [3, 4]
           && data.keys().hasOnly(['version', 'date', 'reviewedAt', 'wordId', 'sentenceId', 'tab', 'grade', 'mode', 'gaveUp', 'lookups', 'attempts', 'input', 'tiles'])
           && data.keys().hasAll(['version', 'date', 'reviewedAt', 'wordId', 'sentenceId', 'tab', 'grade', 'mode', 'gaveUp', 'lookups', 'attempts'])
           && data.tab == 'compose'
-          // A tile answer names its input and logs the tiles shown: at most 28 (#386).
+          // A tile answer names its input and logs the tiles shown: at most
+          // 28 at version 3 (#386), and 24 at version 4 (#645). The rules do
+          // not check each tile: 24 more checks pass the limit of 1000.
           && ('input' in data) == ('tiles' in data)
           && (!('input' in data)
-            || (data.input == 'tiles' && data.tiles is list && data.tiles.size() <= 28))
+            || (data.input == 'tiles' && data.tiles is list
+              && data.tiles.size() <= (data.version == 3 ? 28 : 24)))
           && data.gaveUp is bool
           && data.attempts is list
           && data.attempts.size() >= 1

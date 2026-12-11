@@ -29,7 +29,7 @@ import {
   matchEnglishToSentenceWords,
   resolveSentence,
 } from '../../utils/sentenceUtils';
-import { ComposeAttempt, ComposeInput } from '../../utils/sentencePracticeDocuments';
+import { ComposeAttempt, ComposeInput, Tile } from '../../utils/sentencePracticeDocuments';
 import { AttemptMark, checkAttempt } from '../../utils/answerCompare';
 import {
   dropSlot,
@@ -80,10 +80,13 @@ interface Loaded {
   /** The pinyin line, read from the simplified text (#492). */
   pinyin: string;
   english: string;
-  /** The words of the sentence with an entry, for the hints of the English words. */
+  /**
+   * The words of the sentence with an entry, for the hints of the English
+   * words. The target is never one: a hint must not give the answer (#645).
+   */
   words: SentenceWord[];
   /** The tiles in screen order, or null for a sentence with no tile mode. */
-  tiles: string[] | null;
+  tiles: Tile[] | null;
   /** The segments in order, for the pinyin over each word after a match. */
   segments: { text: string; pinyin: string; isTarget: boolean }[];
 }
@@ -113,11 +116,13 @@ const TILE_GAP = 6;
 
 const tileRowSx = { display: 'flex', flexWrap: 'wrap', gap: `${TILE_GAP}px` } as const;
 
-/** One tile: a character on a key, large enough to tap. */
+/** One tile: a character or a segment on a key, large enough to tap. */
 const tileSx = {
-  width: 44,
+  minWidth: 44,
   height: 44,
-  p: 0,
+  boxSizing: 'border-box',
+  px: 1,
+  py: 0,
   border: `1px solid ${colors.borderStrong}`,
   borderRadius: 1,
   bgcolor: colors.white,
@@ -269,7 +274,9 @@ const ComposeTask: React.FC<Props> = ({
         chinese: found.chinese.sentence,
         pinyin: resolved.chinese.pinyin,
         english: found.english.sentence,
-        words: resolved.chinese.words.filter((w): w is SentenceWord => typeof w !== 'string'),
+        words: resolved.chinese.words.filter(
+          (w): w is SentenceWord => typeof w !== 'string' && w.simp !== word.simp,
+        ),
         // A new order on each visit. The build writes no tiles for a sentence
         // with more than 20 characters.
         tiles: tiles ? shuffleTiles(tiles) : null,
@@ -346,7 +353,7 @@ const ComposeTask: React.FC<Props> = ({
 
   const tiles = sentence?.tiles ?? null;
   const tileMode = input === 'tiles' && tiles !== null;
-  const tileAnswer = tiles ? placed.map((i) => tiles[i]).join('') : '';
+  const tileAnswer = tiles ? placed.map((i) => tiles[i].text).join('') : '';
 
   const onInput = (next: ComposeInput) => {
     setInput(next);
@@ -401,6 +408,8 @@ const ComposeTask: React.FC<Props> = ({
   };
 
   const target = word[charSet];
+  /** The first sense of the learner's meaning: the amended one, if the learner set it. */
+  const gloss = parseMeanings(word.ammended_meaning || word.meaning)[0] ?? '';
 
   if (load === 'error') {
     return <TaskLoadError word={target} onSkip={onSkip} onRetry={fetchSentence} />;
@@ -737,20 +746,37 @@ const ComposeTask: React.FC<Props> = ({
             </Box>
           )}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-            <Overline component="span">{copy.sentence.mustUse}</Overline>
+            <Overline component="span" sx={{ flex: 'none' }}>
+              {copy.sentence.mustUse}
+            </Overline>
+            {/* The cue names the target by its sound and its sense, so the
+                learner recalls its characters. The hanzi shows after the task
+                ends (#645). */}
             <Box
               component="span"
-              lang="zh"
               sx={{
+                display: 'inline-flex',
+                flexWrap: 'wrap',
+                alignItems: 'baseline',
+                columnGap: 1,
                 px: 1.25,
                 py: 0.5,
                 border: `2px solid ${colors.primaryLight}`,
                 borderRadius: '3px',
                 color: colors.primaryLight,
-                ...hanziSx(26, { lineHeight: 1.1 }),
               }}
             >
-              {target}
+              {matched && (
+                <Box component="span" lang="zh" sx={hanziSx(26, { lineHeight: 1.1 })}>
+                  {target}
+                </Box>
+              )}
+              <Box component="span" lang="zh-Latn" sx={{ fontSize: 18, fontWeight: 600 }}>
+                {formatPinyin(word.pinyin)}
+              </Box>
+              <Box component="span" sx={{ fontSize: 15, color: colors.textSecondary }}>
+                {gloss}
+              </Box>
             </Box>
           </Box>
         </StudyCard>
@@ -795,13 +821,13 @@ const ComposeTask: React.FC<Props> = ({
                     key={index}
                     component="button"
                     type="button"
-                    aria-label={copy.sentence.removeTile(tiles[index])}
+                    aria-label={copy.sentence.removeTile(tiles[index].text)}
                     {...dragHandlers('placed', at, () =>
                       setPlaced((prev) => prev.filter((_, i) => i !== at)),
                     )}
                     sx={dragSx(dragged)}
                   >
-                    {tiles[index]}
+                    {tiles[index].text}
                   </Box>
                 );
               })}
@@ -836,7 +862,7 @@ const ComposeTask: React.FC<Props> = ({
                     {...dragHandlers('left', index, () => setPlaced((prev) => [...prev, index]))}
                     sx={dragSx(drag?.source === 'left' && drag.at === index)}
                   >
-                    {tile}
+                    {tile.text}
                   </Box>
                 ),
               )}

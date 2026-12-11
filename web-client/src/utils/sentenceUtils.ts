@@ -1,6 +1,7 @@
 import { searchWord } from '../services/dictionaryService';
 import { Word } from '../types/models';
 import { sentencePinyin, toneMarks } from './pinyinMarks';
+import type { Tile } from './sentencePracticeDocuments';
 
 /**
  * One segment of a sentence file: the simplified and traditional text, the
@@ -45,11 +46,11 @@ export interface SegmentedSentence {
     highlight: number[][];
   };
   /**
-   * The tiles of tile mode in the character set, one character each, in the
-   * order of the build: the answer tiles, then the near-miss tiles. None for
-   * a sentence with no tile mode (#386).
+   * The tiles of tile mode in the character set, in the order of the build:
+   * the answer tiles, then the distractor tiles. None for a sentence with no
+   * tile mode (#386, #645).
    */
-  tiles?: string[];
+  tiles?: Tile[];
   /**
    * The false English readings of the sentence, for the options of the
    * Comprehend tab, less the ones that the learner reported on this device (#601).

@@ -755,20 +755,133 @@ describe('the Compose tab', () => {
     });
   });
 
+  describe('the cue', () => {
+    /** 学习 with its pinyin and meaning, as the collection holds it. */
+    const LEARN: Word = { ...STUDY, pinyin: 'xue2 xi2', meaning: 'to learn/to study' };
+    /** The cue of the target: the box after the "Must use" label. */
+    const cue = () => screen.getByText('Must use').nextElementSibling as HTMLElement;
+
+    it('names the target by its pinyin and the first sense of its meaning, not its hanzi', async () => {
+      setQueue([LEARN]);
+      renderTab('compose', false);
+
+      await screen.findByLabelText('Your answer');
+      expect(within(cue()).getByText('xué xí')).toBeInTheDocument();
+      expect(within(cue()).getByText('to learn')).toBeInTheDocument();
+      expect(cue()).not.toHaveTextContent('学习');
+    });
+
+    it('uses the amended meaning of the learner', async () => {
+      setQueue([{ ...LEARN, ammended_meaning: 'to study hard/to cram' }]);
+      renderTab('compose', false);
+
+      await screen.findByLabelText('Your answer');
+      expect(within(cue()).getByText('to study hard')).toBeInTheDocument();
+      expect(within(cue()).queryByText('to learn')).not.toBeInTheDocument();
+    });
+
+    it('gives the same cue in tile mode', async () => {
+      const user = userEvent.setup();
+      vi.mocked(getSegmentedSentence).mockImplementation(async (simp, _charSet, id) => {
+        const found = sentenceOf(simp, id ?? 'none');
+        return {
+          ...found,
+          sentence: { ...found.sentence, tiles: [{ text: '我', kind: 'answer' as const }] },
+        };
+      });
+      setQueue([LEARN]);
+      renderTab('compose', false);
+
+      await user.click(await screen.findByRole('button', { name: 'Tiles' }));
+      expect(within(cue()).getByText('xué xí')).toBeInTheDocument();
+      expect(within(cue()).getByText('to learn')).toBeInTheDocument();
+      expect(cue()).not.toHaveTextContent('学习');
+    });
+
+    it('shows the hanzi of the target after a match', async () => {
+      const user = userEvent.setup();
+      setQueue([LEARN]);
+      renderTab('compose', false);
+
+      await user.type(await screen.findByLabelText('Your answer'), '我学习中文');
+      await user.click(screen.getByRole('button', { name: 'Check' }));
+
+      await screen.findByText('Right');
+      expect(cue()).toHaveTextContent('学习');
+    });
+
+    it('leaves the target out of the hint panel, and keeps the other words', async () => {
+      const user = userEvent.setup();
+      // The sentence holds the target twice: 我学习中文，你也学习。
+      vi.mocked(getSegmentedSentence).mockResolvedValue({
+        sentence: {
+          id: 's-学习',
+          chinese: {
+            sentence: '我学习中文，你也学习。',
+            simplified: '我学习中文，你也学习。',
+            highlight: [[1, 3]],
+            segments: [
+              { s: '我', t: '我', p: 'wǒ', e: 'I; me' },
+              { s: '学习', t: '学习', p: 'xué xí', e: 'to learn; to study' },
+              { s: '中文', t: '中文', p: 'Zhōng wén', e: 'Chinese' },
+              { s: '，', t: '，', p: '', e: '' },
+              { s: '你', t: '你', p: 'nǐ', e: 'you' },
+              { s: '也', t: '也', p: 'yě', e: 'also' },
+              { s: '学习', t: '学习', p: 'xué xí', e: 'to learn; to study' },
+              { s: '。', t: '。', p: '', e: '' },
+            ],
+            targetIndex: 1,
+          },
+          english: { sentence: 'I study Chinese, and you study too.', highlight: [] },
+        },
+        totalCount: 1,
+      });
+      setQueue([LEARN]);
+      renderTab('compose', false);
+
+      const [study] = await screen.findAllByRole('button', { name: 'study: show Chinese' });
+      await user.click(study);
+      expect(screen.getByText('No translation found')).toBeInTheDocument();
+      expect(screen.queryByText('学习')).not.toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'Chinese,: show Chinese' }));
+      expect(screen.getByText('中文')).toBeInTheDocument();
+      expect(screen.queryByText('学习')).not.toBeInTheDocument();
+    });
+  });
+
   describe('in tile mode', () => {
-    // The answer tiles of 我学习中文。, then the near-miss tiles.
-    const TILES = Array.from('我学习中文写字闻觉门');
+    // The answer tiles of 我学习中文。: the other segments whole, the target
+    // one per character. Then the distractor tiles.
+    const TILES = [
+      { text: '我', kind: 'answer' },
+      { text: '学', kind: 'answer' },
+      { text: '习', kind: 'answer' },
+      { text: '中文', kind: 'answer' },
+      { text: '雪', kind: 'homophone' },
+      { text: '字', kind: 'lookalike' },
+      { text: '门', kind: 'common' },
+      { text: '他', kind: 'word' },
+      { text: '英文', kind: 'word' },
+    ] as const;
     const withTiles = () =>
       vi.mocked(getSegmentedSentence).mockImplementation(async (simp, _charSet, id) => {
         const found = sentenceOf(simp, id ?? 'none');
-        return { ...found, sentence: { ...found.sentence, tiles: TILES } };
+        return { ...found, sentence: { ...found.sentence, tiles: [...TILES] } };
       });
     const tileButton = (char: string) =>
       within(screen.getByRole('group', { name: 'Tiles left' })).getByRole('button', {
         name: char,
       });
+    /** Place the tiles of a text: a segment tile whole, else one character. */
     const placeTiles = async (user: ReturnType<typeof userEvent.setup>, text: string) => {
-      for (const char of Array.from(text)) await user.click(tileButton(char));
+      let rest = text;
+      while (rest) {
+        const tile =
+          TILES.find((t) => rest.startsWith(t.text) && t.text.length > 1)?.text ?? rest[0];
+        await user.click(tileButton(tile));
+        rest = rest.slice(tile.length);
+      }
     };
 
     it('reveals a first-attempt match, saves it right, and saves the tiles shown', async () => {
@@ -799,7 +912,11 @@ describe('the Compose tab', () => {
         lookups: 0,
         attempts: [{ answer: '我学习中文', answerMs: expect.any(Number), lookups: 0 }],
       });
-      expect([...('tiles' in saved ? (saved.tiles ?? []) : [])].sort()).toEqual([...TILES].sort());
+      // The tiles shown, each with its kind.
+      const logged = 'tiles' in saved ? (saved.tiles ?? []) : [];
+      expect([...logged].sort((a, b) => a.text.localeCompare(b.text))).toEqual(
+        [...TILES].sort((a, b) => a.text.localeCompare(b.text)),
+      );
 
       await user.click(screen.getByRole('button', { name: 'Next' }));
       expect(await screen.findByText(/1 right/)).toBeInTheDocument();
@@ -851,8 +968,7 @@ describe('the Compose tab', () => {
       // The tiles after it stay in place.
       await user.click(screen.getByRole('button', { name: 'Remove 学' }));
       await user.click(screen.getByRole('button', { name: 'Remove 习' }));
-      await user.click(screen.getByRole('button', { name: 'Remove 中' }));
-      await user.click(screen.getByRole('button', { name: 'Remove 文' }));
+      await user.click(screen.getByRole('button', { name: 'Remove 中文' }));
       await placeTiles(user, '我学习中文');
       await user.click(screen.getByRole('button', { name: 'Check' }));
 
@@ -891,16 +1007,16 @@ describe('the Compose tab', () => {
       renderTab('compose', false);
 
       await user.click(await screen.findByRole('button', { name: 'Tiles' }));
-      await placeTiles(user, '文我学习中');
+      await placeTiles(user, '中文我学习');
       // jsdom gives each tile an empty box at 0, 0, so a drop to the right goes at the end.
-      const dragged = screen.getByRole('button', { name: 'Remove 文' });
+      const dragged = screen.getByRole('button', { name: 'Remove 中文' });
       await user.pointer([
         { keys: '[MouseLeft>]', target: dragged, coords: { clientX: 0, clientY: 0 } },
         { target: dragged, coords: { clientX: 10, clientY: 0 } },
         { keys: '[/MouseLeft]', target: dragged, coords: { clientX: 10, clientY: 0 } },
       ]);
 
-      expect(screen.getByRole('button', { name: 'Remove 文' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Remove 中文' })).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: 'Check' }));
       await screen.findByText('Right');
       expect(saveGrade).toHaveBeenCalledWith(
