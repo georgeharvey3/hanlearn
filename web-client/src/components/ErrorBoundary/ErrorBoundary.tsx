@@ -1,6 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import * as Sentry from '@sentry/react';
 
+import { reportError } from '../../services/errorReporting';
 import { PageError } from '../UI/PageState/PageState';
 
 interface Props {
@@ -34,8 +34,9 @@ class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     console.error('[ErrorBoundary] Caught error:', error, errorInfo);
-    Sentry.captureException(error, {
-      contexts: { react: { componentStack: errorInfo.componentStack } },
+    reportError(error, {
+      feature: 'render',
+      context: { componentStack: errorInfo.componentStack },
     });
     this.props.onError?.(error, errorInfo);
   }

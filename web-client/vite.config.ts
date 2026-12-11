@@ -2,6 +2,7 @@
 import { execSync } from 'node:child_process';
 import { defineConfig, type Plugin, type PluginOption } from 'vite';
 import react from '@vitejs/plugin-react';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
 
 /**
  * The identity of one build.
@@ -46,6 +47,31 @@ export default defineConfig(async () => {
   const buildId = resolveBuildId();
   const plugins: PluginOption[] = [react(), versionStamp(buildId)];
 
+  // Only the production deploy sets SENTRY_AUTH_TOKEN, so local, PR and
+  // staging builds make no source maps and upload nothing. Staging also keeps
+  // no Sentry DSN (deploy-staging.yml), so it sends no events (#646).
+  const uploadSourceMaps = Boolean(process.env.SENTRY_AUTH_TOKEN);
+  if (uploadSourceMaps) {
+    plugins.push(
+      sentryVitePlugin({
+        org: 'hanlearn',
+        project: 'hanlearn',
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        telemetry: false,
+        // The release is the build id, as in version.json, sentry.ts and the
+        // SENTRY_RELEASE of the Cloud Functions: one id names one deploy.
+        release: { name: buildId, setCommits: { auto: true, ignoreMissing: true } },
+        // The maps stay off Hosting: the public must not read the full source.
+        // firebase.json also ignores **/*.map, in case the upload fails.
+        sourcemaps: { filesToDeleteAfterUpload: ['dist/**/*.map'] },
+        // A failed upload costs readable stack traces, never the deploy.
+        errorHandler: (err) => {
+          console.warn('[sentry-vite-plugin]', err);
+        },
+      }),
+    );
+  }
+
   if (process.env.ANALYZE === 'true') {
     const { visualizer } = await import('rollup-plugin-visualizer');
     plugins.push(
@@ -64,7 +90,7 @@ export default defineConfig(async () => {
     },
     build: {
       outDir: 'dist',
-      sourcemap: 'hidden',
+      sourcemap: uploadSourceMaps ? 'hidden' : false,
       rollupOptions: {
         output: {
           manualChunks: {
