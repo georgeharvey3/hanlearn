@@ -65,6 +65,25 @@ describe('matchesBank', () => {
     expect(matchesBank(w, '图guan', today)).toBe(false);
   });
 
+  it('obeys the tones of the query, as the dictionary search does', () => {
+    expect(matchesBank(w, '图shu1', today)).toBe(true);
+    expect(matchesBank(w, '图shu4', today)).toBe(false);
+    expect(matchesBank(w, 'shū guǎn', today)).toBe(true);
+    expect(matchesBank(w, 'shu1guan3', today)).toBe(true);
+    expect(matchesBank(w, 'shu4', today)).toBe(false);
+    expect(matchesBank(w, 'tú', today)).toBe(true);
+    expect(matchesBank(w, 'tù', today)).toBe(false);
+  });
+
+  it('matches ü only with ü, and a bare u with both', () => {
+    const nv = { ...w, simp: '女人', trad: '女人', pinyin: 'nǚ rén', meaning: 'woman' };
+    expect(matchesBank(nv, 'nü3', today)).toBe(true);
+    expect(matchesBank(nv, 'nu3', today)).toBe(true);
+    expect(matchesBank(nv, '女ren2', today)).toBe(true);
+    const nu = { ...nv, simp: '努力', trad: '努力', pinyin: 'nǔ lì' };
+    expect(matchesBank(nu, 'nü3', today)).toBe(false);
+  });
+
   it('finds a word by its meaning, in any case', () => {
     expect(matchesBank(w, 'Libr', today)).toBe(true);
   });

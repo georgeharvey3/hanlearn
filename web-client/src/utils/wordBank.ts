@@ -5,6 +5,7 @@
 import { Word } from '../types/models';
 import { isNewWord } from './directions';
 import { ALL_LISTS_ID, DEFAULT_LIST_ID } from './activeList';
+import { PinyinQuery, readPinyin, runEnds, syllablesOf } from './pinyinMatch';
 
 /**
  * A word due within this many days shows no characters, pinyin or meaning on
@@ -43,31 +44,39 @@ const fold = (text: string): string =>
 const HAN_PART = /[㐀-䶿一-鿿豈-﫿]|[\ud840-\ud87f][\udc00-\udfff]/;
 const PARTS = new RegExp(`${HAN_PART.source}|(?:(?!${HAN_PART.source})[^])+`, 'g');
 
+type Part = { han: string } | { pinyin: PinyinQuery };
+
+/** The parts of a query: each Han character, and each run of pinyin. */
+function partsOf(query: string): Part[] | null {
+  const parts: Part[] = [];
+  for (const part of query.match(PARTS) ?? []) {
+    if (HAN_PART.test(part)) {
+      parts.push({ han: part });
+    } else if (part.trim()) {
+      const pinyin = readPinyin(part);
+      if (!pinyin) return null;
+      parts.push({ pinyin });
+    }
+  }
+  return parts;
+}
+
 /**
- * Whether a query that mixes hanzi and pinyin, such as "图shu", matches the
- * word somewhere in it: each character matches its own syllable, and each run
- * of letters matches whole syllables, the last run also part of one. Tones
- * do not count.
+ * Whether the parts match the word somewhere in it, by the rule of the
+ * dictionary search: each character matches its own syllable, each run of
+ * pinyin matches whole syllables, and the last run can stop inside one.
+ * Tones count when the query gives them.
  */
-function matchesMixed(word: Word, query: string): boolean {
-  const parts = (query.match(PARTS) ?? [])
-    .map((part) =>
-      HAN_PART.test(part) ? { han: part } : { letters: fold(part).replace(/[^a-zü]/g, '') },
-    )
-    .filter((part) => 'han' in part || part.letters);
-  const syllables = word.pinyin.split(/\s+/).map(fold).filter(Boolean);
+function matchesParts(word: Word, parts: Part[]): boolean {
+  const syllables = syllablesOf(word.pinyin);
   const fits = (chars: string[], at: number, i: number): boolean => {
     if (i === parts.length) return true;
     const part = parts[i];
     if ('han' in part) return chars[at] === part.han && fits(chars, at + 1, i + 1);
-    let spelled = '';
-    for (let end = at; end < syllables.length; end++) {
-      spelled += syllables[end];
-      if (spelled === part.letters && fits(chars, end + 1, i + 1)) return true;
-      if (i === parts.length - 1 && spelled.startsWith(part.letters)) return true;
-      if (spelled.length >= part.letters.length) return false;
-    }
-    return false;
+    const last = i === parts.length - 1;
+    return runEnds(syllables, at, part.pinyin, last).some(
+      (end) => end === -1 || fits(chars, end, i + 1),
+    );
   };
   return [word.simp, word.trad].some((form) => {
     const chars = Array.from(form);
@@ -86,12 +95,16 @@ export function matchesBank(word: Word, query: string, today: Date = new Date())
   if (!q) return false;
   if (word.simp.includes(q) || word.trad.includes(q)) return true;
   if (isCovered(word, today)) return false;
-  if (HAN_PART.test(q) && /[a-zü]/.test(fold(q))) return matchesMixed(word, q);
   const folded = fold(q);
-  return (
-    fold(word.pinyin).includes(folded) ||
-    fold(word.ammended_meaning || word.meaning).includes(folded)
-  );
+  if (fold(word.ammended_meaning || word.meaning).includes(folded)) return true;
+  if (HAN_PART.test(q)) {
+    const parts = partsOf(q);
+    return !!parts && matchesParts(word, parts);
+  }
+  // A pinyin query with a tone obeys the tone, as the dictionary search does.
+  const pinyin = readPinyin(q);
+  if (pinyin && pinyin.tones.length > 0) return matchesParts(word, [{ pinyin }]);
+  return fold(word.pinyin).includes(folded);
 }
 
 /**
