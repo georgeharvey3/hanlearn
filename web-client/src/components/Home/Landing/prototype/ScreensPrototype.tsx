@@ -195,14 +195,47 @@ const screens: React.FC<{ width: number }>[] = [TestScreen, BreakdownScreen, Sen
 // as the five-ways and features sections do today. The scroll traces only the
 // character; the phone is live from the start and plays on its own clock.
 
-const TRACE = [0.0, 0.45] as const;
+/**
+ * How far a section has come up into view: 0 when its top meets the bottom
+ * of the screen, 1 when its top meets the top bar and it fills the screen.
+ */
+const useEntrance = (ref: React.RefObject<HTMLDivElement | null>, topBar: number) => {
+  const [t, setT] = React.useState(0);
+  React.useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      const h = window.innerHeight;
+      setT(Math.min(1, Math.max(0, (h - top) / (h - topBar))));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [ref, topBar]);
+  return t;
+};
+
+// The trace starts once the glyph is a little way onto the screen.
+const TRACE = [0.15, 1] as const;
 
 const sectionBg = [CELADON, colors.paper, CELADON];
 
 const ScreenSection: React.FC<{ i: number; strokes: CharStrokes | null }> = ({ i, strokes }) => {
   const { phone, topBar } = useGutter();
   const scale = useStageScale();
-  const { ref, progress: p } = useSectionProgress(topBar);
+  const { ref } = useSectionProgress(topBar);
+  const p = useEntrance(ref, topBar);
   const item = text.items[i];
   const Screen = screens[i];
   // Phone first on a phone; on a wide screen the phone alternates sides.
@@ -443,6 +476,10 @@ const MiniSentence: React.FC = () => (
 
 const FanVisual: React.FC = () => {
   const { phone } = useGutter();
+  // The phone under the pointer, or null. Hovering the fan spreads it; the
+  // hovered phone lifts and straightens a little, the others dim. No phone
+  // changes its place in the stack.
+  const [hover, setHover] = React.useState<number | null>(null);
   const jump = (i: number) =>
     document.getElementById(`screen-${i}`)?.scrollIntoView({ behavior: 'smooth' });
   // Back to front: breakdown left, sentences right, test in front.
@@ -451,41 +488,71 @@ const FanVisual: React.FC = () => {
     { i: 2, El: MiniSentence, x: 140, r: 9, z: 1 },
     { i: 0, El: MiniTest, x: 0, r: 0, z: 2 },
   ];
+  const open = hover !== null;
   return (
     <Box
+      onMouseLeave={() => setHover(null)}
       sx={{
         position: 'relative',
         width: 470,
-        height: phoneHeight(230) + 40,
+        height: phoneHeight(230) + 70,
         flexShrink: 0,
         zoom: phone ? 0.72 : 1,
       }}
     >
-      {fan.map(({ i, El, x, r, z }) => (
-        <ButtonBase
-          key={i}
-          onClick={() => jump(i)}
-          aria-label={text.items[i].title}
-          sx={{
-            position: 'absolute',
-            left: '50%',
-            top: z === 2 ? 0 : 30,
-            zIndex: z,
-            borderRadius: '44px',
-            transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)`,
-            transition: 'transform 250ms ease-out',
-            '&:hover': {
-              transform: `translateX(calc(-50% + ${x * 1.08}px)) rotate(${r}deg) translateY(-8px)`,
-            },
-            '@keyframes fanIn': {
-              from: { transform: 'translateX(-50%) rotate(0deg)', opacity: z === 2 ? 1 : 0 },
-            },
-            animation: 'fanIn 700ms cubic-bezier(.2,.8,.2,1) 200ms backwards',
-          }}
-        >
-          <El />
-        </ButtonBase>
-      ))}
+      {fan.map(({ i, El, x, r, z }) => {
+        const on = hover === i;
+        const spread = open ? 1.18 : 1;
+        const tilt = on ? r * 0.4 : open ? r * 1.25 : r;
+        const lift = on ? -18 : 0;
+        return (
+          <ButtonBase
+            key={i}
+            onClick={() => jump(i)}
+            onMouseEnter={() => setHover(i)}
+            onFocus={() => setHover(i)}
+            onBlur={() => setHover(null)}
+            aria-label={text.items[i].title}
+            sx={{
+              position: 'absolute',
+              left: '50%',
+              top: z === 2 ? 0 : 30,
+              zIndex: z,
+              borderRadius: '44px',
+              flexDirection: 'column',
+              transition: 'transform 350ms cubic-bezier(.2,.8,.2,1), filter 250ms',
+              '@keyframes fanIn': {
+                from: { transform: 'translateX(-50%) rotate(0deg)', opacity: z === 2 ? 1 : 0 },
+              },
+              animation: 'fanIn 700ms cubic-bezier(.2,.8,.2,1) 200ms backwards',
+            }}
+            style={{
+              transform: `translateX(calc(-50% + ${x * spread}px)) translateY(${lift}px) rotate(${tilt}deg)`,
+              filter: open && !on ? 'saturate(0.6) brightness(0.96)' : 'none',
+            }}
+          >
+            <El />
+            <Box
+              sx={{
+                mt: 1.5,
+                px: 1.5,
+                py: 0.5,
+                borderRadius: '14px',
+                bgcolor: colors.primaryDark,
+                color: colors.white,
+                fontFamily: fonts.body,
+                fontSize: 13,
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                transition: 'opacity 200ms, transform 200ms',
+              }}
+              style={{ opacity: on ? 1 : 0, transform: `translateY(${on ? 0 : -6}px)` }}
+            >
+              {text.items[i].title}
+            </Box>
+          </ButtonBase>
+        );
+      })}
     </Box>
   );
 };
