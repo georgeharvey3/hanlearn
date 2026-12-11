@@ -3,7 +3,7 @@
 // WordRow. Pick a winner, fold it into WordRow.tsx, then delete this file.
 import React, { useCallback, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { Box, Button, ButtonBase, IconButton, Menu, MenuItem } from '@mui/material';
+import { Box, Button, ButtonBase, IconButton } from '@mui/material';
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import VolumeUpOutlinedIcon from '@mui/icons-material/VolumeUpOutlined';
 import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
@@ -11,7 +11,6 @@ import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import MoreHorizRoundedIcon from '@mui/icons-material/MoreHorizRounded';
 
 import MeaningEditor from '../UI/MeaningEditor/MeaningEditor';
 import { Overline, hanziSx } from '../Test/Study/parts';
@@ -417,9 +416,17 @@ export const VariantB: React.FC<WordRowProps> = (p) => {
 // beside it, the level as a labelled pip bar. One primary action (Details),
 // and the rare ones (lists, remove) behind a "more" menu.
 
+const squareSx = {
+  width: 40,
+  height: 40,
+  flexShrink: 0,
+  borderRadius: 2,
+  border: `1px solid ${colors.borderStrong}`,
+  color: colors.text,
+} as const;
+
 export const VariantC: React.FC<WordRowProps> = (p) => {
   const r = useRow(p);
-  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   if (r.covered || !p.open) {
     return (
       <Box sx={{ borderBottom: `1px solid ${colors.divider}` }}>
@@ -485,20 +492,33 @@ export const VariantC: React.FC<WordRowProps> = (p) => {
       </Box>
       <LeechLine r={r} />
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-        <IconButton
-          onClick={r.play}
-          disabled={r.playing}
-          aria-label={t.play}
-          sx={{
-            width: 40,
-            height: 40,
-            borderRadius: 2,
-            border: `1px solid ${colors.borderStrong}`,
-            color: colors.text,
-          }}
-        >
+        <IconButton onClick={r.play} disabled={r.playing} aria-label={t.play} sx={squareSx}>
           <VolumeUpOutlinedIcon />
         </IconButton>
+        {p.lists.length > 1 && (
+          <ButtonBase
+            onClick={() => p.onEditLists(p.word)}
+            aria-label={t.editLists}
+            sx={{
+              ...squareSx,
+              width: 'auto',
+              minWidth: 0,
+              flexShrink: 1,
+              px: 1.25,
+              gap: 0.75,
+              fontFamily: fonts.body,
+              fontSize: 14,
+            }}
+          >
+            <FolderOutlinedIcon sx={{ fontSize: 18, flexShrink: 0 }} />
+            <Box
+              component="span"
+              sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+            >
+              {r.listNames.join(', ')}
+            </Box>
+          </ButtonBase>
+        )}
         <Button
           component={RouterLink}
           to={r.detailsTo}
@@ -506,6 +526,7 @@ export const VariantC: React.FC<WordRowProps> = (p) => {
           disableElevation
           sx={{
             ml: 'auto',
+            flexShrink: 0,
             height: 40,
             px: 2,
             borderRadius: 2,
@@ -519,48 +540,12 @@ export const VariantC: React.FC<WordRowProps> = (p) => {
           {t.proto.open}
         </Button>
         <IconButton
-          onClick={(e) => setAnchor(e.currentTarget)}
-          aria-label={t.proto.more}
-          sx={{
-            width: 40,
-            height: 40,
-            borderRadius: 2,
-            border: `1px solid ${colors.borderStrong}`,
-            color: colors.text,
-          }}
+          onClick={() => p.onRemove(p.word)}
+          aria-label={r.removeLabel}
+          sx={{ ...squareSx, color: colors.primaryLight }}
         >
-          <MoreHorizRoundedIcon />
+          <DeleteOutlineRoundedIcon />
         </IconButton>
-        <Menu anchorEl={anchor} open={!!anchor} onClose={() => setAnchor(null)}>
-          {p.lists.length > 1 && (
-            <MenuItem
-              onClick={() => {
-                setAnchor(null);
-                p.onEditLists(p.word);
-              }}
-              sx={{ fontFamily: fonts.body, gap: 1.5 }}
-            >
-              <FolderOutlinedIcon sx={{ fontSize: 18 }} />
-              {t.editLists}
-              <Box
-                component="span"
-                sx={{ ml: 'auto', pl: 2, fontSize: 12, color: colors.textSecondary }}
-              >
-                {r.listNames.join(', ')}
-              </Box>
-            </MenuItem>
-          )}
-          <MenuItem
-            onClick={() => {
-              setAnchor(null);
-              p.onRemove(p.word);
-            }}
-            sx={{ fontFamily: fonts.body, gap: 1.5, color: colors.primaryLight }}
-          >
-            <DeleteOutlineRoundedIcon sx={{ fontSize: 18 }} />
-            {r.removeLabel}
-          </MenuItem>
-        </Menu>
       </Box>
     </Box>
   );

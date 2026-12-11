@@ -434,7 +434,6 @@ export const copy = {
     details: 'Details',
     // PROTOTYPE (word row variants): labels of the throwaway variants.
     proto: {
-      more: 'More actions',
       level: 'Level',
       due: 'Next review',
       lists: 'Lists',
@@ -442,7 +441,7 @@ export const copy = {
       open: 'Open word page',
       previous: 'Previous variant',
       next: 'Next variant',
-      names: { current: 'Current', A: 'Toolbar', B: 'Settings rows', C: 'Card + menu' } as Record<
+      names: { current: 'Current', A: 'Toolbar', B: 'Settings rows', C: 'Card' } as Record<
         string,
         string
       >,
