@@ -307,7 +307,7 @@ describe('AddWords — the search', () => {
     expect(window.history.state.state).toEqual({ entry: hao4 });
   });
 
-  it('adds an entry in one tap and marks it Added', async () => {
+  it('adds an entry in one tap and moves it to the bank', async () => {
     renderBank([farWord]);
     await screen.findByText('附近');
     mockedWordService.searchWord.mockResolvedValue([hao, hao4]);
@@ -318,19 +318,23 @@ describe('AddWords — the search', () => {
     await waitFor(() =>
       expect(mockedWordService.addWordToList).toHaveBeenCalledWith('test-user-123', hao, 'default'),
     );
-    expect(await screen.findByText('Added')).toBeInTheDocument();
+    expect(await screen.findByText('In your bank')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add 好, hǎo' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Add 好, hào' })).toBeInTheDocument();
-    expect(screen.getByText('In your bank')).toBeInTheDocument();
   });
 
-  it('marks an entry the bank already holds as Added', async () => {
+  it('leaves out of the dictionary an entry the bank already holds', async () => {
     renderBank([farWord]);
     await screen.findByText('附近');
     mockedWordService.searchWord.mockResolvedValue([{ ...farWord, id: 999 }]);
 
     await searchFor('附近');
-    expect(await screen.findByText('Added')).toBeInTheDocument();
+    await waitFor(() => expect(mockedWordService.searchWord).toHaveBeenCalled());
+    expect(await screen.findByText('In your bank')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Add 附近/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Dictionary' })).not.toBeInTheDocument();
+    expect(screen.queryByText(/No entry for/)).not.toBeInTheDocument();
+    expect(screen.getAllByText('附近')).toHaveLength(1);
   });
 
   it('keeps a word due soon covered when the search finds it', async () => {
@@ -339,7 +343,11 @@ describe('AddWords — the search', () => {
     mockedWordService.searchWord.mockResolvedValue([{ ...dueWord, id: 999 }]);
 
     await searchFor('认识');
-    expect(await screen.findByText('Added')).toBeInTheDocument();
+    await waitFor(() => expect(mockedWordService.searchWord).toHaveBeenCalled());
+    expect(
+      await screen.findByRole('button', { name: 'Due soon. Show the word' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/No entry for/)).not.toBeInTheDocument();
     expect(screen.queryByText('rèn shi')).not.toBeInTheDocument();
     expect(screen.queryByText('to know')).not.toBeInTheDocument();
   });
@@ -442,7 +450,7 @@ describe('AddWords — the search', () => {
   });
 
   it('puts the bank words above the dictionary entries', async () => {
-    const entry = word('附近', 'fù jìn', 'nearby', 1, 0);
+    const entry = word('附', 'fù', 'to attach', 1, 0);
     renderBank([farWord]);
     await screen.findByText('附近');
     mockedWordService.searchWord.mockResolvedValue([entry]);
