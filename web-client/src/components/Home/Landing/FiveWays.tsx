@@ -24,7 +24,7 @@ const directions: { q: Face; a: Face }[] = [
   { q: 'char', a: 'pinyin' },
   { q: 'meaning', a: 'char' },
 ];
-const steps = directions.map((d, i) => ({ ...d, label: copy.landing.fiveWays.steps[i] }));
+export const steps = directions.map((d, i) => ({ ...d, label: copy.landing.fiveWays.steps[i] }));
 const faceLabel = copy.landing.fiveWays.faces;
 
 type Side = 'question' | 'answer';
@@ -47,7 +47,7 @@ const DirectionFace: React.FC<{ face: Face; side: Side }> = ({ face, side }) => 
 );
 
 /** A direction, "Characters → Meaning", with an icon for the arrow. */
-const Direction: React.FC<{ q: Face; a: Face }> = ({ q, a }) => (
+export const Direction: React.FC<{ q: Face; a: Face }> = ({ q, a }) => (
   <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center' }}>
     <DirectionFace face={q} side="question" />
     <ArrowForwardRounded aria-hidden sx={{ fontSize: '1.15em', mx: '0.4em', opacity: 0.7 }} />

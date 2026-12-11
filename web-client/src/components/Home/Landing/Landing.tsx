@@ -166,7 +166,7 @@ const Landing: React.FC = () => {
   if (!import.meta.env.PROD && variant && variant !== 'current') {
     return (
       <>
-        <ScreensPrototype finale={<PaintingFinale />} />
+        <ScreensPrototype key={variant} variant={variant} finale={<PaintingFinale />} />
         {switcher}
       </>
     );

@@ -680,12 +680,15 @@ export const copy = {
     // PROTOTYPE: the landing page as three app screens (?variant=A|B|C).
     screens: {
       items: [
-        { glyph: '测', title: 'Test', body: 'Each word comes back just before you forget it.' },
+        { glyph: '测', title: 'Test', body: 'Each word, tested in five directions.' },
         { glyph: '拆', title: 'Character breakdown', body: 'Tap a part to see what it means.' },
         { glyph: '句', title: 'Comprehend and compose', body: 'Read and write sentences.' },
       ],
       comprehend: 'Comprehend',
       compose: 'Compose',
+      progressTitle: 'Your words',
+      words: (n: number) => `${n} words`,
+      dueTomorrow: (n: number) => `${n} due tomorrow`,
     },
     // The Analects' opening line: learn, and review in time.
     proverb: '学而时习之',

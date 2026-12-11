@@ -12,7 +12,8 @@ import { useGutter, useStageScale } from './motion';
  * screen by itself until the visitor taps it and answers for real. Under it,
  * the facts.
  */
-const ProductHero: React.FC = () => {
+// PROTOTYPE: `visual` replaces the phone.
+const ProductHero: React.FC<{ visual?: React.ReactNode }> = ({ visual }) => {
   const { phone, topBar } = useGutter();
   const scale = useStageScale();
   return (
@@ -69,7 +70,7 @@ const ProductHero: React.FC = () => {
               </Box>
               <Ctas align={phone ? 'center' : 'flex-start'} />
             </Box>
-            <HeroPhone width={phone ? 280 : 310} />
+            {visual ?? <HeroPhone width={phone ? 280 : 310} />}
           </Box>
 
           <Box
