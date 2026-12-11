@@ -3,7 +3,8 @@
 // WordRow. Pick a winner, fold it into WordRow.tsx, then delete this file.
 import React, { useCallback, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { Box, Button, ButtonBase, IconButton } from '@mui/material';
+import { Box, Button, ButtonBase, Checkbox, IconButton, Menu, MenuItem } from '@mui/material';
+import ArrowDropDownRoundedIcon from '@mui/icons-material/ArrowDropDownRounded';
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import VolumeUpOutlinedIcon from '@mui/icons-material/VolumeUpOutlined';
 import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
@@ -35,6 +36,8 @@ export interface WordRowProps {
   onToggle: () => void;
   onMeaningChange: (id: number, meaning: string) => void;
   onEditLists: (word: Word) => void;
+  /** Variant C saves the lists from its dropdown, with no dialog. */
+  onSetLists?: (word: Word, listIds: string[]) => void;
   onRemove: (word: Word) => void;
 }
 
@@ -425,6 +428,86 @@ const squareSx = {
   color: colors.text,
 } as const;
 
+/**
+ * The lists of the word as a dropdown of check boxes, in place of the dialog.
+ * A tap changes the selection only. The menu saves once, when it closes, so a
+ * learner who ticks three lists gets one write and one toast. Every word is in
+ * at least one list, so the last box stays ticked.
+ */
+const ListsDropdown: React.FC<{ p: WordRowProps; names: string[] }> = ({ p, names }) => {
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [checked, setChecked] = useState<string[]>([]);
+  const open = (e: React.MouseEvent<HTMLElement>) => {
+    setChecked(listIdsOf(p.word));
+    setAnchor(e.currentTarget);
+  };
+  const close = () => {
+    setAnchor(null);
+    const before = listIdsOf(p.word);
+    const after = p.lists.map((l) => l.id).filter((id) => checked.includes(id));
+    const same = before.length === after.length && after.every((id) => before.includes(id));
+    if (!same) p.onSetLists?.(p.word, after);
+  };
+  const toggle = (id: string) =>
+    setChecked((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
+  return (
+    <>
+      <ButtonBase
+        onClick={open}
+        aria-label={t.editLists}
+        aria-haspopup="menu"
+        aria-expanded={!!anchor}
+        sx={{
+          ...squareSx,
+          width: 'auto',
+          minWidth: 0,
+          flexShrink: 1,
+          pl: 1.25,
+          pr: 0.5,
+          gap: 0.75,
+          fontFamily: fonts.body,
+          fontSize: 14,
+        }}
+      >
+        <FolderOutlinedIcon sx={{ fontSize: 18, flexShrink: 0 }} />
+        <Box
+          component="span"
+          sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+        >
+          {names.join(', ')}
+        </Box>
+        <ArrowDropDownRoundedIcon
+          sx={{ flexShrink: 0, transform: anchor ? 'rotate(180deg)' : 'none' }}
+        />
+      </ButtonBase>
+      <Menu
+        anchorEl={anchor}
+        open={!!anchor}
+        onClose={close}
+        slotProps={{ paper: { sx: { minWidth: 200, borderRadius: 2 } } }}
+      >
+        {p.lists.map((list) => {
+          const on = checked.includes(list.id);
+          const locked = on && checked.length === 1;
+          return (
+            <MenuItem
+              key={list.id}
+              role="menuitemcheckbox"
+              aria-checked={on}
+              disabled={locked}
+              onClick={() => toggle(list.id)}
+              sx={{ fontFamily: fonts.body, fontSize: 15, minHeight: 44, pl: 0.5, pr: 2 }}
+            >
+              <Checkbox checked={on} tabIndex={-1} disableRipple size="small" />
+              {list.name}
+            </MenuItem>
+          );
+        })}
+      </Menu>
+    </>
+  );
+};
+
 export const VariantC: React.FC<WordRowProps> = (p) => {
   const r = useRow(p);
   if (r.covered || !p.open) {
@@ -495,30 +578,7 @@ export const VariantC: React.FC<WordRowProps> = (p) => {
         <IconButton onClick={r.play} disabled={r.playing} aria-label={t.play} sx={squareSx}>
           <VolumeUpOutlinedIcon />
         </IconButton>
-        {p.lists.length > 1 && (
-          <ButtonBase
-            onClick={() => p.onEditLists(p.word)}
-            aria-label={t.editLists}
-            sx={{
-              ...squareSx,
-              width: 'auto',
-              minWidth: 0,
-              flexShrink: 1,
-              px: 1.25,
-              gap: 0.75,
-              fontFamily: fonts.body,
-              fontSize: 14,
-            }}
-          >
-            <FolderOutlinedIcon sx={{ fontSize: 18, flexShrink: 0 }} />
-            <Box
-              component="span"
-              sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-            >
-              {r.listNames.join(', ')}
-            </Box>
-          </ButtonBase>
-        )}
+        {p.lists.length > 1 && <ListsDropdown p={p} names={r.listNames} />}
         <Button
           component={RouterLink}
           to={r.detailsTo}

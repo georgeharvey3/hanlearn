@@ -24,12 +24,13 @@ import {
   VariantC,
   WORD_ROW_VARIANTS,
   WORD_ROW_VARIANT_NAMES,
+  WordRowProps,
 } from '../../components/AddWords/WordRowVariants.prototype';
 import PrototypeSwitcher, {
   useVariant,
 } from '../../components/UI/PrototypeSwitcher/PrototypeSwitcher';
 
-const ROW_BY_VARIANT: Record<string, typeof WordRow> = {
+const ROW_BY_VARIANT: Record<string, React.FC<WordRowProps>> = {
   current: WordRow,
   A: VariantA,
   B: VariantB,
@@ -407,6 +408,7 @@ const AddWords: React.FC<Props> = ({
       onToggle={() => toggle(w.id)}
       onMeaningChange={onPostMeaningUpdate}
       onEditLists={editLists}
+      onSetLists={(word, listIds) => onSetListsOfWord(word.id, listIds)}
       onRemove={removeWord}
     />
   );
