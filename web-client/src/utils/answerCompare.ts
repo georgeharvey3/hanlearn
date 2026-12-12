@@ -14,6 +14,47 @@ export interface AttemptCheck {
   match: boolean;
   /** The marks of the normalized attempt, in reading order. */
   marks: AttemptMark[];
+  /**
+   * The marks in the tiles of a tile answer: one group for each tile, and one
+   * for each gap. A free answer has one group for each mark.
+   */
+  groups: AttemptMark[][];
+}
+
+/**
+ * The marks of an attempt in the tiles that made it, so the last attempt
+ * keeps the segments of the tiles (a two-character tile stays one box).
+ * `lengths` is the count of normalized characters of each tile. A gap splits
+ * a tile, because the missing characters fall inside it. When the lengths do
+ * not add up to the marked characters, each mark is its own group.
+ */
+export function groupMarks(marks: AttemptMark[], lengths: number[] | null): AttemptMark[][] {
+  const chars = marks.filter((mark) => mark.kind !== 'gap').length;
+  const total = (lengths ?? []).reduce((sum, n) => sum + n, 0);
+  if (!lengths || total !== chars) return marks.map((mark) => [mark]);
+  const groups: AttemptMark[][] = [];
+  const rest = lengths.filter((n) => n > 0);
+  let tile = 0;
+  let current: AttemptMark[] = [];
+  let left = rest[0] ?? 0;
+  for (const mark of marks) {
+    if (mark.kind === 'gap') {
+      if (current.length > 0) groups.push(current);
+      current = [];
+      groups.push([mark]);
+      continue;
+    }
+    current.push(mark);
+    left--;
+    if (left === 0) {
+      groups.push(current);
+      current = [];
+      tile++;
+      left = rest[tile] ?? 0;
+    }
+  }
+  if (current.length > 0) groups.push(current);
+  return groups;
 }
 
 /**
@@ -236,12 +277,19 @@ export async function checkAttempt(
   attempt: string,
   reference: string,
   charSet: CharSet,
+  /** The texts of the placed tiles, in answer order, for a tile answer. */
+  tiles?: string[],
 ): Promise<AttemptCheck> {
-  const [attemptText, referenceText] = await Promise.all([
+  const [attemptText, referenceText, ...tileTexts] = await Promise.all([
     toCharSet(attempt, charSet),
     toCharSet(reference, charSet),
+    ...(tiles ?? []).map((tile) => toCharSet(tile, charSet)),
   ]);
   const target = normalizeAnswer(referenceText, referenceText);
   const answer = normalizeAnswer(attemptText, referenceText);
-  return { match: target !== '' && answer === target, marks: alignAttempt(answer, target) };
+  const marks = alignAttempt(answer, target);
+  const lengths = tiles
+    ? tileTexts.map((text) => Array.from(normalizeAnswer(text, referenceText)).length)
+    : null;
+  return { match: target !== '' && answer === target, marks, groups: groupMarks(marks, lengths) };
 }
