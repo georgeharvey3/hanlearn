@@ -3,7 +3,7 @@ import { Box, ButtonBase } from '@mui/material';
 
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
-import { checkTones } from '../../utils/pinyinMarks';
+import { checkTones, formatPinyin } from '../../utils/pinyinMarks';
 import { MicButton, hanziSx } from './Study/parts';
 import { WRITER_SIZE } from './handwriting';
 import TonePicker from './TonePicker';
@@ -215,6 +215,9 @@ const AnswerInput: React.FC<AnswerInputProps> = ({
   const graded = state.outcome !== null;
   const known = state.outcome === 'pass' || state.outcome === 'lapse';
   const wrong = state.result === copy.test.status.tryAgain;
+  // A pinyin attempt shows as the Pinyin tones setting writes it, once the
+  // learner is no longer typing it.
+  const shown = (text: string) => (state.answerCategory === 'pinyin' ? formatPinyin(text) : text);
 
   // A reveal after "I don't know" has the answer on the card. The attempt the
   // learner made, if any, shows struck through for comparison.
@@ -226,7 +229,7 @@ const AnswerInput: React.FC<AnswerInputProps> = ({
       >
         <Box sx={{ fontSize: 13, color: colors.textSecondary }}>{copy.test.youTyped}</Box>
         <Box sx={{ fontSize: 18, color: colors.textSecondary, textDecoration: 'line-through' }}>
-          {state.answerInput}
+          {shown(state.answerInput)}
         </Box>
       </Box>
     );
@@ -247,7 +250,7 @@ const AnswerInput: React.FC<AnswerInputProps> = ({
           color: colors.primaryDark,
         }}
       >
-        {state.answerInput}
+        {shown(state.answerInput)}
       </Box>
     );
   } else if (state.toneSyllables) {
@@ -294,7 +297,7 @@ const AnswerInput: React.FC<AnswerInputProps> = ({
                 : undefined
             }
           >
-            {syllable}
+            {shown(syllable)}
           </Box>
         ))}
       </ButtonBase>
