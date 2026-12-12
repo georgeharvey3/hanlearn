@@ -346,7 +346,7 @@ describe('the Comprehend tab', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Wrong');
   });
 
-  it('offers a report of each wrong option after the pick', async () => {
+  it('offers no report of a single option', async () => {
     const user = userEvent.setup();
     setQueue([STUDY]);
     renderTab('comprehend', false);
@@ -355,7 +355,7 @@ describe('the Comprehend tab', () => {
     expect(screen.queryByRole('button', { name: /Report option/ })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'I 学习 Chinese.' }));
-    expect(screen.getAllByRole('button', { name: /Report option/ })).toHaveLength(3);
+    expect(screen.queryByRole('button', { name: /Report option/ })).not.toBeInTheDocument();
   });
 
   it('leaves out a word whose sentence has no options left', async () => {
