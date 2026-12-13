@@ -1525,6 +1525,7 @@ module.exports = {
   buildExampleSentences,
   creditKey,
   sentenceId,
+  SENTENCE_TARGET,
   toneMarks,
   glossOf,
   LENGTH_CAPS,

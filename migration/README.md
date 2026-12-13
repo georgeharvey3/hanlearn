@@ -345,13 +345,16 @@ The script needs `service-account.json`, the same as `export-review-log.js`. Git
 
 A learner can report a bad sentence from the sentence stages (#469). Each report goes to `users/{userId}/sentenceReports/{sentenceId}`. A learner can also report one option of the Comprehend tab (#601). This report has the stage `option` and goes to `users/{userId}/sentenceReports/{sentenceId}-{distractorId}`.
 
-1. Run `node export-sentence-reports.js`. It writes `sentence-reports.csv`, with one row for each reported sentence or option and the most reported first.
-2. For a wrong pinyin or gloss, add an override to `sentences/gloss-overrides.json`.
-3. For a bad generated sentence, change it or remove it in `sentences/generated.json`.
-4. For an option that is also a true reading, add the pair to `sentences/blocked-distractors.json`. Then run `node write-distractors.js`.
-5. Run `npm run build:dict`.
+A Claude Code session handles the reports. `sentences/REPORTS.md` is the prompt and the procedure.
 
-The script needs `service-account.json`, the same as `export-review-log.js`. Git ignores the CSV file.
+1. Run `node sentence-reports.js`. It writes the reports that `sentences/handled-reports.json` does not record to `sentences/scratch/report-batch.json`. A report comes back when a learner reports the sentence again after its triage.
+2. The session gives each line an action: block the sentence, block the credit, block the option, fix the gloss, or keep.
+3. Run `node sentence-reports.js --done`. It writes the blocks and the handled reports. A bad generated sentence leaves `sentences/generated.json`. Each word that the blocks leave short goes to `sentences/scratch/refill.json`, with 3 new rounds of the accept script.
+4. The session writes the new sentences with `sentences/GENERATE.md`.
+5. Run `node sentence-reports.js --check`. It fails while a word of the refill is short.
+6. After a blocked option, run `node write-distractors.js`. Then run `npm run build:dict`.
+
+The rules are pure, in `sentenceReports.js`. `node export-sentence-reports.js` still writes all the reports to `sentence-reports.csv`, the most reported first. Both scripts need `service-account.json`, the same as `export-review-log.js`. Git ignores the CSV file.
 
 ## Review Log Report
 
