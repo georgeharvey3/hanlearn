@@ -261,6 +261,7 @@
     {"id":"d703b8aa5c","reason":"The English is wrong: the eraser falls on the floor.","simp":"橡皮擦掉地上就很难找到了。"},
     {"id":"d7dfe9afa6","reason":"The sentence is a fragment with no subject.","simp":"随氧化变成蓝色，最终呈现出鲜艳的红紫色。"},
     {"id":"d8255e1403","word":"松","reason":"The gloss gives loose, but 松树 is a pine tree.","simp":"我喜欢松树林。"},
+    {"id":"d9a7a8eef1","reason":"The sentence is literary: 通衢 is a classical word for a main road, and the English hides it as publicly.","simp":"然后又把各书名揭示通衢，永远禁止贩卖。"},
     {"id":"db0b71c1c9","reason":"The English is wrong: 签到 is to sign in.","simp":"我正要去签到。"},
     {"id":"db35d9d4aa","word":"可口","reason":"可口 is part of the name 可口可乐.","simp":"他们喝可口可乐。"},
     {"id":"de71bf8f1f","reason":"The English is wrong: the Chinese asks whether you are able.","simp":"你有能力去做这个吗？"},

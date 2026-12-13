@@ -2,7 +2,7 @@
 
 The build of `npm run build:dict` writes this report. The sentences come from native writers on Tatoeba and from generation (ADR 0020). A word is filled when it has 3 sentences.
 
-The counts are after the block list of `blocked.json`. The block list drops 106 sentences and 188 credits.
+The counts are after the block list of `blocked.json`. The block list drops 107 sentences and 188 credits.
 
 ## HSK words
 

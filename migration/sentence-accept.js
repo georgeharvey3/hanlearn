@@ -96,4 +96,6 @@ function accept(candidates) {
   if (newlyFailed.length > 0) console.log(`Unfilled after ${MAX_ROUNDS} rounds: ${newlyFailed.join(', ')}`);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { formatGenerated };
