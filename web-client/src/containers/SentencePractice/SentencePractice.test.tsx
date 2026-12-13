@@ -950,6 +950,10 @@ describe('the Compose tab', () => {
       const marks = await screen.findByRole('group', { name: 'Last attempt' });
       expect(within(marks).getByLabelText('我: misplaced')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Remove 我' })).toBeInTheDocument();
+      // The marks keep the segments of the tiles: 中文 is one box, 学 and 习 two.
+      const box = (label: string) => within(marks).getByLabelText(label).parentElement;
+      expect(box('中: placed')).toBe(box('文: placed'));
+      expect(box('学: placed')).not.toBe(box('习: placed'));
       // One task has one input.
       expect(screen.queryByRole('button', { name: 'Free answer' })).not.toBeInTheDocument();
       expect(saveGrade).not.toHaveBeenCalled();
