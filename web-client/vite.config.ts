@@ -62,8 +62,9 @@ export default defineConfig(async () => {
         // SENTRY_RELEASE of the Cloud Functions: one id names one deploy.
         release: { name: buildId, setCommits: { auto: true, ignoreMissing: true } },
         // The maps stay off Hosting: the public must not read the full source.
-        // firebase.json also ignores **/*.map, in case the upload fails.
-        sourcemaps: { filesToDeleteAfterUpload: ['dist/**/*.map'] },
+        // `delete` removes every map from dist/, also when the upload fails.
+        // firebase.json also ignores **/*.map.
+        sourcemaps: { delete: true },
         // A failed upload costs readable stack traces, never the deploy.
         errorHandler: (err) => {
           console.warn('[sentry-vite-plugin]', err);

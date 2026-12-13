@@ -432,20 +432,6 @@ const ComprehendTask: React.FC<Props> = ({
                     {isAnswer ? copy.sentence.answerOption : copy.sentence.pickedOption}
                   </Box>
                 )}
-                {hasPicked && !isAnswer && (
-                  <ReportSentenceButton
-                    key={`${word.id}-${sentence.id}-${option.id}`}
-                    report={{
-                      sentenceId: sentence.id,
-                      word: word.simp,
-                      stage: 'option',
-                      distractorId: option.id,
-                      sentence: sentence.chinese.sentence,
-                      english: option.english,
-                    }}
-                    sx={{ alignSelf: 'flex-end', mt: -0.5 }}
-                  />
-                )}
               </React.Fragment>
             );
           })}

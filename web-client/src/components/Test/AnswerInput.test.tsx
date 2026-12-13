@@ -9,7 +9,7 @@
  */
 import React from 'react';
 import { screen, fireEvent, render } from '@testing-library/react';
-import { vi, describe, it, expect, beforeEach } from 'vitest';
+import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 
 vi.mock('./constants', () => ({
   beep: { play: vi.fn() },
@@ -188,7 +188,32 @@ describe('AnswerInput — after a miss', () => {
       true,
     );
     expect(screen.getByText('You typed')).toBeInTheDocument();
-    expect(screen.getByText('peng2 yu3')).toBeInTheDocument();
+    expect(screen.getByText('péng yǔ')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Record speech' })).not.toBeInTheDocument();
+  });
+});
+
+describe('AnswerInput — the pinyin tones setting', () => {
+  afterEach(() => localStorage.removeItem('pinyinStyle'));
+
+  it('shows a known pinyin answer with tone marks', () => {
+    renderAnswerInput({
+      answerCategory: 'pinyin',
+      answerInput: 'hun4 zhuo2',
+      outcome: 'pass',
+      result: 'Correct',
+    });
+    expect(screen.getByText('hùn zhuó')).toBeInTheDocument();
+  });
+
+  it('shows a known pinyin answer with tone numbers when the setting asks', () => {
+    localStorage.setItem('pinyinStyle', 'numbers');
+    renderAnswerInput({
+      answerCategory: 'pinyin',
+      answerInput: 'hun4 zhuo2',
+      outcome: 'pass',
+      result: 'Correct',
+    });
+    expect(screen.getByText('hun4 zhuo2')).toBeInTheDocument();
   });
 });

@@ -3,17 +3,12 @@
  * row per sentence, the most reported first. See issue #469.
  *
  * A learner reports a sentence from the sentence stages. The report goes to
- * `users/{userId}/sentenceReports/{sentenceId}`. To fix a sentence, change or
- * remove it in `sentences/generated.json`, or add a gloss override to
- * `sentences/gloss-overrides.json`, and run `npm run build:dict`.
+ * `users/{userId}/sentenceReports/{sentenceId}`. A learner can also report one
+ * option of the Comprehend tab, with the stage `option` (#601), under
+ * `users/{userId}/sentenceReports/{sentenceId}-{distractorId}`.
  *
- * A learner can also report one option of the Comprehend tab, with the stage
- * `option` (#601). The report goes to
- * `users/{userId}/sentenceReports/{sentenceId}-{distractorId}` and gets a row
- * of its own, with its distractorId and the English of the option. To remove
- * the option for every learner, add the pair to
- * `sentences/blocked-distractors.json`, run `node write-distractors.js`, and
- * run `npm run build:dict`.
+ * To fix the reports, run sentence-reports.js instead: see
+ * sentences/REPORTS.md. This script gives all the reports, handled or not.
  *
  * Prerequisites:
  *   1. `npm install` in this directory
@@ -30,6 +25,7 @@
 const fs = require("fs");
 const path = require("path");
 const admin = require("firebase-admin");
+const { reportRows } = require("./sentenceReports");
 
 const COLUMNS = [
   "sentenceId",
@@ -55,43 +51,6 @@ const toCsv = (rows) =>
 function argument(flag) {
   const index = process.argv.indexOf(flag);
   return index === -1 ? undefined : process.argv[index + 1];
-}
-
-/**
- * One row per sentence, and one per reported option: the reports of all
- * learners, the most reported first.
- */
-function reportRows(reports) {
-  const bySentence = new Map();
-  for (const report of reports) {
-    const key = report.distractorId
-      ? `${report.sentenceId}-${report.distractorId}`
-      : report.sentenceId;
-    const row = bySentence.get(key) ?? {
-      sentenceId: report.sentenceId,
-      distractorId: report.distractorId ?? "",
-      word: report.word,
-      sentence: report.sentence,
-      english: report.english,
-      stages: new Set(),
-      reports: 0,
-      lastReported: "",
-    };
-    row.reports += 1;
-    row.stages.add(report.stage);
-    const at = report.reportedAt?.toDate?.().toISOString() ?? "";
-    if (at > row.lastReported) row.lastReported = at;
-    bySentence.set(key, row);
-  }
-  return [...bySentence.values()]
-    .sort(
-      (a, b) =>
-        b.reports - a.reports ||
-        (a.sentenceId !== b.sentenceId
-          ? a.sentenceId < b.sentenceId ? -1 : 1
-          : a.distractorId < b.distractorId ? -1 : 1),
-    )
-    .map((row) => ({ ...row, stages: [...row.stages].sort().join(" ") }));
 }
 
 async function main() {

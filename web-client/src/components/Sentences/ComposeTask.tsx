@@ -210,8 +210,11 @@ const ComposeTask: React.FC<Props> = ({
   const [input, setInput] = useState<ComposeInput>(readComposeInput);
   /** The placed tiles, as indices into the tiles, in answer order. */
   const [placed, setPlaced] = useState<number[]>([]);
-  /** The marks of the latest wrong attempt, or null before the first check. */
-  const [marks, setMarks] = useState<AttemptMark[] | null>(null);
+  /**
+   * The marks of the latest wrong attempt in the tiles that made it, or null
+   * before the first check.
+   */
+  const [marks, setMarks] = useState<AttemptMark[][] | null>(null);
   const [checking, setChecking] = useState(false);
   /** The last attempt, which the reveal shows. */
   const [lastAttempt, setLastAttempt] = useState('');
@@ -395,12 +398,17 @@ const ComposeTask: React.FC<Props> = ({
     lookupsAtCheck.current = lookups.current;
     setChecking(true);
     // The first compare loads the converter of the traditional set.
-    const check = await checkAttempt(answer, sentence.chinese, charSet);
+    const check = await checkAttempt(
+      answer,
+      sentence.chinese,
+      charSet,
+      tileMode && tiles ? placed.map((i) => tiles[i].text) : undefined,
+    );
     if (!mounted.current) return;
     setChecking(false);
     setMessage('');
     if (check.match) finish(false);
-    else setMarks(check.marks);
+    else setMarks(check.groups);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -646,20 +654,35 @@ const ComposeTask: React.FC<Props> = ({
         role="group"
         aria-label={copy.sentence.lastAttempt}
         lang="zh"
-        sx={{ mt: 1, display: 'flex', flexWrap: 'wrap', gap: 0.5 }}
+        sx={{ mt: 1, display: 'flex', flexWrap: 'wrap', gap: 0.75 }}
       >
-        {marks.map((mark, i) =>
-          mark.kind === 'gap' ? (
+        {marks.map((group, i) =>
+          group.length === 1 && group[0].kind === 'gap' ? (
             <Box key={i} component="span" role="img" aria-label={copy.sentence.gap} sx={gapSx} />
           ) : (
+            // One tile: its characters side by side in one box, each with its mark.
             <Box
               key={i}
               component="span"
-              role="img"
-              aria-label={copy.sentence[mark.kind](mark.char)}
-              sx={{ ...markBoxSx, ...markSx[mark.kind] }}
+              sx={{ display: 'inline-flex', borderRadius: '3px', overflow: 'hidden' }}
             >
-              {mark.char}
+              {group.map((mark, j) =>
+                mark.kind === 'gap' ? null : (
+                  <Box
+                    key={j}
+                    component="span"
+                    role="img"
+                    aria-label={copy.sentence[mark.kind](mark.char)}
+                    sx={{
+                      ...markBoxSx,
+                      ...markSx[mark.kind],
+                      ...(group.length > 1 && { borderRadius: 0 }),
+                    }}
+                  >
+                    {mark.char}
+                  </Box>
+                ),
+              )}
             </Box>
           ),
         )}

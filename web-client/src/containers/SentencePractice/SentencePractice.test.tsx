@@ -346,7 +346,7 @@ describe('the Comprehend tab', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Wrong');
   });
 
-  it('offers a report of each wrong option after the pick', async () => {
+  it('offers no report of a single option', async () => {
     const user = userEvent.setup();
     setQueue([STUDY]);
     renderTab('comprehend', false);
@@ -355,7 +355,7 @@ describe('the Comprehend tab', () => {
     expect(screen.queryByRole('button', { name: /Report option/ })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'I 学习 Chinese.' }));
-    expect(screen.getAllByRole('button', { name: /Report option/ })).toHaveLength(3);
+    expect(screen.queryByRole('button', { name: /Report option/ })).not.toBeInTheDocument();
   });
 
   it('leaves out a word whose sentence has no options left', async () => {
@@ -950,6 +950,10 @@ describe('the Compose tab', () => {
       const marks = await screen.findByRole('group', { name: 'Last attempt' });
       expect(within(marks).getByLabelText('我: misplaced')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Remove 我' })).toBeInTheDocument();
+      // The marks keep the segments of the tiles: 中文 is one box, 学 and 习 two.
+      const box = (label: string) => within(marks).getByLabelText(label).parentElement;
+      expect(box('中: placed')).toBe(box('文: placed'));
+      expect(box('学: placed')).not.toBe(box('习: placed'));
       // One task has one input.
       expect(screen.queryByRole('button', { name: 'Free answer' })).not.toBeInTheDocument();
       expect(saveGrade).not.toHaveBeenCalled();

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { alignAttempt, checkAttempt, normalizeAnswer } from './answerCompare';
+import { alignAttempt, checkAttempt, groupMarks, normalizeAnswer } from './answerCompare';
 
 describe('normalizeAnswer', () => {
   it('removes full-width and half-width punctuation and spaces', () => {
@@ -105,7 +105,46 @@ describe('checkAttempt', () => {
     expect(check.match).toBe(false);
   });
 
+  it('groups the marks in the tiles, without the punctuation of a tile', async () => {
+    const check = await checkAttempt('学习我中文。', '我学习中文。', 'simp', [
+      '学习',
+      '我',
+      '中文',
+      '。',
+    ]);
+    expect(check.groups.map((group) => group.length)).toEqual([2, 1, 2]);
+  });
+
   it('does not match an empty answer', async () => {
     expect((await checkAttempt('。', '。', 'simp')).match).toBe(false);
+  });
+});
+
+describe('groupMarks', () => {
+  const placed = (char: string) => ({ kind: 'placed' as const, char });
+  const gap = { kind: 'gap' as const };
+
+  it('groups the marks in the tiles of a tile answer', () => {
+    const marks = [placed('我'), placed('学'), placed('习'), placed('中'), placed('文')];
+    expect(groupMarks(marks, [1, 2, 2])).toEqual([
+      [placed('我')],
+      [placed('学'), placed('习')],
+      [placed('中'), placed('文')],
+    ]);
+  });
+
+  it('keeps a gap between tiles, and splits a tile at a gap inside it', () => {
+    expect(groupMarks([gap, placed('学'), gap, placed('习')], [2])).toEqual([
+      [gap],
+      [placed('学')],
+      [gap],
+      [placed('习')],
+    ]);
+  });
+
+  it('gives each mark its own group for a free answer or lengths that do not add up', () => {
+    const marks = [placed('学'), gap, placed('习')];
+    expect(groupMarks(marks, null)).toEqual([[placed('学')], [gap], [placed('习')]]);
+    expect(groupMarks(marks, [3])).toEqual([[placed('学')], [gap], [placed('习')]]);
   });
 });
