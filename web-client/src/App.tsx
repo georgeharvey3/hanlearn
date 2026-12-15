@@ -21,6 +21,10 @@ const TestWords = React.lazy(lazyRoute(() => import('./containers/TestWords/Test
 const SettingsPage = React.lazy(lazyRoute(() => import('./containers/SettingsPage/SettingsPage')));
 const Credits = React.lazy(lazyRoute(() => import('./containers/Credits/Credits')));
 const WordPage = React.lazy(lazyRoute(() => import('./containers/WordPage/WordPage')));
+// PROTOTYPE (#660), throwaway: not linked from the app.
+const FreeWritingPrototype = React.lazy(
+  lazyRoute(() => import('./components/Test/FreeWritingPrototype/FreeWritingPrototype')),
+);
 const SentencePractice = React.lazy(
   lazyRoute(() => import('./containers/SentencePractice/SentencePractice')),
 );
@@ -219,6 +223,14 @@ const App: React.FC<Props> = ({
                 render={() => (
                   <ErrorBoundary>
                     <Credits />
+                  </ErrorBoundary>
+                )}
+              />
+              <Route
+                path="/prototype/free-writing"
+                render={() => (
+                  <ErrorBoundary>
+                    <FreeWritingPrototype />
                   </ErrorBoundary>
                 )}
               />

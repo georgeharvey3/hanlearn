@@ -51,20 +51,20 @@ export function parseTemplates(file: TemplateFile): Template[] {
  * The points of each stroke after the resample. A stroke of any length gives
  * this many points, evenly spaced along its line.
  */
-const POINTS = 8;
+export const POINTS = 8;
 
 /**
  * The cost of a drawn stroke that matches no stroke of the template, or of a
  * template stroke that the learner did not draw. The unit is the side of the
  * box: a stroke that matches well costs under 0.1.
  */
-const GAP_COST = 0.45;
+export const GAP_COST = 0.45;
 
 /** The cost added to a stroke drawn from its last point to its first. */
-const REVERSE_COST = 0.08;
+export const REVERSE_COST = 0.08;
 
 /** A template whose stroke count differs from the drawing by more is skipped. */
-const MAX_STROKE_GAP = 3;
+export const MAX_STROKE_GAP = 3;
 
 /**
  * The cost added to a match against the first strokes of a template, so that
@@ -118,7 +118,7 @@ function resample(stroke: Stroke): Point[] {
  * character fills a unit box at its centre. The longer side of the character
  * sets the scale, so a flat character such as 一 keeps its shape.
  */
-function normalise(strokes: Stroke[]): Float64Array {
+export function normalise(strokes: Stroke[]): Float64Array {
   let minX = Infinity;
   let minY = Infinity;
   let maxX = -Infinity;
