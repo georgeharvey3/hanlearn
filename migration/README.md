@@ -326,7 +326,7 @@ Claude Code sessions review each node of the meaning trees one time (#618). `com
 
 ## Handwriting Template Build
 
-`build:dict` writes `web-client/public/handwriting/templates.json`, the template file of the handwriting pad of Add Words (#476). The source is `components/source/stroke-medians.json`. The file holds each character that has a CC-CEDICT entry of its own, simplified and traditional, and the best HSK rank `q` of those entries. The points are bytes in a box of 256, with y down. `ATTRIBUTION.txt` and `LICENSE.txt` (the Arphic Public License) go beside the file.
+`build:dict` writes `web-client/public/handwriting/templates.json`, the template file of the handwriting pad of Add Words (#476). The source is `components/source/stroke-medians.json`. A character that it does not have takes the medians of `components/source/animcjk-medians.json`: `fetch-animcjk.js` writes them from the AnimCJK graphics files, and takes the first of the traditional, simplified, Japanese and Korean sets that draws the character. The AnimCJK graphics are under the Arphic Public License too. The file holds each character that has a CC-CEDICT entry of its own, simplified and traditional, and the best HSK rank `q` of those entries. The points are bytes in a box of 256, with y down. `ATTRIBUTION.txt` and `LICENSE.txt` (the Arphic Public License) go beside the file.
 
 The matcher of the app is our own code, in `web-client/src/utils/handwriting.ts`. HanziLookupJS is GPL v3, so the app does not use it.
 

@@ -6,6 +6,11 @@
  *   AnimCJK sets (simplified Chinese, traditional Chinese, Japanese, Korean),
  *   at one pinned commit. It also holds `order` and `meanings`: see below
  * - animcjk-COPYING.txt: the AnimCJK notice
+ * - animcjk-medians.json: the stroke medians of each character that AnimCJK
+ *   draws and stroke-medians.json does not have, simplified. The template file
+ *   of the handwriting pad reads them, so the pad can offer a traditional
+ *   character such as 椏 (#476). A character takes the drawing of the first
+ *   set in SETS that has it
  *
  * An acjk text counts the strokes of the AnimCJK drawing of a character. The
  * app draws the Hanzi Writer data. So this script compares the two drawings
@@ -34,12 +39,12 @@
 const fs = require('fs');
 const path = require('path');
 const { parseMakeMeAHanzi, strokeOrder } = require('./componentBreakdown');
-const { endsOf } = require('./strokeMedians');
+const { endsOf, fallbackMedians } = require('./strokeMedians');
 
 /** The AnimCJK commit of the committed file. */
 const ANIMCJK_COMMIT = 'c63765b150cbd567c71d05cf4a4f8d00b57045c9';
 
-/** The file name suffix of each set. */
+/** The file name suffix of each set, in the order of preference of the medians. */
 const SETS = { hans: 'ZhHans', hant: 'ZhHant', ja: 'Ja', ko: 'Ko' };
 
 const SOURCE_DIR = path.join(__dirname, 'components', 'source');
@@ -67,6 +72,7 @@ async function main() {
   const sets = {};
   const order = {};
   const meanings = {};
+  const graphics = [];
   for (const [set, suffix] of Object.entries(SETS)) {
     sets[set] = {};
     order[set] = {};
@@ -78,8 +84,11 @@ async function main() {
       }
     }
     const drawn = new Set();
+    const drawings = {};
+    graphics.push(drawings);
     for (const graphic of linesOf(await download(`graphics${suffix}.txt`))) {
       drawn.add(graphic.character);
+      drawings[graphic.character] = graphic.medians;
       const reference = ends[graphic.character];
       if (!reference || !sets[set][graphic.character]) continue;
       const own = graphic.medians.map((median) => [...median[0], ...median[median.length - 1]]);
@@ -102,6 +111,10 @@ async function main() {
     console.log(`${set}: ${Object.keys(sets[set]).length} texts, ${Object.keys(order[set]).length} with other strokes or another order`);
   }
   console.log(`Wrote: ${out}`);
+  const fallback = fallbackMedians(graphics, medians);
+  const mediansOut = path.join(SOURCE_DIR, 'animcjk-medians.json');
+  fs.writeFileSync(mediansOut, JSON.stringify({ source: `animCJK@${ANIMCJK_COMMIT}`, medians: fallback }) + '\n');
+  console.log(`Wrote the stroke medians of ${Object.keys(fallback).length} characters to: ${mediansOut}`);
   fs.writeFileSync(path.join(SOURCE_DIR, 'animcjk-COPYING.txt'), await download('licenses/COPYING.txt'));
 }
 
