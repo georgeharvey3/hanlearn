@@ -23,6 +23,7 @@ import { getSegmentedSentence } from '../../services/sentenceService';
 import { reportError } from '../../services/errorReporting';
 import * as ttsService from '../../services/ttsService';
 import { formatPinyin, sentencePinyin } from '../../utils/pinyinMarks';
+import { onFinalTranscript } from '../../utils/speechTranscript';
 import { parseMeanings } from '../../utils/meaningUtils';
 import {
   SentenceWord,
@@ -318,8 +319,8 @@ const ComposeTask: React.FC<Props> = ({
     setMessage('');
 
     let result: string | undefined;
-    next.addEventListener('result', (event: SpeechRecognitionEvent) => {
-      result = event.results[0][0].transcript;
+    onFinalTranscript(next, (transcript) => {
+      result = transcript;
       setMessage('');
       // A zh-CN recognizer always gives simplified text (#494). The first
       // conversion loads the converter, so a later result, a typed edit or
