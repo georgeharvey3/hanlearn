@@ -12,6 +12,7 @@ import * as wordActions from '../../store/actions/index';
 import * as wordService from '../../services/wordService';
 import { getEntry, searchWord } from '../../services/dictionaryService';
 import { reportError } from '../../services/errorReporting';
+import { LoadTimeoutError, trackLoad } from '../../services/loadTracker';
 import { isCovered } from '../../utils/wordBank';
 import { hanziOf, isCustomWord } from '../../utils/wordPage';
 import { routes, wordPath } from '../../components/Navigation/navLinks';
@@ -139,29 +140,37 @@ const WordPageBody: React.FC<Props> = ({
   useEffect(() => {
     if (storeWord || !authInitialized) return undefined;
     let cancelled = false;
-    (async () => {
-      try {
-        const held = userId ? await wordService.getUserWord(userId, wordId) : null;
-        if (cancelled) return;
-        if (held) {
-          setReadOwned(held);
-          setLoad('done');
-          return;
-        }
-        if (passed) {
-          setLoad('done');
-          return;
-        }
-        // A custom word has a negative id, and no entry.
-        const found = Number.isInteger(wordId) && wordId >= 0 ? await getEntry(wordId) : null;
-        if (cancelled) return;
-        setEntry(found);
-        setLoad(found ? 'done' : 'missing');
-      } catch (error) {
-        reportError(error, { feature: 'word-page', context: { wordId } });
-        if (!cancelled) setLoad('error');
+    // A request that never settles fails the load at 20 seconds, and a late
+    // result is discarded (#664).
+    trackLoad({ name: 'word-page', key: String(wordId), feature: 'word-page' }, async (step) => {
+      const held = userId
+        ? await step('word', () => wordService.getUserWord(userId, wordId))
+        : null;
+      if (cancelled) return;
+      if (held) {
+        setReadOwned(held);
+        setLoad('done');
+        return;
       }
-    })();
+      if (passed) {
+        setLoad('done');
+        return;
+      }
+      // A custom word has a negative id, and no entry.
+      const found =
+        Number.isInteger(wordId) && wordId >= 0
+          ? await step('entry', () => getEntry(wordId))
+          : null;
+      if (cancelled) return;
+      setEntry(found);
+      setLoad(found ? 'done' : 'missing');
+    }).catch((error) => {
+      // The tracker has reported a timeout already.
+      if (!(error instanceof LoadTimeoutError)) {
+        reportError(error, { feature: 'word-page', context: { wordId } });
+      }
+      if (!cancelled) setLoad('error');
+    });
     return () => {
       cancelled = true;
     };
@@ -197,7 +206,7 @@ const WordPageBody: React.FC<Props> = ({
 
   const back = () => (history.length > 1 ? history.goBack() : history.push(routes.add));
 
-  if (load === 'loading' && !word) return <PageLoading />;
+  if (load === 'loading' && !word) return <PageLoading slowHint />;
   if (load === 'error') {
     const retry = () => {
       setLoad('loading');

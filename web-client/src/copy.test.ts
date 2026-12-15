@@ -51,6 +51,7 @@ const FILES = [
   'components/Test/TestSummary/WordTile.tsx',
   'components/Test/NothingDue/NothingDue.tsx',
   'components/Test/NothingDue/SessionLoading.tsx',
+  'components/Test/NothingDue/SessionLoadError.tsx',
   'components/Test/ComponentReview/ComponentReview.tsx',
   'components/Test/ComponentReview/CharacterGlosses.tsx',
   'components/Characters/CharacterBreakdown.tsx',

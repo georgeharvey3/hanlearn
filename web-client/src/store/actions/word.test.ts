@@ -23,6 +23,8 @@ vi.mock('../../services/analyticsService', () => ({
 }));
 vi.mock('../../services/errorReporting', () => ({ reportError: vi.fn() }));
 
+import { LOAD_TIMEOUT_MS, LoadTimeoutError } from '../../services/loadTracker';
+
 const mockedWordService = vi.mocked(wordService);
 const mockedStreakService = vi.mocked(streakService);
 const mockedReportError = vi.mocked(errorReporting.reportError);
@@ -104,6 +106,36 @@ describe('word action thunks', () => {
       await store.dispatch(wordActions.initWords() as any);
 
       expect(store.getState().addWords.error).toBe(true);
+    });
+
+    it('fails the load when a request is still open after 20 seconds', async () => {
+      vi.useFakeTimers();
+      try {
+        mockedWordService.getUserWordLists.mockResolvedValue([
+          { id: 'default', name: 'General', createdAt: '', order: 0 },
+        ]);
+        mockedWordService.getUserWords.mockReturnValue(new Promise(() => {}));
+        mockedWordService.getListStats.mockResolvedValue({});
+        const store = createTestStore(authenticatedState());
+
+        const load = store.dispatch(wordActions.initWords() as any);
+        await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS - 1);
+        expect(store.getState().addWords.loading).toBe(true);
+        await vi.advanceTimersByTimeAsync(1);
+        await load;
+
+        expect(store.getState().addWords).toMatchObject({ loading: false, error: true });
+        expect(mockedReportError).toHaveBeenCalledWith(
+          expect.any(LoadTimeoutError),
+          expect.objectContaining({
+            feature: 'words',
+            level: 'warning',
+            context: expect.objectContaining({ step: 'words' }),
+          }),
+        );
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 

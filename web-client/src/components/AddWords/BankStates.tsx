@@ -5,6 +5,7 @@ import VisibilityOffRoundedIcon from '@mui/icons-material/VisibilityOffRounded';
 import { hanziSx } from '../Test/Study/parts';
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
+import { SlowLoadHint } from '../UI/PageState/PageState';
 
 /**
  * The mark of a word that the bank covers, in place of its characters. It is
@@ -51,6 +52,7 @@ export const BankLoading: React.FC<{ chips: boolean }> = ({ chips }) => (
     aria-label={copy.wordBank.loading}
     sx={{ display: 'flex', flexDirection: 'column' }}
   >
+    <SlowLoadHint sx={{ mt: 0, mb: 2 }} />
     {chips && (
       <Box sx={{ display: 'flex', gap: 1, mb: 2.5 }}>
         {block(96, 44)}

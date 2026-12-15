@@ -55,6 +55,19 @@ export interface SegmentedSentenceResult {
  * fetch leaves the map, so the next call tries again.
  */
 const files = new Map<string, Promise<SentenceFile>>();
+/** The names of the files in `files` that have loaded. */
+const loaded = new Set<string>();
+
+/**
+ * Forget the fetches still in flight. A fetch that never settles would
+ * otherwise stay in the map, and a Retry after a timeout would wait on it
+ * again (#664). The files that loaded stay.
+ */
+export function forgetPendingSentenceFiles(): void {
+  files.forEach((_file, name) => {
+    if (!loaded.has(name)) files.delete(name);
+  });
+}
 
 /** The name of the file that holds a word: the hex code point of its first character. */
 const fileNameOf = (word: string): string => word.codePointAt(0)!.toString(16);
@@ -76,9 +89,17 @@ function fileOf(word: string): Promise<SentenceFile> {
   const name = fileNameOf(word);
   let file = files.get(name);
   if (!file) {
-    file = fetchFile(name);
-    files.set(name, file);
-    file.catch(() => files.delete(name));
+    const fetched = fetchFile(name);
+    file = fetched;
+    files.set(name, fetched);
+    fetched.then(
+      () => {
+        if (files.get(name) === fetched) loaded.add(name);
+      },
+      () => {
+        if (files.get(name) === fetched) files.delete(name);
+      },
+    );
   }
   return file;
 }

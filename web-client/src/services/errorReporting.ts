@@ -28,14 +28,15 @@ interface ReportOptions {
   level?: Sentry.SeverityLevel;
 }
 
-export function reportError(error: unknown, options: ReportOptions): void {
+/** Returns the id of the Sentry event, so that a later event can name it. */
+export function reportError(error: unknown, options: ReportOptions): string {
   const { feature, context, level } = options;
 
-  Sentry.withScope((scope) => {
+  return Sentry.withScope((scope) => {
     scope.setTag('feature', feature);
     const resolvedLevel = level ?? (isTransientError(error) ? 'warning' : undefined);
     if (resolvedLevel) scope.setLevel(resolvedLevel);
     if (context) scope.setContext('detail', context);
-    Sentry.captureException(error);
+    return Sentry.captureException(error);
   });
 }

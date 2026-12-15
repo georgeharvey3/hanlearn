@@ -26,7 +26,10 @@ vi.mock('../../services/sentencePracticeService', () => ({
   saveGrade: vi.fn().mockResolvedValue(undefined),
   loadPractice: vi.fn(),
 }));
-vi.mock('../../services/sentenceService', () => ({ getSegmentedSentence: vi.fn() }));
+vi.mock('../../services/sentenceService', () => ({
+  getSegmentedSentence: vi.fn(),
+  forgetPendingSentenceFiles: vi.fn(),
+}));
 vi.mock('../../services/dictionaryService', () => ({ searchWord: vi.fn() }));
 vi.mock('../../services/wordService', async () => {
   const actual = await vi.importActual<Record<string, unknown>>('../../services/wordService');
@@ -45,13 +48,15 @@ import { FocusModeProvider } from '../../components/Layout/focusMode';
 import { renderWithProviders, authenticatedState, createTestStore } from '../../test/utils';
 import { loadQueueData } from '../../services/sentenceTabsService';
 import { saveGrade } from '../../services/sentencePracticeService';
-import { getSegmentedSentence } from '../../services/sentenceService';
+import { forgetPendingSentenceFiles, getSegmentedSentence } from '../../services/sentenceService';
+import { LOAD_SLOW_MS, LOAD_TIMEOUT_MS } from '../../services/loadTracker';
 import { toCharSet } from '../../utils/charSet';
 import * as ttsService from '../../services/ttsService';
 import { searchWord } from '../../services/dictionaryService';
 import { addWordToList } from '../../services/wordService';
 import { makeDirections } from '../../utils/directions';
 import { Word } from '../../types/models';
+import { copy } from '../../copy';
 import { PracticeByWord } from '../../utils/sentenceQueue';
 
 const inDays = (days: number): string => {
@@ -1160,4 +1165,34 @@ describe('the Compose tab', () => {
 
     expect(await screen.findByText('Nothing to practise')).toBeInTheDocument();
   });
+});
+
+describe('a queue load that does not settle (#664)', () => {
+  it.each(['comprehend', 'compose'] as const)(
+    'the %s tab shows "Still loading…" at 8 seconds and the error with Try again at 20',
+    async (tab) => {
+      vi.useFakeTimers();
+      try {
+        vi.mocked(loadQueueData).mockClear();
+        vi.mocked(loadQueueData).mockReturnValueOnce(new Promise(() => {}));
+        setQueue([]);
+        renderTab(tab, false);
+
+        await act(() => vi.advanceTimersByTimeAsync(LOAD_SLOW_MS));
+        expect(screen.getByText('Still loading…')).toBeInTheDocument();
+
+        await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS - LOAD_SLOW_MS));
+        expect(screen.getByRole('alert')).toHaveTextContent(copy.sentenceTabs.loadFailed);
+        // The Retry must not wait on the fetch that stalled.
+        expect(forgetPendingSentenceFiles).toHaveBeenCalled();
+
+        await act(async () => screen.getByRole('button', { name: copy.sentence.tryAgain }).click());
+        await act(() => vi.advanceTimersByTimeAsync(0));
+        expect(loadQueueData).toHaveBeenCalledTimes(2);
+        expect(screen.getByText(copy.sentenceTabs.nothing)).toBeInTheDocument();
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
 });

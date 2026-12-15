@@ -8,6 +8,7 @@ import { SentenceWord, resolveSentence } from '../../utils/sentenceUtils';
 import { ComposeInput, SentenceGrade } from '../../utils/sentencePracticeDocuments';
 import { StudyButton, hanziSx } from '../Test/Study/parts';
 import { StudyBody } from '../Test/Study/StudyScreen';
+import { SlowLoadHint } from '../UI/PageState/PageState';
 import * as ttsService from '../../services/ttsService';
 import { getSegmentedSentence } from '../../services/sentenceService';
 import { Word } from '../../types/models';
@@ -74,9 +75,19 @@ export function prefetchSentenceAudio(word: Word, sentenceId: string): void {
     });
 }
 
-export const TaskLoading: React.FC = () => (
-  <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+/** `slowHint`: only for the queue load, which runs under the load tracker (#664). */
+export const TaskLoading: React.FC<{ slowHint?: boolean }> = ({ slowHint = false }) => (
+  <Box
+    sx={{
+      flex: 1,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+    }}
+  >
     <CircularProgress aria-label={copy.study.loading} sx={{ color: colors.primaryDark }} />
+    {slowHint && <SlowLoadHint />}
   </Box>
 );
 

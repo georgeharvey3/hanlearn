@@ -125,8 +125,11 @@ const reducer = (state = initialState(), action: WordAction): AddWordsState => {
         words: [],
       };
     case actionTypes.FETCH_WORDS:
+      // A new load clears the failure of the last one, so a Retry shows the
+      // loading state, not the old error (#664).
       return {
         ...state,
+        error: false,
         loading: true,
       };
     case actionTypes.SET_WORDS:

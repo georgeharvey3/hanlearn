@@ -28,7 +28,7 @@ vi.mock('../../services/streakService', () => ({
 }));
 
 import React from 'react';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { Route, Router, Switch } from 'react-router-dom';
 import { createMemoryHistory, MemoryHistory } from 'history';
@@ -43,6 +43,7 @@ import { Word, WordList } from '../../types/models';
 import { ListStats } from '../../types/store';
 import { makeDirections } from '../../utils/directions';
 import { resetScrollPositions } from './useRestoredScroll';
+import { LOAD_SLOW_MS, LOAD_TIMEOUT_MS } from '../../services/loadTracker';
 
 const mockedWordService = vi.mocked(wordService);
 
@@ -674,6 +675,24 @@ describe('AddWords — empty, loading and error', () => {
     expect(await screen.findByText('Your words didn’t load')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
     expect(await screen.findByText('附近')).toBeInTheDocument();
+  });
+
+  it('says "Still loading…" at 8 seconds, then that the words did not load at 20', async () => {
+    vi.useFakeTimers();
+    try {
+      mockedWordService.getUserWords.mockReturnValue(new Promise(() => {}));
+      mockedWordService.getListStats.mockResolvedValue({});
+      renderWithProviders(<AddWords />, { store: createTestStore({ ...authenticatedState() }) });
+
+      await act(() => vi.advanceTimersByTimeAsync(LOAD_SLOW_MS));
+      expect(screen.getByText('Still loading…')).toBeInTheDocument();
+
+      await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS - LOAD_SLOW_MS));
+      expect(screen.getByText('Your words didn’t load')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shows a spinner while auth is initializing', () => {

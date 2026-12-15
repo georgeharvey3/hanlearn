@@ -36,11 +36,12 @@ vi.mock('../../utils/charDataLoader', () => ({
 
 import React from 'react';
 import { Route } from 'react-router-dom';
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import WordPage, { WordPageLocationState } from './WordPage';
 import { copy } from '../../copy';
+import { LOAD_SLOW_MS, LOAD_TIMEOUT_MS } from '../../services/loadTracker';
 import { authenticatedState, createTestStore, renderWithProviders } from '../../test/utils';
 import * as wordService from '../../services/wordService';
 import { getEntry, searchWord } from '../../services/dictionaryService';
@@ -241,6 +242,26 @@ describe('WordPage', () => {
     await user.click(await screen.findByRole('button', { name: /try again|retry/i }));
 
     expect(await screen.findByRole('heading', { name: '銀行' })).toBeInTheDocument();
+  });
+
+  it('shows "Still loading…" at 8 seconds and the error with a retry at 20', async () => {
+    vi.useFakeTimers();
+    try {
+      mockedGetEntry.mockReturnValueOnce(new Promise(() => {})).mockResolvedValueOnce(BANK);
+      renderPage(202);
+
+      await act(() => vi.advanceTimersByTimeAsync(LOAD_SLOW_MS));
+      expect(screen.getByText('Still loading…')).toBeInTheDocument();
+
+      await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS - LOAD_SLOW_MS));
+      const retry = screen.getByRole('button', { name: /try again|retry/i });
+
+      await act(async () => retry.click());
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      expect(screen.getByRole('heading', { name: '銀行' })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('opens covered from search when the word is due soon, and one tap shows it', async () => {

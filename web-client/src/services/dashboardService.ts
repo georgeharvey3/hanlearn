@@ -16,6 +16,7 @@ import {
   wordsDueAhead,
 } from '../utils/dashboard';
 import { lookbackFrom, type ReviewStatsDay } from '../utils/retention';
+import { Step, untracked } from './loadTracker';
 import { Direction, Word } from '../types/models';
 
 /** One size of session, as the plan for it would run now. */
@@ -80,12 +81,17 @@ async function readHistory(userId: string): Promise<ReviewStatsDay[]> {
   }
 }
 
-export const getDashboardStats = async (userId: string, listId?: string): Promise<DashboardStats> =>
+/** `step` names each read for the load tracker (#664). */
+export const getDashboardStats = async (
+  userId: string,
+  listId?: string,
+  step: Step = untracked,
+): Promise<DashboardStats> =>
   traceAsync('dashboard_stats_load', async () => {
     const [allWords, dueWords, history] = await Promise.all([
-      getUserWords(userId, listId),
-      getDueUserWords(userId, listId),
-      readHistory(userId),
+      step('words', () => getUserWords(userId, listId)),
+      step('due', () => getDueUserWords(userId, listId)),
+      step('history', () => readHistory(userId)),
     ]);
 
     const levelDistribution: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };

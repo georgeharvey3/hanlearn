@@ -14,6 +14,7 @@ import { WordList } from '../../../types/models';
 import { SizePlan } from '../../../services/dashboardService';
 import { SESSION_SIZES, SessionSize } from '../../../utils/dashboard';
 import { Card } from './parts';
+import { SlowLoadHint } from '../../../components/UI/PageState/PageState';
 
 const text = copy.dashboard;
 
@@ -82,6 +83,7 @@ const TodayCard: React.FC<TodayCardProps> = ({
           ))}
         </Box>
         <Skeleton variant="rounded" height={48} sx={{ bgcolor: colors.skeleton }} />
+        <SlowLoadHint sx={{ mt: 0 }} />
       </Box>
     );
   } else if (error) {
