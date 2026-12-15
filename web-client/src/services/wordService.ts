@@ -49,6 +49,9 @@ import {
   warmEnglishSearch as warmEnglishSearchCall,
 } from './dictionaryService';
 import { SearchMode } from '../utils/searchMode';
+import { sizeBudget } from '../utils/dashboard';
+import { planSession, readSessionSettings } from '../components/Test/Logic/TestLogic';
+import type { ListStats } from '../types/store';
 import { CharSet } from '../utils/charSet';
 import { addSessionToBatch } from './retentionService';
 import { recordReviewLog, reviewEntry, type ReviewLogEntry } from './reviewLogService';
@@ -846,14 +849,19 @@ export const addPremadeList = async (
  *
  * A word counts in each list that holds it. The `__all__` entry counts each
  * word one time, so a sum over the lists is not the number of words.
+ *
+ * The `__all__` entry also gives the questions of the Everything session of all
+ * lists, which the Study button shows. A due word is not always a question: the
+ * cap on new words leaves some out, and so does a word due only in a direction
+ * the settings turn off. The count reads the same plan as the Dashboard, so the
+ * badge and the Everything card agree.
  */
-export const getListStats = async (
-  userId: string,
-): Promise<Record<string, { due: number; total: number }>> => {
+export const getListStats = async (userId: string): Promise<Record<string, ListStats>> => {
   const userWordsRef = collection(db, 'users', userId, 'userWords');
   const snapshot = await getDocs(userWordsRef);
 
-  const stats: Record<string, { due: number; total: number }> = {};
+  const stats: Record<string, ListStats> = {};
+  const dueWords: Word[] = [];
   const now = new Date();
   now.setHours(0, 0, 0, 0);
 
@@ -865,12 +873,21 @@ export const getListStats = async (
       dueDate.setHours(0, 0, 0, 0);
       isDue = dueDate <= now;
     }
+    if (isDue) dueWords.push(mapDocumentToWord({ id: d.id, data: () => data }));
     for (const listId of [...readListIds(data), ALL_LISTS_ID]) {
       if (!stats[listId]) stats[listId] = { due: 0, total: 0 };
       stats[listId].total++;
       if (isDue) stats[listId].due++;
     }
   });
+
+  if (stats[ALL_LISTS_ID]) {
+    const settings = readSessionSettings();
+    stats[ALL_LISTS_ID].questions = planSession(dueWords, {
+      ...settings,
+      budget: sizeBudget('all', settings.budget, dueWords.length),
+    }).queue.length;
+  }
 
   return stats;
 };

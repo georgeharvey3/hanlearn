@@ -8,13 +8,18 @@ import { RootState } from '../../../types/store';
 import { ALL_LISTS_ID } from '../../../utils/activeList';
 
 /**
- * Words due across all lists, as the list stats last counted them, each word
- * one time however many lists hold it. The shell
- * does not load them itself: the list stats read every word, and Home, Add,
- * Study and Stats load them already.
+ * The questions of the Everything session across all lists, as the list stats
+ * last counted them. It matches the Everything card of the Dashboard, which
+ * counts questions, not due words: the cap on new words and the directions
+ * the settings turn off leave some due words out. The shell does not load them
+ * itself: the list stats read every word, and Home, Add, Study and Stats load
+ * them already.
  */
 export const useDueCount = (): number =>
-  useSelector((state: RootState) => state.addWords.listStats[ALL_LISTS_ID]?.due ?? 0);
+  useSelector((state: RootState) => {
+    const all = state.addWords.listStats[ALL_LISTS_ID];
+    return all?.questions ?? all?.due ?? 0;
+  });
 
 interface Props {
   due: number;
