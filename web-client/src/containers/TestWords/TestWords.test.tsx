@@ -643,6 +643,69 @@ describe('TestWords — stage transitions', () => {
   });
 });
 
+describe('TestWords — the save of a finished session (#670)', () => {
+  const finishedStore = () =>
+    createTestStore({
+      ...authenticatedState(),
+      addWords: {
+        lists: [{ id: 'default', name: 'General', createdAt: '', order: 0 }],
+        activeListId: 'default',
+        words: [dueWord(1, '你好', 2)],
+        listStats: {},
+        loading: false,
+        error: false,
+      },
+    });
+
+  /** End the session: the engine sends the grades, then the scores. */
+  async function finishSession(): Promise<void> {
+    await waitFor(() => expect(screen.getByTestId('mock-test')).toBeInTheDocument());
+    act(() => {
+      (capturedTestProps.onFinishTest as (r: unknown[]) => void)([
+        { word_id: 1, directions: { MC: 'pass' } },
+      ]);
+      (capturedTestProps.onVocabComplete as (s: unknown[]) => void)([
+        { char: '你好', direction: 'MC', result: 'pass' },
+      ]);
+    });
+  }
+
+  it('shows the summary only once the results are saved', async () => {
+    let saved!: () => void;
+    vi.mocked(wordActions.finishTest).mockReturnValue(
+      (() =>
+        new Promise<void>((resolve) => {
+          saved = resolve;
+        })) as never,
+    );
+    renderWithProviders(<TestWords />, { store: finishedStore() });
+
+    await finishSession();
+    expect(screen.getByText('Saving your results…')).toBeInTheDocument();
+    expect(screen.queryByTestId('mock-test-summary')).not.toBeInTheDocument();
+
+    await act(async () => saved());
+    await waitFor(() => expect(screen.getByTestId('mock-test-summary')).toBeInTheDocument());
+  });
+
+  it('offers Retry and a way out when the save fails, and Retry saves again', async () => {
+    vi.mocked(wordActions.finishTest)
+      .mockReturnValueOnce((() => Promise.reject(new Error('unavailable'))) as never)
+      .mockReturnValueOnce((() => Promise.resolve()) as never);
+    const user = userEvent.setup();
+    renderWithProviders(<TestWords />, { store: finishedStore() });
+
+    await finishSession();
+    await waitFor(() => expect(screen.getByRole('alert')).toBeInTheDocument());
+    expect(screen.getByText("Your results haven't saved yet.")).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Leave without saving' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
+    await waitFor(() => expect(screen.getByTestId('mock-test-summary')).toBeInTheDocument());
+    expect(wordActions.finishTest).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('TestWords — other lists with due words', () => {
   it('lists the other lists that have due words', async () => {
     const store = createTestStore({

@@ -60,6 +60,8 @@ vi.mock('firebase/firestore', () => ({
   collection: mockCollection,
   doc: mockDoc,
   getDoc: mockGetDoc,
+  // The save of a session reads its words from the server.
+  getDocFromServer: mockGetDoc,
   getDocs: mockGetDocs,
   setDoc: mockSetDoc,
   deleteDoc: mockDeleteDoc,

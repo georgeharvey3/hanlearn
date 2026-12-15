@@ -477,55 +477,76 @@ export const postListsOfWord = (wordID: number, listIds: string[]): AppThunk => 
  * Submit the results of a session and reschedule the directions it asked.
  * Re-fetches the full word list so Redux state reflects the new levels and due dates.
  */
-export const finishTest = (results: WordDirectionResults[]): AppThunk => {
+/**
+ * Save a finished session. The promise resolves once the reschedules are
+ * written, and rejects when they are not, so that the finish of a session can
+ * wait for it and offer Retry (#670). A rejected save wrote nothing: its batch
+ * is all or nothing.
+ *
+ * The refresh of the words, the level snapshot and the streak follow on their
+ * own. They do not hold up the learner, and each one reports its own failure.
+ * `afterTestSaved` gives the promise of them, for the tests.
+ */
+export const finishTest = (results: WordDirectionResults[]): AppThunk<Promise<void>> => {
   return async (dispatch, getState) => {
-    const { auth, addWords } = getState();
+    const { auth } = getState();
     if (!auth.userId) return;
+    const userId = auth.userId;
 
     try {
-      await traceAsync('finish_test', async () => {
-        await wordService.finishTest(auth.userId!, results);
-
-        // Re-fetch words and stats so the local store has updated levels and
-        // due dates. Every list is fetched, because the level snapshot counts
-        // the whole collection; the store keeps the active list's words.
-        try {
-          const [allWords, stats] = await Promise.all([
-            wordService.getUserWords(auth.userId!),
-            wordService.getListStats(auth.userId!),
-          ]);
-          const updatedWords =
-            addWords.activeListId === ALL_LISTS_ID
-              ? allWords
-              : allWords.filter((word) => word.listIds?.includes(addWords.activeListId));
-          dispatch(setWords(updatedWords));
-          dispatch(setListStats(stats));
-
-          try {
-            await recordLevelSnapshot(auth.userId!, levelCounts(allWords), new Date());
-          } catch (snapshotError) {
-            console.error('Failed to record level snapshot:', snapshotError);
-            reportError(snapshotError, { feature: 'words' });
-          }
-        } catch (fetchError) {
-          console.error('Failed to refresh words after test:', fetchError);
-          reportError(fetchError, { feature: 'words' });
-        }
-
-        try {
-          await recordTestCompletion(auth.userId!);
-        } catch (streakError) {
-          console.error('Failed to record streak:', streakError);
-          reportError(streakError, { feature: 'words' });
-        }
-      });
-
-      dispatch(showNotification('Test complete — results saved'));
-      trackFeatureUsage('test_completed', { word_count: String(results.length) });
+      await traceAsync('finish_test', () => wordService.finishTest(userId, results));
     } catch (error) {
       console.error('Failed to finish test:', error);
       reportError(error, { feature: 'words' });
-      dispatch(showNotification('Failed to save test results', 'error'));
+      throw error;
+    }
+
+    dispatch(showNotification('Test complete — results saved'));
+    trackFeatureUsage('test_completed', { word_count: String(results.length) });
+    lastFollowUp = dispatch(afterTestSaved(userId));
+  };
+};
+
+let lastFollowUp: Promise<void> = Promise.resolve();
+
+/** The follow-up of the last saved session. Only the tests read it. */
+export const testFollowUp = (): Promise<void> => lastFollowUp;
+
+/** Bring the store and the side records up to date after a session is saved. */
+const afterTestSaved = (userId: string): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
+    // Re-fetch words and stats so the local store has updated levels and
+    // due dates. Every list is fetched, because the level snapshot counts
+    // the whole collection; the store keeps the active list's words.
+    try {
+      const [allWords, stats] = await Promise.all([
+        wordService.getUserWords(userId),
+        wordService.getListStats(userId),
+      ]);
+      const { activeListId } = getState().addWords;
+      const updatedWords =
+        activeListId === ALL_LISTS_ID
+          ? allWords
+          : allWords.filter((word) => word.listIds?.includes(activeListId));
+      dispatch(setWords(updatedWords));
+      dispatch(setListStats(stats));
+
+      try {
+        await recordLevelSnapshot(userId, levelCounts(allWords), new Date());
+      } catch (snapshotError) {
+        console.error('Failed to record level snapshot:', snapshotError);
+        reportError(snapshotError, { feature: 'words' });
+      }
+    } catch (fetchError) {
+      console.error('Failed to refresh words after test:', fetchError);
+      reportError(fetchError, { feature: 'words' });
+    }
+
+    try {
+      await recordTestCompletion(userId);
+    } catch (streakError) {
+      console.error('Failed to record streak:', streakError);
+      reportError(streakError, { feature: 'words' });
     }
   };
 };

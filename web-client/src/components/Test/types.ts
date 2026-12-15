@@ -186,7 +186,6 @@ export interface ReduxProps {
   synthAvailable: boolean;
   voice?: SpeechSynthesisVoice;
   lang?: string;
-  onFinishTest: (results: WordDirectionResults[]) => void;
 }
 
 export interface OwnProps {
@@ -214,6 +213,11 @@ export interface OwnProps {
    */
   onProgress?: (progress: VocabProgress) => void;
   isDemo?: boolean;
+  /**
+   * Save the grades of a finished session. The demo and practice save nothing,
+   * so the engine does not call it for them.
+   */
+  onFinishTest?: (results: WordDirectionResults[]) => void;
   onVocabComplete?: (scores: WordScore[]) => void;
   devTestFinished?: boolean;
   practiceMode?: boolean;

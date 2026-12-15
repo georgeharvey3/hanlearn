@@ -488,6 +488,7 @@ describe('word action thunks', () => {
       const store = createTestStore(authenticatedState());
 
       await store.dispatch(wordActions.finishTest(results) as any);
+      await wordActions.testFollowUp();
 
       expect(mockedWordService.finishTest).toHaveBeenCalledWith('test-user-123', results);
       expect(mockedWordService.getUserWords).toHaveBeenCalledWith('test-user-123');
@@ -505,6 +506,7 @@ describe('word action thunks', () => {
 
       // Should not throw
       await store.dispatch(wordActions.finishTest(results) as any);
+      await wordActions.testFollowUp();
 
       expect(mockedWordService.finishTest).toHaveBeenCalled();
       expect(mockedStreakService.recordTestCompletion).toHaveBeenCalled();
@@ -519,6 +521,7 @@ describe('word action thunks', () => {
       const store = createTestStore(authenticatedState());
 
       await store.dispatch(wordActions.finishTest(results) as any);
+      await wordActions.testFollowUp();
 
       expect(mockedWordService.finishTest).toHaveBeenCalled();
       expect(mockedWordService.getUserWords).toHaveBeenCalled();

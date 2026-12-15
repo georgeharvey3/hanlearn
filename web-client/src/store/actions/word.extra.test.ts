@@ -86,15 +86,15 @@ describe('word action thunks — error paths', () => {
   describe('finishTest', () => {
     const results = [{ word_id: 1, directions: { MC: 'fail' as const } }];
 
-    it('catches outer error when wordService.finishTest itself throws', async () => {
-      mockedWordService.finishTest.mockRejectedValue(new Error('Test submission failed'));
+    it('rejects when wordService.finishTest fails, so the finish screen can offer Retry', async () => {
+      const failure = new Error('Test submission failed');
+      mockedWordService.finishTest.mockRejectedValue(failure);
       const store = createTestStore(authenticatedState());
 
-      // Should not throw — outer catch handles it
-      await store.dispatch(wordActions.finishTest(results) as any);
+      await expect(store.dispatch(wordActions.finishTest(results) as any)).rejects.toBe(failure);
 
       expect(mockedWordService.finishTest).toHaveBeenCalled();
-      // getUserWords should NOT be called since finishTest threw before reaching it
+      // Nothing was saved, so nothing is refreshed.
       expect(mockedWordService.getUserWords).not.toHaveBeenCalled();
     });
   });

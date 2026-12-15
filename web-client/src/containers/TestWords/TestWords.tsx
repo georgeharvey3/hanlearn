@@ -17,6 +17,8 @@ import { nextDue } from '../../components/Test/TestSummary/summary';
 import NothingDue from '../../components/Test/NothingDue/NothingDue';
 import SessionLoading from '../../components/Test/NothingDue/SessionLoading';
 import SessionLoadError from '../../components/Test/NothingDue/SessionLoadError';
+import SessionSaving from '../../components/Test/NothingDue/SessionSaving';
+import { useResultsSave } from './useResultsSave';
 import { copy } from '../../copy';
 import { useSentenceTabs } from '../../hooks/useSentenceTabs';
 import { routes, wordPath } from '../../components/Navigation/navLinks';
@@ -98,6 +100,7 @@ const mapStateToProps = (state: RootState) => ({
 const mapDispatchToProps = {
   onInitWords: wordActions.initWords,
   onSwitchList: wordActions.switchActiveList,
+  onSaveResults: wordActions.finishTest,
 };
 
 const connector = connect(mapStateToProps, mapDispatchToProps);
@@ -116,12 +119,15 @@ const TestWords: React.FC<Props> = ({
   listStats,
   onInitWords,
   onSwitchList,
+  onSaveResults,
   history,
   location,
 }) => {
   const launch = location.state as SessionLaunch | undefined;
   // Back from the word page shows the summary again, not a new session.
   const [returned] = useState(() => heldSummaryFor(location.state));
+  // The finish waits for the save of the session before the summary (#670).
+  const resultsSave = useResultsSave(onSaveResults);
 
   const getInitialStage = (): Stage => {
     if (devConfig) {
@@ -593,6 +599,7 @@ const TestWords: React.FC<Props> = ({
               plan={state.plan ?? undefined}
               resume={state.resume ?? undefined}
               onProgress={onVocabProgress}
+              onFinishTest={resultsSave.start}
               onVocabComplete={onVocabComplete}
               devTestFinished={state.devTestFinished}
               practiceMode={state.practiceMode}
@@ -602,6 +609,18 @@ const TestWords: React.FC<Props> = ({
 
         break;
       case 'summary':
+        // The summary waits for the save, so that nobody leaves for the
+        // Dashboard before the session is saved (#670).
+        if (resultsSave.status === 'saving' || resultsSave.status === 'failed') {
+          content = (
+            <SessionSaving
+              failed={resultsSave.status === 'failed'}
+              onRetry={resultsSave.retry}
+              onLeave={goHome}
+            />
+          );
+          break;
+        }
         content = (
           <TestSummary
             scores={state.wordScores}
@@ -623,6 +642,7 @@ const TestWords: React.FC<Props> = ({
             plan={state.plan ?? undefined}
             resume={state.resume ?? undefined}
             onProgress={onVocabProgress}
+            onFinishTest={resultsSave.start}
             onVocabComplete={onVocabComplete}
             practiceMode={state.practiceMode}
           />
