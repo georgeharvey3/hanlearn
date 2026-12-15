@@ -52,13 +52,45 @@ export const audioSessionType = (
 
 // navigator.audioSession is Safari 17+ only, and lib.dom does not declare it.
 interface AudioSessionNavigator {
-  audioSession?: { type: AudioSessionType };
+  audioSession?: { type: AudioSessionType | 'play-and-record' };
 }
+
+// The recognizers that started and have not ended yet.
+let openRecognizers = 0;
 
 export const applyAudioSession = (): void => {
   const { audioSession } = navigator as AudioSessionNavigator;
   if (!audioSession) return;
-  audioSession.type = audioSessionType(getAudioSettings());
+  audioSession.type =
+    openRecognizers > 0 ? 'play-and-record' : audioSessionType(getAudioSettings());
+};
+
+/**
+ * Starts a speech recognizer in the 'play-and-record' audio session.
+ *
+ * 'playback' and 'ambient' are output-only categories, and WebKit does not
+ * leave an explicit type for capture. So on iOS the recognizer heard
+ * silence: 'audiostart' fired and no 'result' ever came. Each recognizer
+ * holds 'play-and-record' until its 'end', and the session goes back to the
+ * type of the sound settings when the last one ends.
+ */
+export const startRecognizer = (recognizer: SpeechRecognition): void => {
+  openRecognizers += 1;
+  let open = true;
+  const close = () => {
+    if (!open) return;
+    open = false;
+    openRecognizers -= 1;
+    applyAudioSession();
+  };
+  recognizer.addEventListener('end', close);
+  applyAudioSession();
+  try {
+    recognizer.start();
+  } catch (err) {
+    close();
+    throw err;
+  }
 };
 
 export const setAudioSetting = (key: AudioSettingKey, value: boolean): AudioSettings => {

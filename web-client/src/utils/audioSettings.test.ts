@@ -6,6 +6,7 @@ import {
   setAudioSetting,
   getQuizType,
   setQuizType,
+  startRecognizer,
 } from './audioSettings';
 
 describe('audioSettings', () => {
@@ -142,5 +143,54 @@ describe('audioSettings', () => {
       expect(() => applyAudioSession()).not.toThrow();
       expect(() => setAudioSetting('useSound', false)).not.toThrow();
     });
+  });
+});
+
+describe('startRecognizer', () => {
+  // A recognizer that records start() and lets the test fire 'end'.
+  const fakeRecognizer = () => {
+    const target = new EventTarget();
+    return Object.assign(target, {
+      started: false,
+      start() {
+        this.started = true;
+      },
+    }) as unknown as SpeechRecognition & { started: boolean };
+  };
+  let session: { type: string };
+
+  beforeEach(() => {
+    localStorage.clear();
+    session = { type: 'auto' };
+    Object.defineProperty(navigator, 'audioSession', { value: session, configurable: true });
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'audioSession');
+  });
+
+  it('records in play-and-record and goes back to playback at the end', () => {
+    applyAudioSession();
+    expect(session.type).toBe('playback');
+    const recognizer = fakeRecognizer();
+    startRecognizer(recognizer);
+    expect(recognizer.started).toBe(true);
+    expect(session.type).toBe('play-and-record');
+    recognizer.dispatchEvent(new Event('end'));
+    expect(session.type).toBe('playback');
+  });
+
+  it('keeps play-and-record when an aborted recognizer ends after the next one starts', () => {
+    const first = fakeRecognizer();
+    const second = fakeRecognizer();
+    startRecognizer(first);
+    startRecognizer(second);
+    first.dispatchEvent(new Event('end'));
+    expect(session.type).toBe('play-and-record');
+    applyAudioSession();
+    expect(session.type).toBe('play-and-record');
+    second.dispatchEvent(new Event('end'));
+    second.dispatchEvent(new Event('end'));
+    expect(session.type).toBe('playback');
   });
 });

@@ -23,6 +23,7 @@ import { getSegmentedSentence } from '../../services/sentenceService';
 import { reportError } from '../../services/errorReporting';
 import * as ttsService from '../../services/ttsService';
 import { formatPinyin, sentencePinyin } from '../../utils/pinyinMarks';
+import { startRecognizer } from '../../utils/audioSettings';
 import { parseMeanings } from '../../utils/meaningUtils';
 import {
   SentenceWord,
@@ -338,7 +339,7 @@ const ComposeTask: React.FC<Props> = ({
       setListening(true);
       setMessage(copy.test.status.listening);
     });
-    next.start();
+    startRecognizer(next);
   };
 
   const onToggleWord = (index: number) => {

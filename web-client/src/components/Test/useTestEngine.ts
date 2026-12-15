@@ -1,4 +1,4 @@
-import { AudioSettings, QuizType, getQuizType } from '../../utils/audioSettings';
+import { AudioSettings, QuizType, getQuizType, startRecognizer } from '../../utils/audioSettings';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { pinyin } from 'pinyin-pro';
 
@@ -381,7 +381,7 @@ export const useTestEngine = (props: Props) => {
       setStateMerged({ result: copy.test.status.listening, listening: true });
     });
 
-    recognition.start();
+    startRecognizer(recognition);
   }, [getState, setStateMerged]);
 
   const onSpeak = useCallback(

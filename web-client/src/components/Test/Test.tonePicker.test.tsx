@@ -77,12 +77,22 @@ beforeEach(() => {
     ['useHandwriting', 'useSoundEffects', 'useFlashcards'].includes(key) ? 'false' : null,
   );
   class FakeRecognition {
+    constructor() {
+      // The test plays the events of the newest recognizer only.
+      listeners = {};
+    }
+
     lang = '';
     start = vi.fn();
     abort = vi.fn();
     stop = vi.fn();
+    // Every listener runs, as on a real recognizer: the audio session adds its own 'end'.
     addEventListener = (event: string, handler: (e: unknown) => void) => {
-      listeners[event] = handler;
+      const previous = listeners[event];
+      listeners[event] = (e) => {
+        previous?.(e);
+        handler(e);
+      };
     };
     removeEventListener = vi.fn();
   }

@@ -126,12 +126,22 @@ function installHanziWriter() {
 let recognizer: Record<string, (event?: unknown) => void> = {};
 function installRecognition() {
   class FakeRecognition {
+    constructor() {
+      // The test plays the events of the newest recognizer only.
+      recognizer = {};
+    }
+
     lang = '';
     start = vi.fn(() => recognizer.audiostart?.());
     stop = vi.fn();
     abort = vi.fn();
+    // Every listener runs, as on a real recognizer: the audio session adds its own 'end'.
     addEventListener = (event: string, handler: (e?: unknown) => void) => {
-      recognizer[event] = handler;
+      const previous = recognizer[event];
+      recognizer[event] = (e) => {
+        previous?.(e);
+        handler(e);
+      };
     };
   }
   (window as unknown as { webkitSpeechRecognition: unknown }).webkitSpeechRecognition =
