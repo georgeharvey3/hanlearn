@@ -5,6 +5,7 @@ import { copy } from '../../../copy';
 import { colors } from '../../../theme';
 import StudyScreen, { StudyBody } from '../Study/StudyScreen';
 import StudyTop from '../Study/StudyTop';
+import { SlowLoadHint } from '../../UI/PageState/PageState';
 
 /** The Test page while the words load: the session bar with no count, and a pale card. */
 const SessionLoading: React.FC<{ onHome: () => void }> = ({ onHome }) => (
@@ -20,6 +21,7 @@ const SessionLoading: React.FC<{ onHome: () => void }> = ({ onHome }) => (
           sx={{ color: colors.primaryDark }}
         />
       </Box>
+      <SlowLoadHint />
     </StudyBody>
   </StudyScreen>
 );

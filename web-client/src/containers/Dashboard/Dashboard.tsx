@@ -9,6 +9,7 @@ import { type HskLevelCoverage } from '../../utils/hskCoverage';
 import * as wordActions from '../../store/actions/index';
 import ErrorBoundary from '../../components/ErrorBoundary/ErrorBoundary';
 import { reportError } from '../../services/errorReporting';
+import { LoadTimeoutError, trackLoad } from '../../services/loadTracker';
 import { copy } from '../../copy';
 import {
   clearSavedSession,
@@ -80,15 +81,18 @@ const Dashboard: React.FC<PropsFromRedux> = ({
     setLoading(true);
     setError(false);
     try {
-      // '__all__' is a virtual list; pass undefined so stats cover every list
-      const data = await getDashboardStats(
-        userId,
-        activeListId === '__all__' ? undefined : activeListId,
+      // '__all__' is a virtual list; pass undefined so stats cover every list.
+      // A read that never settles fails the load at 20 seconds (#664).
+      const data = await trackLoad(
+        { name: 'dashboard-stats', key: activeListId, feature: 'dashboard-stats' },
+        (step) =>
+          getDashboardStats(userId, activeListId === '__all__' ? undefined : activeListId, step),
       );
       setStats(data);
     } catch (err) {
       console.error('Failed to load dashboard stats:', err);
-      reportError(err, { feature: 'dashboard-stats' });
+      // The tracker has reported a timeout already.
+      if (!(err instanceof LoadTimeoutError)) reportError(err, { feature: 'dashboard-stats' });
       setError(true);
     } finally {
       setLoading(false);

@@ -562,13 +562,14 @@ function wiktionaryDifferencesReport(result, dump) {
 
 /**
  * Write the template file of the handwriting pad (#476) from the committed
- * stroke medians, with its licence. The pad loads the file when it opens for
+ * stroke medians of Make Me a Hanzi and AnimCJK, with its licence. The pad loads the file when it opens for
  * the first time.
  */
 function writeHandwritingTemplates(words, ranks, outputDir) {
   const sourceDir = path.join(COMPONENTS_DIR, 'source');
   const { medians } = JSON.parse(fs.readFileSync(path.join(sourceDir, 'stroke-medians.json'), 'utf8'));
-  const file = templatesOf({ medians, words, ranks });
+  const fallback = JSON.parse(fs.readFileSync(path.join(sourceDir, 'animcjk-medians.json'), 'utf8')).medians;
+  const file = templatesOf({ medians, fallback, words, ranks });
   fs.rmSync(outputDir, { recursive: true, force: true });
   fs.mkdirSync(outputDir, { recursive: true });
   const outputPath = path.join(outputDir, 'templates.json');
@@ -586,7 +587,11 @@ const handwritingAttributionText = [
   'hanzi-writer-data 2.0.1 (https://github.com/chanind/hanzi-writer-data),',
   'which is derived from graphics.txt of Make Me a Hanzi',
   '(https://github.com/skishore/makemeahanzi), which is derived from the fonts',
-  'AR PL KaitiM GB and AR PL UKai of Arphic Technology.',
+  'AR PL KaitiM GB and AR PL UKai of Arphic Technology. The characters that',
+  'this data does not have come from the graphics files of AnimCJK',
+  '(https://github.com/parsimonhi/animCJK), which are derived from the fonts',
+  'AR PL KaitiM GB and AR PL KaitiM Big5 of Arphic Technology and from Make Me',
+  'a Hanzi.',
   '',
   'HanLearn modified the data: it simplified the median line of each stroke,',
   'scaled the points to a box of 256, and kept only the characters that have',

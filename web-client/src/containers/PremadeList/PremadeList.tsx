@@ -10,7 +10,14 @@ import { BankLoading } from '../../components/AddWords/BankStates';
 import Spinner from '../../components/UI/Spinner/Spinner';
 import * as wordActions from '../../store/actions/index';
 import * as wordService from '../../services/wordService';
-import { loadCatalogue, loadPremadeEntries, PremadeList } from '../../services/premadeListService';
+import {
+  forgetPremadeLoads,
+  loadCatalogue,
+  loadPremadeEntries,
+  PremadeList,
+} from '../../services/premadeListService';
+import { reportError } from '../../services/errorReporting';
+import { LoadTimeoutError, Step, trackLoad } from '../../services/loadTracker';
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
 import { RootState } from '../../types/store';
@@ -45,14 +52,18 @@ type Filter = 'all' | 'new' | 'added';
  * The catalogue shows how much of each list the learner has, so it loads them
  * all; the learner's words are one read.
  */
-async function loadShelves(userId: string): Promise<Shelf[]> {
-  const lists = await loadCatalogue();
-  const entries = await Promise.all(lists.map((list) => loadPremadeEntries(list.id)));
+async function loadShelves(userId: string, step: Step): Promise<Shelf[]> {
+  const lists = await step('catalogue', loadCatalogue);
+  const entries = await step('entries', () =>
+    Promise.all(lists.map((list) => loadPremadeEntries(list.id))),
+  );
   const held = new Map(
     (
-      await wordService.getHeldWords(
-        userId,
-        entries.flat().map((entry) => entry.id),
+      await step('held', () =>
+        wordService.getHeldWords(
+          userId,
+          entries.flat().map((entry) => entry.id),
+        ),
       )
     ).map((word) => [word.id, word]),
   );
@@ -291,9 +302,20 @@ const PremadeListPage: React.FC<Props> = ({ userId, authInitialized, onAddPremad
   useEffect(() => {
     if (!userId) return;
     let live = true;
-    loadShelves(userId).then(
+    // A request that never settles fails the load at 20 seconds (#664).
+    trackLoad({ name: 'premade-lists', feature: 'premade-lists' }, (step) =>
+      loadShelves(userId, step),
+    ).then(
       (loaded) => live && setCatalogue(loaded),
-      () => live && setCatalogue('error'),
+      (error) => {
+        if (error instanceof LoadTimeoutError) {
+          // The tracker has reported it. The Retry must not wait on the stalled request.
+          forgetPremadeLoads();
+        } else {
+          reportError(error, { feature: 'premade-lists' });
+        }
+        if (live) setCatalogue('error');
+      },
     );
     return () => {
       live = false;

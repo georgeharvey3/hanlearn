@@ -64,6 +64,16 @@ A saved word keeps the meaning that it had when the learner added it. To give th
 
 The script changes only `wordData.meaning`. It never changes `amendedMeaning`. A second run changes nothing. Run it on staging first, and on production only after the maintainer approves.
 
+## Legacy Word Backfill
+
+Until #664 the app backfilled `listIds` and the per-direction `directions` map on each load of the words. To find nothing to change, it read the whole word collection each time. `backfill-user-words.js` does the same backfill once, for every user. `wordBackfill.js` holds the rule.
+
+1. Run `node backfill-user-words.js --key <file>`. This dry run writes nothing. It prints the count of documents to change.
+2. If the count is not 0, run the same command with `--write`. It prints the count of documents that it wrote.
+3. Run the dry run again. It must report 0.
+
+Run it on staging first, then on production.
+
 ## Architecture
 
 - **Static dictionary** (`/dictionary.json`): Served from web host, loaded lazily on first search
@@ -326,7 +336,7 @@ Claude Code sessions review each node of the meaning trees one time (#618). `com
 
 ## Handwriting Template Build
 
-`build:dict` writes `web-client/public/handwriting/templates.json`, the template file of the handwriting pad of Add Words (#476). The source is `components/source/stroke-medians.json`. The file holds each character that has a CC-CEDICT entry of its own, simplified and traditional, and the best HSK rank `q` of those entries. The points are bytes in a box of 256, with y down. `ATTRIBUTION.txt` and `LICENSE.txt` (the Arphic Public License) go beside the file.
+`build:dict` writes `web-client/public/handwriting/templates.json`, the template file of the handwriting pad of Add Words (#476). The source is `components/source/stroke-medians.json`. A character that it does not have takes the medians of `components/source/animcjk-medians.json`: `fetch-animcjk.js` writes them from the AnimCJK graphics files, and takes the first of the traditional, simplified, Japanese and Korean sets that draws the character. The AnimCJK graphics are under the Arphic Public License too. The file holds each character that has a CC-CEDICT entry of its own, simplified and traditional, and the best HSK rank `q` of those entries. The points are bytes in a box of 256, with y down. `ATTRIBUTION.txt` and `LICENSE.txt` (the Arphic Public License) go beside the file.
 
 The matcher of the app is our own code, in `web-client/src/utils/handwriting.ts`. HanziLookupJS is GPL v3, so the app does not use it.
 

@@ -39,3 +39,23 @@ describe('templatesOf', () => {
     expect(byChar['學'].rank).toBeNull();
   });
 });
+
+describe('templatesOf with a second source', () => {
+  const fallback = {
+    學: [[512, 900, 512, 0]],
+    椏: [[100, 900, 500, 900]],
+  };
+  const withYa = [...words, { id: 4, simp: '桠', trad: '椏' }];
+
+  it('adds the characters that only the second source has', () => {
+    const file = templatesOf({ medians, fallback, words: withYa, ranks: new Map() });
+    expect([...file.chars].sort()).toEqual(['学', '學', '椏'].sort());
+  });
+
+  it('keeps the strokes of the first source when both have a character', () => {
+    const templates = parseTemplates(templatesOf({ medians, fallback, words: withYa, ranks: new Map() }));
+    const byChar = Object.fromEntries(templates.map((t) => [t.char, t]));
+    expect(byChar['學'].strokes).toEqual([[[0, 0], [255, 255]]]);
+    expect(byChar['椏'].strokes).toEqual([[[25, 0], [125, 0]]]);
+  });
+});

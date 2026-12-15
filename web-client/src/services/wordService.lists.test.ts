@@ -6,7 +6,7 @@
  *
  * Firebase Firestore is mocked at the SDK level since wordService IS the service layer.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const {
   mockBatchUpdate,
@@ -96,9 +96,6 @@ import {
   createWordList,
   deleteWordList,
   getListStats,
-  migrateWordsToListIds,
-  migrateWordsWithoutDirections,
-  migrateUserWords,
   addWordToList,
   removeWordFromList,
   setListsOfWord,
@@ -352,10 +349,29 @@ describe('getListStats', () => {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
 
-  const wordDoc = (id: string, membership: object, dueDate: Date) => ({
+  const stamp = (date: Date) => ({ toDate: () => new Date(date) });
+
+  const wordDoc = (id: string, membership: object, dueDate: Date, extra: object = {}) => ({
     id,
-    data: () => ({ ...membership, dueDate: { toDate: () => new Date(dueDate) } }),
+    data: () => ({
+      wordData: { simp: id, trad: id, pinyin: id, meaning: id },
+      bank: 2,
+      ...membership,
+      dueDate: stamp(dueDate),
+      ...extra,
+    }),
   });
+
+  /** Every direction at one bank; `due` names the directions due yesterday, the rest tomorrow. */
+  const directions = (bank: number, due: string[]) =>
+    Object.fromEntries(
+      ['MC', 'MP', 'PM', 'PC', 'CM'].map((direction) => [
+        direction,
+        { bank, dueDate: stamp(due.includes(direction) ? yesterday : tomorrow) },
+      ]),
+    );
+
+  afterEach(() => localStorage.clear());
 
   it('returns correct total and due counts per list', async () => {
     mockGetDocs.mockResolvedValue(
@@ -386,7 +402,7 @@ describe('getListStats', () => {
 
     expect(stats['default']).toEqual({ due: 1, total: 1 });
     expect(stats['hsk1']).toEqual({ due: 1, total: 2 });
-    expect(stats['__all__']).toEqual({ due: 1, total: 2 });
+    expect(stats['__all__']).toEqual({ due: 1, total: 2, questions: 1 });
   });
 
   it('reads a word that the backfill has not reached from its listId', async () => {
@@ -426,6 +442,41 @@ describe('getListStats', () => {
     expect(stats['default'].due).toBe(1);
   });
 
+  it('counts the questions of the Everything session, which leaves new words over the cap out', async () => {
+    const newWords = Array.from({ length: 7 }, (_, i) =>
+      wordDoc(`${i + 1}`, { listIds: ['default'] }, yesterday, {
+        bank: 1,
+        directions: directions(1, ['MC', 'MP', 'PM', 'PC', 'CM']),
+      }),
+    );
+    mockGetDocs.mockResolvedValue(
+      makeFakeSnapshot([
+        ...newWords,
+        wordDoc('8', { listIds: ['default'] }, yesterday, { directions: directions(2, ['MC']) }),
+      ]),
+    );
+
+    const stats = await getListStats('user-1');
+
+    expect(stats['__all__'].due).toBe(8);
+    expect(stats['__all__'].questions).toBe(6); // 5 new words and the review
+  });
+
+  it('leaves out a word due only in handwriting when handwriting is off', async () => {
+    localStorage.setItem('useHandwriting', 'false');
+    mockGetDocs.mockResolvedValue(
+      makeFakeSnapshot([
+        wordDoc('1', { listIds: ['default'] }, yesterday, { directions: directions(2, ['CM']) }),
+        wordDoc('2', { listIds: ['default'] }, yesterday, { directions: directions(2, ['PM']) }),
+      ]),
+    );
+
+    const stats = await getListStats('user-1');
+
+    expect(stats['__all__'].due).toBe(2);
+    expect(stats['__all__'].questions).toBe(1);
+  });
+
   it('does not count a word due tomorrow', async () => {
     mockGetDocs.mockResolvedValue(
       makeFakeSnapshot([wordDoc('w1', { listIds: ['default'] }, tomorrow)]),
@@ -435,232 +486,6 @@ describe('getListStats', () => {
 
     expect(stats['default'].due).toBe(0);
     expect(stats['default'].total).toBe(1);
-  });
-});
-
-// ─── migrateWordsToListIds ────────────────────────────────────────────────────
-
-describe('migrateWordsToListIds', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockBatchCommit.mockResolvedValue(undefined);
-    mockWriteBatch.mockReturnValue({
-      update: mockBatchUpdate,
-      delete: mockBatchDelete,
-      commit: mockBatchCommit,
-    });
-  });
-
-  it('converts listId to a one-item listIds and removes listId', async () => {
-    mockGetDocs.mockResolvedValue(
-      makeFakeSnapshot([{ id: 'w1', ref: 'ref1', data: () => ({ listId: 'hsk1' }) }]),
-    );
-
-    const count = await migrateWordsToListIds('user-1');
-
-    expect(count).toBe(1);
-    expect(mockBatchUpdate).toHaveBeenCalledWith('ref1', {
-      listIds: ['hsk1'],
-      listId: { __deleteField: true },
-    });
-  });
-
-  it('gives a word with neither field the General list', async () => {
-    mockGetDocs.mockResolvedValue(makeFakeSnapshot([{ id: 'w1', ref: 'ref1', data: () => ({}) }]));
-
-    await migrateWordsToListIds('user-1');
-
-    expect(mockBatchUpdate).toHaveBeenCalledWith('ref1', {
-      listIds: ['default'],
-      listId: { __deleteField: true },
-    });
-  });
-
-  it('writes nothing on a second run', async () => {
-    mockGetDocs.mockResolvedValue(
-      makeFakeSnapshot([
-        { id: 'w1', ref: 'ref1', data: () => ({ listIds: ['default'] }) },
-        { id: 'w2', ref: 'ref2', data: () => ({ listIds: ['list-1', 'default'] }) },
-      ]),
-    );
-
-    const count = await migrateWordsToListIds('user-1');
-
-    expect(count).toBe(0);
-    expect(mockBatchCommit).not.toHaveBeenCalled();
-  });
-
-  it('returns 0 when user has no words', async () => {
-    mockGetDocs.mockResolvedValue(makeFakeSnapshot([]));
-
-    const count = await migrateWordsToListIds('user-1');
-
-    expect(count).toBe(0);
-    expect(mockBatchCommit).not.toHaveBeenCalled();
-  });
-});
-
-// ─── migrateWordsWithoutDirections ────────────────────────────────────────────
-
-/** A userWords document as Firestore holds it, with or without a directions map. */
-function makeMigrationDoc(id: string, data: object) {
-  return { id, ref: `ref-${id}`, data: () => data };
-}
-
-function fullDirections(bank: number, dueDate: object) {
-  return DIRECTIONS.reduce<Record<string, object>>((acc, direction) => {
-    acc[direction] = { bank, dueDate };
-    return acc;
-  }, {});
-}
-
-describe('migrateWordsWithoutDirections', () => {
-  const dueDate = { toDate: () => new Date(2026, 2, 5) };
-
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockBatchCommit.mockResolvedValue(undefined);
-    mockWriteBatch.mockReturnValue({
-      update: mockBatchUpdate,
-      delete: mockBatchDelete,
-      commit: mockBatchCommit,
-    });
-  });
-
-  it('copies bank and dueDate into all five directions of a legacy document', async () => {
-    mockGetDocs.mockResolvedValue(
-      makeFakeSnapshot([makeMigrationDoc('w1', { bank: 3, dueDate, listIds: ['default'] })]),
-    );
-
-    const count = await migrateWordsWithoutDirections('user-1');
-
-    expect(count).toBe(1);
-    const [ref, update] = mockBatchUpdate.mock.calls[0];
-    expect(ref).toBe('ref-w1');
-    expect(Object.keys(update.directions).sort()).toEqual([...DIRECTIONS].sort());
-    for (const direction of DIRECTIONS) {
-      expect(update.directions[direction]).toEqual({ bank: 3, dueDate });
-    }
-  });
-
-  it('does not write a document that already has the full map', async () => {
-    mockGetDocs.mockResolvedValue(
-      makeFakeSnapshot([
-        makeMigrationDoc('w1', {
-          bank: 1,
-          dueDate,
-          listIds: ['default'],
-          directions: fullDirections(1, dueDate),
-        }),
-      ]),
-    );
-
-    const count = await migrateWordsWithoutDirections('user-1');
-
-    expect(count).toBe(0);
-    expect(mockBatchCommit).not.toHaveBeenCalled();
-  });
-
-  it('completes a partial map without overwriting the entries it holds', async () => {
-    const cmDueDate = { toDate: () => new Date(2026, 5, 1) };
-    mockGetDocs.mockResolvedValue(
-      makeFakeSnapshot([
-        makeMigrationDoc('w1', {
-          bank: 2,
-          dueDate,
-          listIds: ['default'],
-          directions: { CM: { bank: 5, dueDate: cmDueDate } },
-        }),
-      ]),
-    );
-
-    const count = await migrateWordsWithoutDirections('user-1');
-
-    expect(count).toBe(1);
-    const update = mockBatchUpdate.mock.calls[0][1];
-    expect(update.directions.CM).toEqual({ bank: 5, dueDate: cmDueDate });
-    expect(update.directions.MC).toEqual({ bank: 2, dueDate });
-  });
-
-  it('leaves the lists alone', async () => {
-    mockGetDocs.mockResolvedValue(makeFakeSnapshot([makeMigrationDoc('w1', { bank: 1, dueDate })]));
-
-    await migrateWordsWithoutDirections('user-1');
-
-    expect(mockBatchUpdate.mock.calls[0][1]).not.toHaveProperty('listIds');
-  });
-
-  it('returns 0 when the user has no words', async () => {
-    mockGetDocs.mockResolvedValue(makeFakeSnapshot([]));
-
-    expect(await migrateWordsWithoutDirections('user-1')).toBe(0);
-    expect(mockBatchCommit).not.toHaveBeenCalled();
-  });
-});
-
-// ─── migrateUserWords ─────────────────────────────────────────────────────────
-
-describe('migrateUserWords', () => {
-  const dueDate = { toDate: () => new Date(2026, 2, 5) };
-
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockBatchCommit.mockResolvedValue(undefined);
-    mockWriteBatch.mockReturnValue({
-      update: mockBatchUpdate,
-      delete: mockBatchDelete,
-      commit: mockBatchCommit,
-    });
-  });
-
-  it('reads the collection once and writes both backfills in one update', async () => {
-    mockGetDocs.mockResolvedValue(makeFakeSnapshot([makeMigrationDoc('w1', { bank: 1, dueDate })]));
-
-    const count = await migrateUserWords('user-1');
-
-    expect(count).toBe(1);
-    expect(mockGetDocs).toHaveBeenCalledOnce();
-    expect(mockBatchUpdate).toHaveBeenCalledOnce();
-    const update = mockBatchUpdate.mock.calls[0][1];
-    expect(update.listIds).toEqual(['default']);
-    expect(Object.keys(update.directions)).toHaveLength(5);
-    expect(mockBatchCommit).toHaveBeenCalledOnce();
-  });
-
-  it('writes only the field a document is missing', async () => {
-    mockGetDocs.mockResolvedValue(
-      makeFakeSnapshot([
-        makeMigrationDoc('w1', { bank: 1, dueDate, directions: fullDirections(1, dueDate) }),
-        makeMigrationDoc('w2', { bank: 1, dueDate, listIds: ['list-1'] }),
-      ]),
-    );
-
-    const count = await migrateUserWords('user-1');
-
-    expect(count).toBe(2);
-    expect(mockBatchUpdate).toHaveBeenCalledWith('ref-w1', {
-      listIds: ['default'],
-      listId: { __deleteField: true },
-    });
-    const w2Update = mockBatchUpdate.mock.calls[1][1];
-    expect(w2Update).not.toHaveProperty('listIds');
-    expect(w2Update.directions).toBeDefined();
-  });
-
-  it('is a no-op on a fully migrated collection', async () => {
-    mockGetDocs.mockResolvedValue(
-      makeFakeSnapshot([
-        makeMigrationDoc('w1', {
-          bank: 1,
-          dueDate,
-          listIds: ['default'],
-          directions: fullDirections(1, dueDate),
-        }),
-      ]),
-    );
-
-    expect(await migrateUserWords('user-1')).toBe(0);
-    expect(mockBatchCommit).not.toHaveBeenCalled();
   });
 });
 

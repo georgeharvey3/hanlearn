@@ -25,6 +25,7 @@ import { recordTestCompletion } from '../../services/streakService';
 import { recordLevelSnapshot } from '../../services/retentionService';
 import { levelCounts } from '../../utils/dashboard';
 import { traceAsync } from '../../services/performanceService';
+import { LoadTimeoutError, trackLoad } from '../../services/loadTracker';
 import { trackFeatureUsage } from '../../services/analyticsService';
 import { showNotification } from './notifications';
 import { ALL_LISTS_ID, DEFAULT_LIST_ID, writeActiveList } from '../../utils/activeList';
@@ -161,29 +162,32 @@ export const initWords = (): AppThunk => {
     dispatch({ type: actionTypes.FETCH_WORDS });
 
     try {
-      // Backfill listIds and the per-direction scheduling map on legacy words
-      // before querying by list. Both run in one pass over the collection.
-      await wordService.migrateUserWords(auth.userId);
+      // One time limit for the whole load: a request that never settles fails
+      // it at 20 seconds, and a late result is discarded (#664).
+      await trackLoad({ name: 'words', key: auth.userId, feature: 'words' }, async (step) => {
+        const lists = await step('lists', () => wordService.getUserWordLists(auth.userId!));
+        dispatch(setWordLists(lists));
 
-      const lists = await wordService.getUserWordLists(auth.userId);
-      dispatch(setWordLists(lists));
-
-      // Read the state again: setWordLists falls back to General when the
-      // remembered list is gone.
-      const activeListId = getState().addWords.activeListId;
-      writeActiveList(activeListId);
-      const [words, stats] = await Promise.all([
-        wordService.getUserWords(
-          auth.userId,
-          activeListId === '__all__' ? undefined : activeListId,
-        ),
-        wordService.getListStats(auth.userId),
-      ]);
-      dispatch(setWords(words));
-      dispatch(setListStats(stats));
+        // Read the state again: setWordLists falls back to General when the
+        // remembered list is gone.
+        const activeListId = getState().addWords.activeListId;
+        writeActiveList(activeListId);
+        const [words, stats] = await Promise.all([
+          step('words', () =>
+            wordService.getUserWords(
+              auth.userId!,
+              activeListId === '__all__' ? undefined : activeListId,
+            ),
+          ),
+          step('stats', () => wordService.getListStats(auth.userId!)),
+        ]);
+        dispatch(setWords(words));
+        dispatch(setListStats(stats));
+      });
     } catch (error) {
       console.error('Failed to fetch words:', error);
-      reportError(error, { feature: 'words' });
+      // The tracker has reported a timeout already, with its conditions.
+      if (!(error instanceof LoadTimeoutError)) reportError(error, { feature: 'words' });
       dispatch(fetchWordsFailed());
     }
   };

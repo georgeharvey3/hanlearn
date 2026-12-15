@@ -13,17 +13,21 @@ vi.mock('../../services/wordService');
 vi.mock('../../services/premadeListService', () => ({
   loadCatalogue: vi.fn(),
   loadPremadeEntries: vi.fn(),
+  forgetPremadeLoads: vi.fn(),
 }));
+vi.mock('../../services/errorReporting', () => ({ reportError: vi.fn(() => 'event-id') }));
 
 import React from 'react';
 import { Route } from 'react-router-dom';
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import PremadeList from './PremadeList';
 import { renderWithProviders, authenticatedState, createTestStore } from '../../test/utils';
 import * as wordService from '../../services/wordService';
 import * as premadeListService from '../../services/premadeListService';
+import * as errorReporting from '../../services/errorReporting';
+import { LOAD_TIMEOUT_MS } from '../../services/loadTracker';
 import { Word } from '../../types/models';
 import { makeDirections } from '../../utils/directions';
 
@@ -185,5 +189,35 @@ describe('PremadeList — one list', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Retry' }));
 
     expect(await screen.findByRole('list', { name: 'Words' })).toBeInTheDocument();
+  });
+
+  it('reports a load that fails', async () => {
+    const failure = new Error('offline');
+    vi.mocked(premadeListService.loadCatalogue).mockRejectedValueOnce(failure);
+    renderPage([]);
+
+    await screen.findByRole('button', { name: 'Retry' });
+    expect(errorReporting.reportError).toHaveBeenCalledWith(failure, {
+      feature: 'premade-lists',
+    });
+  });
+
+  it('offers a retry when the catalogue is still loading at 20 seconds', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(premadeListService.loadCatalogue).mockReturnValueOnce(new Promise(() => {}));
+      renderPage([]);
+
+      await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS));
+      expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+      // The Retry must not wait on the request that stalled.
+      expect(premadeListService.forgetPremadeLoads).toHaveBeenCalled();
+
+      await act(async () => screen.getByRole('button', { name: 'Retry' }).click());
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      expect(screen.getByRole('list', { name: 'Words' })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
