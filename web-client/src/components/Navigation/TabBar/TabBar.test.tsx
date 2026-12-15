@@ -21,7 +21,8 @@ vi.mock('../../../hooks/useSentenceTabs', () => ({
 
 import TabBar from './TabBar';
 import type { TabStatuses } from '../../../services/sentenceTabsService';
-import { renderWithProviders } from '../../../test/utils';
+import { createTestStore, renderWithProviders } from '../../../test/utils';
+import { setListStats } from '../../../store/actions/word';
 
 const renderAt = (path: string) => {
   window.history.pushState({}, '', path);
@@ -44,6 +45,14 @@ describe('TabBar', () => {
     renderAt('/');
     const labels = Array.from(tabBar().children).map((tab) => tab.textContent);
     expect(labels).toEqual(['Home', 'Add', 'Study', 'Sentences', 'More']);
+  });
+
+  it('shows the questions of the Everything session on Study, not the due words', () => {
+    window.history.pushState({}, '', '/');
+    const store = createTestStore();
+    store.dispatch(setListStats({ __all__: { due: 62, total: 300, questions: 49 } }));
+    renderWithProviders(<TabBar onOpenShortcuts={vi.fn()} />, { store });
+    expect(within(tabBar()).getByRole('link', { name: 'Study, 49 due' })).toBeInTheDocument();
   });
 
   it('opens a menu of Comprehend and Compose from Sentences, and a row goes to its tab', async () => {

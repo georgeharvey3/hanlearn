@@ -6,7 +6,7 @@
  *
  * Firebase Firestore is mocked at the SDK level since wordService IS the service layer.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const {
   mockBatchUpdate,
@@ -352,10 +352,29 @@ describe('getListStats', () => {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
 
-  const wordDoc = (id: string, membership: object, dueDate: Date) => ({
+  const stamp = (date: Date) => ({ toDate: () => new Date(date) });
+
+  const wordDoc = (id: string, membership: object, dueDate: Date, extra: object = {}) => ({
     id,
-    data: () => ({ ...membership, dueDate: { toDate: () => new Date(dueDate) } }),
+    data: () => ({
+      wordData: { simp: id, trad: id, pinyin: id, meaning: id },
+      bank: 2,
+      ...membership,
+      dueDate: stamp(dueDate),
+      ...extra,
+    }),
   });
+
+  /** Every direction at one bank; `due` names the directions due yesterday, the rest tomorrow. */
+  const directions = (bank: number, due: string[]) =>
+    Object.fromEntries(
+      ['MC', 'MP', 'PM', 'PC', 'CM'].map((direction) => [
+        direction,
+        { bank, dueDate: stamp(due.includes(direction) ? yesterday : tomorrow) },
+      ]),
+    );
+
+  afterEach(() => localStorage.clear());
 
   it('returns correct total and due counts per list', async () => {
     mockGetDocs.mockResolvedValue(
@@ -386,7 +405,7 @@ describe('getListStats', () => {
 
     expect(stats['default']).toEqual({ due: 1, total: 1 });
     expect(stats['hsk1']).toEqual({ due: 1, total: 2 });
-    expect(stats['__all__']).toEqual({ due: 1, total: 2 });
+    expect(stats['__all__']).toEqual({ due: 1, total: 2, questions: 1 });
   });
 
   it('reads a word that the backfill has not reached from its listId', async () => {
@@ -424,6 +443,41 @@ describe('getListStats', () => {
     const stats = await getListStats('user-1');
 
     expect(stats['default'].due).toBe(1);
+  });
+
+  it('counts the questions of the Everything session, which leaves new words over the cap out', async () => {
+    const newWords = Array.from({ length: 7 }, (_, i) =>
+      wordDoc(`${i + 1}`, { listIds: ['default'] }, yesterday, {
+        bank: 1,
+        directions: directions(1, ['MC', 'MP', 'PM', 'PC', 'CM']),
+      }),
+    );
+    mockGetDocs.mockResolvedValue(
+      makeFakeSnapshot([
+        ...newWords,
+        wordDoc('8', { listIds: ['default'] }, yesterday, { directions: directions(2, ['MC']) }),
+      ]),
+    );
+
+    const stats = await getListStats('user-1');
+
+    expect(stats['__all__'].due).toBe(8);
+    expect(stats['__all__'].questions).toBe(6); // 5 new words and the review
+  });
+
+  it('leaves out a word due only in handwriting when handwriting is off', async () => {
+    localStorage.setItem('useHandwriting', 'false');
+    mockGetDocs.mockResolvedValue(
+      makeFakeSnapshot([
+        wordDoc('1', { listIds: ['default'] }, yesterday, { directions: directions(2, ['CM']) }),
+        wordDoc('2', { listIds: ['default'] }, yesterday, { directions: directions(2, ['PM']) }),
+      ]),
+    );
+
+    const stats = await getListStats('user-1');
+
+    expect(stats['__all__'].due).toBe(2);
+    expect(stats['__all__'].questions).toBe(1);
   });
 
   it('does not count a word due tomorrow', async () => {

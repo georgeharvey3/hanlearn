@@ -4,6 +4,11 @@ import { Word, WordList } from './models';
 export interface ListStats {
   due: number;
   total: number;
+  /**
+   * The questions of the Everything session, on the `__all__` entry only. It is
+   * smaller than `due` when the plan leaves due words out.
+   */
+  questions?: number;
 }
 
 export interface AddWordsState {
