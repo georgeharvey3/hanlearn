@@ -160,7 +160,7 @@ const TestWords: React.FC<Props> = ({
     if (isDemo || userId === null || activeListId === ALL_LISTS_ID) return;
     let live = true;
     trackLoad({ name: 'alternative-answers', feature: 'alternative-answers' }, (step) =>
-      step('collection', wordService.getUserWords(userId)),
+      step('collection', () => wordService.getUserWords(userId)),
     )
       .then((collection) => {
         if (live) setAllWords(collection);

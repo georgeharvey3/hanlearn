@@ -84,7 +84,7 @@ const Dashboard: React.FC<PropsFromRedux> = ({
       // '__all__' is a virtual list; pass undefined so stats cover every list.
       // A read that never settles fails the load at 20 seconds (#664).
       const data = await trackLoad(
-        { name: 'dashboard-stats', feature: 'dashboard-stats' },
+        { name: 'dashboard-stats', key: activeListId, feature: 'dashboard-stats' },
         (step) =>
           getDashboardStats(userId, activeListId === '__all__' ? undefined : activeListId, step),
       );

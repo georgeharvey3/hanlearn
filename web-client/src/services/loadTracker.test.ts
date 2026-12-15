@@ -49,7 +49,7 @@ describe('trackLoad', () => {
   });
 
   it('gives the result of a load that finishes in time, and reports nothing', async () => {
-    const result = trackLoad(options, (step) => step('words', Promise.resolve(['学'])));
+    const result = trackLoad(options, (step) => step('words', () => Promise.resolve(['学'])));
     await expect(result).resolves.toEqual(['学']);
     vi.advanceTimersByTime(LOAD_TIMEOUT_MS * 2);
     expect(reported).not.toHaveBeenCalled();
@@ -57,7 +57,7 @@ describe('trackLoad', () => {
 
   it('passes a rejection through with no timeout event', async () => {
     const failure = new Error('permission-denied');
-    const result = trackLoad(options, (step) => step('words', Promise.reject(failure)));
+    const result = trackLoad(options, (step) => step('words', () => Promise.reject(failure)));
     await expect(result).rejects.toBe(failure);
     vi.advanceTimersByTime(LOAD_TIMEOUT_MS * 2);
     expect(reported).not.toHaveBeenCalled();
@@ -65,8 +65,8 @@ describe('trackLoad', () => {
 
   it('times out at 20 seconds and names the step that is still open', async () => {
     const result = trackLoad(options, async (step) => {
-      await step('lists', Promise.resolve([]));
-      return step('words', never());
+      await step('lists', () => Promise.resolve([]));
+      return step('words', () => never());
     });
     const settled = expect(result).rejects.toBeInstanceOf(LoadTimeoutError);
 
@@ -95,7 +95,7 @@ describe('trackLoad', () => {
     const words = deferred<string[]>();
     const applied = vi.fn();
     const result = trackLoad(options, async (step) => {
-      const found = await step('words', words.promise);
+      const found = await step('words', () => words.promise);
       applied(found);
       return found;
     });
@@ -120,7 +120,7 @@ describe('trackLoad', () => {
   it('reports a step that fails after the timeout the same way', async () => {
     const words = deferred<string[]>();
     const settled = expect(
-      trackLoad(options, (step) => step('words', words.promise)),
+      trackLoad(options, (step) => step('words', () => words.promise)),
     ).rejects.toBeInstanceOf(LoadTimeoutError);
     await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS);
     await settled;
@@ -136,7 +136,7 @@ describe('trackLoad', () => {
     // The steps of the other tests that never settle listen for the page hide
     // too, so this load has a name of its own.
     const settled = expect(
-      trackLoad({ ...options, name: 'hidden-load' }, (step) => step('words', never())),
+      trackLoad({ ...options, name: 'hidden-load' }, (step) => step('words', () => never())),
     ).rejects.toBeInstanceOf(LoadTimeoutError);
     await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS);
     await settled;
@@ -152,12 +152,12 @@ describe('trackLoad', () => {
 
   it('links a Retry that succeeds after a timeout to the timeout', async () => {
     const first = expect(
-      trackLoad(options, (step) => step('words', never())),
+      trackLoad(options, (step) => step('words', () => never())),
     ).rejects.toBeInstanceOf(LoadTimeoutError);
     await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS);
     await first;
 
-    await trackLoad(options, (step) => step('words', Promise.resolve([])));
+    await trackLoad(options, (step) => step('words', () => Promise.resolve([])));
 
     expect(reported).toHaveBeenCalledTimes(2);
     expect(reported.mock.calls[1][1]).toMatchObject({
@@ -166,8 +166,24 @@ describe('trackLoad', () => {
     });
 
     // Only the first success after the timeout is reported.
-    await trackLoad(options, (step) => step('words', Promise.resolve([])));
+    await trackLoad(options, (step) => step('words', () => Promise.resolve([])));
     expect(reported).toHaveBeenCalledTimes(2);
+  });
+
+  it('links a success to a timeout only when it loads the same thing', async () => {
+    const keyed = { ...options, name: 'keyed-load' };
+    const first = expect(
+      trackLoad({ ...keyed, key: 'word-1' }, (step) => step('word', never)),
+    ).rejects.toBeInstanceOf(LoadTimeoutError);
+    await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS);
+    await first;
+
+    await trackLoad({ ...keyed, key: 'word-2' }, (step) => step('word', () => Promise.resolve(2)));
+    expect(reported).toHaveBeenCalledTimes(1);
+
+    await trackLoad({ ...keyed, key: 'word-1' }, (step) => step('word', () => Promise.resolve(1)));
+    expect(reported).toHaveBeenCalledTimes(2);
+    expect(reported.mock.calls[1][1]).toMatchObject({ level: 'info' });
   });
 
   it('does not start a step after the timeout', async () => {
@@ -175,7 +191,7 @@ describe('trackLoad', () => {
     const words = vi.fn(() => Promise.resolve([]));
     const settled = expect(
       trackLoad(options, async (step) => {
-        await step('lists', lists.promise);
+        await step('lists', () => lists.promise);
         return step('words', words);
       }),
     ).rejects.toBeInstanceOf(LoadTimeoutError);

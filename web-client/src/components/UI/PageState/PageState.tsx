@@ -14,8 +14,8 @@ const breathe = keyframes`
 
 /**
  * "Still loading…", once a load has run for 8 seconds (#664). It shows nothing
- * before then. Put it in the loading state of a screen: the clock starts when
- * it mounts.
+ * before then. Put it in the loading state of a screen whose load runs under
+ * the load tracker: the clock starts when it mounts.
  */
 export const SlowLoadHint: React.FC<{ sx?: SxProps<Theme> }> = ({ sx }) => {
   const slow = useSlowLoad();
@@ -37,10 +37,16 @@ export const SlowLoadHint: React.FC<{ sx?: SxProps<Theme> }> = ({ sx }) => {
 interface LoadingProps {
   /** The size of the character in px. A page uses 96; a small slot less. */
   size?: number;
+  /**
+   * Show "Still loading…" after 8 seconds. Only for a load under the load
+   * tracker, which turns it into an error at 20 seconds: on any other load the
+   * hint could stay forever.
+   */
+  slowHint?: boolean;
 }
 
 /** A large 学 that fades in and out while a page or a part of one loads. */
-export const PageLoading: React.FC<LoadingProps> = ({ size = 96 }) => (
+export const PageLoading: React.FC<LoadingProps> = ({ size = 96, slowHint = false }) => (
   <Box
     role="status"
     aria-label={copy.shell.loading}
@@ -67,7 +73,7 @@ export const PageLoading: React.FC<LoadingProps> = ({ size = 96 }) => (
     >
       {copy.shell.loadingMark}
     </Box>
-    <SlowLoadHint />
+    {slowHint && <SlowLoadHint />}
   </Box>
 );
 

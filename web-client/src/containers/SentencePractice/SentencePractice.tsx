@@ -163,7 +163,7 @@ const SentencePractice: React.FC<Props> = ({ tab }) => {
   if (phase === 'loading') {
     return (
       <StudyScreen>
-        <TaskLoading />
+        <TaskLoading slowHint />
       </StudyScreen>
     );
   }

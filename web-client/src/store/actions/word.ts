@@ -164,8 +164,8 @@ export const initWords = (): AppThunk => {
     try {
       // One time limit for the whole load: a request that never settles fails
       // it at 20 seconds, and a late result is discarded (#664).
-      await trackLoad({ name: 'words', feature: 'words' }, async (step) => {
-        const lists = await step('lists', wordService.getUserWordLists(auth.userId!));
+      await trackLoad({ name: 'words', key: auth.userId, feature: 'words' }, async (step) => {
+        const lists = await step('lists', () => wordService.getUserWordLists(auth.userId!));
         dispatch(setWordLists(lists));
 
         // Read the state again: setWordLists falls back to General when the

@@ -75,7 +75,8 @@ export function prefetchSentenceAudio(word: Word, sentenceId: string): void {
     });
 }
 
-export const TaskLoading: React.FC = () => (
+/** `slowHint`: only for the queue load, which runs under the load tracker (#664). */
+export const TaskLoading: React.FC<{ slowHint?: boolean }> = ({ slowHint = false }) => (
   <Box
     sx={{
       flex: 1,
@@ -86,7 +87,7 @@ export const TaskLoading: React.FC = () => (
     }}
   >
     <CircularProgress aria-label={copy.study.loading} sx={{ color: colors.primaryDark }} />
-    <SlowLoadHint />
+    {slowHint && <SlowLoadHint />}
   </Box>
 );
 

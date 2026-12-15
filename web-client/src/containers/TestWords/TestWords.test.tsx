@@ -68,6 +68,7 @@ import { clearSavedSession } from '../../utils/savedSession';
 import { renderWithProviders, authenticatedState, createTestStore } from '../../test/utils';
 import * as wordActions from '../../store/actions/index';
 import * as wordService from '../../services/wordService';
+import { LOAD_TIMEOUT_MS } from '../../services/loadTracker';
 
 const mockedInitWords = vi.mocked(wordActions.initWords);
 
@@ -363,6 +364,22 @@ describe('TestWords — the collection for alternative answers', () => {
 
     await waitFor(() => expect(screen.getByTestId('mock-test')).toBeInTheDocument());
     expect(capturedTestProps.collection).toEqual([listWord]);
+  });
+
+  it('hands the list when the read of the collection times out', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const listWord = dueWord(1, '你好', 2);
+      vi.mocked(wordService.getUserWords).mockReturnValue(new Promise(() => {}));
+
+      renderWithProviders(<TestWords />, { store: storeFor('default', [listWord]) });
+      await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS));
+
+      expect(screen.getByTestId('mock-test')).toBeInTheDocument();
+      expect(capturedTestProps.collection).toEqual([listWord]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('reads nothing more when the session already covers all lists', async () => {

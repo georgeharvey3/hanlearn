@@ -142,8 +142,10 @@ const WordPageBody: React.FC<Props> = ({
     let cancelled = false;
     // A request that never settles fails the load at 20 seconds, and a late
     // result is discarded (#664).
-    trackLoad({ name: 'word-page', feature: 'word-page' }, async (step) => {
-      const held = userId ? await step('word', wordService.getUserWord(userId, wordId)) : null;
+    trackLoad({ name: 'word-page', key: String(wordId), feature: 'word-page' }, async (step) => {
+      const held = userId
+        ? await step('word', () => wordService.getUserWord(userId, wordId))
+        : null;
       if (cancelled) return;
       if (held) {
         setReadOwned(held);
@@ -156,7 +158,9 @@ const WordPageBody: React.FC<Props> = ({
       }
       // A custom word has a negative id, and no entry.
       const found =
-        Number.isInteger(wordId) && wordId >= 0 ? await step('entry', getEntry(wordId)) : null;
+        Number.isInteger(wordId) && wordId >= 0
+          ? await step('entry', () => getEntry(wordId))
+          : null;
       if (cancelled) return;
       setEntry(found);
       setLoad(found ? 'done' : 'missing');
@@ -202,7 +206,7 @@ const WordPageBody: React.FC<Props> = ({
 
   const back = () => (history.length > 1 ? history.goBack() : history.push(routes.add));
 
-  if (load === 'loading' && !word) return <PageLoading />;
+  if (load === 'loading' && !word) return <PageLoading slowHint />;
   if (load === 'error') {
     const retry = () => {
       setLoad('loading');

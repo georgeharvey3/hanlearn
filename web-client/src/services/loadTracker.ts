@@ -32,16 +32,18 @@ export class LoadTimeoutError extends Error {
   }
 }
 
-/** Runs one request of a load as a named step. Pass a function to start the request only if the load is still open. */
-export type Step = <S>(name: string, work: PromiseLike<S> | (() => PromiseLike<S>)) => Promise<S>;
+/**
+ * Runs one request of a load as a named step. The step starts the request, so
+ * a step that comes after the timeout starts nothing.
+ */
+export type Step = <S>(name: string, work: () => PromiseLike<S>) => Promise<S>;
 
 /**
  * The step of a load that the tracker does not run: it only runs the request.
  * A service function that takes a `Step` uses it by default, so that a caller
  * outside a tracked load needs none.
  */
-export const untracked: Step = (_name, work) =>
-  Promise.resolve(typeof work === 'function' ? work() : work);
+export const untracked: Step = (_name, work) => Promise.resolve(work());
 
 export interface LoadOptions {
   /**
@@ -49,11 +51,17 @@ export interface LoadOptions {
    * recovers is linked to the timeout before it.
    */
   name: string;
+  /**
+   * What the load is for, when a name loads more than one thing: the word of
+   * the word page, the list of the Dashboard. A success is linked to a timeout
+   * only when it loads the same thing, so it is a Retry, not a new load.
+   */
+  key?: string;
   /** The `feature` tag of the screen, for the reports. */
   feature: string;
 }
 
-/** The timeout event of each load name, until a Retry of that name succeeds. */
+/** The timeout event of each load name and key, until a Retry of that load succeeds. */
 const unrecovered = new Map<string, string>();
 
 /** A promise that never settles: a step that ends after the timeout stops the load body here. */
@@ -61,6 +69,7 @@ const halt = <T>(): Promise<T> => new Promise<T>(() => {});
 
 export function trackLoad<T>(options: LoadOptions, run: (step: Step) => Promise<T>): Promise<T> {
   const { name, feature } = options;
+  const loadKey = options.key === undefined ? name : `${name}:${options.key}`;
   const startedAt = Date.now();
   // The open steps, in the order they started.
   const open = new Map<string, number>();
@@ -87,7 +96,7 @@ export function trackLoad<T>(options: LoadOptions, run: (step: Step) => Promise<
     if (timedOut) return halt();
     const stepStart = Date.now();
     open.set(stepName, stepStart);
-    const promise = Promise.resolve(typeof work === 'function' ? work() : work);
+    const promise = Promise.resolve(work());
     const settle = () => {
       open.delete(stepName);
       if (!timedOut) return true;
@@ -116,7 +125,7 @@ export function trackLoad<T>(options: LoadOptions, run: (step: Step) => Promise<
           ...loadConditions(),
         },
       });
-      if (timeoutEventId) unrecovered.set(name, timeoutEventId);
+      if (timeoutEventId) unrecovered.set(loadKey, timeoutEventId);
       open.forEach((_, stepName) => stalled.add(stepName));
       if (stalled.size > 0) window.addEventListener('pagehide', onPageHide);
       reject(error);
@@ -126,9 +135,9 @@ export function trackLoad<T>(options: LoadOptions, run: (step: Step) => Promise<
       (value) => {
         if (timedOut) return;
         clearTimeout(timer);
-        const recovered = unrecovered.get(name);
+        const recovered = unrecovered.get(loadKey);
         if (recovered) {
-          unrecovered.delete(name);
+          unrecovered.delete(loadKey);
           reportError(new Error(`Load recovered after timeout: ${name}`), {
             feature,
             level: 'info',
