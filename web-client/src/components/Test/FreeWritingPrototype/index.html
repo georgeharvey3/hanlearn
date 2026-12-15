@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PROTOTYPE #660: free writing mode</title>
+<meta name="claude:search" content="A throwaway prototype of a Chinese handwriting test. You see an English meaning, draw each character of the word in its own box with no feedback, then a result screen grades each character with an order-free stroke matcher and marks stroke faults beside the true character. A practice sheet for writing hanzi from memory.">
+<!--
+  PROTOTYPE, throwaway. Issue #660: the free writing mode of a CM question.
+  It answers: does the order-free matcher, the top-8 rule and the stroke
+  faults feel right when you draw real characters?
+  Data: data.js, written by build-data.cjs from the committed stroke medians.
+  Nothing persists. The matcher is a port of web-client/src/utils/handwriting.ts.
+-->
+<script src="data.js"></script>
+<style>
+  :root {
+    --paper: #faf8f5; --card: #fff; --ink: #2b2622; --ink2: #6b6158;
+    --green: #1a5c40; --green-wash: #eef4f0; --red: #b8323f; --red-wash: #fbeced;
+    --amber: #ed6c02; --line: #e4ddd3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 12px 14px 60px; }
+  .banner { font-size: 12px; background: var(--red-wash); color: var(--red); padding: 6px 10px;
+    border-radius: 6px; margin-bottom: 10px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .spread { justify-content: space-between; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  button.primary { background: var(--green); color: #fff; border-color: var(--green); }
+  button.danger { color: var(--red); border-color: var(--red); }
+  button:disabled { opacity: .4; cursor: default; }
+  .prompt { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; margin: 8px 0 12px; }
+  .prompt .meaning { font-size: 18px; }
+  .prompt .meta { color: var(--ink2); font-size: 13px; margin-top: 4px; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin: 4px 0 8px; }
+  .dot { width: 34px; height: 34px; border: 1.5px solid var(--line); border-radius: 6px;
+    display: grid; place-items: center; font-size: 12px; color: var(--ink2); background: var(--card); }
+  .dot.on { border-color: var(--green); color: var(--green); font-weight: 600; }
+  .dot.done { background: var(--green-wash); }
+  .padwrap { display: flex; justify-content: center; }
+  canvas.pad { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    touch-action: none; display: block; }
+  .tools { justify-content: center; margin: 10px 0; }
+  .aid { font-size: 13px; color: var(--amber); text-align: center; min-height: 18px; }
+  .result { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px; margin: 10px 0; }
+  .pair { display: flex; gap: 10px; justify-content: center; }
+  .pair figure { margin: 0; text-align: center; font-size: 12px; color: var(--ink2); }
+  .pair canvas { border: 1px solid var(--line); border-radius: 8px; background: #fff; display: block; }
+  .faults { text-align: center; margin: 8px 0 4px; }
+  .faults .f { color: var(--red); font-weight: 600; }
+  .faults .ok { color: var(--green); font-weight: 600; }
+  .grade { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .g-pass { background: var(--green-wash); color: var(--green); }
+  .g-lapse { background: #fff3e0; color: #a14a00; }
+  .g-fail { background: var(--red-wash); color: var(--red); }
+  .wordgrade { text-align: center; font-size: 17px; margin: 12px 0; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 10px; margin-top: 12px; font-size: 13px; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: 11px; background: #f4f1ec;
+    padding: 8px; border-radius: 6px; max-height: 320px; overflow: auto; }
+  table { border-collapse: collapse; font-size: 12px; }
+  td, th { border-bottom: 1px solid var(--line); padding: 2px 6px; text-align: left; }
+  .cands { font-size: 20px; letter-spacing: 4px; }
+  .cands .t { color: var(--green); text-decoration: underline; }
+  input[type=text] { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; width: 120px; }
+  .small { font-size: 12px; color: var(--ink2); }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+'use strict';
+/* =====================================================================
+ * Matcher: a port of web-client/src/utils/handwriting.ts (#476)
+ * ===================================================================== */
+const POINTS = 8;
+const GAP_COST = 0.45;
+const REVERSE_COST = 0.08;
+const MAX_STROKE_GAP = 3;
+
+/* ---- the new rules of #660, tunable live in the debug panel ---- */
+const RULES = {
+  RECOGNISED_TOP: 8,            // target in the top N of the order-free ranking
+  MIN_DIRECTION_LENGTH: 0.3,    // template stroke length (unit box) under which direction does not count.
+                                // Dots measure 0.15-0.21 and short ticks up to ~0.29 (我 学 永 冷 心).
+  LOOKALIKE_RATIO: 0,           // NOT IN #660, off at 0. If another character ranks first with a distance
+                                // under RATIO x the target's distance, grade fail: "Looks like X".
+};
+
+function parseTemplates(file) {
+  const binary = atob(file.strokes);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  let at = 0;
+  return Array.from(file.chars).map((char) => {
+    const strokes = [];
+    const sc = bytes[at++];
+    for (let s = 0; s < sc; s++) {
+      const pc = bytes[at++]; const stroke = [];
+      for (let p = 0; p < pc; p++) { stroke.push([bytes[at], bytes[at + 1]]); at += 2; }
+      strokes.push(stroke);
+    }
+    return { char, rank: file.ranks[char] ?? null, strokes };
+  });
+}
+
+function resample(stroke) {
+  const lengths = [0];
+  for (let i = 1; i < stroke.length; i++) {
+    const [ax, ay] = stroke[i - 1], [bx, by] = stroke[i];
+    lengths.push(lengths[i - 1] + Math.hypot(bx - ax, by - ay));
+  }
+  const total = lengths[lengths.length - 1];
+  if (total === 0) return Array.from({ length: POINTS }, () => [stroke[0][0], stroke[0][1]]);
+  const out = []; let seg = 1;
+  for (let p = 0; p < POINTS; p++) {
+    const at = (total * p) / (POINTS - 1);
+    while (seg < stroke.length - 1 && lengths[seg] < at) seg++;
+    const span = lengths[seg] - lengths[seg - 1];
+    const t = span === 0 ? 0 : (at - lengths[seg - 1]) / span;
+    const [ax, ay] = stroke[seg - 1], [bx, by] = stroke[seg];
+    out.push([ax + (bx - ax) * t, ay + (by - ay) * t]);
+  }
+  return out;
+}
+
+function normalise(strokes) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const s of strokes) for (const [x, y] of s) {
+    minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+  }
+  const size = Math.max(maxX - minX, maxY - minY) || 1;
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const pts = new Float64Array(strokes.length * POINTS * 2); let at = 0;
+  for (const s of strokes) for (const [x, y] of resample(s)) {
+    pts[at++] = (x - cx) / size + 0.5; pts[at++] = (y - cy) / size + 0.5;
+  }
+  return pts;
+}
+
+/** Cost of drawn stroke i against template stroke j, and whether it matched in reverse. */
+function strokeCost(a, i, b, j) {
+  const ai = i * POINTS * 2, bj = j * POINTS * 2;
+  let fwd = 0, bwd = 0;
+  for (let p = 0; p < POINTS; p++) {
+    const ax = a[ai + p * 2], ay = a[ai + p * 2 + 1];
+    const fx = ax - b[bj + p * 2], fy = ay - b[bj + p * 2 + 1];
+    fwd += Math.sqrt(fx * fx + fy * fy);
+    const q = POINTS - 1 - p;
+    const bx = ax - b[bj + q * 2], by = ay - b[bj + q * 2 + 1];
+    bwd += Math.sqrt(bx * bx + by * by);
+  }
+  const back = bwd + REVERSE_COST * POINTS;
+  return back < fwd ? -(back / POINTS) - 1e-12 : fwd / POINTS; // negative sign flags reversed
+}
+
+/** Hungarian (rows <= cols). cost(i,j) 0-based. Returns colOfRow. */
+function hungarian(rows, cols, cost) {
+  const INF = 1e18;
+  const u = new Float64Array(rows + 1), v = new Float64Array(cols + 1);
+  const p = new Int32Array(cols + 1), way = new Int32Array(cols + 1);
+  const minv = new Float64Array(cols + 1), used = new Uint8Array(cols + 1);
+  for (let i = 1; i <= rows; i++) {
+    p[0] = i; let j0 = 0; minv.fill(INF); used.fill(0);
+    do {
+      used[j0] = 1; const i0 = p[j0]; let delta = INF, j1 = 0;
+      for (let j = 1; j <= cols; j++) if (!used[j]) {
+        const cur = cost(i0 - 1, j - 1) - u[i0] - v[j];
+        if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
+        if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+      }
+      for (let j = 0; j <= cols; j++) {
+        if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
+      }
+      j0 = j1;
+    } while (p[j0] !== 0);
+    do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+  }
+  const colOfRow = new Int32Array(rows).fill(-1);
+  for (let j = 1; j <= cols; j++) if (p[j]) colOfRow[p[j] - 1] = j - 1;
+  return colOfRow;
+}
+
+/**
+ * Order-free distance (#660): the cheapest one-to-one pairing of drawn strokes
+ * to template strokes. An unpaired stroke costs GAP_COST, so a pair never costs
+ * more than 2 * GAP_COST (two gaps). Total / larger stroke count.
+ * With `wantPairs`, also returns the pairs.
+ */
+function centroids(pts, k) {
+  const c = new Float64Array(k * 2);
+  for (let s = 0; s < k; s++) {
+    let x = 0, y = 0; const o = s * POINTS * 2;
+    for (let p = 0; p < POINTS; p++) { x += pts[o + p * 2]; y += pts[o + p * 2 + 1]; }
+    c[s * 2] = x / POINTS; c[s * 2 + 1] = y / POINTS;
+  }
+  return c;
+}
+
+/** A cheap lower bound of the order-free total, from stroke centroids (|mean| <= mean |.|). */
+function centroidBound(dc, n, tc, m) {
+  let rows = 0, cols = 0;
+  const colMin = new Float64Array(m).fill(GAP_COST);
+  for (let i = 0; i < n; i++) {
+    let rowMin = GAP_COST;
+    for (let j = 0; j < m; j++) {
+      const dx = dc[i * 2] - tc[j * 2], dy = dc[i * 2 + 1] - tc[j * 2 + 1];
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < rowMin) rowMin = d; if (d < colMin[j]) colMin[j] = d;
+    }
+    rows += rowMin;
+  }
+  for (let j = 0; j < m; j++) cols += colMin[j];
+  return Math.max(rows, cols);
+}
+
+function orderFree(drawn, n, tpl, m, cutoff, wantPairs) {
+  const C = new Float64Array(n * m), R = new Uint8Array(n * m);
+  let lb = 0;
+  for (let i = 0; i < n; i++) {
+    let rowMin = GAP_COST;
+    for (let j = 0; j < m; j++) {
+      let c = strokeCost(drawn, i, tpl, j);
+      if (c < 0) { c = -c; R[i * m + j] = 1; }
+      C[i * m + j] = c;
+      if (c < rowMin) rowMin = c;
+    }
+    lb += rowMin;
+    if (lb / Math.max(n, m) >= cutoff) return null;   // cannot make the list
+  }
+  const cap = 2 * GAP_COST;
+  const cost = (i, j) => Math.min(C[i * m + j], cap);
+  let pairs = [];
+  if (n <= m) {
+    const col = hungarian(n, m, cost);
+    for (let i = 0; i < n; i++) pairs.push([i, col[i]]);
+  } else {
+    const col = hungarian(m, n, (j, i) => cost(i, j));
+    for (let j = 0; j < m; j++) pairs.push([col[j], j]);
+  }
+  let total = Math.abs(n - m) * GAP_COST;
+  for (const [i, j] of pairs) total += cost(i, j);
+  const d = total / Math.max(n, m);
+  if (!wantPairs) return { distance: d };
+  return {
+    distance: d,
+    pairs: pairs.sort((a, b) => a[0] - b[0]).map(([i, j]) => ({
+      drawn: i, target: j, cost: C[i * m + j], reversed: !!R[i * m + j],
+    })),
+  };
+}
+
+function strokeLength(pts, j) {
+  let len = 0; const o = j * POINTS * 2;
+  for (let p = 1; p < POINTS; p++) len += Math.hypot(pts[o + p * 2] - pts[o + p * 2 - 2], pts[o + p * 2 + 1] - pts[o + p * 2 - 1]);
+  return len;
+}
+
+/** Rank all templates order-free. Returns target rank, distance, top list. */
+function rankOrderFree(strokes, target) {
+  const drawnStrokes = strokes.filter((s) => s.length > 0);
+  const n = drawnStrokes.length;
+  const t0 = performance.now();
+  const drawn = normalise(drawnStrokes);
+  const dc = centroids(drawn, n);
+  const tpl = BY_CHAR.get(target);
+  const own = orderFree(drawn, n, tpl.points, tpl.strokeCount, Infinity, true);
+  const TOP = Math.max(RULES.RECOGNISED_TOP, 8);
+  const found = [];   // best first, at most TOP, plus everything below the target distance (for rank)
+  let better = 0;
+  for (const t of PREPARED) {
+    if (t.char === target) continue;
+    const m = t.strokeCount;
+    if (Math.abs(m - n) > MAX_STROKE_GAP) continue;
+    const worst = found.length < TOP ? Infinity : found[found.length - 1].distance;
+    const cutoff = Math.max(worst, own.distance);
+    if (centroidBound(dc, n, t.centroids, m) / Math.max(n, m) >= cutoff) continue;
+    const r = orderFree(drawn, n, t.points, m, cutoff, false);
+    if (!r) continue;
+    if (r.distance < own.distance) better++;
+    if (r.distance >= worst) continue;
+    let at = found.length;
+    while (at > 0 && found[at - 1].distance > r.distance) at--;
+    found.splice(at, 0, { char: t.char, distance: r.distance });
+    if (found.length > TOP) found.pop();
+  }
+  const rank = better + 1;
+  let top = found.slice();
+  let at = top.length; while (at > 0 && top[at - 1].distance > own.distance) at--;
+  top.splice(at, 0, { char: target, distance: own.distance });
+  top = top.slice(0, TOP);
+  return { n, drawn, tpl, own, rank, top, ms: performance.now() - t0 };
+}
+
+/** Longest increasing subsequence of target indices; returns the set of pair positions in it. */
+function lisKeep(seq) {
+  const n = seq.length, len = new Array(n).fill(1), prev = new Array(n).fill(-1);
+  for (let i = 0; i < n; i++) for (let k = 0; k < i; k++)
+    if (seq[k] < seq[i] && len[k] + 1 > len[i]) { len[i] = len[k] + 1; prev[i] = k; }
+  let best = -1; for (let i = 0; i < n; i++) if (best < 0 || len[i] > len[best]) best = i;
+  const keep = new Set(); while (best >= 0) { keep.add(best); best = prev[best]; }
+  return keep;
+}
+
+const WORSE = { pass: 0, lapse: 1, fail: 2 };
+const worst = (a, b) => (WORSE[a] >= WORSE[b] ? a : b);
+
+/** The pure grade of #660 for one character. */
+function gradeChar(strokes, target) {
+  if (strokes.filter((s) => s.length).length === 0) {
+    return { matcherGrade: 'fail', faults: ['unrecognised'], rank: null, distance: null, top: [], pairs: [],
+      marks: { drawn: {}, target: {} }, ms: 0, recognised: false };
+  }
+  const r = rankOrderFree(strokes, target);
+  const recognised = r.rank <= RULES.RECOGNISED_TOP;
+  const base = { rank: r.rank, distance: r.own.distance, top: r.top, ms: r.ms, recognised, allPairs: r.own.pairs };
+  if (!recognised) {
+    return { ...base, matcherGrade: 'fail', faults: ['unrecognised'], pairs: [], marks: { drawn: {}, target: {} } };
+  }
+  const first = r.top[0];
+  if (RULES.LOOKALIKE_RATIO > 0 && first.char !== target && first.distance < RULES.LOOKALIKE_RATIO * r.own.distance) {
+    return { ...base, matcherGrade: 'fail', faults: ['lookalike'], lookalike: first.char, pairs: [], marks: { drawn: {}, target: {} } };
+  }
+  const m = r.tpl.strokeCount;
+  const pairs = r.own.pairs.filter((p) => p.cost <= GAP_COST);   // over GAP_COST: no pair
+  const marks = { drawn: {}, target: {} };
+  const faults = new Set();
+  // order
+  const keep = lisKeep(pairs.map((p) => p.target));
+  pairs.forEach((p, k) => { if (!keep.has(k)) { faults.add('order'); (marks.drawn[p.drawn] ||= []).push('order'); } });
+  // direction
+  for (const p of pairs) {
+    if (p.reversed && strokeLength(r.tpl.points, p.target) >= RULES.MIN_DIRECTION_LENGTH) {
+      faults.add('direction'); (marks.drawn[p.drawn] ||= []).push('direction');
+    }
+  }
+  // missing / extra
+  const pairedT = new Set(pairs.map((p) => p.target)), pairedD = new Set(pairs.map((p) => p.drawn));
+  for (let j = 0; j < m; j++) if (!pairedT.has(j)) { faults.add('missing'); (marks.target[j] ||= []).push('missing'); }
+  for (let i = 0; i < r.n; i++) if (!pairedD.has(i)) { faults.add('extra'); (marks.drawn[i] ||= []).push('extra'); }
+  const order = ['order', 'direction', 'missing', 'extra'];
+  const list = order.filter((f) => faults.has(f));
+  return { ...base, matcherGrade: list.length ? 'lapse' : 'pass', faults: list, pairs, marks };
+}
+
+/** The cap of the aids; the final grade; whether "Count as known" shows. */
+function aidCap(c) { return c.revealed || c.dontKnow ? 'fail' : c.hinted ? 'lapse' : 'pass'; }
+function finalGrade(c) {
+  const cap = aidCap(c);
+  if (c.overridden) return cap;
+  return worst(c.result.matcherGrade, cap);
+}
+function canCountAsKnown(c) {
+  const cap = aidCap(c);
+  return cap !== 'fail' && WORSE[c.result.matcherGrade] > WORSE[cap] && !c.overridden;
+}
+
+/** strokes of the log: 8 points each, bytes of a 256 box, base64. */
+function encodeStrokes(strokes, box) {
+  const bytes = [];
+  const s = strokes.filter((x) => x.length);
+  bytes.push(s.length);
+  for (const st of s) {
+    const r = resample(st);
+    for (const [x, y] of r) bytes.push(Math.max(0, Math.min(255, Math.round((x / box) * 256))),
+      Math.max(0, Math.min(255, Math.round((y / box) * 256))));
+  }
+  return btoa(String.fromCharCode(...bytes));
+}
+
+/* =====================================================================
+ * Data
+ * ===================================================================== */
+const tLoad = performance.now();
+const TEMPLATE_LIST = parseTemplates(window.TEMPLATES);
+const RAW = new Map(TEMPLATE_LIST.map((t) => [t.char, t.strokes]));
+const PREPARED = TEMPLATE_LIST.filter((t) => t.strokes.length).map((t) => ({
+  char: t.char, rank: t.rank, strokeCount: t.strokes.length, points: normalise(t.strokes),
+}));
+for (const t of PREPARED) t.centroids = centroids(t.points, t.strokeCount);
+const BY_CHAR = new Map(PREPARED.map((t) => [t.char, t]));
+const PREPARE_MS = performance.now() - tLoad;
+const WORDS = window.WORDS;
+
+/* =====================================================================
+ * UI
+ * ===================================================================== */
+const PAD = Math.min(300, Math.floor(window.innerWidth - 40));
+const SMALL = Math.min(150, Math.floor((window.innerWidth - 70) / 2));
+const COPY = {
+  order: 'Stroke order', direction: 'Stroke direction', missing: 'Missing stroke',
+  extra: 'Extra stroke', unrecognised: 'Not recognised', lookalike: 'Looks like another character',
+};
+const DIACRITIC = { a: 'āáǎàa', e: 'ēéěèe', i: 'īíǐìi', o: 'ōóǒòo', u: 'ūúǔùu', 'ü': 'ǖǘǚǜü' };
+function prettyPinyin(p) {
+  return p.split(' ').map((syl) => {
+    const m = syl.match(/^([a-zü:]+)([1-5])$/i); if (!m) return syl;
+    let s = m[1].replace('u:', 'ü').replace('v', 'ü'); const tone = +m[2] - 1;
+    const v = /[ae]/.test(s) ? s.match(/[ae]/)[0] : /ou/.test(s) ? 'o' : [...s].reverse().find((c) => 'aeiouü'.includes(c));
+    return v ? s.replace(v, DIACRITIC[v][tone]) : s;
+  }).join('');
+}
+
+let S; // the whole state
+function newQuestion(word) {
+  const chars = [...word.s];
+  S = {
+    word, screen: 'draw', box: 0,
+    chars: chars.map((ch) => ({ ch, strokes: [], hinted: false, revealed: false, dontKnow: false, result: null, overridden: false })),
+    redo: [],
+  };
+  render();
+}
+function pickRandom() {
+  const avail = WORDS.filter((w) => w.s.length >= 1);
+  newQuestion(avail[Math.floor(Math.random() * avail.length)]);
+}
+function pickTyped(text) {
+  const chars = [...text.trim()].filter((c) => RAW.has(c));
+  if (!chars.length) return;
+  const s = chars.join('');
+  const w = WORDS.find((x) => x.s === s) || { s, p: '', m: '(typed word: no meaning in the sample list)' };
+  newQuestion(w);
+}
+
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (v === true) el.setAttribute(k, '');
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(k));
+  return el;
+}
+
+function setupCanvas(cv, size) {
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = size * dpr; cv.height = size * dpr; cv.style.width = size + 'px'; cv.style.height = size + 'px';
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); return ctx;
+}
+function drawGrid(ctx, size) {
+  ctx.save(); ctx.strokeStyle = '#efe9e0'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(size / 2, 0); ctx.lineTo(size / 2, size); ctx.moveTo(0, size / 2); ctx.lineTo(size, size / 2);
+  ctx.stroke(); ctx.restore();
+}
+function strokePath(ctx, pts, scale, color, width) {
+  if (!pts.length) return;
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(pts[0][0] * scale, pts[0][1] * scale);
+  if (pts.length === 1) ctx.lineTo(pts[0][0] * scale + 0.1, pts[0][1] * scale);
+  for (const [x, y] of pts.slice(1)) ctx.lineTo(x * scale, y * scale);
+  ctx.stroke();
+}
+function arrowAtEnd(ctx, pts, scale, color) {
+  if (pts.length < 2) return;
+  const [x1, y1] = pts[pts.length - 2], [x2, y2] = pts[pts.length - 1];
+  const a = Math.atan2((y2 - y1), (x2 - x1)); const X = x2 * scale, Y = y2 * scale, L = 9;
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(X, Y);
+  ctx.lineTo(X - L * Math.cos(a - 0.5), Y - L * Math.sin(a - 0.5));
+  ctx.lineTo(X - L * Math.cos(a + 0.5), Y - L * Math.sin(a + 0.5)); ctx.fill();
+}
+function label(ctx, text, x, y, color) {
+  ctx.save(); ctx.font = 'bold 11px system-ui'; ctx.fillStyle = '#fff'; ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + 0.5); ctx.restore();
+}
+
+/* ---------------- Draw screen ---------------- */
+function drawScreen() {
+  const c = S.chars[S.box];
+  const cv = h('canvas', { class: 'pad' });
+  const ctx = setupCanvas(cv, PAD);
+  function paint() {
+    ctx.clearRect(0, 0, PAD, PAD); drawGrid(ctx, PAD);
+    if (c.revealed) for (const st of RAW.get(c.ch)) strokePath(ctx, st, PAD / 256, 'rgba(26,92,64,.18)', PAD * 0.07);
+    for (const st of c.strokes) strokePath(ctx, st, 1, '#2b2622', Math.max(6, PAD * 0.03));
+  }
+  let cur = null;
+  cv.addEventListener('pointerdown', (e) => {
+    cv.setPointerCapture(e.pointerId); const r = cv.getBoundingClientRect();
+    cur = [[e.clientX - r.left, e.clientY - r.top]]; c.strokes.push(cur); S.redo = []; paint();
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!cur) return; const r = cv.getBoundingClientRect();
+    cur.push([e.clientX - r.left, e.clientY - r.top]); paint();
+  });
+  const end = () => { cur = null; renderTools(); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  paint();
+
+  const n = S.chars.length;
+  const last = S.box === n - 1;
+  const tools = h('div');
+  function renderTools() {
+    tools.replaceChildren(
+      h('div', { class: 'row tools' },
+        h('button', { onclick: () => { c.strokes.pop(); paint(); renderTools(); }, disabled: !c.strokes.length }, 'Undo stroke'),
+        h('button', { onclick: () => { c.strokes = []; paint(); renderTools(); }, disabled: !c.strokes.length }, 'Clear'),
+        h('button', { onclick: () => { S.box--; render(); }, disabled: S.box === 0 }, 'Back'),
+        h('button', { class: 'primary', onclick: () => (last ? finish() : (S.box++, render())) }, last ? 'Done' : 'Next'),
+      ),
+      h('div', { class: 'row tools' },
+        h('button', {
+          onclick: () => { if (!c.hinted) c.hinted = true; else c.revealed = true; render(); },
+          disabled: c.revealed,
+        }, !c.hinted ? 'Hint: parts (caps at lapse)' : c.revealed ? 'Outline shown' : 'Hint: outline (grades fail)'),
+        h('button', { class: 'danger', onclick: () => { S.chars.forEach((x) => (x.dontKnow = true)); finish(); } }, "I don't know"),
+      ),
+      h('div', { class: 'aid' },
+        c.revealed ? 'Outline revealed: this character grades fail.'
+          : c.hinted ? 'Gloss hint used (prototype: the part labels would show here). Caps this character at lapse.' : ''),
+    );
+  }
+  renderTools();
+
+  return h('div', {},
+    promptCard(),
+    h('div', { class: 'dots' }, S.chars.map((x, i) =>
+      h('div', { class: 'dot' + (i === S.box ? ' on' : '') + (x.strokes.length ? ' done' : '') }, String(i + 1)))),
+    h('div', { class: 'padwrap' }, cv),
+    tools,
+    devAutofill(c, paint, renderTools),
+  );
+}
+
+function promptCard() {
+  return h('div', { class: 'prompt' },
+    h('div', { class: 'small' }, 'Write the word (CM, free mode)'),
+    h('div', { class: 'meaning' }, S.word.m),
+    h('div', { class: 'meta' }, (S.word.p ? prettyPinyin(S.word.p) + ' · ' : '') + S.chars.length + ' character' + (S.chars.length > 1 ? 's' : '')),
+  );
+}
+
+/** Dev tools: fill the box with the true strokes, or a changed copy of them. */
+function devAutofill(c, paint, renderTools) {
+  const toBox = (st) => st.map(([x, y]) => [(x / 256) * PAD + (Math.random() - .5) * 2, (y / 256) * PAD + (Math.random() - .5) * 2]);
+  const fill = (strokes) => { c.strokes = strokes.map(toBox); paint(); renderTools(); };
+  const T = () => RAW.get(c.ch).map((s) => s.slice());
+  const lens = (ss) => ss.map((s) => { let l = 0; for (let i = 1; i < s.length; i++) l += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); return l; });
+  const other = h('input', { type: 'text', placeholder: '未' });
+  return h('details', {},
+    h('summary', {}, 'Test drawings (fill the box)'),
+    h('div', { class: 'small' }, 'Fills this box with the template strokes of the character, or a changed copy.'),
+    h('div', { class: 'row', style: 'margin-top:6px' },
+      h('button', { onclick: () => fill(T()) }, 'True strokes'),
+      h('button', { onclick: () => { const s = T(); if (s.length > 1) [s[0], s[1]] = [s[1], s[0]]; fill(s); } }, 'Swap 1 & 2'),
+      h('button', { onclick: () => { const s = T(); s.splice(Math.floor(s.length / 2), 1); fill(s); } }, 'Remove one'),
+      h('button', { onclick: () => { const s = T(); s.push([[30, 220], [120, 235], [220, 225]]); fill(s); } }, 'Add one'),
+      h('button', { onclick: () => { const s = T(); const L = lens(s); const k = L.indexOf(Math.max(...L)); s[k].reverse(); fill(s); } }, 'Reverse longest'),
+      h('button', { onclick: () => { const s = T(); const L = lens(s); const k = L.indexOf(Math.min(...L)); s[k].reverse(); fill(s); } }, 'Reverse shortest (dot)'),
+      h('button', { onclick: () => { const s = T().reverse(); fill(s); } }, 'All strokes backwards order'),
+    ),
+    h('div', { class: 'row', style: 'margin-top:6px' }, 'Strokes of another character:', other,
+      h('button', { onclick: () => { const ch = [...other.value.trim()][0]; if (RAW.has(ch)) fill(RAW.get(ch).map((s) => s.slice())); } }, 'Fill')),
+  );
+}
+
+function finish() {
+  for (const c of S.chars) {
+    c.result = c.dontKnow ? { matcherGrade: 'fail', faults: [], rank: null, distance: null, top: [], pairs: [], marks: { drawn: {}, target: {} }, ms: 0 }
+      : gradeChar(c.strokes, c.ch);
+  }
+  S.screen = 'result'; render();
+}
+
+/* ---------------- Result screen ---------------- */
+function inkCanvas(c) {
+  const cv = h('canvas'); const ctx = setupCanvas(cv, SMALL); const k = SMALL / PAD;
+  drawGrid(ctx, SMALL);
+  const marks = c.result.marks.drawn;
+  const ss = c.strokes.filter((s) => s.length);
+  ss.forEach((st, i) => {
+    const bad = marks[i]; const col = bad ? '#b8323f' : '#2b2622';
+    strokePath(ctx, st.map(([x, y]) => [x * k, y * k]), 1, col, Math.max(4, SMALL * 0.035));
+    if (bad && bad.includes('direction')) arrowAtEnd(ctx, st.map(([x, y]) => [x * k, y * k]), 1, col);
+  });
+  // order labels: the place each faulted drawn stroke has in the true order
+  for (const p of c.result.pairs || []) {
+    const bad = marks[p.drawn];
+    if (bad && bad.includes('order')) { const [x, y] = ss[p.drawn][0]; label(ctx, String(p.target + 1), x * k, y * k, '#b8323f'); }
+  }
+  return cv;
+}
+function trueCanvas(c) {
+  const cv = h('canvas', { title: 'Tap: stroke order', style: 'cursor:pointer' }); const ctx = setupCanvas(cv, SMALL);
+  const strokes = RAW.get(c.ch); const k = SMALL / 256; const W = SMALL * 0.07;
+  const marks = c.result.marks.target;
+  function still() {
+    ctx.clearRect(0, 0, SMALL, SMALL); drawGrid(ctx, SMALL);
+    strokes.forEach((st, j) => strokePath(ctx, st, k, marks[j] ? '#b8323f' : '#2b2622', W));
+  }
+  still();
+  let anim = null;
+  cv.addEventListener('click', () => {
+    cancelAnimationFrame(anim);
+    const lens = strokes.map((s) => { let l = 0; for (let i = 1; i < s.length; i++) l += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); return l; });
+    const start = performance.now(); const per = 450;
+    const tick = (now) => {
+      const t = now - start; const idx = Math.floor(t / per);
+      ctx.clearRect(0, 0, SMALL, SMALL); drawGrid(ctx, SMALL);
+      strokes.forEach((st) => strokePath(ctx, st, k, '#e7e1d8', W));
+      for (let j = 0; j < Math.min(idx, strokes.length); j++) strokePath(ctx, strokes[j], k, '#2b2622', W);
+      if (idx < strokes.length) {
+        const st = strokes[idx]; const goal = lens[idx] * ((t % per) / per); const part = [st[0]]; let acc = 0;
+        for (let i = 1; i < st.length; i++) {
+          const d = Math.hypot(st[i][0] - st[i - 1][0], st[i][1] - st[i - 1][1]);
+          if (acc + d >= goal) { const f = d ? (goal - acc) / d : 0; part.push([st[i - 1][0] + (st[i][0] - st[i - 1][0]) * f, st[i - 1][1] + (st[i][1] - st[i - 1][1]) * f]); break; }
+          acc += d; part.push(st[i]);
+        }
+        strokePath(ctx, part, k, '#1a5c40', W);
+        anim = requestAnimationFrame(tick);
+      } else { setTimeout(still, 700); }
+    };
+    anim = requestAnimationFrame(tick);
+  });
+  return cv;
+}
+
+function gradeChip(g) { return h('span', { class: 'grade g-' + g }, g); }
+
+function resultScreen() {
+  const word = S.chars.map(finalGrade).reduce(worst, 'pass');
+  return h('div', {},
+    promptCard(),
+    S.chars.map((c, i) => {
+      const g = finalGrade(c); const r = c.result;
+      const faultLine = c.dontKnow ? h('span', { class: 'f' }, "I don't know")
+        : r.faults.length ? h('span', { class: 'f' }, r.faults.map((f) => (f === 'lookalike' ? 'Looks like ' + r.lookalike : COPY[f])).join(' · '))
+        : h('span', { class: 'ok' }, 'No stroke fault');
+      const aids = [c.hinted && !c.revealed && 'gloss hint', c.revealed && 'outline revealed'].filter(Boolean);
+      return h('div', { class: 'result' },
+        h('div', { class: 'pair' },
+          h('figure', {}, inkCanvas(c), h('figcaption', {}, 'Your ink')),
+          h('figure', {}, trueCanvas(c), h('figcaption', {}, c.ch + ' · tap for stroke order')),
+        ),
+        h('div', { class: 'faults' }, faultLine),
+        h('div', { class: 'row', style: 'justify-content:center' },
+          'Matcher:', gradeChip(r.matcherGrade),
+          aids.length ? h('span', { class: 'small' }, '· aid: ' + aids.join(', ')) : null,
+          '→', gradeChip(g), c.overridden ? h('span', { class: 'small' }, '(counted as known)') : null,
+        ),
+        canCountAsKnown(c) ? h('div', { class: 'row', style: 'justify-content:center;margin-top:8px' },
+          h('button', { onclick: () => { c.overridden = true; render(); } }, 'Count as known (→ ' + aidCap(c) + ')')) : null,
+        debugChar(c, i),
+      );
+    }),
+    h('div', { class: 'wordgrade' }, 'Word grade: ', gradeChip(word), h('div', { class: 'small' }, 'the worst grade of its characters')),
+    h('div', { class: 'row', style: 'justify-content:center' },
+      h('button', { onclick: () => newQuestion(S.word) }, 'Try this word again'),
+      h('button', { class: 'primary', onclick: pickRandom }, 'Next word'),
+    ),
+    h('details', {}, h('summary', {}, 'Review log entry (version 4, as #660 specifies)'), h('pre', {}, JSON.stringify(logEntry(), null, 1))),
+  );
+}
+
+function debugChar(c, i) {
+  const r = c.result; if (!r.top) return null;
+  return h('details', {},
+    h('summary', {}, 'Matcher state'),
+    h('div', {}, `rank ${r.rank ?? '–'} · distance ${r.distance != null ? r.distance.toFixed(3) : '–'} · recognised ${r.recognised ? 'yes' : 'no'} (top ${RULES.RECOGNISED_TOP}) · ranking took ${r.ms.toFixed(0)} ms`),
+    h('div', { class: 'cands' }, r.top.map((t) => h('span', { class: t.char === c.ch ? 't' : '', title: t.distance.toFixed(3) }, t.char))),
+    h('div', { class: 'small' }, r.top.map((t) => t.char + ' ' + t.distance.toFixed(3)).join(' · ')),
+    r.allPairs ? h('table', { style: 'margin-top:6px' },
+      h('tr', {}, h('th', {}, 'drawn'), h('th', {}, 'target'), h('th', {}, 'cost'), h('th', {}, 'reversed'), h('th', {}, 'counted')),
+      r.allPairs.map((p) => h('tr', {}, h('td', {}, p.drawn + 1), h('td', {}, p.target + 1), h('td', {}, p.cost.toFixed(3)),
+        h('td', {}, p.reversed ? 'yes' : ''), h('td', {}, p.cost <= GAP_COST ? 'pair' : 'no pair (> GAP_COST)')))) : null,
+  );
+}
+
+function logEntry() {
+  return {
+    direction: 'CM', draw: 'free', grade: S.chars.map(finalGrade).reduce(worst, 'pass'),
+    overridden: S.chars.some((c) => c.overridden) || undefined,
+    chars: S.chars.map((c) => ({
+      matcherGrade: c.result.matcherGrade, faults: c.result.faults, rank: c.result.rank,
+      distance: c.result.distance != null ? +c.result.distance.toFixed(4) : null,
+      strokes: c.strokes.length ? encodeStrokes(c.strokes, PAD) : '',
+    })),
+  };
+}
+
+/* ---------------- Shell ---------------- */
+function header() {
+  const typed = h('input', { type: 'text', placeholder: '未 / 末 / 学习' });
+  const top = h('input', { type: 'number', value: RULES.RECOGNISED_TOP, min: 1, max: 50, style: 'width:56px' });
+  const look = h('input', { type: 'number', value: RULES.LOOKALIKE_RATIO, step: 0.1, min: 0, max: 1, style: 'width:64px' });
+  const dot = h('input', { type: 'number', value: RULES.MIN_DIRECTION_LENGTH, step: 0.01, min: 0, max: 1, style: 'width:64px' });
+  return h('div', {},
+    h('div', { class: 'banner' }, 'PROTOTYPE of #660 (free writing mode). Throwaway: nothing is saved.'),
+    h('div', { class: 'row spread' },
+      h('div', { class: 'row' }, typed, h('button', { onclick: () => pickTyped(typed.value) }, 'Write this')),
+      h('button', { onclick: pickRandom }, 'Random HSK word'),
+    ),
+    h('details', {},
+      h('summary', {}, 'Rules'),
+      h('div', { class: 'row', style: 'margin-top:6px' }, 'Recognised if target in top', top,
+        h('button', { onclick: () => { RULES.RECOGNISED_TOP = +top.value || 8; if (S.screen === 'result') finish(); } }, 'Apply')),
+      h('div', { class: 'row', style: 'margin-top:6px' }, 'Min stroke length for direction', dot,
+        h('button', { onclick: () => { RULES.MIN_DIRECTION_LENGTH = +dot.value; if (S.screen === 'result') finish(); } }, 'Apply')),
+      h('div', { class: 'row', style: 'margin-top:6px' }, 'Look-alike check (not in #660; 0 = off, try 0.5)', look,
+        h('button', { onclick: () => { RULES.LOOKALIKE_RATIO = +look.value; if (S.screen === 'result') finish(); } }, 'Apply')),
+      h('div', { class: 'small', style: 'margin-top:6px' },
+        `GAP_COST ${GAP_COST} · REVERSE_COST ${REVERSE_COST} · MAX_STROKE_GAP ${MAX_STROKE_GAP} (templates more than this many strokes off are not ranked) · ` +
+        `${PREPARED.length} templates prepared in ${PREPARE_MS.toFixed(0)} ms`),
+    ),
+  );
+}
+
+function render() {
+  const app = document.getElementById('app');
+  app.replaceChildren(header(), S.screen === 'draw' ? drawScreen() : resultScreen());
+}
+
+pickRandom();
+</script>
+</body>
+</html>
