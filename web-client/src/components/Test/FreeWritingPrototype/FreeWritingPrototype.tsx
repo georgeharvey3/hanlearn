@@ -62,9 +62,14 @@ interface Question {
   finished: boolean;
 }
 
-const newQuestion = (word: Word): Question => ({
+type CharSet = 'simp' | 'trad';
+
+/** The character set of the app's test: the same setting, read only. */
+const savedCharSet = (): CharSet => (localStorage.getItem('charSet') as CharSet) || 'trad';
+
+const newQuestion = (word: Word, charSet: CharSet): Question => ({
   word,
-  chars: Array.from(word.simp).map((char) => ({
+  chars: Array.from(word[charSet]).map((char) => ({
     char,
     strokes: [],
     glosses: false,
@@ -542,6 +547,7 @@ const FreeWritingPrototype: React.FC = () => {
   const [q, setQ] = useState<Question | null>(null);
   const [showPinyin, setShowPinyin] = useState(false);
   const [typed, setTyped] = useState('');
+  const [charSet, setCharSet] = useState<CharSet>(savedCharSet);
   const [other, setOther] = useState('');
   const [, bump] = useState(0);
 
@@ -553,7 +559,7 @@ const FreeWritingPrototype: React.FC = () => {
         (all) => {
           const flat = all.flat();
           setWords(flat);
-          setQ(newQuestion(flat[Math.floor(Math.random() * flat.length)]));
+          setQ(newQuestion(flat[Math.floor(Math.random() * flat.length)], savedCharSet()));
         },
         (e) => console.error(e),
       );
@@ -563,16 +569,17 @@ const FreeWritingPrototype: React.FC = () => {
 
   const random = () => {
     setShowPinyin(false);
-    setQ(newQuestion(words[Math.floor(Math.random() * words.length)]));
+    setQ(newQuestion(words[Math.floor(Math.random() * words.length)], charSet));
   };
   const pickTyped = () => {
     const text = typed.trim();
     if (!text) return;
-    const known = words.find((w) => w.simp === text);
+    const known = words.find((w) => w.simp === text || w.trad === text);
     setShowPinyin(false);
     setQ(
       newQuestion(
         known ?? { id: 0, simp: text, trad: text, pinyin: '', meaning: '(typed: not in HSK 1-3)' },
+        charSet,
       ),
     );
   };
@@ -651,6 +658,20 @@ const FreeWritingPrototype: React.FC = () => {
         <PillToggle pressed={false} onClick={random}>
           Random
         </PillToggle>
+      </Box>
+      <Box sx={{ mt: 1, display: 'flex', gap: 1, justifyContent: 'center' }}>
+        {(['trad', 'simp'] as CharSet[]).map((set) => (
+          <PillToggle
+            key={set}
+            pressed={charSet === set}
+            onClick={() => {
+              setCharSet(set);
+              setQ(newQuestion(q.word, set));
+            }}
+          >
+            {set === 'trad' ? 'Traditional' : 'Simplified'}
+          </PillToggle>
+        ))}
       </Box>
     </>
   );
@@ -969,7 +990,7 @@ const FreeWritingPrototype: React.FC = () => {
           the worst grade of its characters
         </Box>
         <Box sx={{ mt: 2, display: 'flex', gap: 1 }}>
-          <StudyButton onClick={() => setQ(newQuestion(q.word))}>Try again</StudyButton>
+          <StudyButton onClick={() => setQ(newQuestion(q.word, charSet))}>Try again</StudyButton>
           <StudyButton variant="primary" onClick={random}>
             Next word
           </StudyButton>
