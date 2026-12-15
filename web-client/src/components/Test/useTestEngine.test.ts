@@ -114,6 +114,7 @@ import { canCountAsKnown } from './countAsKnown';
 import { Word } from '../../types/models';
 import { Props } from './types';
 import * as ttsService from '../../services/ttsService';
+import { SPEECH_SILENCE_MS } from '../../utils/speechTranscript';
 
 const makeWord = (overrides: Partial<Word> = {}): Word => ({
   id: 1,
@@ -737,10 +738,14 @@ describe('useTestEngine — speech fills the answer input and sends nothing', ()
     (window as any).webkitSpeechRecognition = FakeRecognition;
 
     const speak = (transcript: string) => {
-      listeners['result']?.({ results: [[{ transcript }]] });
+      listeners['result']?.({ results: [Object.assign([{ transcript }], { isFinal: true })] });
+    };
+    // Safari on iOS 18.7.9 and later sends only interim results.
+    const speakInterim = (transcript: string) => {
+      listeners['result']?.({ results: [Object.assign([{ transcript }], { isFinal: false })] });
     };
 
-    return { mockRecognition, speak };
+    return { mockRecognition, speak, speakInterim };
   }
 
   function setupMeaningQuestion() {
@@ -778,6 +783,32 @@ describe('useTestEngine — speech fills the answer input and sends nothing', ()
     expect(result.current.state.gradeCap).toBe('pass');
     expect(result.current.state.gradeList).toEqual([]);
     expect(result.current.state.idkDisabled).toBe(false);
+  });
+
+  it('puts an interim-only transcript in the answer input after a quiet time', () => {
+    vi.useFakeTimers();
+    try {
+      const { speakInterim, mockRecognition } = setupSpeechRecognition();
+      const result = setupMeaningQuestion();
+
+      act(() => {
+        result.current.onListen();
+      });
+      act(() => {
+        speakInterim('hel');
+        speakInterim('hello');
+      });
+      expect(result.current.state.answerInput).toBe('');
+
+      act(() => {
+        vi.advanceTimersByTime(SPEECH_SILENCE_MS);
+      });
+
+      expect(result.current.state.answerInput).toBe('hello');
+      expect(mockRecognition.stop).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('puts a correct transcript in the answer input and does not submit it', () => {
@@ -1298,7 +1329,9 @@ describe('useTestEngine — how the learner got to the grade', () => {
       result.current.onListen();
     });
     act(() => {
-      listeners['result']?.({ results: [[{ transcript: 'goodbye' }]] });
+      listeners['result']?.({
+        results: [Object.assign([{ transcript: 'goodbye' }], { isFinal: true })],
+      });
     });
     submit(result, 'hello');
 

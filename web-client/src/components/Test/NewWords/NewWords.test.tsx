@@ -361,7 +361,7 @@ describe('NewWords — Speak', () => {
     await user.click(screen.getByRole('button', { name: 'Record speech' }));
     expect(screen.getByText('Listening…')).toBeInTheDocument();
     act(() => {
-      recognizer.result({ results: [[{ transcript: '电脑' }]] });
+      recognizer.result({ results: [Object.assign([{ transcript: '电脑' }], { isFinal: true })] });
       recognizer.end();
     });
 
@@ -376,7 +376,7 @@ describe('NewWords — Speak', () => {
 
     await user.click(screen.getByRole('button', { name: 'Record speech' }));
     act(() => {
-      recognizer.result({ results: [[{ transcript: '电挠' }]] });
+      recognizer.result({ results: [Object.assign([{ transcript: '电挠' }], { isFinal: true })] });
       recognizer.end();
     });
 

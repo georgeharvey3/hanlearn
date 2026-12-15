@@ -67,7 +67,7 @@ let listeners: Record<string, (event: unknown) => void> = {};
 const hear = (transcript: string) =>
   act(() => {
     listeners.audiostart?.({});
-    listeners.result?.({ results: [[{ transcript }]] });
+    listeners.result?.({ results: [Object.assign([{ transcript }], { isFinal: true })] });
     listeners.end?.({});
   });
 
