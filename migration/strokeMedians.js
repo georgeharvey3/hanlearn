@@ -49,4 +49,22 @@ const simplifyMedian = (points, tolerance = MEDIAN_TOLERANCE) => simplify(points
 const endsOf = (medians) =>
   medians.map((median) => [median[0], median[1], median[median.length - 2], median[median.length - 1]]);
 
-module.exports = { MEDIAN_TOLERANCE, endsOf, simplifyMedian };
+/**
+ * The medians of a second source for the characters that the first source
+ * does not have (#476). `sets` lists the graphics of each source set, best
+ * first, as `{ char: [[[x, y], ...], ...] }` in the box of Make Me a Hanzi.
+ * A character takes the medians of the first set that has it, simplified.
+ * A character of `reference` is left out.
+ */
+const fallbackMedians = (sets, reference) => {
+  const out = {};
+  for (const graphics of sets) {
+    for (const [char, medians] of Object.entries(graphics)) {
+      if (Object.hasOwn(reference, char) || Object.hasOwn(out, char)) continue;
+      out[char] = medians.map((median) => simplifyMedian(median));
+    }
+  }
+  return out;
+};
+
+module.exports = { MEDIAN_TOLERANCE, endsOf, fallbackMedians, simplifyMedian };

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { endsOf, simplifyMedian } from './strokeMedians';
+import { endsOf, fallbackMedians, simplifyMedian } from './strokeMedians';
 
 describe('simplifyMedian', () => {
   it('keeps the first and the last point exactly', () => {
@@ -28,5 +28,29 @@ describe('endsOf', () => {
       [0, 0, 200, 200],
       [5, 6, 5, 6],
     ]);
+  });
+});
+
+describe('fallbackMedians', () => {
+  const reference = { 中: [[0, 0, 10, 10]] };
+
+  it('leaves out a character of the reference', () => {
+    expect(fallbackMedians([{ 中: [[[1, 1], [2, 2]]] }], reference)).toEqual({});
+  });
+
+  it('takes the medians of the first set that has the character', () => {
+    const sets = [
+      { 椏: [[[0, 0], [100, 0]]] },
+      { 椏: [[[5, 5], [9, 9]]], 蘓: [[[0, 0], [0, 100]]] },
+    ];
+    expect(fallbackMedians(sets, reference)).toEqual({
+      椏: [[0, 0, 100, 0]],
+      蘓: [[0, 0, 0, 100]],
+    });
+  });
+
+  it('simplifies each median and keeps its ends', () => {
+    const sets = [{ 一: [[[0, 0], [50, 3], [100, 0]]] }];
+    expect(fallbackMedians(sets, reference)).toEqual({ 一: [[0, 0, 100, 0]] });
   });
 });

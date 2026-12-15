@@ -4,7 +4,9 @@
  * web-client/src/utils/handwriting.ts.
  *
  * The file holds each character of the committed stroke medians that has a
- * CC-CEDICT entry of its own, simplified and traditional. A character that
+ * CC-CEDICT entry of its own, simplified and traditional. A character that the
+ * Make Me a Hanzi medians do not have takes the AnimCJK medians, if AnimCJK
+ * draws it: many traditional characters, such as 椏, are only there. A character that
  * appears only inside longer words is left out: a tap on it would find no
  * entry of that character.
  *
@@ -23,11 +25,12 @@ const toByte = (value) => Math.max(0, Math.min(255, Math.round(value / 4)));
 
 /**
  * The template file. `medians` gives the flat median lines of each character
- * ([x0, y0, x1, y1, ...]), `words` the CC-CEDICT entries, and `ranks` the HSK
+ * ([x0, y0, x1, y1, ...]), `fallback` the same for the characters of a second
+ * source, which `medians` overrides, `words` the CC-CEDICT entries, and `ranks` the HSK
  * rank `q` of each entry id. A character takes the best rank of the entries
  * that it is the whole of.
  */
-function templatesOf({ medians, words, ranks }) {
+function templatesOf({ medians, fallback = {}, words, ranks }) {
   const own = new Set();
   const ranked = {};
   for (const word of words) {
@@ -38,10 +41,12 @@ function templatesOf({ medians, words, ranks }) {
       if (q !== undefined && (ranked[form] === undefined || q < ranked[form])) ranked[form] = q;
     }
   }
-  const chars = Object.keys(medians).filter((char) => own.has(char));
+  const all = { ...fallback, ...medians };
+  const chars = [...Object.keys(medians), ...Object.keys(fallback).filter((char) => !Object.hasOwn(medians, char))]
+    .filter((char) => own.has(char));
   const bytes = [];
   for (const char of chars) {
-    const strokes = medians[char];
+    const strokes = all[char];
     if (strokes.length > 255) throw new Error(char + ' has more than 255 strokes');
     bytes.push(strokes.length);
     for (const median of strokes) {
