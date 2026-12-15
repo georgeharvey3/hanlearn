@@ -1,4 +1,5 @@
 import { AudioSettings, QuizType, getQuizType } from '../../utils/audioSettings';
+import { onFinalTranscript } from '../../utils/speechTranscript';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { pinyin } from 'pinyin-pro';
 
@@ -354,10 +355,10 @@ export const useTestEngine = (props: Props) => {
     setStateMerged({ recognition });
     let result: string | undefined;
 
-    recognition.addEventListener('result', (event: SpeechRecognitionEvent) => {
+    onFinalTranscript(recognition, (transcript) => {
       setStateMerged({ speechResult: true });
-      result = event.results[0][0].transcript;
-      applySpeechRef.current(result.toLowerCase());
+      result = transcript;
+      applySpeechRef.current(transcript.toLowerCase());
     });
 
     recognition.addEventListener('end', () => {

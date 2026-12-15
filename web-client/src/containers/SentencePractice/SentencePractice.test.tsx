@@ -680,7 +680,7 @@ describe('the Compose tab', () => {
     let recognizer: Record<string, (event?: unknown) => void> = {};
     const say = (transcript: string) =>
       act(() => {
-        recognizer.result?.({ results: [[{ transcript }]] });
+        recognizer.result?.({ results: [Object.assign([{ transcript }], { isFinal: true })] });
         recognizer.end?.();
       });
 
