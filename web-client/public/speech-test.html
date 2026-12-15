@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Speech test</title>
+    <style>
+      body { font: 15px/1.4 -apple-system, system-ui, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+      h1 { font-size: 18px; margin: 0 0 8px; }
+      p { margin: 4px 0 12px; color: #555; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      button { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid #888; background: #f4f4f4; }
+      button.run { background: #1c6ef2; color: #fff; border-color: #1c6ef2; }
+      #log { white-space: pre-wrap; font: 12px/1.35 ui-monospace, Menlo, monospace; background: #f6f6f6; padding: 8px; border-radius: 8px; min-height: 200px; }
+    </style>
+  </head>
+  <body>
+    <h1>Speech recognition test</h1>
+    <p>Tap a test, say 你好 (or "hello" for English), then wait for "end". Copy the log and send it back.</p>
+    <div class="row">
+      <button class="run" data-test="zh">1. zh-CN</button>
+      <button class="run" data-test="en">2. en-US</button>
+      <button class="run" data-test="zh-interim">3. zh-CN interim</button>
+      <button class="run" data-test="zh-playback">4. zh-CN, session playback</button>
+      <button class="run" data-test="zh-par">5. zh-CN, session play-and-record</button>
+    </div>
+    <div class="row">
+      <button id="stop">Stop</button>
+      <button id="copy">Copy log</button>
+      <button id="clear">Clear</button>
+    </div>
+    <div id="log"></div>
+    <script src="/speech-test.js"></script>
+  </body>
+</html>
