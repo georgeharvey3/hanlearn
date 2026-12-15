@@ -14,8 +14,6 @@ import {
   writeBatch,
   arrayUnion,
   arrayRemove,
-  deleteField,
-  type DocumentReference,
   type FieldValue,
   type WriteBatch,
 } from 'firebase/firestore';
@@ -890,105 +888,6 @@ export const getListStats = async (userId: string): Promise<Record<string, ListS
   }
 
   return stats;
-};
-
-type WordMigration = 'listIds' | 'directions';
-
-/** The fields one migration pass can add to, or remove from, a userWords document. */
-type WordMigrationUpdate = {
-  listIds?: string[];
-  listId?: FieldValue;
-  directions?: Record<Direction, StoredDirectionState>;
-};
-
-/**
- * Backfill missing fields on a user's userWords documents in a single pass.
- *
- * Each migration is idempotent: a document is written only when it is missing
- * the field the migration adds, and a document that is already complete costs
- * nothing beyond the read. The migrations share one pass because each of them
- * reads the whole collection, so running them together halves the reads.
- */
-async function runWordMigrations(userId: string, migrations: WordMigration[]): Promise<number> {
-  const userWordsRef = collection(db, 'users', userId, 'userWords');
-  const snapshot = await getDocs(userWordsRef);
-
-  const backfillListIds = migrations.includes('listIds');
-  const backfillDirections = migrations.includes('directions');
-
-  const updates: { ref: DocumentReference; data: WordMigrationUpdate }[] = [];
-
-  for (const d of snapshot.docs) {
-    const data = d.data() as UserWordDocument;
-    const update: WordMigrationUpdate = {};
-
-    // A document is done when it holds `listIds` and no `listId`, so a second
-    // run writes nothing.
-    if (backfillListIds && (!data.listIds?.length || data.listId !== undefined)) {
-      update.listIds = readListIds(data);
-      update.listId = deleteField();
-    }
-
-    if (backfillDirections) {
-      const existing = data.directions;
-      const isComplete = existing !== undefined && DIRECTIONS.every((dir) => existing[dir]);
-      if (!isComplete) {
-        // Copy the single bank and due date into every direction the document
-        // is missing, and keep any direction it already holds.
-        const derived = storedDirections(data.bank ?? 1, data.dueDate ?? Timestamp.now());
-        update.directions = { ...derived, ...(existing ?? {}) };
-      }
-    }
-
-    if (Object.keys(update).length > 0) {
-      updates.push({ ref: d.ref, data: update });
-    }
-  }
-
-  if (updates.length === 0) return 0;
-
-  // Firestore batches are limited to 500 operations
-  for (let i = 0; i < updates.length; i += 500) {
-    const batch = writeBatch(db);
-    for (const { ref, data } of updates.slice(i, i + 500)) {
-      batch.update(ref, data);
-    }
-    await batch.commit();
-  }
-
-  return updates.length;
-}
-
-/**
- * Convert the single `listId` of each userWords document to `listIds`, and
- * remove `listId`. A document with neither field goes into General.
- * Safe to call multiple times — only writes to docs that need updating.
- *
- * The app runs this together with the directions backfill through
- * migrateUserWords. It stays exported so that either backfill can be run alone.
- */
-export const migrateWordsToListIds = async (userId: string): Promise<number> => {
-  return runWordMigrations(userId, ['listIds']);
-};
-
-/**
- * Backfill the per-direction scheduling map on any userWords documents written
- * before it existed, copying the single bank and due date into all five
- * directions. Safe to call multiple times — only writes to docs that need it.
- *
- * The read path synthesizes the same values for a document this has not reached
- * yet, so this migration is a cleanup rather than a prerequisite.
- */
-export const migrateWordsWithoutDirections = async (userId: string): Promise<number> => {
-  return runWordMigrations(userId, ['directions']);
-};
-
-/**
- * Run every userWords migration in one pass. This is what the app calls on load.
- * Returns the number of documents written.
- */
-export const migrateUserWords = async (userId: string): Promise<number> => {
-  return runWordMigrations(userId, ['listIds', 'directions']);
 };
 
 /**

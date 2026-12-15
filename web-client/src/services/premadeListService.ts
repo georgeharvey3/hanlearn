@@ -35,6 +35,17 @@ let catalogue: Promise<PremadeList[]> | null = null;
 let hskIndex: Promise<HskIndex> | null = null;
 const entries = new Map<string, Promise<Word[]>>();
 
+/**
+ * Forget every load, the ones in flight too. A request that never settles
+ * would otherwise stay here, and a Retry after a timeout would wait on it
+ * again (#664). The browser cache keeps the files that did load.
+ */
+export function forgetPremadeLoads(): void {
+  catalogue = null;
+  hskIndex = null;
+  entries.clear();
+}
+
 /** The premade lists of the catalogue, in order. */
 export function loadCatalogue(): Promise<PremadeList[]> {
   if (!catalogue) {

@@ -37,7 +37,6 @@ const reloadStore = () => createTestStore({ auth: authenticatedState().auth });
 beforeEach(() => {
   vi.clearAllMocks();
   localStorage.clear();
-  mockedWordService.migrateUserWords.mockResolvedValue(undefined as never);
   mockedWordService.getUserWordLists.mockResolvedValue([generalList, hskList]);
   mockedWordService.getUserWords.mockResolvedValue([]);
   mockedWordService.getListStats.mockResolvedValue({});

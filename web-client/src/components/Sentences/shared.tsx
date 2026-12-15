@@ -8,6 +8,7 @@ import { SentenceWord, resolveSentence } from '../../utils/sentenceUtils';
 import { ComposeInput, SentenceGrade } from '../../utils/sentencePracticeDocuments';
 import { StudyButton, hanziSx } from '../Test/Study/parts';
 import { StudyBody } from '../Test/Study/StudyScreen';
+import { SlowLoadHint } from '../UI/PageState/PageState';
 import * as ttsService from '../../services/ttsService';
 import { getSegmentedSentence } from '../../services/sentenceService';
 import { Word } from '../../types/models';
@@ -75,8 +76,17 @@ export function prefetchSentenceAudio(word: Word, sentenceId: string): void {
 }
 
 export const TaskLoading: React.FC = () => (
-  <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+  <Box
+    sx={{
+      flex: 1,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+    }}
+  >
     <CircularProgress aria-label={copy.study.loading} sx={{ color: colors.primaryDark }} />
+    <SlowLoadHint />
   </Box>
 );
 

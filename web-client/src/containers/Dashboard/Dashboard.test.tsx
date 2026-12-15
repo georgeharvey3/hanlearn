@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 
 import Dashboard from './Dashboard';
+import { LOAD_SLOW_MS, LOAD_TIMEOUT_MS } from '../../services/loadTracker';
 import { renderWithProviders, authenticatedState, createTestStore } from '../../test/utils';
 
 vi.mock('../../firebase/config', () => ({ auth: {}, db: {}, functions: {} }));
@@ -124,7 +125,11 @@ describe('Dashboard container', () => {
     await waitFor(() =>
       expect(screen.queryByRole('status', { name: 'Loading' })).not.toBeInTheDocument(),
     );
-    expect(mockGetDashboardStats).toHaveBeenLastCalledWith('test-user-123', 'hsk3');
+    expect(mockGetDashboardStats).toHaveBeenLastCalledWith(
+      'test-user-123',
+      'hsk3',
+      expect.any(Function),
+    );
   });
 
   it('renders the heading and the session sizes after a successful load', async () => {
@@ -148,7 +153,13 @@ describe('Dashboard container', () => {
     renderWithProviders(<Dashboard />, {
       store: createTestStore(authenticatedState('uid-xyz')),
     });
-    await waitFor(() => expect(mockGetDashboardStats).toHaveBeenCalledWith('uid-xyz', 'default'));
+    await waitFor(() =>
+      expect(mockGetDashboardStats).toHaveBeenCalledWith(
+        'uid-xyz',
+        'default',
+        expect.any(Function),
+      ),
+    );
   });
 
   it('passes undefined instead of the __all__ sentinel so stats cover every list', async () => {
@@ -171,7 +182,13 @@ describe('Dashboard container', () => {
     renderWithProviders(<Dashboard />, {
       store: createTestStore(allListsState),
     });
-    await waitFor(() => expect(mockGetDashboardStats).toHaveBeenCalledWith('uid-all', undefined));
+    await waitFor(() =>
+      expect(mockGetDashboardStats).toHaveBeenCalledWith(
+        'uid-all',
+        undefined,
+        expect.any(Function),
+      ),
+    );
   });
 
   it('shows an error message when the stats load fails', async () => {
@@ -198,6 +215,25 @@ describe('Dashboard container', () => {
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Study' })).toBeInTheDocument());
     expect(mockGetDashboardStats).toHaveBeenCalledTimes(2);
+  });
+
+  it('shows "Still loading…" at 8 seconds, then the error with Try again at 20', async () => {
+    vi.useFakeTimers();
+    try {
+      mockGetDashboardStats.mockImplementation(() => new Promise(() => {}));
+      renderWithProviders(<Dashboard />, {
+        store: createTestStore(authenticatedState()),
+      });
+
+      await act(() => vi.advanceTimersByTimeAsync(LOAD_SLOW_MS));
+      expect(screen.getByText('Still loading…')).toBeInTheDocument();
+
+      await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS - LOAD_SLOW_MS));
+      expect(screen.getByText(/try again/i)).toBeInTheDocument();
+      expect(screen.queryByRole('status', { name: 'Loading' })).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('does not call getDashboardStats when userId is null', async () => {
@@ -333,7 +369,11 @@ describe('Dashboard container', () => {
       expect(
         await screen.findByRole('region', { name: 'HSK coverage' }, { timeout: 5000 }),
       ).toBeInTheDocument();
-      expect(mockGetDashboardStats).toHaveBeenLastCalledWith('test-user-123', 'hsk3');
+      expect(mockGetDashboardStats).toHaveBeenLastCalledWith(
+        'test-user-123',
+        'hsk3',
+        expect.any(Function),
+      );
     });
 
     it('opens the premade list of a row', async () => {

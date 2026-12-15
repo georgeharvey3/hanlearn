@@ -24,6 +24,8 @@ import { RootState } from '../../types/store';
 import { QueueData, loadQueueData } from '../../services/sentenceTabsService';
 import { saveGrade } from '../../services/sentencePracticeService';
 import { reportError } from '../../services/errorReporting';
+import { LoadTimeoutError, trackLoad } from '../../services/loadTracker';
+import { forgetPendingSentenceFiles } from '../../services/sentenceService';
 import { refreshSentenceTabs } from '../../hooks/useSentenceTabs';
 import { SentenceTask, buildSet, lapseSnapshot, recordPractice } from '../../utils/sentenceQueue';
 import { SentenceTab, readSetSize } from '../../utils/sentenceSettings';
@@ -71,13 +73,22 @@ const SentencePractice: React.FC<Props> = ({ tab }) => {
   const load = useCallback(() => {
     if (!userId) return;
     setPhase('loading');
-    loadQueueData(userId, [tab], new Date())
+    // A request that never settles fails the load at 20 seconds, and a late
+    // result is discarded (#664).
+    trackLoad({ name: `sentence-queue-${tab}`, feature: 'sentence-queue' }, (step) =>
+      loadQueueData(userId, [tab], new Date(), step),
+    )
       .then((queue) => {
         setData(queue);
         start(queue);
       })
       .catch((error) => {
-        reportError(error, { feature: 'sentence-queue', context: { tab } });
+        if (error instanceof LoadTimeoutError) {
+          // The tracker has reported it. The Retry must not wait on the stalled fetch.
+          forgetPendingSentenceFiles();
+        } else {
+          reportError(error, { feature: 'sentence-queue', context: { tab } });
+        }
         setPhase('error');
       });
   }, [start, tab, userId]);

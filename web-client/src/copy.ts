@@ -27,6 +27,9 @@ export const copy = {
     // The loading mark, and the stamp of the error screen.
     loading: 'Loading',
     loadingMark: '学',
+    // Under a load that has run for 8 seconds (#664). It does not blame the
+    // connection: the hang happens on a strong signal too.
+    stillLoading: 'Still loading…',
     errorStamp: '错',
     errorTitle: 'Something went wrong',
     errorBody: "This page didn't load.",
@@ -43,6 +46,9 @@ export const copy = {
     loading: 'Loading',
     // The labels of the session's stages, on the bar at the top.
     stageTest: 'Test',
+    // The Test page when the words did not load, or took more than 20 seconds (#664).
+    loadFailed: "Couldn't load your words.",
+    retry: 'Retry',
   },
   // The Comprehend and Compose tabs (#489).
   sentenceTabs: {

@@ -1,15 +1,38 @@
 import React from 'react';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
-import { keyframes } from '@mui/material/styles';
+import { keyframes, SxProps, Theme } from '@mui/material/styles';
 
 import { colors, fonts } from '../../../theme';
 import { copy } from '../../../copy';
+import { useSlowLoad } from '../../../hooks/useSlowLoad';
 
 const breathe = keyframes`
   0%, 100% { opacity: 0.25; }
   50% { opacity: 1; }
 `;
+
+/**
+ * "Still loading…", once a load has run for 8 seconds (#664). It shows nothing
+ * before then. Put it in the loading state of a screen: the clock starts when
+ * it mounts.
+ */
+export const SlowLoadHint: React.FC<{ sx?: SxProps<Theme> }> = ({ sx }) => {
+  const slow = useSlowLoad();
+  if (!slow) return null;
+  return (
+    <Box
+      component="p"
+      role="status"
+      sx={[
+        { m: 0, mt: 2, textAlign: 'center', fontSize: 15, color: colors.textSecondary },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+    >
+      {copy.shell.stillLoading}
+    </Box>
+  );
+};
 
 interface LoadingProps {
   /** The size of the character in px. A page uses 96; a small slot less. */
@@ -23,6 +46,7 @@ export const PageLoading: React.FC<LoadingProps> = ({ size = 96 }) => (
     aria-label={copy.shell.loading}
     sx={{
       display: 'flex',
+      flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
       minHeight: size >= 96 ? '50vh' : size * 1.5,
@@ -43,6 +67,7 @@ export const PageLoading: React.FC<LoadingProps> = ({ size = 96 }) => (
     >
       {copy.shell.loadingMark}
     </Box>
+    <SlowLoadHint />
   </Box>
 );
 

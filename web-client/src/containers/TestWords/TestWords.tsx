@@ -6,6 +6,7 @@ import { SessionLaunch, sizeBudget } from '../../utils/dashboard';
 import * as wordActions from '../../store/actions/index';
 import * as wordService from '../../services/wordService';
 import { reportError } from '../../services/errorReporting';
+import { LoadTimeoutError, trackLoad } from '../../services/loadTracker';
 
 import Button from '../../components/UI/Buttons/Button/Button';
 import Spinner from '../../components/UI/Spinner/Spinner';
@@ -15,6 +16,7 @@ import TestSummary from '../../components/Test/TestSummary/TestSummary';
 import { nextDue } from '../../components/Test/TestSummary/summary';
 import NothingDue from '../../components/Test/NothingDue/NothingDue';
 import SessionLoading from '../../components/Test/NothingDue/SessionLoading';
+import SessionLoadError from '../../components/Test/NothingDue/SessionLoadError';
 import { copy } from '../../copy';
 import { useSentenceTabs } from '../../hooks/useSentenceTabs';
 import { routes, wordPath } from '../../components/Navigation/navLinks';
@@ -85,6 +87,7 @@ interface OwnProps {
 const mapStateToProps = (state: RootState) => ({
   words: state.addWords.words,
   wordsLoading: state.addWords.loading,
+  wordsError: state.addWords.error,
   userId: state.auth.userId,
   authInitialized: state.auth.initialized,
   lists: state.addWords.lists,
@@ -104,6 +107,7 @@ type Props = PropsFromRedux & OwnProps & RouteComponentProps;
 const TestWords: React.FC<Props> = ({
   words,
   wordsLoading,
+  wordsError,
   userId,
   authInitialized,
   isDemo,
@@ -148,19 +152,22 @@ const TestWords: React.FC<Props> = ({
   /**
    * Every word of the learner, for the alternative answers of the session. The
    * store holds the words of the active list only, so the whole collection is
-   * read once here. Until it arrives, or when the read fails, the list's words
-   * stand in. See issue #348.
+   * read once here. Until it arrives, or when the read fails or times out, the
+   * list's words stand in. See issues #348 and #664.
    */
   const [allWords, setAllWords] = useState<Word[] | null>(null);
   useEffect(() => {
     if (isDemo || userId === null || activeListId === ALL_LISTS_ID) return;
     let live = true;
-    wordService
-      .getUserWords(userId)
+    trackLoad({ name: 'alternative-answers', feature: 'alternative-answers' }, (step) =>
+      step('collection', wordService.getUserWords(userId)),
+    )
       .then((collection) => {
         if (live) setAllWords(collection);
       })
       .catch((error) => {
+        // The tracker has reported a timeout already.
+        if (error instanceof LoadTimeoutError) return;
         reportError(error, { feature: 'alternative-answers', level: 'warning' });
       });
     return () => {
@@ -321,10 +328,13 @@ const TestWords: React.FC<Props> = ({
     }
     // Loading finished with no words — mark as initialized so spinner stops.
     // Only trigger after loading has been true at least once (hasSeenLoading)
-    // to avoid a race where this fires before the fetch even starts.
+    // to avoid a race where this fires before the fetch even starts. A load
+    // that failed found no words either: it shows its error, never "nothing
+    // due" (#664).
     if (
       !hasInitialized.current &&
       !wordsLoading &&
+      !wordsError &&
       hasSeenLoading.current &&
       !isDemo &&
       words.length === 0 &&
@@ -341,6 +351,7 @@ const TestWords: React.FC<Props> = ({
     words,
     words.length,
     wordsLoading,
+    wordsError,
     userId,
   ]);
 
@@ -617,6 +628,10 @@ const TestWords: React.FC<Props> = ({
           />
         );
     }
+  } else if (wordsError && !wordsLoading && !state.wordsInitialized && hasSeenLoading.current) {
+    // The words did not load, or took more than 20 seconds (#664). Retry loads
+    // them again from the start.
+    content = <SessionLoadError onRetry={onInitWords} onHome={goHome} />;
   } else if (wordsLoading || !state.wordsInitialized) {
     // Still loading words, or words arrived but haven't been selected yet
     content = <SessionLoading onHome={goHome} />;

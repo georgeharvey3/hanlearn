@@ -252,6 +252,14 @@ describe('addWords reducer', () => {
 
       expect(state.loading).toBe(true);
     });
+
+    it('clears the failure of the last load', () => {
+      const state = reducer({ ...initialState, error: true }, {
+        type: actionTypes.FETCH_WORDS,
+      } as any);
+
+      expect(state.error).toBe(false);
+    });
   });
 
   describe('FETCH_WORDS_FAILED', () => {

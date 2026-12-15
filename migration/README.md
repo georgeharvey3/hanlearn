@@ -64,6 +64,16 @@ A saved word keeps the meaning that it had when the learner added it. To give th
 
 The script changes only `wordData.meaning`. It never changes `amendedMeaning`. A second run changes nothing. Run it on staging first, and on production only after the maintainer approves.
 
+## Legacy Word Backfill
+
+Until #664 the app backfilled `listIds` and the per-direction `directions` map on each load of the words. To find nothing to change, it read the whole word collection each time. `backfill-user-words.js` does the same backfill once, for every user. `wordBackfill.js` holds the rule.
+
+1. Run `node backfill-user-words.js --key <file>`. This dry run writes nothing. It prints the count of documents to change.
+2. If the count is not 0, run the same command with `--write`. It prints the count of documents that it wrote.
+3. Run the dry run again. It must report 0.
+
+Run it on staging first, then on production.
+
 ## Architecture
 
 - **Static dictionary** (`/dictionary.json`): Served from web host, loaded lazily on first search

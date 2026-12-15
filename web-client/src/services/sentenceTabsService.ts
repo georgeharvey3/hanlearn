@@ -2,6 +2,7 @@ import { Word } from '../types/models';
 import { getUserWords } from './wordService';
 import { loadPractice } from './sentencePracticeService';
 import { sentenceIndexOf } from './sentenceService';
+import { Step, untracked } from './loadTracker';
 import { PracticeByWord, SentenceIndex, gatedWords, eligibleCount } from '../utils/sentenceQueue';
 import { SENTENCE_TABS, SentenceTab } from '../utils/sentenceSettings';
 
@@ -16,17 +17,22 @@ export interface QueueData {
   index: SentenceIndex;
 }
 
+/** `step` names each read for the load tracker (#664). */
 export async function loadQueueData(
   userId: string,
   tabs: readonly SentenceTab[],
   now: Date,
+  step: Step = untracked,
 ): Promise<QueueData> {
-  const [words, practice] = await Promise.all([getUserWords(userId), loadPractice(userId)]);
+  const [words, practice] = await Promise.all([
+    step('words', () => getUserWords(userId)),
+    step('practice', () => loadPractice(userId)),
+  ]);
   const candidates = new Set<string>();
   for (const tab of tabs) {
     for (const word of gatedWords(words, tab, now)) candidates.add(word.simp);
   }
-  const index = await sentenceIndexOf(Array.from(candidates));
+  const index = await step('sentences', () => sentenceIndexOf(Array.from(candidates)));
   return { words, practice, index };
 }
 
