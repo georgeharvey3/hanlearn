@@ -16,6 +16,7 @@ import { Overline, hanziSx } from '../Test/Study/parts';
 import { SpeakButton } from './WordHeader';
 import { ReadingsLoad } from './useCharacterReadings';
 import { readingLine } from './readingLine';
+import ReadingSkeleton from './ReadingSkeleton';
 import * as ttsService from '../../services/ttsService';
 
 type CharSet = 'simp' | 'trad';
@@ -182,7 +183,8 @@ const MeaningTab: React.FC<Props> = ({
             sx={{ bgcolor: colors.card, border: `1px solid ${colors.divider}`, borderRadius: 1 }}
           >
             {chars.map((char, i) => {
-              const line = readingLine(readingsAt(i));
+              const load = readingsAt(i);
+              const line = readingLine(load);
               return (
                 <ButtonBase
                   key={`${char}-${i}`}
@@ -206,15 +208,23 @@ const MeaningTab: React.FC<Props> = ({
                   <Box lang="zh" sx={hanziSx(28)}>
                     {char}
                   </Box>
-                  <Box
-                    lang="zh-Latn"
-                    sx={{ fontSize: 15, fontWeight: 600, color: colors.primaryDark }}
-                  >
-                    {formatPinyin(line.pinyin)}
-                  </Box>
-                  <Box sx={{ fontSize: 14, color: colors.textSecondary, overflowWrap: 'anywhere' }}>
-                    {line.senses}
-                  </Box>
+                  {load === undefined ? (
+                    <ReadingSkeleton char={char} pinyinHeight={22} sensesHeight={20} />
+                  ) : (
+                    <>
+                      <Box
+                        lang="zh-Latn"
+                        sx={{ fontSize: 15, fontWeight: 600, color: colors.primaryDark }}
+                      >
+                        {formatPinyin(line.pinyin)}
+                      </Box>
+                      <Box
+                        sx={{ fontSize: 14, color: colors.textSecondary, overflowWrap: 'anywhere' }}
+                      >
+                        {line.senses}
+                      </Box>
+                    </>
+                  )}
                   <ChevronRightRoundedIcon aria-hidden sx={{ color: colors.textSecondary }} />
                 </ButtonBase>
               );

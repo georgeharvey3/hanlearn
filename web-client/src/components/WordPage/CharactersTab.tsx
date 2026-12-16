@@ -6,6 +6,7 @@ import { hanziSx } from '../Test/Study/parts';
 import CharacterPanel from '../Characters/CharacterPanel';
 import { ReadingsLoad } from './useCharacterReadings';
 import { readingLine } from './readingLine';
+import ReadingSkeleton from './ReadingSkeleton';
 import { sensesLine } from '../../utils/wordPage';
 import { FocusHeader, useFocusState } from '../Characters/BreakdownFocus';
 import { TypeChip } from '../Characters/BreakdownDetails';
@@ -103,14 +104,19 @@ const CharactersTab: React.FC<Props> = ({ chars, index, onSelect, readingsAt }) 
             gap: 0.75,
           }}
         >
+          {load === undefined && (
+            <ReadingSkeleton char={char} pinyinHeight={30} sensesHeight={22} stacked />
+          )}
           {line.pinyin && (
             <Box lang="zh-Latn" sx={{ fontSize: 20, fontWeight: 600, color: colors.primaryDark }}>
               {formatPinyin(line.pinyin)}
             </Box>
           )}
-          <Box sx={{ fontSize: 15, overflowWrap: 'anywhere' }}>
-            {main ? sensesLine(main, 5) : line.senses}
-          </Box>
+          {load !== undefined && (
+            <Box sx={{ fontSize: 15, overflowWrap: 'anywhere' }}>
+              {main ? sensesLine(main, 5) : line.senses}
+            </Box>
+          )}
           {rest.map((reading, i) => (
             <Box
               key={`${reading.pinyin}-${i}`}
