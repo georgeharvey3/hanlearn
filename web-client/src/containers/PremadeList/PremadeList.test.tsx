@@ -205,7 +205,10 @@ describe('PremadeList — one list', () => {
   it('offers a retry when the catalogue is still loading at 20 seconds', async () => {
     vi.useFakeTimers();
     try {
-      vi.mocked(premadeListService.loadCatalogue).mockReturnValueOnce(new Promise(() => {}));
+      // The reset of the connection at 8 seconds loads again once (#670).
+      vi.mocked(premadeListService.loadCatalogue)
+        .mockReturnValueOnce(new Promise(() => {}))
+        .mockReturnValueOnce(new Promise(() => {}));
       renderPage([]);
 
       await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS));

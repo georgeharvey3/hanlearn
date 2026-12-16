@@ -105,7 +105,9 @@ describe('TestWords — a load that does not settle', () => {
   it('loads the words again from the start on Retry, and starts the session', async () => {
     renderPage();
     await advance(LOAD_TIMEOUT_MS);
-    expect(service.getUserWordLists).toHaveBeenCalledTimes(1);
+    // A stalled step resets the connection and loads again by itself (#670),
+    // so the lists have been asked for more than once by now.
+    const before = service.getUserWordLists.mock.calls.length;
 
     service.getUserWords.mockResolvedValue([dueWord]);
     await act(async () => {
@@ -113,7 +115,7 @@ describe('TestWords — a load that does not settle', () => {
     });
     await advance(0);
 
-    expect(service.getUserWordLists).toHaveBeenCalledTimes(2);
+    expect(service.getUserWordLists).toHaveBeenCalledTimes(before + 1);
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(screen.getByTestId('mock-test')).toBeInTheDocument();
   });

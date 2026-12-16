@@ -8,9 +8,6 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 
 vi.mock('../../firebase/config', () => ({ auth: {}, db: {}, functions: {} }));
-vi.mock('../../store/actions/index', () => ({
-  finishTest: vi.fn(() => ({ type: 'FINISH_TEST_NOOP' })),
-}));
 vi.mock('./constants', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./constants')>()),
   beep: { play: vi.fn() },
@@ -41,7 +38,6 @@ import userEvent from '@testing-library/user-event';
 
 import Test from './Test';
 import { renderWithProviders, authenticatedState, createTestStore } from '../../test/utils';
-import * as actions from '../../store/actions/index';
 import { Direction, Word, WordDirectionResults } from '../../types/models';
 import { SessionPlan } from './Logic/TestLogic';
 
@@ -87,7 +83,7 @@ beforeEach(() => {
     removeEventListener = vi.fn();
   }
   (window as any).webkitSpeechRecognition = FakeRecognition;
-  vi.mocked(actions.finishTest).mockClear();
+  sent.mockClear();
 });
 
 afterEach(() => {
@@ -95,13 +91,18 @@ afterEach(() => {
   (window as any).webkitSpeechRecognition = undefined;
 });
 
+/** The save of the session, which the parent of Test owns (#670). */
+const sent = vi.fn();
+
 function renderQuestion(direction: Direction = 'PC') {
   const store = createTestStore({
     ...authenticatedState(),
     settings: { speechAvailable: true, synthAvailable: false },
   });
   const user = userEvent.setup();
-  renderWithProviders(<Test words={[dongxi]} plan={planOf(direction)} />, { store });
+  renderWithProviders(<Test words={[dongxi]} plan={planOf(direction)} onFinishTest={sent} />, {
+    store,
+  });
   return { user };
 }
 
@@ -122,7 +123,7 @@ async function finish(user: ReturnType<typeof userEvent.setup>) {
 
 /** The detail the session sent for its one question. */
 function sentDetail(): WordDirectionResults {
-  const calls = vi.mocked(actions.finishTest).mock.calls;
+  const calls = sent.mock.calls;
   expect(calls).toHaveLength(1);
   return (calls[0][0] as WordDirectionResults[])[0];
 }
@@ -137,7 +138,7 @@ describe('Tone picker', () => {
     expect(screen.queryByRole('textbox', { name: 'Your answer' })).not.toBeInTheDocument();
     expect(screen.queryByText('dong1', { exact: false })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
-    expect(actions.finishTest).not.toHaveBeenCalled();
+    expect(sent).not.toHaveBeenCalled();
   });
 
   it('keeps Check disabled until each syllable has a tone, the neutral tone included', async () => {
@@ -262,6 +263,6 @@ describe('Tone picker', () => {
 
     expect(screen.getByRole('textbox', { name: 'Your answer' })).toHaveValue('thing');
     expect(screen.queryByRole('group')).not.toBeInTheDocument();
-    expect(actions.finishTest).not.toHaveBeenCalled();
+    expect(sent).not.toHaveBeenCalled();
   });
 });

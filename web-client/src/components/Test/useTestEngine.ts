@@ -479,7 +479,7 @@ export const useTestEngine = (props: Props) => {
   const onSendResults = useCallback(
     (testResults: WordDirectionResults[]): void => {
       if (props.isDemo) return;
-      props.onFinishTest(testResults);
+      props.onFinishTest?.(testResults);
     },
     [props.isDemo, props.onFinishTest],
   );

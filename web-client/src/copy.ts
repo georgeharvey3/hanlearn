@@ -49,6 +49,11 @@ export const copy = {
     // The Test page when the words did not load, or took more than 20 seconds (#664).
     loadFailed: "Couldn't load your words.",
     retry: 'Retry',
+    // The finish of a session waits for its save (#670).
+    saving: 'Saving your results…',
+    saveFailed: "Your results haven't saved yet.",
+    saveFailedDetail: 'Check your connection and try again.',
+    leaveUnsaved: 'Leave without saving',
   },
   // The Comprehend and Compose tabs (#489).
   sentenceTabs: {
