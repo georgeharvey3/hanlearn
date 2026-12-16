@@ -17,9 +17,6 @@ import { useTestEngine } from './useTestEngine';
 import { AudioSettings } from '../../utils/audioSettings';
 
 import { RootState } from '../../types/store';
-import { WordDirectionResults } from '../../types/models';
-import { AppDispatch } from '../../types/actions';
-import * as actions from '../../store/actions/index';
 import { Props } from './types';
 import { copy } from '../../copy';
 
@@ -31,11 +28,9 @@ const mapStateToProps = (state: RootState) => ({
   lang: state.settings.lang,
 });
 
-const mapDispatchToProps = (dispatch: AppDispatch) => ({
-  onFinishTest: (results: WordDirectionResults[]) => dispatch(actions.finishTest(results)),
-});
-
-export const connector = connect(mapStateToProps, mapDispatchToProps);
+// The save of a session is the parent's: TestWords waits for it before the
+// summary (#670), and passes it in as `onFinishTest`.
+export const connector = connect(mapStateToProps);
 
 const { status } = copy.test;
 

@@ -3,6 +3,7 @@ import {
   doc,
   addDoc,
   getDoc,
+  getDocFromServer,
   getDocs,
   setDoc,
   deleteDoc,
@@ -557,10 +558,22 @@ export const finishTest = async (
   // was not asked, so it has none.
   const reviews: ReviewLogEntry[] = [];
 
-  for (const { word_id, directions, toneErrors, details } of results) {
-    const wordRef = doc(db, 'users', userId, 'userWords', word_id.toString());
-    const wordDoc = await getDoc(wordRef);
+  // Every word is read from the server, all at once. A read from the cache
+  // could miss a word that exists, and the session would then drop it without
+  // a word. With no connection, the read fails and the save fails with it, so
+  // the learner can retry; this also holds while a stalled connection is
+  // being reset (firebase/connection.ts).
+  const wordRefs = results.map(({ word_id }) =>
+    doc(db, 'users', userId, 'userWords', word_id.toString()),
+  );
+  const wordDocs = await Promise.all(wordRefs.map((ref) => getDocFromServer(ref)));
 
+  for (let index = 0; index < results.length; index++) {
+    const { word_id, directions, toneErrors, details } = results[index];
+    const wordRef = wordRefs[index];
+    const wordDoc = wordDocs[index];
+
+    // A word deleted since the session started has nothing to reschedule.
     if (!wordDoc.exists()) continue;
 
     const data = wordDoc.data() as UserWordDocument;
