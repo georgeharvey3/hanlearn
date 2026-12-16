@@ -215,6 +215,27 @@ describe('WordPage', () => {
     expect(row).toHaveTextContent('row · line · profession');
   });
 
+  it('shows a placeholder in each character row until its reading loads', async () => {
+    let release: () => void = () => {};
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    mockedSearchWord.mockImplementation(async (text: string) => {
+      if (text.length === 1) await pending;
+      return LOOKUP[text] ?? [];
+    });
+    renderPage(202, { state: { entry: BANK } });
+
+    const row = await screen.findByRole('button', { name: copy.wordPage.openCharacter('行') });
+    expect(
+      within(row).getByRole('progressbar', { name: copy.test.definitionLoading('行') }),
+    ).toBeInTheDocument();
+
+    release();
+    await waitFor(() => expect(row).toHaveTextContent('háng'));
+    expect(within(row).queryByRole('progressbar')).not.toBeInTheDocument();
+  });
+
   it('adds the word to the active list, then shows its progress', async () => {
     const user = userEvent.setup();
     renderPage(202, { state: { entry: BANK } });
