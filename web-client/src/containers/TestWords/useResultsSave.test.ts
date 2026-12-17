@@ -3,13 +3,8 @@ import { act, renderHook } from '@testing-library/react';
 
 vi.mock('../../services/errorReporting', () => ({ reportError: vi.fn() }));
 vi.mock('../../services/loadConditions', () => ({ loadConditions: () => ({}) }));
-vi.mock('../../firebase/connection', () => ({
-  connectionReady: vi.fn(() => null),
-  resetFirestoreConnection: vi.fn(() => Promise.resolve()),
-}));
 
-import { resetFirestoreConnection } from '../../firebase/connection';
-import { LOAD_RESET_MS, LOAD_TIMEOUT_MS } from '../../utils/loadLimits';
+import { LOAD_TIMEOUT_MS } from '../../utils/loadLimits';
 import { WordDirectionResults } from '../../types/models';
 import { useResultsSave } from './useResultsSave';
 
@@ -31,7 +26,6 @@ const flush = () => act(() => vi.advanceTimersByTimeAsync(0));
 describe('useResultsSave', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.mocked(resetFirestoreConnection).mockClear();
   });
 
   afterEach(() => {
@@ -46,7 +40,7 @@ describe('useResultsSave', () => {
 
     act(() => result.current.start(results));
     expect(result.current.status).toBe('saving');
-    expect(run).toHaveBeenCalledWith(results);
+    expect(run).toHaveBeenCalledWith(results, expect.any(String));
 
     save.resolve();
     await flush();
@@ -71,16 +65,35 @@ describe('useResultsSave', () => {
     expect(run).toHaveBeenCalledTimes(2);
   });
 
-  it('resets the connection at 8 seconds and fails the wait at 20', async () => {
+  it('gives a Retry the session id of the first save, and a new session a new one', async () => {
+    const run = vi
+      .fn<(r: WordDirectionResults[], sessionId: string) => Promise<void>>()
+      .mockRejectedValueOnce(new Error('Failed to fetch'))
+      .mockResolvedValue(undefined);
+    const { result } = renderHook(() => useResultsSave(run));
+
+    act(() => result.current.start(results));
+    await flush();
+    act(() => result.current.retry());
+    await flush();
+    act(() => result.current.start(results));
+    await flush();
+
+    const [first, retried, next] = run.mock.calls.map(([, sessionId]) => sessionId);
+    // The guard of the session refuses a second commit of the same id (#691).
+    expect(retried).toBe(first);
+    expect(next).not.toBe(first);
+  });
+
+  it('fails the wait at 20 seconds', async () => {
     const run = vi.fn(() => new Promise<void>(() => {}));
     const { result } = renderHook(() => useResultsSave(run));
 
     act(() => result.current.start(results));
-    await act(() => vi.advanceTimersByTimeAsync(LOAD_RESET_MS));
-    expect(resetFirestoreConnection).toHaveBeenCalledTimes(1);
+    await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS - 1));
     expect(result.current.status).toBe('saving');
 
-    await act(() => vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS - LOAD_RESET_MS));
+    await act(() => vi.advanceTimersByTimeAsync(1));
     expect(result.current.status).toBe('failed');
   });
 
@@ -95,8 +108,6 @@ describe('useResultsSave', () => {
 
     act(() => result.current.retry());
     expect(run).toHaveBeenCalledTimes(1);
-    // Retry gives the open save a fresh connection.
-    expect(resetFirestoreConnection).toHaveBeenCalledTimes(2);
 
     save.resolve();
     await flush();
@@ -113,24 +124,6 @@ describe('useResultsSave', () => {
 
     save.resolve();
     await flush();
-    expect(result.current.status).toBe('saved');
-  });
-
-  it('runs once more by itself when its reads failed during the reset', async () => {
-    const first = deferred<void>();
-    const run = vi
-      .fn<(r: WordDirectionResults[]) => Promise<void>>()
-      .mockReturnValueOnce(first.promise)
-      .mockResolvedValueOnce(undefined);
-    const { result } = renderHook(() => useResultsSave(run));
-
-    act(() => result.current.start(results));
-    await act(() => vi.advanceTimersByTimeAsync(LOAD_RESET_MS));
-    // getDocFromServer fails while the network is off.
-    first.reject(new Error('unavailable'));
-    await flush();
-
-    expect(run).toHaveBeenCalledTimes(2);
     expect(result.current.status).toBe('saved');
   });
 });

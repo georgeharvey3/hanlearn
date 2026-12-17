@@ -45,7 +45,7 @@ vi.mock('firebase/auth', () => ({
   sendPasswordResetEmail: mockSendPasswordResetEmail,
 }));
 
-vi.mock('firebase/firestore', () => ({
+vi.mock('firebase/firestore/lite', () => ({
   doc: mockDoc,
   setDoc: mockSetDoc,
   getDoc: mockGetDoc,

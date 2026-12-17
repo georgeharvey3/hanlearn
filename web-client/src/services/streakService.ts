@@ -7,7 +7,7 @@ import {
   increment,
   query,
   orderBy,
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import { db } from '../firebase/config';
 
 function todayString(): string {

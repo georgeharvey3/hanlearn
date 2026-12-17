@@ -16,8 +16,8 @@ vi.mock('../firebase/config', () => ({
   analytics: null,
 }));
 
-vi.mock('firebase/firestore', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('firebase/firestore');
+vi.mock('firebase/firestore/lite', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('firebase/firestore/lite');
   return {
     ...actual,
     doc: vi.fn((_db, ...path: string[]) => ({ path: path.join('/') })),

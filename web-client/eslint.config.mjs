@@ -42,6 +42,21 @@ export default tseslint.config(
       'react-hooks/set-state-in-effect': 'warn',
       'react-hooks/immutability': 'warn',
       'react-hooks/refs': 'warn',
+      // Firestore is read and written with the lite SDK only (#691): the full
+      // SDK keeps a long-lived stream open, which a buffering network on an
+      // iPhone held for about 30 seconds. The two SDKs also have different
+      // Timestamp classes, and a lite write rejects one of the full SDK.
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'firebase/firestore',
+              message: 'Use firebase/firestore/lite (#691).',
+            },
+          ],
+        },
+      ],
     },
   },
   prettierConfig,

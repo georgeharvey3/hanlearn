@@ -200,6 +200,22 @@ service cloud.firestore {
         allow update, delete: if false;
       }
 
+      // SessionSaves subcollection: one guard document for each saved session,
+      // created in the batch of the session's save (#691). The lite SDK does
+      // not retry a write, so a commit whose answer is lost fails on the device
+      // although the server applied it, and Retry commits the batch again. A
+      // set on a guard that exists is an update, which these rules refuse, so
+      // the whole second batch fails and the increments of `reviewStats` count
+      // the session once. The app then reads the guard to know that the save
+      // happened.
+      match /sessionSaves/{sessionId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['savedAt'])
+          && request.resource.data.savedAt is timestamp;
+        allow update, delete: if false;
+      }
+
       // SentenceReports subcollection: the learner's reports of example
       // sentences, one document per sentence (#469). A person reads them with
       // `node migration/export-sentence-reports.js` and fixes the data in the

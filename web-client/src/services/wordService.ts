@@ -3,7 +3,6 @@ import {
   doc,
   addDoc,
   getDoc,
-  getDocFromServer,
   getDocs,
   setDoc,
   deleteDoc,
@@ -15,9 +14,10 @@ import {
   writeBatch,
   arrayUnion,
   arrayRemove,
+  type DocumentReference,
   type FieldValue,
   type WriteBatch,
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import { db } from '../firebase/config';
 import {
   DIRECTIONS,
@@ -539,10 +539,19 @@ export const updateWordMeaning = async (
  * that the leech rule counts. See
  * docs/adr/0010-partial-demotion-and-leeches.md.
  *
+ * The batch also creates the guard document of the session, which the rules
+ * let a client create but never overwrite (#691). The lite SDK does not retry
+ * a write, so a commit whose answer is lost on the way back fails here even
+ * though the server applied it. A Retry then commits the batch again, and the
+ * rules refuse it because the guard exists, so the increments of `reviewStats`
+ * never count a session twice. A failed commit is a save that already happened
+ * when the guard is on the server.
+ *
  * Returns the new derived due date of each word, keyed by its simplified form.
  */
 export const finishTest = async (
   userId: string,
+  sessionId: string,
   results: WordDirectionResults[],
 ): Promise<Record<string, string>> => {
   const newDates: Record<string, string> = {};
@@ -558,15 +567,13 @@ export const finishTest = async (
   // was not asked, so it has none.
   const reviews: ReviewLogEntry[] = [];
 
-  // Every word is read from the server, all at once. A read from the cache
-  // could miss a word that exists, and the session would then drop it without
-  // a word. With no connection, the read fails and the save fails with it, so
-  // the learner can retry; this also holds while a stalled connection is
-  // being reset (firebase/connection.ts).
+  // Every word is read from the server, all at once: the lite SDK has no
+  // cache, so a read can never miss a word that exists. With no connection,
+  // the read fails and the save fails with it, so the learner can retry.
   const wordRefs = results.map(({ word_id }) =>
     doc(db, 'users', userId, 'userWords', word_id.toString()),
   );
-  const wordDocs = await Promise.all(wordRefs.map((ref) => getDocFromServer(ref)));
+  const wordDocs = await Promise.all(wordRefs.map((ref) => getDoc(ref)));
 
   for (let index = 0; index < results.length; index++) {
     const { word_id, directions, toneErrors, details } = results[index];
@@ -674,12 +681,54 @@ export const finishTest = async (
   // and what it scheduled together, or neither.
   addSessionToBatch(batch, userId, outcomes, now);
 
-  await batch.commit();
+  const guardRef = doc(db, 'users', userId, 'sessionSaves', sessionId);
+  batch.set(guardRef, { savedAt: Timestamp.fromDate(now) });
+
+  try {
+    await batch.commit();
+  } catch (error) {
+    if (!(await sessionSaved(guardRef))) {
+      // The commit may have reached the server with only its answer lost. Its
+      // log is kept until a Retry tells which (#691).
+      if (!unloggedSessions.has(sessionId)) unloggedSessions.set(sessionId, { reviews, now });
+      throw error;
+    }
+    // An earlier commit of this session got through; only its answer was
+    // lost. This attempt read the words as that commit left them, so the
+    // review log is the one of the first attempt.
+    const first = unloggedSessions.get(sessionId);
+    unloggedSessions.delete(sessionId);
+    if (first) void recordReviewLog(userId, first.reviews, first.now);
+    return newDates;
+  }
+  unloggedSessions.delete(sessionId);
 
   // Outside the batch: a review log that fails to save must not lose the
   // session. It is not awaited, and it reports its own failure.
   void recordReviewLog(userId, reviews, now);
   return newDates;
+};
+
+/**
+ * The review log of a session whose first commit failed, by session id, until
+ * a Retry of the session saves. A failed commit can have reached the server
+ * with only its answer lost; a Retry then reads the words as that commit left
+ * them, so only the first attempt has the right log entries. It lives in
+ * memory: a session left without saving loses its log, as before.
+ */
+const unloggedSessions = new Map<string, { reviews: ReviewLogEntry[]; now: Date }>();
+
+/**
+ * Whether the guard document of a session is on the server: an earlier commit
+ * of the session got through. False when the read fails too, so the caller
+ * gives the error of its commit, and the learner can retry.
+ */
+const sessionSaved = async (guardRef: DocumentReference): Promise<boolean> => {
+  try {
+    return (await getDoc(guardRef)).exists();
+  } catch {
+    return false;
+  }
 };
 
 /**
