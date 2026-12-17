@@ -39,6 +39,7 @@ import { loadCharData } from '../../../utils/charDataLoader';
 import { getSegmentedSentence } from '../../../services/sentenceService';
 import * as ttsService from '../../../services/ttsService';
 import { clearCharacterGlossCache } from '../ComponentReview/glossCache';
+import { copy } from '../../../copy';
 
 const makeWord = (id: number, simp: string, pinyin: string, meaning: string): Word => ({
   id,
@@ -214,6 +215,29 @@ describe('NewWords — Understand', () => {
     const row = screen.getByRole('button', { name: /^电/ });
     expect(await within(row).findByText('electric · electricity')).toBeInTheDocument();
     expect(within(row).getByText('diàn')).toBeInTheDocument();
+  });
+
+  it('shows a placeholder in each character row until its senses load', async () => {
+    let release: () => void = () => {};
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    vi.mocked(searchWord).mockImplementation(async (char: string) => {
+      await pending;
+      return [makeWord(10, char, 'dian4', 'electric/electricity')];
+    });
+    render([diannao]);
+
+    const row = screen.getByRole('button', { name: /^电/ });
+    expect(
+      within(row).getByRole('progressbar', { name: copy.test.definitionLoading('电') }),
+    ).toBeInTheDocument();
+    // The word gives the reading, so it shows before the lookup returns.
+    expect(within(row).getByText('diàn')).toBeInTheDocument();
+
+    release();
+    expect(await within(row).findByText('electric · electricity')).toBeInTheDocument();
+    expect(within(row).queryByRole('progressbar')).not.toBeInTheDocument();
   });
 
   it("shows the word's own reading of a character, not every reading", async () => {
