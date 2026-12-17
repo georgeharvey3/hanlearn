@@ -89,8 +89,8 @@ Do not change the other fields. Do not remove a line.
    maintainer can fetch. Add the override to `origins.json`. Its `reason`
    quotes the source and gives its URL.
 4. If you have a doubt and no source, flag the node.
-5. If the origin is contested, keep "Not explained". Write no story that takes
-   a side (#610).
+5. If the origin is contested, keep "Not explained". The story names each
+   theory in 15 words or fewer and takes no side (#610, #629).
 
 ### Changed forms
 
@@ -150,7 +150,12 @@ Do not change the other fields. Do not remove a line.
 
 16. The build gives the pinyin. A node shows pinyin only when it is a
     character that is a word, or when its role is sound. A side form (氵 扌 辶)
-    and a shape that is not a character show no pinyin.
+    and a shape that is not a character show no pinyin. A part with the role
+    shape or empty shows no label and no pinyin, even when a character names
+    its strokes (友 in 爰). Do not flag a node for the label or the pinyin of
+    such a part: the build correction removes them (#629). A shape with no
+    origin type (乛 䒑) gets no line in `stories.json`: the story of its
+    parent says what the shape was (rule 6).
 
 ### Strokes
 
