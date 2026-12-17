@@ -20,6 +20,7 @@ interface AnswerInputProps {
   onFocusEntry: (e: React.FocusEvent<HTMLInputElement>) => void;
   onListen: () => void;
   onTapTone: (index: number, tone: Tone) => void;
+  onEditSyllable: (index: number, text: string) => void;
   onUseKeyboard: () => void;
 }
 
@@ -135,6 +136,7 @@ const AnswerInput: React.FC<AnswerInputProps> = ({
   onFocusEntry,
   onListen,
   onTapTone,
+  onEditSyllable,
   onUseKeyboard,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -260,6 +262,7 @@ const AnswerInput: React.FC<AnswerInputProps> = ({
         taps={state.toneTaps}
         wrong={state.result === copy.test.status.tones ? state.toneWrong : []}
         onTap={onTapTone}
+        onEditSyllable={onEditSyllable}
         onUseKeyboard={() => {
           // The learner chose to type: an "Incorrect tones" result goes
           // straight to the field, not to the marked attempt.
