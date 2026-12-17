@@ -963,6 +963,35 @@ describe('finishTest — a save that already happened (#691)', () => {
     ).resolves.toBeDefined();
   });
 
+  it('writes the review log of the first attempt once its lost answer is found to be a save', async () => {
+    const results = [{ word_id: 1, directions: { MC: 'pass' as const } }];
+    // The first commit reaches the server, but its answer is lost.
+    serverHolds(false);
+    mockBatchCommit.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await expect(finishTest('user-1', 'session-1', results)).rejects.toThrow('Failed to fetch');
+
+    // The Retry reads the words as that commit left them, at bank 5, and the
+    // guard refuses its commit.
+    const movedWord = makeFakeDoc(5, '你好', true, allDirections(5));
+    const guardDoc = { exists: (): boolean => true };
+    mockGetDoc.mockImplementation((ref: { path: string }) =>
+      Promise.resolve(ref.path === GUARD ? guardDoc : movedWord),
+    );
+    mockBatchCommit.mockRejectedValueOnce(new Error('Missing or insufficient permissions.'));
+    await finishTest('user-1', 'session-1', results);
+    await vi.waitFor(() =>
+      expect(
+        mockSetDoc.mock.calls.filter(([ref]) => ref.path.includes('/reviewLog/')),
+      ).toHaveLength(1),
+    );
+
+    const [, log] = mockSetDoc.mock.calls.find(([ref]) => ref.path.includes('/reviewLog/'))!;
+    // The entries of the first attempt: a pass from the 3 days of bank 2, not
+    // from the 60 days of bank 5.
+    expect(log.reviews).toHaveLength(1);
+    expect(log.reviews[0].after.interval).toBeLessThan(30);
+  });
+
   it('rejects a failed commit when the guard is not there: nothing was saved', async () => {
     serverHolds(false);
     const failure = Object.assign(new Error('Failed to fetch'), { code: 'unavailable' });

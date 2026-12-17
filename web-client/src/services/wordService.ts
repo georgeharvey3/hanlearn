@@ -14,6 +14,7 @@ import {
   writeBatch,
   arrayUnion,
   arrayRemove,
+  type DocumentReference,
   type FieldValue,
   type WriteBatch,
 } from 'firebase/firestore/lite';
@@ -686,12 +687,21 @@ export const finishTest = async (
   try {
     await batch.commit();
   } catch (error) {
-    if (!(await sessionSaved(guardRef))) throw error;
+    if (!(await sessionSaved(guardRef))) {
+      // The commit may have reached the server with only its answer lost. Its
+      // log is kept until a Retry tells which (#691).
+      if (!unloggedSessions.has(sessionId)) unloggedSessions.set(sessionId, { reviews, now });
+      throw error;
+    }
     // An earlier commit of this session got through; only its answer was
-    // lost. Its review log is lost with it: this attempt read the words as
-    // that commit left them, so its entries would be wrong.
+    // lost. This attempt read the words as that commit left them, so the
+    // review log is the one of the first attempt.
+    const first = unloggedSessions.get(sessionId);
+    unloggedSessions.delete(sessionId);
+    if (first) void recordReviewLog(userId, first.reviews, first.now);
     return newDates;
   }
+  unloggedSessions.delete(sessionId);
 
   // Outside the batch: a review log that fails to save must not lose the
   // session. It is not awaited, and it reports its own failure.
@@ -700,11 +710,20 @@ export const finishTest = async (
 };
 
 /**
+ * The review log of a session whose first commit failed, by session id, until
+ * a Retry of the session saves. A failed commit can have reached the server
+ * with only its answer lost; a Retry then reads the words as that commit left
+ * them, so only the first attempt has the right log entries. It lives in
+ * memory: a session left without saving loses its log, as before.
+ */
+const unloggedSessions = new Map<string, { reviews: ReviewLogEntry[]; now: Date }>();
+
+/**
  * Whether the guard document of a session is on the server: an earlier commit
  * of the session got through. False when the read fails too, so the caller
  * gives the error of its commit, and the learner can retry.
  */
-const sessionSaved = async (guardRef: ReturnType<typeof doc>): Promise<boolean> => {
+const sessionSaved = async (guardRef: DocumentReference): Promise<boolean> => {
   try {
     return (await getDoc(guardRef)).exists();
   } catch {

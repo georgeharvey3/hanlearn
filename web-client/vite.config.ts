@@ -97,7 +97,7 @@ export default defineConfig(async () => {
           manualChunks: {
             'vendor-react': ['react', 'react-dom', 'react-router-dom'],
             'vendor-mui': ['@mui/material', '@mui/icons-material'],
-            'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+            'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore/lite'],
             'vendor-redux': ['redux', 'react-redux', 'redux-thunk'],
             'vendor-sentry': ['@sentry/react'],
           },
