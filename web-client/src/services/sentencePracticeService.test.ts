@@ -15,8 +15,8 @@ vi.mock('../firebase/config', () => ({
 
 vi.mock('./errorReporting', () => ({ reportError: reportErrorSpy }));
 
-vi.mock('firebase/firestore', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('firebase/firestore');
+vi.mock('firebase/firestore/lite', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('firebase/firestore/lite');
   return {
     ...actual,
     // A doc of a collection with no id is a new document with an automatic id.

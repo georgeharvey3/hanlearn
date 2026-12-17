@@ -480,21 +480,26 @@ export const postListsOfWord = (wordID: number, listIds: string[]): AppThunk => 
 /**
  * Save a finished session. The promise resolves once the reschedules are
  * written, and rejects when they are not, so that the finish of a session can
- * wait for it and offer Retry (#670). A rejected save wrote nothing: its batch
- * is all or nothing.
+ * wait for it and offer Retry (#670). Its batch is all or nothing. A rejected
+ * save can still have reached the server when only its answer was lost, so
+ * each Retry of one session gives the same `sessionId`, and the guard document
+ * of that id refuses a second commit (#691).
  *
  * The refresh of the words, the level snapshot and the streak follow on their
  * own. They do not hold up the learner, and each one reports its own failure.
  * `afterTestSaved` gives the promise of them, for the tests.
  */
-export const finishTest = (results: WordDirectionResults[]): AppThunk<Promise<void>> => {
+export const finishTest = (
+  results: WordDirectionResults[],
+  sessionId: string,
+): AppThunk<Promise<void>> => {
   return async (dispatch, getState) => {
     const { auth } = getState();
     if (!auth.userId) return;
     const userId = auth.userId;
 
     try {
-      await traceAsync('finish_test', () => wordService.finishTest(userId, results));
+      await traceAsync('finish_test', () => wordService.finishTest(userId, sessionId, results));
     } catch (error) {
       console.error('Failed to finish test:', error);
       reportError(error, { feature: 'words' });

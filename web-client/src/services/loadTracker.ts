@@ -1,11 +1,6 @@
 import { reportError } from './errorReporting';
 import { loadConditions } from './loadConditions';
-import { LOAD_RESET_MS, LOAD_TIMEOUT_MS } from '../utils/loadLimits';
-import {
-  connectionReady,
-  onConnectionReset,
-  resetFirestoreConnection,
-} from '../firebase/connection';
+import { LOAD_TIMEOUT_MS } from '../utils/loadLimits';
 
 /**
  * One time limit for each load that a screen waits on (#664).
@@ -24,14 +19,13 @@ import {
  * when the page hides first. Its result is discarded: the load body stops at
  * that step, so a late result never replaces the screen.
  *
- * Every hang seen so far was a Firestore request on an iPhone that waited
- * about 30 seconds on a dead connection and then finished on its own. So a
- * step still open at `LOAD_RESET_MS` resets the connection of Firestore and
- * the load starts again, once, on the fresh one (#670). The timeout still
- * counts from the first start.
+ * Firestore is read with the lite SDK (#691): each read is one `fetch` that
+ * holds no stream open, so a stalled stream no longer needs a reset of the
+ * connection. A `fetch` has no time limit of its own, though, so one request
+ * can still hang on a dead connection, and the limit stays.
  */
 
-export { LOAD_RESET_MS, LOAD_SLOW_MS, LOAD_TIMEOUT_MS } from '../utils/loadLimits';
+export { LOAD_SLOW_MS, LOAD_TIMEOUT_MS } from '../utils/loadLimits';
 
 export class LoadTimeoutError extends Error {
   constructor(
@@ -82,16 +76,10 @@ export function trackLoad<T>(options: LoadOptions, run: (step: Step) => Promise<
   const { name, feature } = options;
   const loadKey = options.key === undefined ? name : `${name}:${options.key}`;
   const startedAt = Date.now();
-  // The open steps of the running attempt, in the order they started.
-  let open = new Map<string, number>();
-  // The running attempt. A reset of the connection drops it and starts the next.
-  let attempt = 0;
-  let finished = false;
+  // The open steps, in the order they started.
+  const open = new Map<string, number>();
   let timedOut = false;
   let timeoutEventId: string | undefined;
-  // The event of the reset this load asked for, or of the reset that restarted it.
-  let resetEventId: string | undefined;
-  let restarted = false;
   // The steps still open at the timeout, reported as "never" if the page hides first.
   const stalled = new Set<string>();
 
@@ -109,111 +97,26 @@ export function trackLoad<T>(options: LoadOptions, run: (step: Step) => Promise<
     for (const step of Array.from(stalled)) reportLate(step, 'never');
   }
 
-  const makeStep = (id: number): Step => {
-    const current = () => id === attempt && !timedOut;
-    const begin = <S>(stepName: string, work: () => PromiseLike<S>): Promise<S> => {
-      if (!current()) return halt();
-      const stepStart = Date.now();
-      open.set(stepName, stepStart);
-      const promise = Promise.resolve(work());
-      const settle = () => {
-        // A step of an attempt that a reset dropped may have answered from the
-        // cache: its result goes nowhere, and it is not reported.
-        if (id !== attempt) return false;
-        open.delete(stepName);
-        if (!timedOut) return true;
-        if (stalled.has(stepName)) reportLate(stepName, Date.now() - stepStart);
-        return false;
-      };
-      return promise.then(
-        (value) => (settle() ? value : halt()),
-        (error) => (settle() ? Promise.reject(error) : halt()),
-      );
+  const step: Step = (stepName, work) => {
+    if (timedOut) return halt();
+    const stepStart = Date.now();
+    open.set(stepName, stepStart);
+    const promise = Promise.resolve(work());
+    const settle = () => {
+      open.delete(stepName);
+      if (!timedOut) return true;
+      if (stalled.has(stepName)) reportLate(stepName, Date.now() - stepStart);
+      return false;
     };
-    // A step that would start while the network is off waits for it to come
-    // back, so that it does not answer from the cache.
-    return (stepName, work) => {
-      const ready = connectionReady();
-      return ready ? ready.then(() => begin(stepName, work)) : begin(stepName, work);
-    };
+    return promise.then(
+      (value) => (settle() ? value : halt()),
+      (error) => (settle() ? Promise.reject(error) : halt()),
+    );
   };
 
   return new Promise<T>((resolve, reject) => {
-    const done = () => {
-      finished = true;
-      clearTimeout(timer);
-      clearTimeout(stallTimer);
-      unsubscribe();
-    };
-
-    const startAttempt = () => {
-      const id = ++attempt;
-      open = new Map();
-      run(makeStep(id)).then(
-        (value) => {
-          if (id !== attempt || timedOut || finished) return;
-          done();
-          if (restarted) {
-            reportError(new Error(`Load recovered after connection reset: ${name}`), {
-              feature,
-              level: 'info',
-              context: { load: name, elapsedMs: Date.now() - startedAt, resetEventId },
-            });
-          }
-          const recovered = unrecovered.get(loadKey);
-          if (recovered) {
-            unrecovered.delete(loadKey);
-            reportError(new Error(`Load recovered after timeout: ${name}`), {
-              feature,
-              level: 'info',
-              context: { load: name, timeoutEventId: recovered },
-            });
-          }
-          resolve(value);
-        },
-        (error) => {
-          if (id !== attempt || timedOut || finished) return;
-          done();
-          reject(error);
-        },
-      );
-    };
-
-    // Each reset of the connection, this load's own or another's, drops the
-    // running attempt: its steps may answer from the cache while the network
-    // is off. The next attempt starts once the network is back.
-    const unsubscribe = onConnectionReset(() => {
-      if (finished || timedOut) return;
-      restarted = true;
-      attempt++;
-      open = new Map();
-      void Promise.resolve(connectionReady()).then(() => {
-        if (!finished && !timedOut) startAttempt();
-      });
-    });
-
-    // A step still open at this point has most likely stalled on a connection
-    // that is no longer there (#670). The load asks for a fresh one, once.
-    const stallTimer = setTimeout(() => {
-      if (finished || restarted || open.size === 0) return;
-      resetEventId = reportError(new Error(`Load stalled, connection reset: ${name}`), {
-        feature,
-        level: 'warning',
-        context: {
-          load: name,
-          openSteps: Array.from(open.keys()),
-          elapsedMs: Date.now() - startedAt,
-          ...loadConditions(),
-        },
-      });
-      void resetFirestoreConnection().catch((error) => reportError(error, { feature }));
-    }, LOAD_RESET_MS);
-
     const timer = setTimeout(() => {
       timedOut = true;
-      finished = true;
-      clearTimeout(stallTimer);
-      unsubscribe();
       const openStep = open.keys().next().value ?? null;
       const error = new LoadTimeoutError(name, openStep);
       timeoutEventId = reportError(error, {
@@ -224,7 +127,6 @@ export function trackLoad<T>(options: LoadOptions, run: (step: Step) => Promise<
           step: openStep,
           openSteps: Array.from(open.keys()),
           elapsedMs: Date.now() - startedAt,
-          restarted,
           ...loadConditions(),
         },
       });
@@ -234,6 +136,26 @@ export function trackLoad<T>(options: LoadOptions, run: (step: Step) => Promise<
       reject(error);
     }, LOAD_TIMEOUT_MS);
 
-    startAttempt();
+    run(step).then(
+      (value) => {
+        if (timedOut) return;
+        clearTimeout(timer);
+        const recovered = unrecovered.get(loadKey);
+        if (recovered) {
+          unrecovered.delete(loadKey);
+          reportError(new Error(`Load recovered after timeout: ${name}`), {
+            feature,
+            level: 'info',
+            context: { load: name, timeoutEventId: recovered },
+          });
+        }
+        resolve(value);
+      },
+      (error) => {
+        if (timedOut) return;
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
   });
 }

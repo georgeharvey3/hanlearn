@@ -1,4 +1,4 @@
-import { collection, doc, getDocs, setDoc, Timestamp } from 'firebase/firestore';
+import { collection, doc, getDocs, setDoc, Timestamp } from 'firebase/firestore/lite';
 
 import { db } from '../firebase/config';
 import { reportError } from './errorReporting';

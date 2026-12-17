@@ -1,4 +1,4 @@
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore/lite';
 
 import { db } from '../firebase/config';
 import { PartReport, partReportDocument, partReportId } from '../utils/partReports';

@@ -56,12 +56,10 @@ const {
   };
 });
 
-vi.mock('firebase/firestore', () => ({
+vi.mock('firebase/firestore/lite', () => ({
   collection: mockCollection,
   doc: mockDoc,
   getDoc: mockGetDoc,
-  // The save of a session reads its words from the server.
-  getDocFromServer: mockGetDoc,
   getDocs: mockGetDocs,
   setDoc: mockSetDoc,
   deleteDoc: mockDeleteDoc,
@@ -158,7 +156,9 @@ describe('finishTest — per-direction scheduling', () => {
   it('a failure in one direction does not change the interval of the other four', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { ...allAsked('pass'), CM: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { ...allAsked('pass'), CM: 'fail' } },
+    ]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     // The four that passed grow from the seven days of bank 3; handwriting
@@ -177,7 +177,7 @@ describe('finishTest — per-direction scheduling', () => {
     );
 
     // Handwriting switched off: the session asks the other four only.
-    await finishTest('user-1', [
+    await finishTest('user-1', 'session-1', [
       { word_id: 1, directions: { MC: 'pass', MP: 'pass', PM: 'fail', PC: 'pass' } },
     ]);
 
@@ -191,7 +191,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('advances an asked direction out of bank 1 on its first pass', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', true, allDirections(1)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.MC.interval).toBe(3);
@@ -202,7 +202,7 @@ describe('finishTest — per-direction scheduling', () => {
     // Bank 3 covers 7 to 29 days, and one pass from 7 days reaches 27.
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.bank).toBe(3);
   });
@@ -210,7 +210,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('does not advance a direction beyond bank 5', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(5, '你好', true, allDirections(5)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.bank).toBe(5);
   });
@@ -223,7 +223,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.interval).toBe(365);
   });
@@ -233,7 +233,7 @@ describe('finishTest — per-direction scheduling', () => {
     // again within days.
     mockGetDoc.mockResolvedValue(makeFakeDoc(4, '你好', true, allDirections(4)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.MC.interval).toBeGreaterThanOrEqual(1);
@@ -245,7 +245,7 @@ describe('finishTest — per-direction scheduling', () => {
     // longer one that has never been answered correctly.
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', true, allDirections(1)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.interval).toBe(1);
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.bank).toBe(2);
@@ -254,7 +254,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('resets a direction to bank 1 on a failure, from any bank', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(5, '你好', true, allDirections(5)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { PC: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { PC: 'fail' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.PC.interval).toBe(0);
@@ -264,7 +264,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('raises the difficulty of a direction that lapses', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(4, '你好', true, allDirections(4)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     // The seed difficulty of the starting ease is about 3.6.
@@ -275,7 +275,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('grows the stability of a direction that passes', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(4, '你好', true, allDirections(4)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.MC.stability).toBeGreaterThan(SEED_INTERVALS[4]);
@@ -290,7 +290,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC).not.toHaveProperty('ease');
   });
@@ -316,7 +316,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     const late = mockBatchUpdate.mock.calls[0][1].directions.MC.interval;
 
@@ -332,7 +332,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(late).toBeGreaterThan(mockBatchUpdate.mock.calls[0][1].directions.MC.interval);
 
@@ -347,7 +347,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     // The due date is years old, and the review still counts as on time.
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.interval).toBe(97);
@@ -360,7 +360,9 @@ describe('finishTest — per-direction scheduling', () => {
 
     mockGetDoc.mockResolvedValue(makeFakeDoc(2, '你好', true, allDirections(2)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass', CM: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { MC: 'pass', CM: 'fail' } },
+    ]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.MC.lastReview.toDate()).toEqual(now);
@@ -378,7 +380,9 @@ describe('finishTest — per-direction scheduling', () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(2, '你好', true, allDirections(2)));
 
     // MC passes from three days to 13; CM fails and comes back the next day.
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass', CM: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { MC: 'pass', CM: 'fail' } },
+    ]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     // The fuzz spreads an interval of 13 days by one day either way.
@@ -394,7 +398,9 @@ describe('finishTest — per-direction scheduling', () => {
   it('writes the lowest bank across the directions to the derived field', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { ...allAsked('pass'), CM: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { ...allAsked('pass'), CM: 'fail' } },
+    ]);
 
     // Four directions reach 4, handwriting resets to 1.
     expect(mockBatchUpdate.mock.calls[0][1].bank).toBe(1);
@@ -409,7 +415,9 @@ describe('finishTest — per-direction scheduling', () => {
 
     // The four pass from 30 days to 97; handwriting fails and comes back the
     // next day, which is then the earliest of the five.
-    await finishTest('user-1', [{ word_id: 1, directions: { ...allAsked('pass'), CM: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { ...allAsked('pass'), CM: 'fail' } },
+    ]);
 
     expect(daysFrom(now, mockBatchUpdate.mock.calls[0][1].dueDate)).toBe(1);
 
@@ -426,7 +434,7 @@ describe('finishTest — per-direction scheduling', () => {
 
     // MC passes to months away, and the overdue CM is buried for a week, so
     // CM holds both the lowest bank and the earliest due date.
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.bank).toBe(1);
@@ -451,7 +459,7 @@ describe('finishTest — per-direction scheduling', () => {
       // A new word: all five directions due together. MC passes with 3 days.
       mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', true, allDirections(1)));
 
-      await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+      await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
       const update = mockBatchUpdate.mock.calls[0][1];
       for (const direction of ['MP', 'PM', 'PC', 'CM']) {
@@ -473,7 +481,7 @@ describe('finishTest — per-direction scheduling', () => {
         makeFakeDoc(3, '你好', true, { ...allDirections(3), PM: sibling }),
       );
 
-      await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+      await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
       const { dueDate, ...rest } = mockBatchUpdate.mock.calls[0][1].directions.PM;
       expect(rest).toEqual({ bank: 3, stability: 9, difficulty: 5, interval: 9, lapses: 1 });
@@ -484,7 +492,7 @@ describe('finishTest — per-direction scheduling', () => {
       // MC passes from 30 days to 97; the siblings wait 7 days, not 97.
       mockGetDoc.mockResolvedValue(makeFakeDoc(4, '你好', true, allDirections(4)));
 
-      await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+      await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
       expect(daysFrom(now, mockBatchUpdate.mock.calls[0][1].directions.CM.dueDate)).toBe(7);
     });
@@ -495,7 +503,7 @@ describe('finishTest — per-direction scheduling', () => {
         makeFakeDoc(1, '你好', true, { ...allDirections(1), CM: storedDirection(4, later) }),
       );
 
-      await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+      await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
       expect(mockBatchUpdate.mock.calls[0][1].directions.CM.dueDate.toDate()).toEqual(later);
     });
@@ -504,7 +512,7 @@ describe('finishTest — per-direction scheduling', () => {
       // MC fails and comes back the next day; the siblings wait the least window.
       mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-      await finishTest('user-1', [{ word_id: 1, directions: { MC: 'fail' } }]);
+      await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'fail' } }]);
 
       const update = mockBatchUpdate.mock.calls[0][1];
       for (const direction of ['MP', 'PM', 'PC', 'CM']) {
@@ -515,7 +523,7 @@ describe('finishTest — per-direction scheduling', () => {
     it('buries the siblings after a lapse by the interval the lapse gave', async () => {
       mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-      await finishTest('user-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
+      await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
 
       const update = mockBatchUpdate.mock.calls[0][1];
       const days = daysFrom(now, update.directions.CM.dueDate);
@@ -526,7 +534,9 @@ describe('finishTest — per-direction scheduling', () => {
     it('buries by the shortest interval when one asked direction failed', async () => {
       mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-      await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass', MP: 'fail' } }]);
+      await finishTest('user-1', 'session-1', [
+        { word_id: 1, directions: { MC: 'pass', MP: 'fail' } },
+      ]);
 
       expect(daysFrom(now, mockBatchUpdate.mock.calls[0][1].directions.CM.dueDate)).toBe(2);
     });
@@ -537,7 +547,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('derives the five directions from bank and dueDate on a legacy document', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(2, '你好')); // no directions map
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.MC.bank).toBe(3); // asked, advanced from the old bank
@@ -550,7 +560,7 @@ describe('finishTest — per-direction scheduling', () => {
     // stability of a seven day interval is seven days.
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.MC.interval).toBe(27);
@@ -566,7 +576,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.interval).toBe(27);
   });
@@ -576,7 +586,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('writes the tone errors of a direction the session collected them in', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(2, '你好', true, allDirections(2)));
 
-    await finishTest('user-1', [
+    await finishTest('user-1', 'session-1', [
       { word_id: 1, directions: { PM: 'lapse' }, toneErrors: { PM: 3 } },
     ]);
 
@@ -591,7 +601,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [
+    await finishTest('user-1', 'session-1', [
       { word_id: 1, directions: { PM: 'lapse' }, toneErrors: { PM: 2 } },
     ]);
 
@@ -601,7 +611,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('leaves the counter off a direction that has never collected a tone error', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(2, '你好', true, allDirections(2)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC).not.toHaveProperty('toneErrors');
   });
@@ -614,7 +624,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.PM.toneErrors).toBe(7);
   });
@@ -624,7 +634,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('demotes a lapsed direction rather than resetting it', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(5, '你好', true, allDirections(5)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     // Some of the 60 days the direction had survives, and the schedule asks it
@@ -646,7 +656,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.MC.interval).toBe(3);
@@ -656,7 +666,9 @@ describe('finishTest — per-direction scheduling', () => {
   it('counts a lapse and a failure on a direction that was learned', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(4, '你好', true, allDirections(4)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'lapse', PC: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { MC: 'lapse', PC: 'fail' } },
+    ]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     expect(update.directions.MC.lapses).toBe(1);
@@ -671,7 +683,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'fail' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.lapses).toBe(7);
   });
@@ -680,7 +692,7 @@ describe('finishTest — per-direction scheduling', () => {
     // A word the learner has just met is not a word they have forgotten.
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', true, allDirections(1)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'fail' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC).not.toHaveProperty('lapses');
   });
@@ -688,7 +700,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('leaves the counter off a direction that passes', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(4, '你好', true, allDirections(4)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC).not.toHaveProperty('lapses');
   });
@@ -703,7 +715,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.MC.lapses).toBe(8);
   });
@@ -716,7 +728,7 @@ describe('finishTest — per-direction scheduling', () => {
       }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate.mock.calls[0][1].directions.PM.lapses).toBe(9);
   });
@@ -726,7 +738,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('skips words whose Firestore document does not exist', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', false));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(mockBatchUpdate).not.toHaveBeenCalled();
   });
@@ -734,7 +746,9 @@ describe('finishTest — per-direction scheduling', () => {
   it('returns a newDates record keyed by simp with formatted date strings', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', true, allDirections(1)));
 
-    const newDates = await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    const newDates = await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { MC: 'pass' } },
+    ]);
 
     expect(newDates).toHaveProperty('你好');
     expect(newDates['你好']).toMatch(/^\d{4}\/\d{2}\/\d{2}$/);
@@ -745,7 +759,7 @@ describe('finishTest — per-direction scheduling', () => {
       .mockResolvedValueOnce(makeFakeDoc(1, '你好', true, allDirections(1)))
       .mockResolvedValueOnce(makeFakeDoc(3, '谢谢', true, allDirections(3)));
 
-    await finishTest('user-1', [
+    await finishTest('user-1', 'session-1', [
       { word_id: 1, directions: { MC: 'pass' } },
       { word_id: 2, directions: { MC: 'fail' } },
     ]);
@@ -759,7 +773,9 @@ describe('finishTest — per-direction scheduling', () => {
   it('returns empty object when all word documents are missing', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', false));
 
-    const result = await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    const result = await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { MC: 'pass' } },
+    ]);
 
     expect(result).toEqual({});
   });
@@ -767,7 +783,7 @@ describe('finishTest — per-direction scheduling', () => {
   it('writes nothing for a word whose payload asks no direction', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(2, '你好', true, allDirections(2)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: {} }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: {} }]);
 
     const update = mockBatchUpdate.mock.calls[0][1];
     for (const direction of DIRECTIONS) {
@@ -804,7 +820,7 @@ describe('finishTest — the review counts it records', () => {
   it('writes the rollup in the same batch as the reschedules', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: allAsked('pass') }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: allAsked('pass') }]);
 
     const rollups = mockBatchSet.mock.calls.filter(([ref]) => ref.path.includes('/reviewStats/'));
     expect(rollups).toHaveLength(1);
@@ -816,7 +832,7 @@ describe('finishTest — the review counts it records', () => {
   it('counts a correct first attempt on a learned direction as a review pass', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(rollup().MC).toMatchObject({ attempts: 1, reviews: 1, reviewPasses: 1 });
   });
@@ -825,7 +841,7 @@ describe('finishTest — the review counts it records', () => {
     // Bank 1 seeds an interval of 0, so the direction has never been recalled.
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', true, allDirections(1)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(rollup().MC.attempts).toBe(1);
     expect(rollup().MC.reviews).toBeUndefined();
@@ -834,7 +850,7 @@ describe('finishTest — the review counts it records', () => {
   it('counts a wrong first attempt as a review that did not pass', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'lapse' } }]);
 
     expect(rollup().MC).toMatchObject({ attempts: 1, reviews: 1 });
     expect(rollup().MC.reviewPasses).toBeUndefined();
@@ -846,7 +862,7 @@ describe('finishTest — the review counts it records', () => {
     // claim that it did.
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(rollup().MC.held).toBe(1);
     expect(rollup().MC.promoted).toBeUndefined();
@@ -855,7 +871,7 @@ describe('finishTest — the review counts it records', () => {
   it('records a pass that crossed into the next bank as a promotion', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', true, allDirections(1)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(rollup().MC.promoted).toBe(1);
   });
@@ -864,7 +880,7 @@ describe('finishTest — the review counts it records', () => {
     // A failure takes the interval to 0, which is bank 1.
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { CM: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { CM: 'fail' } }]);
 
     expect(rollup().CM.demoted).toBe(1);
   });
@@ -872,7 +888,7 @@ describe('finishTest — the review counts it records', () => {
   it('leaves out a direction the session did not ask', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(Object.keys(rollup())).toEqual(['MC']);
   });
@@ -880,7 +896,7 @@ describe('finishTest — the review counts it records', () => {
   it('adds up the questions of every word in the session', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [
+    await finishTest('user-1', 'session-1', [
       { word_id: 1, directions: { MC: 'pass' } },
       { word_id: 2, directions: { MC: 'pass' } },
       { word_id: 3, directions: { MC: 'fail' } },
@@ -890,9 +906,85 @@ describe('finishTest — the review counts it records', () => {
   });
 
   it('writes no rollup when the session graded nothing', async () => {
-    await finishTest('user-1', []);
+    await finishTest('user-1', 'session-1', []);
 
-    expect(mockBatchSet).not.toHaveBeenCalled();
+    const rollups = mockBatchSet.mock.calls.filter(([ref]) => ref.path.includes('/reviewStats/'));
+    expect(rollups).toHaveLength(0);
+  });
+});
+
+describe('finishTest — a save that already happened (#691)', () => {
+  const GUARD = 'users/user-1/sessionSaves/session-1';
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockBatchCommit.mockResolvedValue(undefined);
+    mockWriteBatch.mockReturnValue({
+      update: mockBatchUpdate,
+      set: mockBatchSet,
+      commit: mockBatchCommit,
+    });
+  });
+
+  /** The word of the session, and the guard document as the server holds it. */
+  function serverHolds(guardExists: boolean) {
+    mockGetDoc.mockImplementation((ref: { path: string }) =>
+      Promise.resolve(
+        ref.path === GUARD
+          ? { exists: () => guardExists }
+          : makeFakeDoc(2, '你好', true, allDirections(2)),
+      ),
+    );
+  }
+
+  it('writes the guard document of the session in the same batch as the reschedules', async () => {
+    serverHolds(false);
+
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+
+    const guards = mockBatchSet.mock.calls.filter(([ref]) => ref.path === GUARD);
+    expect(guards).toHaveLength(1);
+    expect(guards[0][1]).toEqual({
+      savedAt: expect.objectContaining({ toDate: expect.any(Function) }),
+    });
+    expect(mockBatchCommit).toHaveBeenCalledTimes(1);
+  });
+
+  it('counts a commit that the guard refused as saved: the first commit got through', async () => {
+    serverHolds(true);
+    mockBatchCommit.mockRejectedValue(
+      Object.assign(new Error('Missing or insufficient permissions.'), {
+        code: 'permission-denied',
+      }),
+    );
+
+    await expect(
+      finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]),
+    ).resolves.toBeDefined();
+  });
+
+  it('rejects a failed commit when the guard is not there: nothing was saved', async () => {
+    serverHolds(false);
+    const failure = Object.assign(new Error('Failed to fetch'), { code: 'unavailable' });
+    mockBatchCommit.mockRejectedValue(failure);
+
+    await expect(
+      finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]),
+    ).rejects.toBe(failure);
+  });
+
+  it('rejects with the commit error when the guard cannot be read either', async () => {
+    const failure = Object.assign(new Error('Failed to fetch'), { code: 'unavailable' });
+    mockGetDoc.mockImplementation((ref: { path: string }) =>
+      ref.path === GUARD
+        ? Promise.reject(new Error('offline'))
+        : Promise.resolve(makeFakeDoc(2, '你好', true, allDirections(2))),
+    );
+    mockBatchCommit.mockRejectedValue(failure);
+
+    await expect(
+      finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]),
+    ).rejects.toBe(failure);
   });
 });
 
@@ -933,7 +1025,7 @@ describe('finishTest — the review log it writes', () => {
   it('writes one document after the reschedules are saved', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [
+    await finishTest('user-1', 'session-1', [
       { word_id: 1, directions: { MC: 'pass' } },
       { word_id: 2, directions: { PC: 'lapse' } },
     ]);
@@ -957,7 +1049,9 @@ describe('finishTest — the review log it writes', () => {
     const failure = new Error('permission-denied');
     mockSetDoc.mockRejectedValueOnce(failure);
 
-    const newDates = await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    const newDates = await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { MC: 'pass' } },
+    ]);
 
     expect(mockBatchCommit).toHaveBeenCalledTimes(1);
     expect(newDates).toHaveProperty('你好');
@@ -967,11 +1061,14 @@ describe('finishTest — the review log it writes', () => {
   });
 
   it('writes no review log when the reschedules fail to save', async () => {
-    mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
+    mockGetDoc
+      .mockResolvedValueOnce(makeFakeDoc(3, '你好', true, allDirections(3)))
+      // The guard of the session is not on the server: nothing was saved.
+      .mockResolvedValue({ exists: () => false });
     mockBatchCommit.mockRejectedValueOnce(new Error('offline'));
 
     await expect(
-      finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]),
+      finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]),
     ).rejects.toThrow('offline');
 
     expect(logWrites()).toHaveLength(0);
@@ -980,7 +1077,9 @@ describe('finishTest — the review log it writes', () => {
   it('writes one entry for each asked direction and none for a buried one', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 7, directions: { MC: 'pass', CM: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 7, directions: { MC: 'pass', CM: 'fail' } },
+    ]);
 
     const entries = reviewLog().reviews;
     expect(entries.map((e: { direction: string }) => e.direction).sort()).toEqual(['CM', 'MC']);
@@ -994,7 +1093,7 @@ describe('finishTest — the review log it writes', () => {
   it('records no memory before the review for a direction that was never passed', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(1, '你好', true, allDirections(1)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(reviewLog().reviews[0].before).toBeNull();
   });
@@ -1004,7 +1103,7 @@ describe('finishTest — the review log it writes', () => {
     // seed, and the difficulty of the starting ease, about 3.6.
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     const { before } = reviewLog().reviews[0];
     expect(before.stability).toBe(7);
@@ -1017,7 +1116,9 @@ describe('finishTest — the review log it writes', () => {
       makeFakeDoc(2, '你好', true, { ...allDirections(2), MC: learned(1), MP: learned(20) }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass', MP: 'fail' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { MC: 'pass', MP: 'fail' } },
+    ]);
 
     const entries = reviewLog().reviews;
     const recall = (d: string) =>
@@ -1036,7 +1137,7 @@ describe('finishTest — the review log it writes', () => {
       makeFakeDoc(2, '你好', true, { ...allDirections(2), MC: direction }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(reviewLog().reviews[0].before).toMatchObject({
       stability: 4.2,
@@ -1050,7 +1151,9 @@ describe('finishTest — the review log it writes', () => {
       makeFakeDoc(2, '你好', true, { ...allDirections(2), MC: learned(3), PC: learned(3) }),
     );
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass', PC: 'lapse' } }]);
+    await finishTest('user-1', 'session-1', [
+      { word_id: 1, directions: { MC: 'pass', PC: 'lapse' } },
+    ]);
 
     const written = mockBatchUpdate.mock.calls[0][1].directions;
     for (const entry of reviewLog().reviews) {
@@ -1062,7 +1165,7 @@ describe('finishTest — the review log it writes', () => {
   it('records the review time that FSRS scheduled with', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     const written = mockBatchUpdate.mock.calls[0][1].directions.MC.lastReview.toDate();
     expect(reviewLog().reviewedAt.toDate()).toEqual(written);
@@ -1071,7 +1174,7 @@ describe('finishTest — the review log it writes', () => {
   it('records how the learner got to the grade', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [
+    await finishTest('user-1', 'session-1', [
       {
         word_id: 1,
         directions: { PC: 'lapse' },
@@ -1111,7 +1214,7 @@ describe('finishTest — the review log it writes', () => {
   it('records the gloss hint, the outline and the stroke highlights of a CM entry', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [
+    await finishTest('user-1', 'session-1', [
       {
         word_id: 1,
         directions: { CM: 'fail', PM: 'lapse' },
@@ -1139,7 +1242,7 @@ describe('finishTest — the review log it writes', () => {
   it('leaves out the fields that a session saved before the release does not hold', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', true, allDirections(3)));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(Object.keys(reviewLog().reviews[0]).sort()).toEqual(
       ['after', 'before', 'direction', 'grade', 'toneErrors', 'wordId'].sort(),
@@ -1147,7 +1250,7 @@ describe('finishTest — the review log it writes', () => {
   });
 
   it('writes no review log when the session graded nothing', async () => {
-    await finishTest('user-1', []);
+    await finishTest('user-1', 'session-1', []);
 
     expect(logWrites()).toHaveLength(0);
   });
@@ -1155,7 +1258,7 @@ describe('finishTest — the review log it writes', () => {
   it('writes no review log when no graded word exists any more', async () => {
     mockGetDoc.mockResolvedValue(makeFakeDoc(3, '你好', false));
 
-    await finishTest('user-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
+    await finishTest('user-1', 'session-1', [{ word_id: 1, directions: { MC: 'pass' } }]);
 
     expect(logWrites()).toHaveLength(0);
   });

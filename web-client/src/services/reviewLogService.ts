@@ -1,4 +1,4 @@
-import { collection, doc, setDoc, Timestamp } from 'firebase/firestore';
+import { collection, doc, setDoc, Timestamp } from 'firebase/firestore/lite';
 import { db } from '../firebase/config';
 import { reportError } from './errorReporting';
 import { Direction, DirectionResult, GradeDetail } from '../types/models';
