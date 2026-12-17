@@ -213,6 +213,7 @@ export const copy = {
     toneMarks: { 1: 'ˉ', 2: 'ˊ', 3: 'ˇ', 4: 'ˋ', 0: '·' },
     toneButton: (tone: Tone) => (tone === 0 ? 'Neutral tone' : `Tone ${tone}`),
     wrongTone: 'Incorrect tone',
+    editSyllable: (syllable: string) => `Correct the syllable ${syllable}`,
     useKeyboard: 'Use keyboard',
     recordSpeech: 'Record speech',
     stopRecording: 'Stop recording',

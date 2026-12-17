@@ -41,3 +41,34 @@ export function toneAnswer(syllables: readonly string[], taps: readonly (Tone | 
   if (syllables.length === 0 || syllables.some((_, i) => taps[i] == null)) return '';
   return tonedText(syllables, taps);
 }
+
+/**
+ * The picker after the learner corrects the letters of one heard syllable
+ * (the recognizer heard "lin" for "ling"). The text may hold more than one
+ * syllable, split on spaces: the first keeps the tone tapped on the old one,
+ * and each other one has none. An empty text removes the syllable. A "v" is
+ * a "ü", and a character that is not a letter is dropped, so a tone stays a
+ * tap and never a typed number.
+ */
+export function editSyllable(
+  syllables: readonly string[],
+  taps: readonly (Tone | null)[],
+  index: number,
+  text: string,
+): { syllables: string[]; taps: (Tone | null)[] } {
+  const parts = text
+    .toLowerCase()
+    .replace(/v/g, 'ü')
+    .split(/\s+/)
+    .map((part) => part.replace(/[^a-zü]/g, ''))
+    .filter((part) => part.length > 0);
+  const tap = taps[index] ?? null;
+  return {
+    syllables: [...syllables.slice(0, index), ...parts, ...syllables.slice(index + 1)],
+    taps: [
+      ...taps.slice(0, index),
+      ...parts.map((_, i) => (i === 0 ? tap : null)),
+      ...taps.slice(index + 1),
+    ],
+  };
+}

@@ -53,6 +53,7 @@ const Test: React.FC<Props> = (props) => {
     onKeyPress,
     onListen,
     onTapTone,
+    onEditSyllable,
     onUseKeyboard,
     onSpeak,
     onCorrectAnswer,
@@ -138,6 +139,7 @@ const Test: React.FC<Props> = (props) => {
             onFocusEntry={onFocusEntry}
             onListen={onListen}
             onTapTone={onTapTone}
+            onEditSyllable={onEditSyllable}
             onUseKeyboard={onUseKeyboard}
           />
         )}
@@ -164,6 +166,7 @@ const Test: React.FC<Props> = (props) => {
             onFocusEntry={onFocusEntry}
             onListen={onListen}
             onTapTone={onTapTone}
+            onEditSyllable={onEditSyllable}
             onUseKeyboard={onUseKeyboard}
           />
         )}
