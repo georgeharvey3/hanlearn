@@ -10,6 +10,7 @@ import { getSegmentedSentence } from '../../../services/sentenceService';
 import { ResolvedSentence, SentenceWord, resolveSentence } from '../../../utils/sentenceUtils';
 import { glossLine, useCharacterGlosses } from '../ComponentReview/useCharacterGlosses';
 import { CharacterGloss } from '../ComponentReview/characterGloss';
+import ReadingSkeleton from '../../WordPage/ReadingSkeleton';
 import { copy } from '../../../copy';
 import { colors, fonts } from '../../../theme';
 import { formatPinyin } from '../../../utils/pinyinMarks';
@@ -63,20 +64,41 @@ const CharRow: React.FC<CharRowProps> = ({ char, syllable, gloss, open, onToggle
           {char}
         </Box>
         <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 0.25 }}>
-          <Box lang="zh-Latn" sx={{ fontSize: 16 }}>
-            {pinyin}
-          </Box>
-          <Box
-            sx={{
-              fontSize: 14,
-              color: colors.textSecondary,
-              ...(open
-                ? {}
-                : { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }),
-            }}
-          >
-            {meaning}
-          </Box>
+          {gloss === undefined ? (
+            <>
+              {/* The word gives this character's reading at once; only the
+                  senses wait for the lookup. */}
+              {syllable && (
+                <Box lang="zh-Latn" sx={{ fontSize: 16 }}>
+                  {pinyin}
+                </Box>
+              )}
+              <ReadingSkeleton
+                char={char}
+                pinyinHeight={syllable ? undefined : 24}
+                sensesHeight={21}
+                pinyinWidth={64}
+                sensesWidth="70%"
+              />
+            </>
+          ) : (
+            <>
+              <Box lang="zh-Latn" sx={{ fontSize: 16 }}>
+                {pinyin}
+              </Box>
+              <Box
+                sx={{
+                  fontSize: 14,
+                  color: colors.textSecondary,
+                  ...(open
+                    ? {}
+                    : { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }),
+                }}
+              >
+                {meaning}
+              </Box>
+            </>
+          )}
         </Box>
         <ExpandMoreRoundedIcon
           sx={{
