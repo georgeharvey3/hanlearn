@@ -9,6 +9,7 @@ import { colors } from '../../../theme';
 import { formatPinyin } from '../../../utils/pinyinMarks';
 import { Word } from '../../../types/models';
 import { onFinalTranscript } from '../../../utils/speechTranscript';
+import { startRecognition } from '../../../utils/audioSettings';
 
 const matchColor: Record<SyllableMatch, string> = {
   match: colors.success,
@@ -81,7 +82,7 @@ const SpeakStep: React.FC<SpeakStepProps> = ({
       recognition.current = null;
       if (!heard) setAttempt({ status: 'nothing' });
     });
-    recognizer.start();
+    startRecognition(recognizer);
   }, [onSpoken, word.pinyin]);
 
   const listening = attempt.status === 'listening';

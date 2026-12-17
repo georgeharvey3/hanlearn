@@ -52,13 +52,40 @@ export const audioSessionType = (
 
 // navigator.audioSession is Safari 17+ only, and lib.dom does not declare it.
 interface AudioSessionNavigator {
-  audioSession?: { type: AudioSessionType };
+  audioSession?: { type: AudioSessionType | 'auto' };
 }
+
+// The recognizers that have started and not yet ended.
+let openRecognizers = 0;
 
 export const applyAudioSession = (): void => {
   const { audioSession } = navigator as AudioSessionNavigator;
   if (!audioSession) return;
+  // While the mic is open the session stays 'auto' (see startRecognition).
+  if (openRecognizers > 0) return;
   audioSession.type = audioSessionType(getAudioSettings());
+};
+
+// Starts a speech recognizer with the audio session on 'auto' until it ends.
+// With a 'playback' session, iOS plays the dictation start and stop tones
+// each time the mic opens, because the session must change to record. With
+// 'auto', Safari picks the record category itself, as it did before #439,
+// and the tones do not play. An aborted recognizer ends after the next one
+// starts, so the count keeps the session on 'auto' until the last one ends.
+export const startRecognition = (recognizer: SpeechRecognition): void => {
+  const { audioSession } = navigator as AudioSessionNavigator;
+  if (audioSession) {
+    openRecognizers += 1;
+    audioSession.type = 'auto';
+    let ended = false;
+    recognizer.addEventListener('end', () => {
+      if (ended) return;
+      ended = true;
+      openRecognizers -= 1;
+      applyAudioSession();
+    });
+  }
+  recognizer.start();
 };
 
 export const setAudioSetting = (key: AudioSettingKey, value: boolean): AudioSettings => {

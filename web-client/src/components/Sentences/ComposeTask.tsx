@@ -24,6 +24,7 @@ import { reportError } from '../../services/errorReporting';
 import * as ttsService from '../../services/ttsService';
 import { formatPinyin, sentencePinyin } from '../../utils/pinyinMarks';
 import { onFinalTranscript } from '../../utils/speechTranscript';
+import { startRecognition } from '../../utils/audioSettings';
 import { parseMeanings } from '../../utils/meaningUtils';
 import {
   SentenceWord,
@@ -339,7 +340,7 @@ const ComposeTask: React.FC<Props> = ({
       setListening(true);
       setMessage(copy.test.status.listening);
     });
-    next.start();
+    startRecognition(next);
   };
 
   const onToggleWord = (index: number) => {

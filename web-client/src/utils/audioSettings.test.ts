@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   applyAudioSession,
+  startRecognition,
   audioSessionType,
   getAudioSettings,
   setAudioSetting,
@@ -141,6 +142,60 @@ describe('audioSettings', () => {
       expect('audioSession' in navigator).toBe(false);
       expect(() => applyAudioSession()).not.toThrow();
       expect(() => setAudioSetting('useSound', false)).not.toThrow();
+    });
+  });
+
+  describe('startRecognition', () => {
+    const stubAudioSession = () => {
+      const session = { type: 'auto' };
+      Object.defineProperty(navigator, 'audioSession', { value: session, configurable: true });
+      return session;
+    };
+
+    const recognizer = () => {
+      const target = new EventTarget();
+      const start = vi.fn();
+      return {
+        start,
+        end: () => target.dispatchEvent(new Event('end')),
+        recognizer: Object.assign(target, { start }) as unknown as SpeechRecognition,
+      };
+    };
+
+    afterEach(() => {
+      Reflect.deleteProperty(navigator, 'audioSession');
+    });
+
+    it('keeps the session on auto while the mic is open, then restores it', () => {
+      const session = stubAudioSession();
+      applyAudioSession();
+      const r = recognizer();
+      startRecognition(r.recognizer);
+      expect(r.start).toHaveBeenCalled();
+      expect(session.type).toBe('auto');
+      applyAudioSession();
+      expect(session.type).toBe('auto');
+      r.end();
+      expect(session.type).toBe('playback');
+    });
+
+    it('stays on auto when an aborted recognizer ends after the next one starts', () => {
+      const session = stubAudioSession();
+      const first = recognizer();
+      const second = recognizer();
+      startRecognition(first.recognizer);
+      startRecognition(second.recognizer);
+      first.end();
+      first.end();
+      expect(session.type).toBe('auto');
+      second.end();
+      expect(session.type).toBe('playback');
+    });
+
+    it('only starts the recognizer on a browser without navigator.audioSession', () => {
+      const r = recognizer();
+      startRecognition(r.recognizer);
+      expect(r.start).toHaveBeenCalled();
     });
   });
 });
