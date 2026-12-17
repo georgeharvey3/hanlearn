@@ -39,7 +39,7 @@ import {
 } from '../../utils/alternativeAnswers';
 import { CurrentQuestion } from '../../utils/savedSession';
 import { canCountAsKnown } from './countAsKnown';
-import { Tone, heardSyllables, toneAnswer, tonedText } from '../../utils/tonePicker';
+import { Tone, editSyllable, heardSyllables, toneAnswer, tonedText } from '../../utils/tonePicker';
 import { checkTones } from '../../utils/pinyinMarks';
 import { sandhiAnswers } from '../../utils/toneSandhi';
 import { breakdownOf } from '../../services/breakdownService';
@@ -825,6 +825,34 @@ export const useTestEngine = (props: Props) => {
       setStateMerged({
         toneTaps: taps,
         answerInput: toneAnswer(current.toneSyllables, taps),
+        pauseAutoRecord: true,
+      });
+    },
+    [getState, setStateMerged],
+  );
+
+  /**
+   * Correct the letters of one heard syllable, so a misheard syllable does
+   * not send the learner to the keyboard. The taps stay, and a syllable that
+   * was split off has no tone. An edit that would leave no syllable is
+   * dropped. The marks of the last "Incorrect tones" stay only while each
+   * syllable keeps its place.
+   */
+  const onEditSyllable = useCallback(
+    (index: number, text: string): void => {
+      const current = getState();
+      if (!current.toneSyllables || current.submitDisabled) return;
+      const edited = editSyllable(current.toneSyllables, current.toneTaps, index, text);
+      if (edited.syllables.length === 0) return;
+      current.recognition?.abort();
+      const samePlaces = edited.syllables.length === current.toneSyllables.length;
+      setStateMerged({
+        toneSyllables: edited.syllables,
+        toneTaps: edited.taps,
+        toneWrong: samePlaces
+          ? current.toneWrong.map((wrong, i) => (i === index ? false : wrong))
+          : [],
+        answerInput: toneAnswer(edited.syllables, edited.taps),
         pauseAutoRecord: true,
       });
     },
@@ -1863,6 +1891,7 @@ export const useTestEngine = (props: Props) => {
     onKeyPress,
     onListen,
     onTapTone,
+    onEditSyllable,
     onUseKeyboard,
     onSpeak,
     onCorrectAnswer,

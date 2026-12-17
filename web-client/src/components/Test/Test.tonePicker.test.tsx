@@ -177,6 +177,41 @@ describe('Tone picker', () => {
     expect(sentDetail()).toMatchObject({ directions: { PC: 'pass' } });
   });
 
+  it('corrects a misheard syllable in place, keeps its tap, and passes', async () => {
+    const { user } = renderQuestion();
+    await speak(user, '冬天');
+    await tap(user, 'tian', 'Neutral tone');
+    await user.click(screen.getByRole('button', { name: 'Correct the syllable tian' }));
+    const field = screen.getByRole('textbox', { name: 'Correct the syllable tian' });
+    await user.clear(field);
+    await user.type(field, 'xi{Enter}');
+
+    expect(syllable('xi')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Your answer' })).not.toBeInTheDocument();
+    await tap(user, 'dong', 'Tone 1');
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    await finish(user);
+
+    expect(sentDetail()).toMatchObject({
+      directions: { PC: 'pass' },
+      details: { PC: { spoken: true } },
+    });
+  });
+
+  it('adds a syllable that the recognizer missed, split on a space', async () => {
+    const { user } = renderQuestion();
+    await speak(user, '东');
+    await user.click(screen.getByRole('button', { name: 'Correct the syllable dong' }));
+    await user.type(
+      screen.getByRole('textbox', { name: 'Correct the syllable dong' }),
+      ' xi{Enter}',
+    );
+
+    expect(syllable('dong')).toBeInTheDocument();
+    expect(syllable('xi')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+  });
+
   it('marks an incorrect tone, keeps the taps, and grades the retry as a typed retry', async () => {
     const { user } = renderQuestion();
     await speak(user, '东西');

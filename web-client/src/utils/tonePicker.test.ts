@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { heardSyllables, toneAnswer, tonedText } from './tonePicker';
+import { editSyllable, heardSyllables, toneAnswer, tonedText } from './tonePicker';
 
 describe('heardSyllables', () => {
   it('gives the syllables of the characters without tones', () => {
@@ -34,5 +34,36 @@ describe('toneAnswer', () => {
 describe('tonedText', () => {
   it('keeps the tapped tones and leaves the others bare', () => {
     expect(tonedText(['dong', 'xi'], [1, null])).toBe('dong1 xi');
+  });
+});
+
+describe('editSyllable', () => {
+  it('changes the letters of one syllable and keeps its tone', () => {
+    expect(editSyllable(['gang', 'ling'], [1, 3], 1, 'ling')).toEqual({
+      syllables: ['gang', 'ling'],
+      taps: [1, 3],
+    });
+    expect(editSyllable(['gang', 'lin'], [1, 3], 1, 'ling')).toEqual({
+      syllables: ['gang', 'ling'],
+      taps: [1, 3],
+    });
+  });
+
+  it('splits on spaces, and a new syllable has no tone', () => {
+    expect(editSyllable(['ganling'], [1], 0, 'gang ling')).toEqual({
+      syllables: ['gang', 'ling'],
+      taps: [1, null],
+    });
+  });
+
+  it('removes a syllable that is cleared', () => {
+    expect(editSyllable(['gang', 'de', 'ling'], [1, 0, 3], 1, '  ')).toEqual({
+      syllables: ['gang', 'ling'],
+      taps: [1, 3],
+    });
+  });
+
+  it('reads v as ü, ignores case, and drops other characters', () => {
+    expect(editSyllable(['lu'], [4], 0, 'LV4')).toEqual({ syllables: ['lü'], taps: [4] });
   });
 });

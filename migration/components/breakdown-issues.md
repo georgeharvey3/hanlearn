@@ -20,7 +20,8 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   strokes by a character with the same shape, only as a shape. The labels
   file then gives that character its meaning, and the app shows a meaning
   and pinyin that have nothing to do with the strokes. Entries: 丅 (fixed),
-  那, 击, 我, 皮.
+  那, 击, 我, 皮. **Status:** decided 2026-12-17: a part with the role shape
+  or empty shows no label and no pinyin. The build correction is open.
 - **Found by the Wiktionary check.** `wiktionary-differences.md` lists each
   split that differs from Wiktionary (#563). The check found 獄, 击, 那, 我
   and 皮. It cannot find 酉 or 丅, because Wiktionary gives the same split.
@@ -137,11 +138,16 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   correction can read the side of the part: 阝 at the left is 阜, and at the
   right it is 邑. It needs a source for that rule. 限 names ⻖ "mound" and
   takes an `inOrigin` line.
-- **Open questions for the maintainer.** (1) A node with competing theories
-  (言 凶 司 告 乃 乙 兆 永) has a story that names each theory and takes no
-  side. The `about` line of `stories.json` says "A hedged origin gets no
-  line". (2) A shape with no origin type (乛 𫝀 𰀢 䒑) gets no story from
-  the build. Should it have one?
+- **Open questions for the maintainer.** Decided 2026-12-17 (#629).
+  (1) A node with competing theories (言 凶 司 告 乃 乙 兆 永) keeps a story
+  that names each theory and takes no side. The `about` line of
+  `stories.json` now says so. (2) A shape with no origin type (乛 𫝀 𰀢 䒑)
+  gets no story: the story of its parent says what the shape was (rule 6),
+  and the final gate does not ask a line for it. (3) A part with the role
+  shape or empty shows no label and no pinyin, whatever character names its
+  strokes. This decides the pattern "A shape name given a meaning" and the
+  look-alike pattern: their build correction removes the label and the
+  pinyin of these parts.
 
 ## Entries
 
