@@ -15,6 +15,7 @@ import {
   deleteDoc,
   getDoc,
   Timestamp,
+  writeBatch,
   type Firestore,
 } from "firebase/firestore";
 
@@ -436,6 +437,63 @@ describe("reviewStats", () => {
         { merge: true },
       ),
     );
+  });
+});
+
+describe("sessionSaves", () => {
+  const path = "users/user-1/sessionSaves/7f3c2a9e-5b1d-4c8e-9a6f-2d4e8b1c0a57";
+  /** The guard document, as `finishTest` writes it in the batch of a session. */
+  const guard = () => ({ savedAt: Timestamp.now() });
+
+  it("accepts the guard a session writes", async () => {
+    await assertSucceeds(setDoc(ref(db, path), guard()));
+  });
+
+  it("refuses a second write of the same guard", async () => {
+    await assertSucceeds(setDoc(ref(db, path), guard()));
+    await assertFails(setDoc(ref(db, path), guard()));
+  });
+
+  it("refuses the whole second commit of a session, so its increments count once", async () => {
+    const statsPath = "users/user-1/reviewStats/2026-12-17";
+    const commit = () => {
+      const batch = writeBatch(db);
+      batch.set(
+        ref(db, statsPath),
+        {
+          date: "2026-12-17",
+          updatedAt: Timestamp.now(),
+          directions: { MC: { attempts: increment(1) } },
+        },
+        { merge: true },
+      );
+      batch.set(ref(db, path), guard());
+      return batch.commit();
+    };
+
+    await assertSucceeds(commit());
+    await assertFails(commit());
+
+    const stats = await getDoc(ref(db, statsPath));
+    expect(stats.data()?.directions.MC.attempts).toBe(1);
+  });
+
+  it("lets the owner read the guard, to tell a lost answer from a failed save", async () => {
+    await assertSucceeds(setDoc(ref(db, path), guard()));
+    await assertSucceeds(getDoc(ref(db, path)));
+    await assertFails(getDoc(ref(otherDb, path)));
+  });
+
+  it("refuses another field, a guard without its time, and a delete", async () => {
+    await assertFails(setDoc(ref(db, path), { ...guard(), words: 3 }));
+    await assertFails(setDoc(ref(db, path), {}));
+    await assertFails(setDoc(ref(db, path), { savedAt: "2026-12-17" }));
+    await assertSucceeds(setDoc(ref(db, path), guard()));
+    await assertFails(deleteDoc(ref(db, path)));
+  });
+
+  it("refuses the guard of another user", async () => {
+    await assertFails(setDoc(ref(otherDb, path), guard()));
   });
 });
 

@@ -268,11 +268,7 @@ describe('WordPage', () => {
   it('shows "Still loading…" at 8 seconds and the error with a retry at 20', async () => {
     vi.useFakeTimers();
     try {
-      // The reset of the connection at 8 seconds loads again once (#670).
-      mockedGetEntry
-        .mockReturnValueOnce(new Promise(() => {}))
-        .mockReturnValueOnce(new Promise(() => {}))
-        .mockResolvedValueOnce(BANK);
+      mockedGetEntry.mockReturnValueOnce(new Promise(() => {})).mockResolvedValueOnce(BANK);
       renderPage(202);
 
       await act(() => vi.advanceTimersByTimeAsync(LOAD_SLOW_MS));

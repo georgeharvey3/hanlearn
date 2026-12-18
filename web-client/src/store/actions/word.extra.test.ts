@@ -91,7 +91,9 @@ describe('word action thunks — error paths', () => {
       mockedWordService.finishTest.mockRejectedValue(failure);
       const store = createTestStore(authenticatedState());
 
-      await expect(store.dispatch(wordActions.finishTest(results) as any)).rejects.toBe(failure);
+      await expect(
+        store.dispatch(wordActions.finishTest(results, 'session-1') as any),
+      ).rejects.toBe(failure);
 
       expect(mockedWordService.finishTest).toHaveBeenCalled();
       // Nothing was saved, so nothing is refreshed.

@@ -30,7 +30,7 @@ const {
   mockTimestampNow: vi.fn(() => ({ toDate: () => new Date('2026-03-01T10:00:00Z') })),
 }));
 
-vi.mock('firebase/firestore', () => ({
+vi.mock('firebase/firestore/lite', () => ({
   doc: mockDoc,
   collection: mockCollection,
   getDoc: mockGetDoc,

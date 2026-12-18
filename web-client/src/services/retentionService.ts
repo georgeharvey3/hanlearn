@@ -9,7 +9,7 @@ import {
   where,
   Timestamp,
   type WriteBatch,
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import { db } from '../firebase/config';
 import { DIRECTIONS, Direction } from '../types/models';
 import {

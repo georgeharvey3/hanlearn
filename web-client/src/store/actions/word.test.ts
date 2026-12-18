@@ -487,10 +487,14 @@ describe('word action thunks', () => {
       mockedStreakService.recordTestCompletion.mockResolvedValue(undefined);
       const store = createTestStore(authenticatedState());
 
-      await store.dispatch(wordActions.finishTest(results) as any);
+      await store.dispatch(wordActions.finishTest(results, 'session-1') as any);
       await wordActions.testFollowUp();
 
-      expect(mockedWordService.finishTest).toHaveBeenCalledWith('test-user-123', results);
+      expect(mockedWordService.finishTest).toHaveBeenCalledWith(
+        'test-user-123',
+        'session-1',
+        results,
+      );
       expect(mockedWordService.getUserWords).toHaveBeenCalledWith('test-user-123');
       // Verify the store was updated with the active list's refreshed words
       expect(store.getState().addWords.words).toEqual(updatedWords);
@@ -505,7 +509,7 @@ describe('word action thunks', () => {
       const store = createTestStore(authenticatedState());
 
       // Should not throw
-      await store.dispatch(wordActions.finishTest(results) as any);
+      await store.dispatch(wordActions.finishTest(results, 'session-1') as any);
       await wordActions.testFollowUp();
 
       expect(mockedWordService.finishTest).toHaveBeenCalled();
@@ -520,7 +524,7 @@ describe('word action thunks', () => {
       mockedStreakService.recordTestCompletion.mockResolvedValue(undefined);
       const store = createTestStore(authenticatedState());
 
-      await store.dispatch(wordActions.finishTest(results) as any);
+      await store.dispatch(wordActions.finishTest(results, 'session-1') as any);
       await wordActions.testFollowUp();
 
       expect(mockedWordService.finishTest).toHaveBeenCalled();
@@ -551,7 +555,7 @@ describe('word action thunks', () => {
         settings: { speechAvailable: false, synthAvailable: false },
       });
 
-      await store.dispatch(wordActions.finishTest(results) as any);
+      await store.dispatch(wordActions.finishTest(results, 'session-1') as any);
 
       expect(mockedWordService.finishTest).not.toHaveBeenCalled();
     });
