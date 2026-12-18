@@ -205,3 +205,69 @@ describe('originOf', () => {
     expect(originOf('比', src)).toMatchObject({ kind: 'compound', parts: [], unnamed: true });
   });
 });
+
+describe('originOf of a simplified form with no Wiktionary text (#699)', () => {
+  const glyphs = {
+    變: { liushu: ['psc'], loan: false, text: 'Phono-semantic compound (形聲 /形声): semantic 攴 + phonetic 䜌.' },
+    变: { liushu: [], loan: false, text: '', redirects: ['變'] },
+    // kaikki.org gives 仅 more redirects than its traditional form.
+    僅: { liushu: ['psc'], loan: false, text: 'Phono-semantic compound (形聲 /形声): semantic 人 + phonetic 堇.' },
+    奴: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意 /会意): 女 + 又.' },
+    仅: { liushu: [], loan: false, text: '', redirects: ['奴', '僅'] },
+    盡: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意 /会意): 聿 + 灬 + 皿.' },
+    儘: { liushu: ['psc'], loan: false, text: 'Phono-semantic compound (形聲 /形声): semantic 亻 + phonetic 盡.' },
+    尽: { liushu: [], loan: false, text: '', redirects: ['盡', '儘'] },
+    來: { liushu: ['p'], loan: false, text: 'Pictogram (象形) – a wheat plant.' },
+    来: { liushu: [], loan: false, text: '', redirects: ['來'] },
+    從: { liushu: ['psc'], loan: false, text: 'Phono-semantic compound (形聲 /形声): semantic 辵 + phonetic 从.' },
+    从: { liushu: [], loan: false, text: '', redirects: ['從'] },
+    // 閻 points to 豔 for one sense: no simplification.
+    閻: { liushu: [], loan: false, text: '', redirects: ['豔'] },
+    豔: { liushu: ['ic'], loan: false, text: 'Ideogrammic compound (會意 /会意): 豐 + 盍.' },
+  };
+  const stories = { 變: 'A hand with a stick changes the tangled threads.' };
+  const cedictTrad = { 变: ['變'], 仅: ['僅'], 尽: ['儘', '盡'], 来: ['來'], 从: ['從'], 质: ['質'] };
+  const withTrad = sourcesOf({ index: {}, glyphs, entries: new Map(), strokeCounts: {}, stories, cedictTrad });
+  const without = sourcesOf({ index: {}, glyphs, entries: new Map(), strokeCounts: {}, stories });
+
+  it('keeps the parts of the traditional origin, with the type simplified and the template story', () => {
+    expect(originOf('变', withTrad)).toMatchObject({
+      kind: 'compound',
+      simplified: true,
+      simplifiedFrom: '變',
+      story: 'Simplified from 變.',
+      parts: [
+        { c: '攴', role: 'meaning' },
+        { c: '䜌', role: 'sound' },
+      ],
+    });
+  });
+
+  it('takes the traditional form that CC-CEDICT gives over another redirect', () => {
+    expect(originOf('仅', withTrad)).toMatchObject({ simplified: true, simplifiedFrom: '僅', story: 'Simplified from 僅.' });
+  });
+
+  it('takes the first redirect of Wiktionary that CC-CEDICT gives', () => {
+    expect(originOf('尽', withTrad)).toMatchObject({ simplifiedFrom: '盡' });
+  });
+
+  it('takes the traditional form of CC-CEDICT when Wiktionary has no entry', () => {
+    expect(originOf('质', withTrad)).toMatchObject({ simplified: true, simplifiedFrom: '質', story: 'Simplified from 質.' });
+  });
+
+  it('takes no traditional form that is built from the character', () => {
+    expect(originOf('从', withTrad).simplified).toBeUndefined();
+  });
+
+  it('takes no redirect of an entry with no text that no source pairs', () => {
+    expect(originOf('閻', withTrad).simplifiedFrom).toBeUndefined();
+    expect(originOf('閻', without).simplifiedFrom).toBe('豔');
+  });
+
+  it('keeps the story of the traditional form with no CC-CEDICT pair', () => {
+    expect(originOf('变', without)).toMatchObject({ simplifiedFrom: '變', story: stories.變 });
+    expect(originOf('变', without).simplified).toBeUndefined();
+    expect(originOf('来', without).simplified).toBeUndefined();
+  });
+});
+

@@ -33,6 +33,7 @@ const {
   breakdownFileName,
   buildBreakdowns,
   wordCharsOf,
+  cedictTradOf,
   compareWithWiktionary,
   parseMakeMeAHanzi,
 } = require('./componentBreakdown');
@@ -330,6 +331,7 @@ function breakdownInputs(words, catalogue) {
     stories: readJson(COMPONENTS_DIR, 'stories.json').stories,
     medians,
     words: wordCharsOf(words),
+    cedictTrad: cedictTradOf(words),
     finalGate: FINAL_GATE,
     record: readJson(REVIEWS_PATH).reviews,
   };

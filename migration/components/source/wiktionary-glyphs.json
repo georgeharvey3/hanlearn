@@ -1324,7 +1324,9 @@
    "loan": false,
    "text": "",
    "redirects": [
-    "奴"
+    "奴",
+    "僅",
+    "付"
    ]
   },
   "仆": {
@@ -3687,11 +3689,12 @@
   "动": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 動 (重 → 云)",
    "redirects": [
     "動",
     "働"
-   ]
+   ],
+   "section": true
   },
   "助": {
    "liushu": [
@@ -4264,7 +4267,8 @@
    "text": "",
    "redirects": [
     "鹵",
-    "滷"
+    "滷",
+    "西"
    ]
   },
   "卦": {
@@ -5055,7 +5059,8 @@
    "text": "",
    "redirects": [
     "㖔",
-    "訰"
+    "訰",
+    "噸"
    ]
   },
   "吩": {
@@ -5119,7 +5124,8 @@
    "loan": false,
    "text": "",
    "redirects": [
-    "呢"
+    "呢",
+    "哪"
    ]
   },
   "吸": {
@@ -6291,11 +6297,12 @@
   "场": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 場 (昜 → 𠃓)",
    "redirects": [
     "場",
     "埸"
-   ]
+   ],
+   "section": true
   },
   "圼": {
    "liushu": [],
@@ -8164,7 +8171,8 @@
   "寉": {
    "liushu": [],
    "loan": false,
-   "text": "宀 + 隹, a corruption of 隺."
+   "text": "宀 + 隹, a corruption of 隺.",
+   "section": true
   },
   "富": {
    "liushu": [
@@ -8359,10 +8367,11 @@
   "将": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 將 (爿 → 丬) and removal of dot in top right component to become 夕.",
    "redirects": [
     "將"
-   ]
+   ],
+   "section": true
   },
   "將": {
    "liushu": [
@@ -9252,11 +9261,12 @@
   "帐": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 帳 (長 → 长).",
    "redirects": [
     "帳",
     "賬"
-   ]
+   ],
+   "section": true
   },
   "帕": {
    "liushu": [],
@@ -9273,7 +9283,10 @@
   "帘": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "簾"
+   ]
   },
   "帚": {
    "liushu": [
@@ -9572,11 +9585,12 @@
   "废": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 廢 (發 → 发).",
    "redirects": [
     "廢",
     "癈"
-   ]
+   ],
+   "section": true
   },
   "度": {
    "liushu": [
@@ -10846,10 +10860,11 @@
   "惪": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Han compound: 直 (\"looking forward\") + 心 (\"heart, mind\"). See also the conservative variant 𢛳, used inside the character 德.",
    "redirects": [
     "德"
-   ]
+   ],
+   "section": true
   },
   "惫": {
    "liushu": [],
@@ -11919,11 +11934,12 @@
   "拣": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 揀 (柬 → 𫠣)",
    "redirects": [
     "揀",
     "撿"
-   ]
+   ],
+   "section": true
   },
   "拥": {
    "liushu": [],
@@ -15570,7 +15586,8 @@
    "text": "",
    "redirects": [
     "譭",
-    "燬"
+    "燬",
+    "毀"
    ]
   },
   "毅": {
@@ -17527,10 +17544,11 @@
   "烁": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 爍 (樂 → 乐).",
    "redirects": [
     "爍"
-   ]
+   ],
+   "section": true
   },
   "烂": {
    "liushu": [],
@@ -19917,7 +19935,10 @@
   "确": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "確"
+   ]
   },
   "碌": {
    "liushu": [
@@ -20776,10 +20797,11 @@
   "竝": {
    "liushu": [],
    "loan": false,
-   "text": "Duplication of 立: two people standing side-by-side.",
+   "text": "two people standing side-by-side.\nDuplication of 立: two people standing side-by-side.",
    "redirects": [
     "並"
-   ]
+   ],
+   "section": true
   },
   "竞": {
    "liushu": [],
@@ -20986,11 +21008,12 @@
   "签": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 簽 (僉 → 佥).",
    "redirects": [
     "簽",
     "籤"
-   ]
+   ],
+   "section": true
   },
   "简": {
    "liushu": [],
@@ -22213,11 +22236,12 @@
   "绸": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 綢 (糹 → 纟).",
    "redirects": [
     "綢",
     "紬"
-   ]
+   ],
+   "section": true
   },
   "综": {
    "liushu": [],
@@ -22703,7 +22727,8 @@
   "耎": {
    "liushu": [],
    "loan": false,
-   "text": "Originally the same character as 需. The characters diverged during the Han dynasty.\nProbably cognate with 柔 (OC *mlju, “soft”), see there for more (STEDT)."
+   "text": "Originally the same character as 需. The characters diverged during the Han dynasty.\nOriginally the same character as 需. The characters diverged during the Han dynasty.\nProbably cognate with 柔 (OC *mlju, “soft”), see there for more (STEDT).",
+   "section": true
   },
   "耐": {
    "liushu": [
@@ -23205,7 +23230,8 @@
    "loan": false,
    "text": "",
    "redirects": [
-    "交"
+    "交",
+    "膠"
    ]
   },
   "胸": {
@@ -23801,11 +23827,12 @@
   "舰": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 艦 (監 → 见).",
    "redirects": [
     "艦",
     "䚀"
-   ]
+   ],
+   "section": true
   },
   "舱": {
    "liushu": [],
@@ -24201,11 +24228,12 @@
   "荡": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 蕩 (湯 → 汤).",
    "redirects": [
     "蕩",
     "盪"
-   ]
+   ],
+   "section": true
   },
   "荣": {
    "liushu": [],
@@ -24812,11 +24840,12 @@
   "虏": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 虜 (男 → 力)",
    "redirects": [
     "虜",
     "擄"
-   ]
+   ],
+   "section": true
   },
   "虐": {
    "liushu": [
@@ -26464,10 +26493,11 @@
   "谊": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 誼 (言 → 讠).",
    "redirects": [
     "誼"
-   ]
+   ],
+   "section": true
   },
   "谋": {
    "liushu": [],
@@ -27963,11 +27993,12 @@
   "辉": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 輝 (軍 → 军).",
    "redirects": [
     "輝",
     "徽"
-   ]
+   ],
+   "section": true
   },
   "辐": {
    "liushu": [],
@@ -28206,7 +28237,10 @@
    "text": "",
    "redirects": [
     "塢",
-    "浮"
+    "浮",
+    "還",
+    "不",
+    "否"
    ]
   },
   "这": {
@@ -29586,11 +29620,12 @@
   "铲": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 鏟 (釒 → 钅 and 産 → 产).",
    "redirects": [
     "鏟",
     "剷"
-   ]
+   ],
+   "section": true
   },
   "银": {
    "liushu": [],
@@ -29670,11 +29705,12 @@
   "锤": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 錘 (釒 → 钅).",
    "redirects": [
     "錘",
     "鎚"
-   ]
+   ],
+   "section": true
   },
   "锦": {
    "liushu": [],
@@ -29837,14 +29873,20 @@
    "text": "Phono-semantic compound (形聲 /形声, OC *lod): semantic 門 + phonetic 兌 (OC *l'oːds)."
   },
   "閵": {
-   "liushu": [],
+   "liushu": [
+    "psc"
+   ],
    "loan": false,
-   "text": "門 + 隹"
+   "text": "Phono-semantic compound (形聲): phonetic 門 + semantic 隹\n門 + 隹",
+   "section": true
   },
   "閻": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "豔"
+   ]
   },
   "闆": {
    "liushu": [],
@@ -30475,9 +30517,12 @@
    "section": true
   },
   "雈": {
-   "liushu": [],
+   "liushu": [
+    "p"
+   ],
    "loan": true,
-   "text": "Borrowed for another homophonous word; compare 管 (guǎn) (pipe)."
+   "text": "Pictogram (象形). Compare 雚.\nBorrowed for another homophonous word; compare 管 (guǎn) (pipe).",
+   "section": true
   },
   "雍": {
    "liushu": [],
@@ -31081,11 +31126,12 @@
   "顾": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 顧 (雇 → 厄 and 頁 → 页)",
    "redirects": [
     "顧",
     "頋"
-   ]
+   ],
+   "section": true
   },
   "顿": {
    "liushu": [],
@@ -31994,11 +32040,12 @@
   "鲁": {
    "liushu": [],
    "loan": false,
-   "text": "",
+   "text": "Simplified from 魯 (魚 → 鱼).",
    "redirects": [
     "魯",
     "嚕"
-   ]
+   ],
+   "section": true
   },
   "鲜": {
    "liushu": [],
@@ -33422,5 +33469,6 @@
   "𱍸": null,
   "𱼀": null,
   "羽": null
- }
+ },
+ "sections": "https://en.wiktionary.org/w/api.php"
 }
