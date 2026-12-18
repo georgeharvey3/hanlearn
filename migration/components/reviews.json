@@ -3406,7 +3406,7 @@
     "芳": {"hash":"8b6f5139a9ee2b0d","verdict":"changed","date":"2026-12-18"},
     "芻": {"hash":"2294ff46ec914c47","verdict":"changed","date":"2026-12-11"},
     "芽": {"hash":"0357409b78b8f424","verdict":"changed","date":"2026-12-18"},
-    "苋": {"hash":"75497ad8e6ab14a3","verdict":"changed","date":"2026-12-18"},
+    "苋": {"hash":"75497ad8e6ab14a3","verdict":"flagged","date":"2026-12-18"},
     "苍": {"hash":"c03dfc70569ab5ce","verdict":"flagged","date":"2026-12-18"},
     "苏": {"hash":"648085a12f3973de","verdict":"changed","date":"2026-12-11"},
     "苗": {"hash":"df783df0e43d3485","verdict":"changed","date":"2026-12-04"},

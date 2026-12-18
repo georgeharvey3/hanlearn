@@ -465,6 +465,7 @@ The 309 nodes that batch 9 flagged, with the doubt of each. 247 have no Wiktiona
 - **𧴪:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
 - **𨸏:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
 - **显 间 丱 临 剷 响 灵 肿 节 赛 赢 ⺮ 处 搁 擱 攒 攢 (again):** Each one takes the story of another character (a traditional form, a redirect, or 竹 for ⺮), which this batch wrote, so its hash changed. The patterns "A simplified form with no Wiktionary text" and "A redirect to a character that holds the node" hold them.
+- **苋:** Wiktionary: "Simplified from 莧 (見 → 见)". The node has no origin type, so the build takes no story line for it, and the tree shows no story. The type of a simplified form is the pattern "An untagged simplification".
 
 ### Batch 8 flags (#629)
 
