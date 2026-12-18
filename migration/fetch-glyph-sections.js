@@ -14,7 +14,11 @@
  * - `text`: the section as plain text, then the old etymology text
  * - `section`: true
  *
- * Usage: node migration/fetch-glyph-sections.js
+ * It also adds the target of each {{zh-see}} template to `redirects`.
+ *
+ * Usage: node migration/fetch-glyph-sections.js [--chars 变仅将]
+ *
+ * --chars reads only the characters given (#699).
  */
 const fs = require('fs');
 const path = require('path');
@@ -175,18 +179,43 @@ function withoutFiles(text) {
   }
 }
 
-/** The "Glyph origin" section of the Chinese entry of a page, as wikitext, or null. */
-function glyphSectionOf(wikitext) {
+/** The Chinese entry of a page, as wikitext, or null. */
+function chineseEntryOf(wikitext) {
   const chinese = /^==Chinese==\s*$/m.exec(wikitext);
   if (!chinese) return null;
   const rest = wikitext.slice(chinese.index + chinese[0].length);
   const end = /^==[^=]/m.exec(rest);
-  const body = end ? rest.slice(0, end.index) : rest;
-  const head = /^(={3,})\s*Glyph origin\s*\1\s*$/m.exec(body);
+  return end ? rest.slice(0, end.index) : rest;
+}
+
+/**
+ * The "Glyph origin" section of the Chinese entry of a page, as wikitext, or
+ * null. A page that tells two or more glyphs of one character (将) has a
+ * "Glyph 1" section in its place: the first glyph is the common one.
+ */
+function glyphSectionOf(wikitext) {
+  const body = chineseEntryOf(wikitext);
+  if (body === null) return null;
+  const head =
+    /^(={3,})\s*Glyph origin\s*\1\s*$/m.exec(body) ?? /^(={3,})\s*Glyph 1\s*\1\s*$/m.exec(body);
   if (!head) return null;
   const after = body.slice(head.index + head[0].length);
   const next = new RegExp(`^={3,${head[1].length}}[^=]`, 'm').exec(after);
   return (next ? after.slice(0, next.index) : after).trim();
+}
+
+/**
+ * The target of each {{zh-see}} template of the Chinese entry of a page (变 →
+ * 變). kaikki.org can drop such a redirect when it sits under a heading
+ * ("Etymology 1" of 仅), so the build reads it from the page too.
+ */
+function redirectsOf(wikitext) {
+  const body = chineseEntryOf(wikitext);
+  if (body === null) return [];
+  const out = templatesOf(body)
+    .filter((t) => t.name.toLowerCase() === 'zh-see' && t.positional[0])
+    .map((t) => t.positional[0]);
+  return [...new Set(out)];
 }
 
 /** The type codes and the plain text of a Glyph origin section. */
@@ -217,9 +246,10 @@ async function pagesOf(titles) {
   };
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   for (let attempt = 0; attempt < 5; attempt++) {
-    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
-    const body = await res.text();
-    if (res.ok && body.startsWith('{')) {
+    // A dropped connection is retried like a failed response.
+    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } }).catch(() => null);
+    const body = res ? await res.text() : '';
+    if (res?.ok && body.startsWith('{')) {
       const json = JSON.parse(body);
       if (!json.error) {
         const out = {};
@@ -237,7 +267,10 @@ async function pagesOf(titles) {
 async function main() {
   const file = JSON.parse(fs.readFileSync(FILE, 'utf8'));
   const glyphs = file.glyphs;
+  const at = process.argv.indexOf('--chars');
+  const only = at > 0 ? new Set(Array.from(process.argv[at + 1] ?? '')) : null;
   const todo = Object.keys(glyphs).filter((c) => {
+    if (only && !only.has(c)) return false;
     const g = glyphs[c];
     if (!g) return true;
     // An entry with a redirect is read too: a page that redirects its word
@@ -250,6 +283,11 @@ async function main() {
     const batch = todo.slice(i, i + 50);
     const pages = await pagesOf(batch);
     for (const c of batch) {
+      const seen = pages[c] ? redirectsOf(pages[c]).filter((r) => r !== c) : [];
+      if (seen.length) {
+        const old = glyphs[c] ?? { liushu: [], loan: false, text: '' };
+        glyphs[c] = { ...old, redirects: [...new Set([...(old.redirects ?? []), ...seen])] };
+      }
       const section = pages[c] ? glyphSectionOf(pages[c]) : null;
       if (!section) continue;
       const origin = glyphOriginOf(section);
@@ -279,4 +317,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { glyphSectionOf, glyphOriginOf, plainText };
+module.exports = { glyphSectionOf, glyphOriginOf, plainText, redirectsOf };

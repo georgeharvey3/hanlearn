@@ -1,6 +1,6 @@
 {
  "source": "https://kaikki.org/dictionary/Chinese/meaning/<char>/<char>/<char>.jsonl",
- "fetched": "2026-12-02",
+ "fetched": "2026-12-18",
  "glyphs": {
   "⺀": null,
   "⺄": null,
@@ -1322,7 +1322,10 @@
   "仅": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "奴"
+   ]
   },
   "仆": {
    "liushu": [
@@ -1766,7 +1769,10 @@
   "佣": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "傭"
+   ]
   },
   "佥": {
    "liushu": [],
@@ -3047,7 +3053,10 @@
   "凉": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "涼"
+   ]
   },
   "凌": {
    "liushu": [
@@ -3074,7 +3083,10 @@
   "凑": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "湊"
+   ]
   },
   "凝": {
    "liushu": [
@@ -3413,7 +3425,10 @@
   "刹": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "剎"
+   ]
   },
   "刺": {
    "liushu": [
@@ -4262,7 +4277,10 @@
   "卧": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "臥"
+   ]
   },
   "卩": {
    "liushu": [
@@ -4349,7 +4367,10 @@
   "卹": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "恤"
+   ]
   },
   "卻": {
    "liushu": [
@@ -4494,7 +4515,10 @@
   "厦": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "廈"
+   ]
   },
   "厨": {
    "liushu": [],
@@ -4537,7 +4561,10 @@
   "厸": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "鄰"
+   ]
   },
   "去": {
    "liushu": [
@@ -4692,7 +4719,10 @@
   "变": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "變"
+   ]
   },
   "叙": {
    "liushu": [],
@@ -5060,7 +5090,10 @@
   "启": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "啟"
+   ]
   },
   "吳": {
    "liushu": [
@@ -5084,7 +5117,10 @@
   "吶": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "呢"
+   ]
   },
   "吸": {
    "liushu": [
@@ -5270,7 +5306,10 @@
   "咏": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "詠"
+   ]
   },
   "咐": {
    "liushu": [
@@ -6404,7 +6443,10 @@
   "垒": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "壘"
+   ]
   },
   "垔": {
    "liushu": [
@@ -8119,6 +8161,11 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *mriɡ): phonetic 宓 (OC *mriɡ, *mliɡ) + semantic 山 (“mountain”) – hidden in the mountains, secret, intimate. Note that the phonetic 宓 alone has also been used to express the same morpheme as 密."
   },
+  "寉": {
+   "liushu": [],
+   "loan": false,
+   "text": "宀 + 隹, a corruption of 隺."
+  },
   "富": {
    "liushu": [
     "psc"
@@ -8129,7 +8176,10 @@
   "寍": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "寧"
+   ]
   },
   "寒": {
    "liushu": [
@@ -8309,7 +8359,10 @@
   "将": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "將"
+   ]
   },
   "將": {
    "liushu": [
@@ -8628,6 +8681,14 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *tenʔ, *tens): semantic 尸 + abbreviated phonetic 𧝑, which has a variant 𧝣; the original version is 㞡. The phonetic component is a reference to fine red silk clothes, one of the six garments worn by the queen in the Rites of Zhou, and it contains as well a reference to the concept of \"opening, extending; watch carefully\" in the component 㠭.\nSimilar but unrelated to 昔 and 共.\nFrom Proto-Sino-Tibetan *r-dal (“spread; extend; develop”) (STEDT)."
   },
+  "屖": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "犀"
+   ]
+  },
   "屚": {
    "liushu": [
     "ic"
@@ -8784,7 +8845,10 @@
   "岭": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "嶺"
+   ]
   },
   "岳": {
    "liushu": [],
@@ -8899,7 +8963,11 @@
   "嵒": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "岩",
+    "巖"
+   ]
   },
   "嶄": {
    "liushu": [],
@@ -9357,6 +9425,13 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *niːŋ): semantic 禾 (“wheat; grain”) + phonetic 人 (OC *njin). Originally meaning \"harvest\", it later came to mean \"year\". In the oracle bone script and early bronze inscriptions, it was originally written like 秂.\nIn bronze inscriptions after the Western Zhou period, a stroke was often added to 人 to give 千 (OC *sn̥ʰiːn), which still acted as a phonetic component, thus getting (秊). The current form is inherited from the clerical script, where libian (隸變) has occurred.\nFrom Proto-Sino-Tibetan *s-ni(ŋ~k) (“year”)."
+  },
+  "幵": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 干 + 干 – comparing two 干 side by side, even."
   },
   "并": {
    "liushu": [],
@@ -9903,6 +9978,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *daːn, *daːns): semantic 弓 + phonetic 單 (OC *taːn, *djan, *djanʔ, *djans).\n; \"to shoot pellets at; to play (a stringed instrument)\"\n: Pronunciation 2 (\"bow for shooting pellets\" > \"pellet\") is a general derivation of pronunciation 1 \"to shoot pellets at\".\n: See also 憚 (OC *daːns, “to fear”), to which it has been alternatively linked with."
   },
+  "彊": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *kaŋs, *ɡaŋ, *ɡaŋʔ): semantic 弓 (“bow”) + phonetic 畺 (OC *kaŋ).\nBow is powerful."
+  },
   "彌": {
    "liushu": [
     "psc"
@@ -9926,7 +10008,10 @@
   "彑": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "彐"
+   ]
   },
   "归": {
    "liushu": [],
@@ -10369,7 +10454,10 @@
   "怜": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "憐"
+   ]
   },
   "思": {
    "liushu": [
@@ -10753,6 +10841,14 @@
    "text": "",
    "redirects": [
     "懲"
+   ]
+  },
+  "惪": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "德"
    ]
   },
   "惫": {
@@ -11935,7 +12031,10 @@
   "挂": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "掛"
+   ]
   },
   "指": {
    "liushu": [
@@ -14784,7 +14883,10 @@
   "棥": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "樊"
+   ]
   },
   "棱": {
    "liushu": [
@@ -15196,6 +15298,11 @@
    "loan": false,
    "text": "Originally 歀 (kuài), phono-semantic compound (形聲 /形声): phonetic 柰 (OC *naːds) + semantic 欠 (“lacking, desire”), meaning “desire”. The 木 component was simplified into 士 via libian, similar to 隸→隷.\nShuowen Jiezi interprets it as phono-semantic compound (形聲 /形声, OC *kʰloːnʔ): abbreviated phonetic 窾 (OC *kʰloːnʔ) + semantic 欠 (“lacking, desire”)."
   },
+  "歁": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
+  },
   "歇": {
    "liushu": [
     "psc"
@@ -15214,6 +15321,11 @@
    "liushu": [
     "psc"
    ],
+   "loan": false,
+   "text": ""
+  },
+  "歎": {
+   "liushu": [],
    "loan": false,
    "text": ""
   },
@@ -15270,6 +15382,14 @@
    ],
    "loan": false,
    "text": "Originally written as 竵. In its current form, an ideogrammic compound (會意 /会意): 不 (“not”) + 正 (“straight; proper”)."
+  },
+  "歬": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "前"
+   ]
   },
   "歲": {
    "liushu": [
@@ -16269,6 +16389,14 @@
    "text": "Phono-semantic compound (形聲): semantic 水 (“water”) + phonetic 余.",
    "section": true
   },
+  "涅": {
+   "liushu": [
+    "ic",
+    "psc"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意) and phono-semantic compound (形聲 /形声, OC *niːɡ): semantic 氵 (“water”) + semantic 土 (“soil”) + phonetic 日 (OC *njiɡ).\n; \"black mud\""
+  },
   "消": {
    "liushu": [
     "psc"
@@ -17249,6 +17377,13 @@
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 火 (“fire”) + 土 (“soil”).\nSee 竈 (OC *ʔsluːɡs)."
   },
+  "灷": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 火 (“fire”) + 廾 (“hands”) – fire that can be handled, embers, hot coals."
+  },
   "灸": {
    "liushu": [
     "psc"
@@ -17416,6 +17551,11 @@
    "loan": false,
    "text": "Pictogram (象形) – a bird. Compare 鳥 (“bird”), of similar development. See also the original version of its variant 於.\n; “crow; black; dark”\n: Schuessler (2007) considers it to be onomatopoeic, and compares it with Proto-Loloish *akᴸ (“crow”).\n: “Black; dark” is a semantic extension of “crow” – “black as a crow”. Compare 黑 (OC *hmlɯːɡ, “black”), which is cognate with 墨 (OC *mlɯːɡ, “ink”).\n; “sun”\n; interrogative pronoun"
   },
+  "烓": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
+  },
   "烕": {
    "liushu": [
     "psc",
@@ -17449,7 +17589,10 @@
   "烟": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "煙"
+   ]
   },
   "烤": {
    "liushu": [
@@ -17652,6 +17795,11 @@
    "liushu": [],
    "loan": false,
    "text": "From Proto-Sino-Tibetan *rV-ŋaw (“to fry; to roast”); cognate with Tibetan རྔོ (rngo, “to fry”), Chepang ङाव्सा (ŋaw, “to fry; to parch; to roast”), Tangut 𗲔 (*ŋur¹, “pancake”) (STEDT; Benedict, 1972; Coblin, 1986; Schuessler, 2007; Jacques, 2014)."
+  },
+  "熯": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
   },
   "熱": {
    "liushu": [
@@ -18380,6 +18528,14 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *tjo): semantic 𤣩 (“jade”) + phonetic 朱 (OC *tjo)."
   },
+  "珡": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "琴"
+   ]
+  },
   "珤": {
    "liushu": [],
    "loan": false,
@@ -18412,6 +18568,11 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *rɯʔ): semantic 玉 (“jade”) + phonetic 里 (OC *rɯʔ).\nAccording to Shuowen Jiezi, the character meant “to polish jade”. The current meaning “to order, tidy up” may be derived from it.\n;\"to cut jade, to mark out (field boundaries)\"\n;\"to regulate\"\n;\"to administer\"\n;\"envoy, jail official, matchmaker\"\n:Possibly the same word as 理 (lǐ) \"to administer\".\n:According to Schuessler (2007), from Austroasiatic; compare Old Khmer re (“to move, change position”) & its derivatives Old Khmer pre (“to send, order, assign, appoint, delegate, use, employ, make”), in turn related to paṃre (“to serve; service, duty; servant, delegate, representative, minister”); with Sino-Tibetan"
+  },
+  "琡": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
   },
   "琢": {
    "liushu": [
@@ -18639,7 +18800,10 @@
   "画": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "畫"
+   ]
   },
   "畀": {
    "liushu": [
@@ -19381,7 +19545,10 @@
   "県": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "縣"
+   ]
   },
   "真": {
    "liushu": [
@@ -20371,6 +20538,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *muɡ): semantic 禾 (“grain”) + phonetic 㣎 (mù) – standing grain."
   },
+  "穌": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *sŋaː): phonetic 魚 (OC *ŋa) + semantic 禾."
+  },
   "積": {
    "liushu": [
     "psc"
@@ -20598,6 +20772,14 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *rteːms): semantic 立 + phonetic 占 (OC *ʔljem, *tjems). A relatively late character – not found in Shuowen; found in Guangyun.\nA Northern Chinese word attested since the 9th-10th centuries. Displaced earlier 立 (OC *rɯb) in most modern northern Chinese varieties."
+  },
+  "竝": {
+   "liushu": [],
+   "loan": false,
+   "text": "Duplication of 立: two people standing side-by-side.",
+   "redirects": [
+    "並"
+   ]
   },
   "竞": {
    "liushu": [],
@@ -22305,6 +22487,13 @@
    "loan": false,
    "text": "Pictogram (象形) – picture of a ram's head. See also the original version of 沈.\nFrom Proto-Sino-Tibetan *jaŋ (“sheep”). Cognate with Tibetan གཡང་དཀར (g.yang dkar), Tangut 𗂽 (*ꞏjij², “sheep”), and Northern Tujia zo³⁵ (“goat; sheep”)."
   },
+  "羍": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *tʰaːd): phonetic 大 (OC *daːds, *daːds) + semantic 羊."
+  },
   "美": {
    "liushu": [
     "p",
@@ -22367,6 +22556,14 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *hŋral): semantic 𫤫 + phonetic 義 (OC *ŋrals)."
+  },
+  "羴": {
+   "liushu": [],
+   "loan": false,
+   "text": "Triplication of 羊.",
+   "redirects": [
+    "膻"
+   ]
   },
   "羽": {
    "liushu": [
@@ -22502,6 +22699,11 @@
    "liushu": [],
    "loan": false,
    "text": "From 傻 (MC srwaeX, “foolish”) (Zhengzhang, 2003). Note also similarities to Burmese ဆွ (hcwa., “to loosen, agitate”)."
+  },
+  "耎": {
+   "liushu": [],
+   "loan": false,
+   "text": "Originally the same character as 需. The characters diverged during the Han dynasty.\nProbably cognate with 柔 (OC *mlju, “soft”), see there for more (STEDT)."
   },
   "耐": {
    "liushu": [
@@ -22781,6 +22983,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *slew, *slews): phonetic 小 (OC *smewʔ) + semantic 月 (“moon”). The character may have been the original form of 宵 (OC *sew, “night”).\nShuowen Jiezi has erroneously analyzed the character as a phono-semantic compound (形聲 /形声, OC *slew, *slews): phonetic 小 (OC *smewʔ) + semantic 肉 (“meat”)."
   },
+  "肘": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *tkuʔ): semantic 肉 + phonetic 寸 (OC *tkuʔ). Originally written as 寸, an ideogram of a hand (又) with a stroke outlining the elbow. This character was distinct from 寸; however, their shapes were too similar, so a 肉 was added to distinguish it.\nFrom Proto-Sino-Tibetan *s-g(r)u (“elbow, cubit”)."
+  },
   "肙": {
    "liushu": [],
    "loan": false,
@@ -22994,7 +23203,10 @@
   "胶": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "交"
+   ]
   },
   "胸": {
    "liushu": [
@@ -26907,7 +27119,10 @@
   "质": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "質"
+   ]
   },
   "贩": {
    "liushu": [],
@@ -28113,7 +28328,10 @@
   "适": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "適"
+   ]
   },
   "逃": {
    "liushu": [
@@ -28679,6 +28897,14 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *ʔsluʔ): semantic 水 + phonetic 酉 (OC *luʔ). 酉 (OC *luʔ) is the original pictogram for this word; 水 was added later to distinguish.\nFrom Proto-Sino-Tibetan *jəw (“liquor”) (STEDT). Cognate with 酉 (OC *luʔ, “wine; wine vessel”)."
+  },
+  "酓": {
+   "liushu": [],
+   "loan": false,
+   "text": "Attested in Guangyun. Schuessler (2007) reconstructs its pronunciation as ʔemʔ and proposes it is borrowed from Proto-Hmong-Mien *ʔim (“bitter”).",
+   "redirects": [
+    "飲"
+   ]
   },
   "酗": {
    "liushu": [
@@ -29610,6 +29836,11 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *lod): semantic 門 + phonetic 兌 (OC *l'oːds)."
   },
+  "閵": {
+   "liushu": [],
+   "loan": false,
+   "text": "門 + 隹"
+  },
   "閻": {
    "liushu": [],
    "loan": false,
@@ -30243,6 +30474,11 @@
    "text": "Phono-semantic compound (形聲): phonetic 戶 + semantic 隹.",
    "section": true
   },
+  "雈": {
+   "liushu": [],
+   "loan": true,
+   "text": "Borrowed for another homophonous word; compare 管 (guǎn) (pipe)."
+  },
   "雍": {
    "liushu": [],
    "loan": false,
@@ -30300,6 +30536,11 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *keː): phonetic 奚 (OC *ɡeː) + semantic 隹 (“short-tailed bird”).\nOnomatopoeic (Schuessler, 2007). Compare Proto-Vietic *r-kaa (> Vietnamese gà), Proto-Tai *kajᴮ (“chicken”), Proto-Hmong-Mien *Kəi.\n* (to fire): From 無情雞 /无情鸡 (mou⁴ cing⁴ gai¹, “pink slip”)."
+  },
+  "雟": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
   },
   "離": {
    "liushu": [
@@ -30584,7 +30825,10 @@
   "韵": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "韻"
+   ]
   },
   "韻": {
    "liushu": [
@@ -31993,7 +32237,10 @@
   "黄": {
    "liushu": [],
    "loan": false,
-   "text": ""
+   "text": "",
+   "redirects": [
+    "黃"
+   ]
   },
   "黍": {
    "liushu": [
@@ -32141,6 +32388,11 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *broːŋ): semantic 广 (“house”) + phonetic 龍 (OC *b·roŋ, *mroːŋ)."
+  },
+  "龖": {
+   "liushu": [],
+   "loan": false,
+   "text": "Duplication of 龍 (“dragon”)."
   },
   "龙": {
    "liushu": [],
@@ -33170,6 +33422,5 @@
   "𱍸": null,
   "𱼀": null,
   "羽": null
- },
- "sections": "https://en.wiktionary.org/w/api.php"
+ }
 }
