@@ -151,6 +151,120 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 ## Entries
 
+### Batch 7 flags (#629)
+
+The 108 nodes that batch 7 flagged, with the doubt of each. 87 have no Wiktionary text. Most others have no glyph origin, a contested origin, or no source for the shapes (rule 6).
+
+- **妟:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **娛:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **娱:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **婉:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **婴:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **学:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **孪:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **學:** Contested: Wiktionary gives 爻 + 六 as phonetics with 𦥑 added, and Shuowen takes 𦥑 as the phonetic. One story of 15 words cannot tell both and name the shapes 𦥯 and 子.
+- **孿:** No glyph origin: Wiktionary gives only a Proto-Sino-Tibetan root. The roles come from Make Me a Hanzi only.
+- **宏:** No glyph origin: Wiktionary gives only "Compare Mandarin 嗡". The roles come from Make Me a Hanzi only.
+- **宠:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **宫:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **宮:** Wiktionary gives only "Ideogrammic compound: 宀 + 呂", with no meaning for 呂. Make Me a Hanzi gives a sound role, which contradicts it.
+- **寉:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **寝:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **寞:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **寥:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **将:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **尉:** Contested: Wiktionary: "Possibly ideogrammic compound: 𡰥 + 寸 + 火". No source says what the shapes 尸 and 示 were (rule 6).
+- **屉:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **届:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **屑:** No glyph origin: Wiktionary gives only "Originally written 㞕". The roles come from Make Me a Hanzi only.
+- **屖:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **屜:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **履:** Wiktionary gives a bronze form 眉 + 頁 + 止 + 舟 and the Shuowen form 尸 + 彳 + 夊 + 舟, each possibly with a sound part. No source says what the drawn 復 was.
+- **屹:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **岩:** Wiktionary: "Ideogrammic compound: 山 (“hill”) + 石 (“rock”)". The tree shows 石 as a sound part with the label "strict" and the pinyin yán.
+- **岭:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **岳:** Wiktionary: "羋 + 山: rebus of 羋 for 岳". The tree draws 丘, and no source says that 丘 was 羋 (rule 6).
+- **崭:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **嶄:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **巂:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **巅:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **帐:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **帕:** No glyph origin: Wiktionary gives only a Thai place name. The shapes come from Make Me a Hanzi only.
+- **帘:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **帥:** Contested: Wiktionary gives 寻 (“two hands”) + 巾, and the Shuowen reading phonetic 𠂤 + 巾. The tree shows 𠂤 as meaning, with the label "to seek".
+- **幵:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **幹:** Wiktionary: "phonetic 倝 + semantic 木 … 木 was replaced with a phonetic 干, making both components phonetic". The tree shows 干 as meaning, with the label "tree".
+- **废:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **廂:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **弃:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **弈:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **弱:** Contested: Wiktionary gives 弓 + 彡 (a decorative bow) and also 𢎥 + 𢎥, and the build does not mark it contested.
+- **弹:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **彊:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **彑:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **径:** Wiktionary: "Simplified from 徑 (巠 → 𢀖)". The tree names the right part 圣, not 𢀖, so its label and pinyin are those of a look-alike.
+- **念:** Wiktionary names 亼 (“upside-down mouth”) + 心, and Shuowen 今. The tree draws 亽 and one more stroke, and no source says what that stroke was (rule 6).
+- **怜:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **怯:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **恋:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **恒:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **恳:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **悽:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **惋:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **惨:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **惩:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **惪:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **惫:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **惭:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **惹:** No glyph origin: Wiktionary gives only "Corruption of 了". The roles come from Make Me a Hanzi only.
+- **憊:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **懒:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **扰:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **扳:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **抖:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **抛:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **拌:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **拣:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **拥:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **拧:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **挂:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **挖:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **挠:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **挣:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **挤:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **捅:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **捞:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **捣:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **捧:** No glyph origin: Wiktionary gives only a Burmese comparison. The roles come from Make Me a Hanzi only.
+- **掺:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **揍:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **插:** No glyph origin: Wiktionary gives only a Burmese comparison. The roles come from Make Me a Hanzi only.
+- **揪:** No glyph origin: Wiktionary gives only reconstructions of 揫. The roles come from Make Me a Hanzi only.
+- **搁:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **搂:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **搅:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **搖:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **摆:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **摇:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **撑:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **撕:** No glyph origin: Wiktionary gives only "First usage replaced 斯". The roles come from Make Me a Hanzi only.
+- **撼:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **擎:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **擰:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **擱:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **攒:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **攢:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **敌:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **断:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **於:** No glyph origin for the shapes: Wiktionary gives "From an ancient variant form of 烏. Not related to 方 or 㫃". No source says what the shapes 方 and 仒 were (rule 6).
+- **昼:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **晃:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **晋:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **晒:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **晤:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **晰:** No source: the Wiktionary text is empty. The roles come from Make Me a Hanzi only.
+- **击 宪 彻 傚 厕 (again):** Each one takes the story of its traditional form (擊 憲 徹 效 廁), which this batch wrote, so its hash changed. The story names parts that the node does not draw. The pattern "A simplified form with no Wiktionary text" holds them.
+
 ### Batch 6 flags (#618)
 
 The 145 nodes that batch 6 flagged, with the doubt of each. 105 have no Wiktionary entry or no Wiktionary text. Most others have no glyph origin, a contested origin, or no source for the shapes (rule 6).
