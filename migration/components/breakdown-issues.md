@@ -151,6 +151,26 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 ## Entries
 
+### Story check flags (#698)
+
+The check of the stories of batches 7-9 (`node migration/check-stories.js --date 2026-12-18`). Each node is flagged in `reviews.json` and in `story-checks.json`.
+
+- **鄰:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **防:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **附:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **陸:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **隕:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A mound". Pattern "The origin names only the side form 阝".
+- **屏:** Wiktionary: "semantic 尸 + phonetic 并", with no gloss. Make Me a Hanzi names another part: "semantic 户, door". The story says "A body".
+- **屢:** Wiktionary: "semantic 尸 + phonetic 婁", with no gloss. The story says "A body"; no source says how a body gives "often".
+- **層:** Wiktionary: "semantic 尸 + phonetic 曾", with no gloss. The story says "A body", from the label of 尸; no source says why a body means a storey, and none gives 尸 another sense here.
+- **形:** Wiktionary: "phonetic 井 + semantic 彡", with no gloss. 彡 is hair, ornament or light rays, and no source says which one 形 (form) takes. Make Me a Hanzi: "Sunlight 彡 streaming through a window".
+- **影:** Wiktionary: "phonetic 景 + semantic 彡. The original meaning is \"shadow\"", with no gloss of 彡. The entry of 彡 relates 影 to "ornament"; Make Me a Hanzi says "sunlight". No source decides.
+- **郊:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **階:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **際:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **障:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **險:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+
 ### Batch 9 flags (#629)
 
 The 309 nodes that batch 9 flagged, with the doubt of each. 247 have no Wiktionary text. Most others have no glyph origin, a contested origin, or no source for the shapes (rule 6).

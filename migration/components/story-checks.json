@@ -18,5 +18,2142 @@
       "reason": "The picture shows 𠩺 with strokes 0-10, its 厂 included (9-10), and 里 with 11-17. Make Me a Hanzi groups 厂 with 里 as 厘, which crosses but is not wrong."
     }
   },
-  "meaning": {}
+  "meaning": {
+    "桀": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "觜": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A horn\" is the label of 角 in this tree (\"horn\"), and no source gives the part another sense here."
+    },
+    "妖": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "愉": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "慰": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 心 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "戰": {
+      "verdict": "kept",
+      "reason": "\"A dagger-axe\" has the sense of the gloss \"halberd\"."
+    },
+    "戲": {
+      "verdict": "kept",
+      "reason": "\"A dagger-axe\" has the sense of the gloss \"halberd\"."
+    },
+    "扣": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "扶": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "抄": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "抓": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "抗": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "持": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "指": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "按": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "捲": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "摧": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "攙": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "改": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+    },
+    "效": {
+      "verdict": "kept",
+      "reason": "\"Striking\" has the sense of the gloss \"to strike; action\"."
+    },
+    "救": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+    },
+    "敗": {
+      "verdict": "kept",
+      "reason": "\"Striking\" has the sense of the gloss \"strike\"."
+    },
+    "敘": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+    },
+    "整": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An order\" is the label of 敕 in this tree (\"decree\"), and no source gives the part another sense here."
+    },
+    "敵": {
+      "verdict": "kept",
+      "reason": "\"Striking\" has the sense of the gloss \"to tap; to hit\"."
+    },
+    "斂": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+    },
+    "杖": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "构": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "栓": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "根": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "桂": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "案": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "桶": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "椅": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "瀉": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "灸": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "炒": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "熄": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "爆": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "版": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A slice of wood\" is the label of 片 in this tree (\"slice\"), and no source gives the part another sense here."
+    },
+    "物": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An ox\" is the label of 牜 in this tree (\"ox\"), and no source gives the part another sense here."
+    },
+    "牲": {
+      "verdict": "kept",
+      "reason": "\"An ox\" has the sense of the gloss \"cow\"."
+    },
+    "猖": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\", the Wiktionary gloss \"dog\"."
+    },
+    "猴": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An animal\" is the label of 犭 in this tree (\"animal\"), and no source gives the part another sense here."
+    },
+    "獅": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\", the Wiktionary gloss \"dog; beast\"."
+    },
+    "獨": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\": Make Me a Hanzi gives \"dog\", as the Wiktionary gloss of 犭 in 狹."
+    },
+    "獲": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\", the Wiktionary gloss \"dog\"."
+    },
+    "獵": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\": Make Me a Hanzi gives \"dog\", as the Wiktionary gloss of 犭 in 狹."
+    },
+    "瘓": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sickness\" is the label of 疒 in this tree (\"sickness\"), and no source gives the part another sense here."
+    },
+    "瘤": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"illness\"."
+    },
+    "瘦": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sickness\" is the label of 疒 in this tree (\"sickness\"), and no source gives the part another sense here."
+    },
+    "療": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"disease\"."
+    },
+    "癒": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sickness\" is the label of 疒 in this tree (\"sickness\"), and no source gives the part another sense here."
+    },
+    "癡": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sickness\" is the label of 疒 in this tree (\"sickness\"), and no source gives the part another sense here."
+    },
+    "癢": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"illness\"."
+    },
+    "癥": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"disease\"."
+    },
+    "癱": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sickness\" is the label of 疒 in this tree (\"sickness\"), and no source gives the part another sense here."
+    },
+    "睦": {
+      "verdict": "kept",
+      "reason": "\"An eye\" has the sense of the gloss \"eyes\"."
+    },
+    "研": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Stone\" is the label of 石 in this tree (\"stone\"), and no source gives the part another sense here."
+    },
+    "破": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Stone\" is the label of 石 in this tree (\"stone\"), and no source gives the part another sense here."
+    },
+    "礁": {
+      "verdict": "kept",
+      "reason": "\"Stone\" has the sense of the gloss \"rock\"."
+    },
+    "祀": {
+      "verdict": "corrected",
+      "reason": "\"An altar\" became \"A deity\", the Wiktionary gloss \"divinity\"."
+    },
+    "聳": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An ear\" is the label of 耳 in this tree (\"ear\"), and no source gives the part another sense here."
+    },
+    "肆": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Long hair\" is the label of 镸 in this tree (\"long\"), and no source gives the part another sense here."
+    },
+    "脂": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat\"."
+    },
+    "脅": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Flesh\" is the label of 月 in this tree (\"flesh\"), and no source gives the part another sense here."
+    },
+    "脆": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat\"."
+    },
+    "脹": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat\"."
+    },
+    "腕": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat, body part\"."
+    },
+    "腸": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"body\"."
+    },
+    "舒": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A house\" is the label of 舍 in this tree (\"house\"), and no source gives the part another sense here."
+    },
+    "艦": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A boat\" is the label of 舟 in this tree (\"boat\"), and no source gives the part another sense here."
+    },
+    "氾": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "茅": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\", the Wiktionary gloss \"plant\"."
+    },
+    "荐": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "莖": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "萄": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\": Make Me a Hanzi gives \"plant\", as the Wiktionary gloss of 艹 in 蘭."
+    },
+    "葉": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "蕩": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "蘆": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\", the Wiktionary gloss \"plant\"."
+    },
+    "覆": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A cover\" is the label of 覀 in this tree (\"cover\"), and no source gives the part another sense here."
+    },
+    "逆": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Movement\", the Wiktionary gloss \"movement\"."
+    },
+    "递": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "途": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "逗": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "遇": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "達": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "違": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "適": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "遲": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Motion\", the Wiktionary gloss \"motion\"."
+    },
+    "選": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A foot\" is the label of 辶 in this tree (\"stop or foot\"), and no source gives the part another sense here."
+    },
+    "鄰": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "酣": {
+      "verdict": "corrected",
+      "reason": "\"A wine jar\" became \"Alcohol\", the Wiktionary gloss \"alcohol\"."
+    },
+    "酵": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A wine jar\" is the label of 酉 in this tree (\"wine jar\"), and no source gives the part another sense here."
+    },
+    "醇": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A wine jar\" is the label of 酉 in this tree (\"wine jar\"), and no source gives the part another sense here."
+    },
+    "醉": {
+      "verdict": "corrected",
+      "reason": "\"A wine jar\" became \"An alcoholic drink\", the Wiktionary gloss \"alcoholic drink\"."
+    },
+    "醒": {
+      "verdict": "corrected",
+      "reason": "\"A wine jar\" became \"Alcohol\", the Wiktionary gloss \"alcohol\"."
+    },
+    "鈔": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+    },
+    "鈴": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+    },
+    "錘": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+    },
+    "錦": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Silk\" is the label of 帛 in this tree (\"silk cloth\"), and no source gives the part another sense here."
+    },
+    "鐘": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+    },
+    "鑰": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+    },
+    "阱": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A mound\" is the label of 阝 in this tree (\"mound\"), and no source gives the part another sense here."
+    },
+    "防": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "附": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "除": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A mound\" is the label of 阝 in this tree (\"mound\"), and no source gives the part another sense here."
+    },
+    "陷": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A mound\" is the label of 阝 in this tree (\"mound\"), and no source gives the part another sense here."
+    },
+    "陸": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "隔": {
+      "verdict": "corrected",
+      "reason": "\"A hill\" became \"A wall\", the Wiktionary gloss \"wall\"."
+    },
+    "隕": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A mound\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "震": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Rain\" is the label of 雨 in this tree (\"rain\"), and no source gives the part another sense here."
+    },
+    "露": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Rain\" is the label of 雨 in this tree (\"rain\"), and no source gives the part another sense here."
+    },
+    "靠": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Opposing\" is the label of 非 in this tree (\"wrong\"), and no source gives the part another sense here."
+    },
+    "靶": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Leather\" is the label of 革 in this tree (\"animal hide\"), and no source gives the part another sense here."
+    },
+    "預": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A head\" is the label of 頁 in this tree (\"head\"), and no source gives the part another sense here."
+    },
+    "頗": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A head\" is the label of 頁 in this tree (\"head\"), and no source gives the part another sense here."
+    },
+    "願": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A head\" is the label of 頁 in this tree (\"head\"), and no source gives the part another sense here."
+    },
+    "顧": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A head\" is the label of 頁 in this tree (\"head\"), and no source gives the part another sense here."
+    },
+    "餘": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Food\" is the label of 飠 in this tree (\"food\"), and no source gives the part another sense here."
+    },
+    "館": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Food\" is the label of 飠 in this tree (\"food\"), and no source gives the part another sense here."
+    },
+    "餵": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Food\" is the label of 飠 in this tree (\"food\"), and no source gives the part another sense here."
+    },
+    "饅": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Food\" is the label of 飠 in this tree (\"food\"), and no source gives the part another sense here."
+    },
+    "耆": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Old age\" is the label of 老 in this tree (\"old\"), and no source gives the part another sense here."
+    },
+    "妨": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "姆": {
+      "verdict": "kept",
+      "reason": "\"A woman\" has the sense of the gloss \"female\"."
+    },
+    "姥": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "娘": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "婚": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "婿": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "媚": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "媽": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "嫁": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "嫉": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "嬉": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A woman\" is the label of 女 in this tree (\"woman\"), and no source gives the part another sense here."
+    },
+    "孩": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A child\" is the label of 子 in this tree (\"child\"), and no source gives the part another sense here."
+    },
+    "宇": {
+      "verdict": "corrected",
+      "reason": "\"A roof\" became \"A house\", the Wiktionary gloss \"house\"."
+    },
+    "宴": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A roof\" is the label of 宀 in this tree (\"roof\"), and no source gives the part another sense here."
+    },
+    "寄": {
+      "verdict": "corrected",
+      "reason": "\"A roof\" became \"A house\", the Wiktionary gloss \"house\"."
+    },
+    "富": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A roof\" is the label of 宀 in this tree (\"roof\"), and no source gives the part another sense here."
+    },
+    "寓": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A roof\" is the label of 宀 in this tree (\"roof\"), and no source gives the part another sense here."
+    },
+    "寬": {
+      "verdict": "corrected",
+      "reason": "\"A roof\" became \"A house\", the Wiktionary gloss \"house\"."
+    },
+    "寵": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A roof\" is the label of 宀 in this tree (\"roof\"), and no source gives the part another sense here."
+    },
+    "屍": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Death\" is the label of 死 in this tree (\"dead\"), and no source gives the part another sense here."
+    },
+    "屏": {
+      "verdict": "flagged",
+      "reason": "Wiktionary: \"semantic 尸 + phonetic 并\", with no gloss. Make Me a Hanzi names another part: \"semantic 户, door\". The story says \"A body\"."
+    },
+    "屢": {
+      "verdict": "flagged",
+      "reason": "Wiktionary: \"semantic 尸 + phonetic 婁\", with no gloss. The story says \"A body\"; no source says how a body gives \"often\"."
+    },
+    "層": {
+      "verdict": "flagged",
+      "reason": "Wiktionary: \"semantic 尸 + phonetic 曾\", with no gloss. The story says \"A body\", from the label of 尸; no source says why a body means a storey, and none gives 尸 another sense here."
+    },
+    "嶼": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A mountain\" is the label of 山 in this tree (\"mountain\"), and no source gives the part another sense here."
+    },
+    "巔": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A mountain\" is the label of 山 in this tree (\"mountain\"), and no source gives the part another sense here."
+    },
+    "帳": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Cloth\" is the label of 巾 in this tree (\"cloth\"), and no source gives the part another sense here."
+    },
+    "幽": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A mountain\" is the label of 山 in this tree (\"mountain\"), and no source gives the part another sense here."
+    },
+    "序": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+    },
+    "座": {
+      "verdict": "corrected",
+      "reason": "\"A building\" became \"A house on a cliff\", the Wiktionary gloss \"house on cliff\"."
+    },
+    "庭": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+    },
+    "廁": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+    },
+    "廊": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+    },
+    "廓": {
+      "verdict": "corrected",
+      "reason": "\"A building\" became \"Broad\", the Wiktionary gloss \"broad; wide; extensive\"."
+    },
+    "廠": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+    },
+    "廢": {
+      "verdict": "corrected",
+      "reason": "\"A building\" became \"A house\", the Wiktionary gloss \"house\"."
+    },
+    "廳": {
+      "verdict": "corrected",
+      "reason": "\"A building\" became \"A house\", the Wiktionary gloss \"house\"."
+    },
+    "异": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Two hands\" is the label of 廾 in this tree (\"two hands\"), and no source gives the part another sense here."
+    },
+    "弊": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Two hands\" is the label of 廾 in this tree (\"two hands\"), and no source gives the part another sense here."
+    },
+    "彈": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A bow\" is the label of 弓 in this tree (\"bow\"), and no source gives the part another sense here."
+    },
+    "形": {
+      "verdict": "flagged",
+      "reason": "Wiktionary: \"phonetic 井 + semantic 彡\", with no gloss. 彡 is hair, ornament or light rays, and no source says which one 形 (form) takes. Make Me a Hanzi: \"Sunlight 彡 streaming through a window\"."
+    },
+    "彩": {
+      "verdict": "corrected",
+      "reason": "\"Hair\" became \"Colourful patterns\". Wiktionary for 彩 glosses no semantic part. Wiktionary for 彡: \"The character today means \\\"ornament\\\"\", and for 彰: \"彡 (“colorful patterns”)\". 彩 means colour. Not \"hair\"."
+    },
+    "彬": {
+      "verdict": "corrected",
+      "reason": "\"Hair\" became \"Ornament\". Wiktionary for 彬 glosses no semantic part. Wiktionary for 彡: \"The character today means \\\"ornament\\\"\", and 彬 means ornamental, refined. Not \"hair\"."
+    },
+    "影": {
+      "verdict": "flagged",
+      "reason": "Wiktionary: \"phonetic 景 + semantic 彡. The original meaning is \\\"shadow\\\"\", with no gloss of 彡. The entry of 彡 relates 影 to \"ornament\"; Make Me a Hanzi says \"sunlight\". No source decides."
+    },
+    "彼": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A step\" is the label of 彳 in this tree (\"step\"), and no source gives the part another sense here."
+    },
+    "征": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A step\" is the label of 彳 in this tree (\"step\"), and no source gives the part another sense here."
+    },
+    "很": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A step\" is the label of 彳 in this tree (\"step\"), and no source gives the part another sense here."
+    },
+    "律": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A step\" is the label of 彳 in this tree (\"step\"), and no source gives the part another sense here."
+    },
+    "徐": {
+      "verdict": "corrected",
+      "reason": "\"A step\" became \"Walking slowly\", the Wiktionary gloss \"walk slowly\"."
+    },
+    "徑": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A step\" is the label of 彳 in this tree (\"step\"), and no source gives the part another sense here."
+    },
+    "循": {
+      "verdict": "corrected",
+      "reason": "\"A step\" became \"Movement\", the Wiktionary gloss \"movement\"."
+    },
+    "忙": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "忧": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "悟": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "悶": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 心 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "惕": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "慎": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "慾": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 心 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "憾": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "懈": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "懲": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 心 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "懼": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The heart\" is the label of 忄 in this tree (\"heart\"), and no source gives the part another sense here."
+    },
+    "扎": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "护": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "抨": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "抱": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "抹": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "拖": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "拘": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "拯": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "挪": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "挫": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "振": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "接": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "控": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "摻": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A hand\" is the label of 扌 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "攻": {
+      "verdict": "corrected",
+      "reason": "\"Striking\" became \"A hand with a weapon\", the Wiktionary gloss \"hand holding a tool or weapon\"."
+    },
+    "放": {
+      "verdict": "corrected",
+      "reason": "\"Striking\" became \"A hand in action\", the Wiktionary gloss \"hand, action\"."
+    },
+    "政": {
+      "verdict": "corrected",
+      "reason": "\"Striking\" became \"Action\", the Wiktionary gloss \"action\"."
+    },
+    "暢": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Stretching\" is the label of 申 in this tree (\"stretch\"), and no source gives the part another sense here."
+    },
+    "暫": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The sun\" is the label of 日 in this tree (\"sun\"), and no source gives the part another sense here."
+    },
+    "暮": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"The sun\" is the label of 日 in this tree (\"sun\"), and no source gives the part another sense here."
+    },
+    "杯": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "柄": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "柱": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "柿": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "格": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "栽": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "梨": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "械": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "梳": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Wood\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "棋": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wooden\"."
+    },
+    "棟": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "棱": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "棺": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "榜": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "榮": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "構": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "槽": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "標": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "樞": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "樣": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "横": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "樸": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "橋": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "橘": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A tree\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+    },
+    "機": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "橫": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "檢": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "檯": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\": Make Me a Hanzi gives \"wood\", as the Wiktionary gloss of 木 in 柱."
+    },
+    "櫃": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wooden\"."
+    },
+    "欄": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "欺": {
+      "verdict": "corrected",
+      "reason": "\"An open mouth\" became \"Breath\", the Wiktionary gloss \"breath\"."
+    },
+    "欽": {
+      "verdict": "corrected",
+      "reason": "\"An open mouth\" became \"Begging\", the Wiktionary gloss \"beg for\"."
+    },
+    "歡": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An open mouth\" is the label of 欠 in this tree (\"yawn\"), and no source gives the part another sense here."
+    },
+    "歷": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A foot\" is the label of 止 in this tree (\"stop or foot\"), and no source gives the part another sense here."
+    },
+    "殃": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bones\" is the label of 歹 in this tree (\"bones\"), and no source gives the part another sense here."
+    },
+    "殊": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bones\" is the label of 歹 in this tree (\"bones\"), and no source gives the part another sense here."
+    },
+    "殖": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bones\" is the label of 歹 in this tree (\"bones\"), and no source gives the part another sense here."
+    },
+    "殲": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bones\" is the label of 歹 in this tree (\"bones\"), and no source gives the part another sense here."
+    },
+    "毯": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Hair\" is the label of 毛 in this tree (\"fur\"), and no source gives the part another sense here."
+    },
+    "氛": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Air\" is the label of 气 in this tree (\"air\"), and no source gives the part another sense here."
+    },
+    "汗": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "沏": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "泛": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "泳": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "泻": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "浪": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "浮": {
+      "verdict": "corrected",
+      "reason": "\"Water\" became \"A river\", the Wiktionary gloss \"river\"."
+    },
+    "浸": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "涕": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "涵": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "淚": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "混": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "淺": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "渣": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "渺": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "渾": {
+      "verdict": "corrected",
+      "reason": "\"Water\" became \"A river\", the Wiktionary gloss \"river\"."
+    },
+    "湊": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "溪": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "滋": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "滴": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "滷": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "演": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "漫": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "潭": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "潰": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Water\" is the label of 氵 in this tree (\"water\"), and no source gives the part another sense here."
+    },
+    "灯": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "炫": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "炮": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "烤": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "燈": {
+      "verdict": "corrected",
+      "reason": "\"Fire\" became \"Candlelight\", the Wiktionary gloss \"candlelight\"."
+    },
+    "燉": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "燙": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Fire\" is the label of 火 in this tree (\"fire\"), and no source gives the part another sense here."
+    },
+    "爬": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A claw\" is the label of 爪 in this tree (\"hand\"), and no source gives the part another sense here."
+    },
+    "犯": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A dog\" is the label of 犭 in this tree (\"animal\"), and no source gives the part another sense here."
+    },
+    "狠": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\": Make Me a Hanzi gives \"dog\", as the Wiktionary gloss of 犭 in 狹."
+    },
+    "狹": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\", the Wiktionary gloss \"dog\"."
+    },
+    "狼": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\": Make Me a Hanzi gives \"dog\", as the Wiktionary gloss of 犭 in 狹."
+    },
+    "狽": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\", the Wiktionary gloss \"dog\"."
+    },
+    "猛": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\": Make Me a Hanzi gives \"dog\", as the Wiktionary gloss of 犭 in 狹."
+    },
+    "猪": {
+      "verdict": "corrected",
+      "reason": "\"An animal\" became \"A dog\", the Wiktionary gloss \"dog\"."
+    },
+    "猫": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An animal\" is the label of 犭 in this tree (\"animal\"), and no source gives the part another sense here."
+    },
+    "珍": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Jade\" is the label of 王 in this tree (\"jade\"), and no source gives the part another sense here."
+    },
+    "瓶": {
+      "verdict": "kept",
+      "reason": "\"Pottery\" has the sense of the gloss \"earthenware\"."
+    },
+    "瓷": {
+      "verdict": "kept",
+      "reason": "\"Pottery\" has the sense of the gloss \"earthenware\"."
+    },
+    "疲": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"sick\"."
+    },
+    "症": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"disease\"."
+    },
+    "痒": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"illness\"."
+    },
+    "痕": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sickness\" is the label of 疒 in this tree (\"sickness\"), and no source gives the part another sense here."
+    },
+    "痛": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"illness\"."
+    },
+    "痰": {
+      "verdict": "kept",
+      "reason": "\"Sickness\" has the sense of the gloss \"illness\"."
+    },
+    "瘋": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sickness\" is the label of 疒 in this tree (\"sickness\"), and no source gives the part another sense here."
+    },
+    "癮": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sickness\" is the label of 疒 in this tree (\"sickness\"), and no source gives the part another sense here."
+    },
+    "盆": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A dish\" is the label of 皿 in this tree (\"dish\"), and no source gives the part another sense here."
+    },
+    "盛": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A dish\" is the label of 皿 in this tree (\"dish\"), and no source gives the part another sense here."
+    },
+    "盤": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A dish\" is the label of 皿 in this tree (\"dish\"), and no source gives the part another sense here."
+    },
+    "睛": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An eye\" is the label of 目 in this tree (\"eye\"), and no source gives the part another sense here."
+    },
+    "短": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An arrow\" is the label of 矢 in this tree (\"arrow\"), and no source gives the part another sense here."
+    },
+    "碩": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A head\" is the label of 頁 in this tree (\"head\"), and no source gives the part another sense here."
+    },
+    "碳": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Stone\" is the label of 石 in this tree (\"stone\"), and no source gives the part another sense here."
+    },
+    "磚": {
+      "verdict": "kept",
+      "reason": "\"Stone\" has the sense of the gloss \"rock\"."
+    },
+    "神": {
+      "verdict": "corrected",
+      "reason": "\"An altar\" became \"A god\", the Wiktionary gloss \"god; deity\"."
+    },
+    "禍": {
+      "verdict": "corrected",
+      "reason": "\"An altar\" became \"A sacrifice\", the Wiktionary gloss \"sacrifice\"."
+    },
+    "福": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An altar\" is the label of 礻 in this tree (\"altar\"), and no source gives the part another sense here."
+    },
+    "禦": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An altar\" is the label of 示 in this tree (\"altar\"), and no source gives the part another sense here."
+    },
+    "禪": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An altar\" is the label of 礻 in this tree (\"altar\"), and no source gives the part another sense here."
+    },
+    "私": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "种": {
+      "verdict": "corrected",
+      "reason": "\"Grain\" became \"Rice\", the Wiktionary gloss \"rice\"."
+    },
+    "科": {
+      "verdict": "corrected",
+      "reason": "\"A dipper\" became \"A measuring tool\", the Wiktionary gloss \"measuring tool\"."
+    },
+    "秘": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "稅": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "税": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "稚": {
+      "verdict": "corrected",
+      "reason": "\"Grain\" became \"Rice\", the Wiktionary gloss \"rice\"."
+    },
+    "稜": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "種": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "稱": {
+      "verdict": "corrected",
+      "reason": "\"Grain\" became \"Rice\", the Wiktionary gloss \"rice\"."
+    },
+    "稼": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "稿": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "穫": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grain\" is the label of 禾 in this tree (\"grain\"), and no source gives the part another sense here."
+    },
+    "窒": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A cave\" is the label of 穴 in this tree (\"cave\"), and no source gives the part another sense here."
+    },
+    "窺": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A cave\" is the label of 穴 in this tree (\"cave\"), and no source gives the part another sense here."
+    },
+    "窿": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A cave\" is the label of 穴 in this tree (\"cave\"), and no source gives the part another sense here."
+    },
+    "站": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Standing\" is the label of 立 in this tree (\"stand\"), and no source gives the part another sense here."
+    },
+    "竣": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Standing\" is the label of 立 in this tree (\"stand\"), and no source gives the part another sense here."
+    },
+    "端": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Standing\" is the label of 立 in this tree (\"stand\"), and no source gives the part another sense here."
+    },
+    "笨": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bamboo\" is the label of 𥫗 in this tree (\"bamboo\"), and no source gives the part another sense here."
+    },
+    "篇": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bamboo\" is the label of 𥫗 in this tree (\"bamboo\"), and no source gives the part another sense here."
+    },
+    "築": {
+      "verdict": "corrected",
+      "reason": "\"A tree\" became \"Wood\", the Wiktionary gloss \"wood\"."
+    },
+    "篩": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bamboo\" is the label of 𥫗 in this tree (\"bamboo\"), and no source gives the part another sense here."
+    },
+    "簡": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bamboo\" is the label of 𥫗 in this tree (\"bamboo\"), and no source gives the part another sense here."
+    },
+    "簾": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bamboo\" is the label of 𥫗 in this tree (\"bamboo\"), and no source gives the part another sense here."
+    },
+    "籠": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bamboo\" is the label of 𥫗 in this tree (\"bamboo\"), and no source gives the part another sense here."
+    },
+    "粮": {
+      "verdict": "corrected",
+      "reason": "\"Rice\" became \"Food\", the Wiktionary gloss \"food\"."
+    },
+    "糟": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Rice\" is the label of 米 in this tree (\"rice\"), and no source gives the part another sense here."
+    },
+    "糧": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Rice\" is the label of 米 in this tree (\"rice\"), and no source gives the part another sense here."
+    },
+    "紋": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\", the Wiktionary gloss \"thread\"."
+    },
+    "純": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\", the Wiktionary gloss \"thread\"."
+    },
+    "級": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\", the Wiktionary gloss \"thread\"."
+    },
+    "紛": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "紫": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Silk\" is the label of 糸 in this tree (\"silk\"), and no source gives the part another sense here."
+    },
+    "紮": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糸 in 紋."
+    },
+    "細": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Thread\" is the label of 糹 in this tree (\"silk\"), and no source gives the part another sense here."
+    },
+    "紳": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\", the Wiktionary gloss \"thread\"."
+    },
+    "紹": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "結": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "絞": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\", the Wiktionary gloss \"thread\"."
+    },
+    "統": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "綜": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "綠": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Silk\" is the label of 糹 in this tree (\"silk\"), and no source gives the part another sense here."
+    },
+    "綱": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"A rope\", the Wiktionary gloss \"rope\"."
+    },
+    "網": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"A rope\", the Wiktionary gloss \"rope\"."
+    },
+    "綽": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Thread\" is the label of 糹 in this tree (\"silk\"), and no source gives the part another sense here."
+    },
+    "締": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "緣": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "編": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\", the Wiktionary gloss \"thread\"."
+    },
+    "緯": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\", the Wiktionary gloss \"thread\"."
+    },
+    "縛": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"A rope\", the Wiktionary gloss \"rope\"."
+    },
+    "縫": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "縮": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\", the Wiktionary gloss \"string, thread\"."
+    },
+    "縱": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"Thread\": Make Me a Hanzi gives \"thread\", as the Wiktionary gloss of 糹 in 紋."
+    },
+    "總": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"A rope\", the Wiktionary gloss \"rope\"."
+    },
+    "繞": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"A rope\", the Wiktionary gloss \"rope\"."
+    },
+    "繪": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Silk\" is the label of 糹 in this tree (\"silk\"), and no source gives the part another sense here."
+    },
+    "繼": {
+      "verdict": "corrected",
+      "reason": "\"Silk\" became \"A rope\", the Wiktionary gloss \"rope\"."
+    },
+    "罐": {
+      "verdict": "corrected",
+      "reason": "\"A jar\" became \"Pottery\", the Wiktionary gloss \"pottery\"."
+    },
+    "罩": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A net\" is the label of 罒 in this tree (\"net or eye\"), and no source gives the part another sense here."
+    },
+    "置": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A net\" is the label of 罒 in this tree (\"net or eye\"), and no source gives the part another sense here."
+    },
+    "罵": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A net\" is the label of 罒 in this tree (\"net or eye\"), and no source gives the part another sense here."
+    },
+    "群": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A sheep\" is the label of 羊 in this tree (\"sheep\"), and no source gives the part another sense here."
+    },
+    "翻": {
+      "verdict": "corrected",
+      "reason": "\"Feathers\" became \"Wings\", the Wiktionary gloss \"wings\"."
+    },
+    "翼": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Feathers\" is the label of 羽 in this tree (\"feather\"), and no source gives the part another sense here."
+    },
+    "肌": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Flesh\" is the label of 月 in this tree (\"flesh\"), and no source gives the part another sense here."
+    },
+    "肚": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Flesh\" is the label of 月 in this tree (\"flesh\"), and no source gives the part another sense here."
+    },
+    "胆": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"body part\"."
+    },
+    "背": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat\"."
+    },
+    "胎": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Flesh\" is the label of 月 in this tree (\"flesh\"), and no source gives the part another sense here."
+    },
+    "胸": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat\"."
+    },
+    "膏": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat\"."
+    },
+    "膜": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Flesh\" is the label of 月 in this tree (\"flesh\"), and no source gives the part another sense here."
+    },
+    "膝": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat, body; kneeling person\"."
+    },
+    "貳": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Shell money\" is the label of 貝 in this tree (\"shell money\"), and no source gives the part another sense here."
+    },
+    "膳": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Flesh\" is the label of 月 in this tree (\"flesh\"), and no source gives the part another sense here."
+    },
+    "膽": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"body part\"."
+    },
+    "臉": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"body part\"."
+    },
+    "臘": {
+      "verdict": "kept",
+      "reason": "\"Flesh\" has the sense of the gloss \"meat\"."
+    },
+    "致": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+    },
+    "芦": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\", the Wiktionary gloss \"plant\"."
+    },
+    "苛": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "苹": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\": Make Me a Hanzi gives \"plant\", as the Wiktionary gloss of 艹 in 蘭."
+    },
+    "莊": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "菇": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\": Make Me a Hanzi gives \"plant\", as the Wiktionary gloss of 艹 in 蘭."
+    },
+    "菊": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "菌": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\": Make Me a Hanzi gives \"plant\", as the Wiktionary gloss of 艹 in 蘭."
+    },
+    "落": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\": Make Me a Hanzi gives \"plant\", as the Wiktionary gloss of 艹 in 蘭."
+    },
+    "蓬": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"Vegetation\", the Wiktionary gloss \"vegetation\"."
+    },
+    "蓮": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "薪": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "薰": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Grass\" is the label of 艹 in this tree (\"grass\"), and no source gives the part another sense here."
+    },
+    "謁": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "蘭": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\", the Wiktionary gloss \"plant\"."
+    },
+    "蘿": {
+      "verdict": "corrected",
+      "reason": "\"Grass\" became \"A plant\": Make Me a Hanzi gives \"plant\", as the Wiktionary gloss of 艹 in 蘭."
+    },
+    "螺": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"An insect\" is the label of 虫 in this tree (\"insect\"), and no source gives the part another sense here."
+    },
+    "衛": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A crossroads\" is the label of 行 in this tree (\"crossroads\"), and no source gives the part another sense here."
+    },
+    "衝": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A crossroads\" is the label of 行 in this tree (\"crossroads\"), and no source gives the part another sense here."
+    },
+    "衫": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Clothes\" is the label of 衤 in this tree (\"clothes\"), and no source gives the part another sense here."
+    },
+    "裁": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Clothes\" is the label of 衣 in this tree (\"clothes\"), and no source gives the part another sense here."
+    },
+    "觸": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A horn\" is the label of 角 in this tree (\"horn\"), and no source gives the part another sense here."
+    },
+    "訂": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "訊": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "託": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "訟": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"say\"."
+    },
+    "訪": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"talk\"."
+    },
+    "設": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "診": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "註": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "詐": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "評": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "詠": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "詢": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "試": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "該": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "誇": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"words, language\"."
+    },
+    "誌": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "語": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "誦": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "誰": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"speak\"."
+    },
+    "誹": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "誼": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "請": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"say\"."
+    },
+    "論": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"say\"."
+    },
+    "諷": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "諾": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"word, speak\"."
+    },
+    "謀": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "謂": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "謠": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "證": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "譏": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "識": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"say\"."
+    },
+    "譜": {
+      "verdict": "corrected",
+      "reason": "\"Speech\" became \"Sound\", the Wiktionary gloss \"sound\"."
+    },
+    "譬": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "譯": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"say\"."
+    },
+    "議": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"talk\"."
+    },
+    "譴": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "護": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Speech\" is the label of 言 in this tree (\"speech\"), and no source gives the part another sense here."
+    },
+    "譽": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"say\"."
+    },
+    "讀": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"to say\"."
+    },
+    "讚": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"say\"."
+    },
+    "豬": {
+      "verdict": "corrected",
+      "reason": "\"Boars\" became \"A pig\", the Wiktionary gloss \"pig\"."
+    },
+    "貓": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A beast\" is the label of 豸 in this tree (\"beast\"), and no source gives the part another sense here."
+    },
+    "販": {
+      "verdict": "kept",
+      "reason": "\"Shell money\" has the sense of the gloss \"cowry\"."
+    },
+    "費": {
+      "verdict": "kept",
+      "reason": "\"Shell money\" has the sense of the gloss \"cowry\"."
+    },
+    "貿": {
+      "verdict": "kept",
+      "reason": "\"Shell money\" has the sense of the gloss \"cowrie\"."
+    },
+    "購": {
+      "verdict": "kept",
+      "reason": "\"Shell money\" has the sense of the gloss \"shellfish\"."
+    },
+    "贈": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Shell money\" is the label of 貝 in this tree (\"shell money\"), and no source gives the part another sense here."
+    },
+    "贓": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Shell money\" is the label of 貝 in this tree (\"shell money\"), and no source gives the part another sense here."
+    },
+    "起": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 走 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "趁": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Running\", the Wiktionary gloss \"to run\"."
+    },
+    "超": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Running\", the Wiktionary gloss \"run\"."
+    },
+    "趕": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 走 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "趟": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Running\", the Wiktionary gloss \"run\"."
+    },
+    "趨": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 走 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "跤": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A foot\" is the label of 𧾷 in this tree (\"foot\"), and no source gives the part another sense here."
+    },
+    "跨": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A foot\" is the label of 𧾷 in this tree (\"foot\"), and no source gives the part another sense here."
+    },
+    "蹈": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A foot\" is the label of 𧾷 in this tree (\"foot\"), and no source gives the part another sense here."
+    },
+    "蹦": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A foot\" is the label of 𧾷 in this tree (\"foot\"), and no source gives the part another sense here."
+    },
+    "軸": {
+      "verdict": "kept",
+      "reason": "\"A vehicle\" has the sense of the gloss \"cart, carriage\"."
+    },
+    "載": {
+      "verdict": "kept",
+      "reason": "\"A vehicle\" has the sense of the gloss \"chariot\"."
+    },
+    "輔": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A vehicle\" is the label of 車 in this tree (\"vehicle\"), and no source gives the part another sense here."
+    },
+    "輕": {
+      "verdict": "kept",
+      "reason": "\"A vehicle\" has the sense of the gloss \"carriage\"."
+    },
+    "輩": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A vehicle\" is the label of 車 in this tree (\"vehicle\"), and no source gives the part another sense here."
+    },
+    "輪": {
+      "verdict": "kept",
+      "reason": "\"A vehicle\" has the sense of the gloss \"carriage\"."
+    },
+    "輯": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A vehicle\" is the label of 車 in this tree (\"vehicle\"), and no source gives the part another sense here."
+    },
+    "輸": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A vehicle\" is the label of 車 in this tree (\"vehicle\"), and no source gives the part another sense here."
+    },
+    "轉": {
+      "verdict": "kept",
+      "reason": "\"A vehicle\" has the sense of the gloss \"carriage\"."
+    },
+    "轎": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A vehicle\" is the label of 車 in this tree (\"vehicle\"), and no source gives the part another sense here."
+    },
+    "辜": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Bitter\" is the label of 辛 in this tree (\"bitter\"), and no source gives the part another sense here."
+    },
+    "辯": {
+      "verdict": "kept",
+      "reason": "\"Speech\" has the sense of the gloss \"say\"."
+    },
+    "达": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "迄": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "迅": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "返": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Movement\", the Wiktionary gloss \"movement\"."
+    },
+    "迟": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Motion\", the Wiktionary gloss \"motion\"."
+    },
+    "迴": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "迹": {
+      "verdict": "kept",
+      "reason": "\"Moving\" has the sense of the gloss \"move; move\"."
+    },
+    "追": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Movement\", the Wiktionary gloss \"movement\"."
+    },
+    "通": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "逞": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "速": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "逾": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "運": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Motion\", the Wiktionary gloss \"motion\"."
+    },
+    "遞": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Walking\" is the label of 辶 in this tree (\"walk\"), and no source gives the part another sense here."
+    },
+    "遭": {
+      "verdict": "corrected",
+      "reason": "\"Walking\" became \"Movement\", the Wiktionary gloss \"movement\"."
+    },
+    "郁": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A town\" is the label of 阝 in this tree (\"town\"), and no source gives the part another sense here."
+    },
+    "郊": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "酬": {
+      "verdict": "kept",
+      "reason": "\"A wine jar\" has the sense of the gloss \"liquor vessel; liquor\"."
+    },
+    "醫": {
+      "verdict": "corrected",
+      "reason": "\"A wine jar\" became \"Liquor\", the Wiktionary gloss \"liquor\"."
+    },
+    "醬": {
+      "verdict": "corrected",
+      "reason": "\"A wine jar\" became \"A drink\", the Wiktionary gloss \"drink\"."
+    },
+    "釐": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A village\" is the label of 里 in this tree (\"village\"), and no source gives the part another sense here."
+    },
+    "銳": {
+      "verdict": "corrected",
+      "reason": "\"Metal\" became \"Gold\", the Wiktionary gloss \"gold\"."
+    },
+    "銷": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+    },
+    "鋒": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+    },
+    "鋸": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+    },
+    "鏈": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 釒 in this tree (\"metal\"), and no source gives the part another sense here."
+    },
+    "鏟": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 釒 in this tree (\"metal\"), and no source gives the part another sense here."
+    },
+    "鑽": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Metal\" is the label of 釒 in this tree (\"metal\"), and no source gives the part another sense here."
+    },
+    "閥": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A gate\" is the label of 門 in this tree (\"gate\"), and no source gives the part another sense here."
+    },
+    "閨": {
+      "verdict": "kept",
+      "reason": "\"A gate\" has the sense of the gloss \"door\"."
+    },
+    "闡": {
+      "verdict": "kept",
+      "reason": "\"A gate\" has the sense of the gloss \"double door\"."
+    },
+    "闢": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A door\" is the label of 門 in this tree (\"gate\"), and no source gives the part another sense here."
+    },
+    "陪": {
+      "verdict": "kept",
+      "reason": "\"A mound\" has the sense of the gloss \"soil mountain\"."
+    },
+    "階": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "際": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "障": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "險": {
+      "verdict": "flagged",
+      "reason": "Wiktionary names the side form 阝 with no gloss, and the part shows \"mound or town\". The story says \"A hill\". Pattern \"The origin names only the side form 阝\"."
+    },
+    "鞏": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Leather\" is the label of 革 in this tree (\"animal hide\"), and no source gives the part another sense here."
+    },
+    "韌": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Leather\" is the label of 韋 in this tree (\"leather\"), and no source gives the part another sense here."
+    },
+    "韻": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Sound\" is the label of 音 in this tree (\"sound\"), and no source gives the part another sense here."
+    },
+    "飢": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Food\" is the label of 飠 in this tree (\"food\"), and no source gives the part another sense here."
+    },
+    "飼": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Food\" is the label of 飠 in this tree (\"food\"), and no source gives the part another sense here."
+    },
+    "餌": {
+      "verdict": "kept",
+      "reason": "\"Food\" has the sense of the gloss \"to eat\"."
+    },
+    "饋": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"Food\" is the label of 飠 in this tree (\"food\"), and no source gives the part another sense here."
+    },
+    "駕": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A horse\" is the label of 馬 in this tree (\"horse\"), and no source gives the part another sense here."
+    },
+    "駛": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A horse\" is the label of 馬 in this tree (\"horse\"), and no source gives the part another sense here."
+    },
+    "驚": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A horse\" is the label of 馬 in this tree (\"horse\"), and no source gives the part another sense here."
+    },
+    "魁": {
+      "verdict": "kept",
+      "reason": "\"A dipper\" has the sense of the gloss \"ladle\"."
+    },
+    "魂": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A ghost\" is the label of 鬼 in this tree (\"ghost\"), and no source gives the part another sense here."
+    },
+    "魅": {
+      "verdict": "kept",
+      "reason": "\"A ghost\" has the sense of the gloss \"spirit\"."
+    },
+    "魔": {
+      "verdict": "kept",
+      "reason": "\"A ghost\" has the sense of the gloss \"demon\"."
+    },
+    "鶴": {
+      "verdict": "kept",
+      "reason": "The line glosses no semantic part. \"A bird\" is the label of 鳥 in this tree (\"bird\"), and no source gives the part another sense here."
+    },
+    "齡": {
+      "verdict": "kept",
+      "reason": "\"Teeth\" has the sense of the gloss \"tooth\"."
+    }
+  }
 }
