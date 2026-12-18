@@ -775,9 +775,12 @@
   },
   "inOrigin": {
     "月": {
+      "脂": {"label": "flesh", "reason": "Wiktionary for 脂: \"semantic 月 (“meat”) + phonetic 旨\". The part showed \"moon\", because the origin names 月 and not ⺼ (#698)."},
+      "背": {"label": "flesh", "reason": "Wiktionary for 背: \"phonetic 北 + semantic 月 (“meat”)\". The part showed \"moon\", because the origin names 月 and not ⺼ (#698)."},
       "胥": {"label": "flesh", "reason": "Wiktionary for 胥: \"phonetic 疋 + semantic 月 (“flesh”)\". The part showed \"moon\", because the origin names 月 and not ⺼."}
     },
     "阝": {
+      "隔": {"label": "wall", "reason": "Wiktionary for 隔: \"semantic 阝 (“wall”) + phonetic 鬲 – to separate with a wall\". The part showed \"mound or town\" (#698)."},
       "限": {"label": "mound", "reason": "Wiktionary for 限: \"semantic ⻖ (“mound”) + phonetic 艮\". The part showed \"mound or town\", because the origin names the side form ⻖."}
     },
     "口": {
@@ -880,6 +883,8 @@
       "官": {"label": "many rooms", "reason": "Wiktionary for 官: \"宀 + 𠂤 – multiple rooms under a roof\"; for 𠂤: \"In 官 it represents multiple rooms under a roof\". The part showed \"to store up\"."}
     },
     "彡": {
+      "彩": {"label": "patterns", "reason": "Wiktionary for 彡: \"The character today means \\\"ornament\\\"\", and for 彰: \"彡 (“colorful patterns”)\". 彩 means colour. The part showed \"hair\" (#698)."},
+      "彬": {"label": "ornament", "reason": "Wiktionary for 彡: \"The character today means \\\"ornament\\\"\". 彬 means ornamental, refined. The part showed \"hair\" (#698)."},
       "参": {"label": "light rays", "reason": "参 is simplified from 參. Wiktionary for 彡: \"in 參 they represent the light rays of three stars\"."},
       "參": {"label": "light rays", "reason": "Wiktionary for 彡: \"in 參 they represent the light rays of three stars\". Wiktionary for 參: \"彡 (“light rays”)\"."}
     },
