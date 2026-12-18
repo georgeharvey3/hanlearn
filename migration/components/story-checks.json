@@ -1,0 +1,22 @@
+{
+  "about": "The check of the stories of meaning tree batches 7-9 (#698). check-stories.js lists the nodes whose AnimCJK and Make Me a Hanzi splits disagree (strokes), and the template stories whose meaning word is not in the Wiktionary gloss of the semantic part (meaning). Each listed node gets one verdict here: corrected, kept or flagged, with a reason.",
+  "strokes": {
+    "寒": {
+      "verdict": "kept",
+      "reason": "The tree shows 寒 whole, with no parts, so no part takes the crossing strokes."
+    },
+    "禸": {
+      "verdict": "kept",
+      "reason": "The tree shows 禸 whole, with no parts, so no part takes the crossing strokes."
+    },
+    "脊": {
+      "verdict": "kept",
+      "reason": "The tree shows 脊 whole, with no parts, so no part takes the strokes of 人."
+    },
+    "釐": {
+      "verdict": "kept",
+      "reason": "The picture shows 𠩺 with strokes 0-10, its 厂 included (9-10), and 里 with 11-17. Make Me a Hanzi groups 厂 with 里 as 厘, which crosses but is not wrong."
+    }
+  },
+  "meaning": {}
+}
