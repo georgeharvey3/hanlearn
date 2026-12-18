@@ -93,7 +93,7 @@
     },
     "改": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Striking\" is close to the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
     },
     "效": {
       "verdict": "kept",
@@ -101,7 +101,7 @@
     },
     "救": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Striking\" is close to the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
     },
     "敗": {
       "verdict": "kept",
@@ -109,11 +109,11 @@
     },
     "敘": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Striking\" is close to the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
     },
     "整": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"An order\" is the label of 敕 in this tree (\"decree\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"An order\" is close to the label of 敕 in this tree (\"decree\"), and no source gives the part another sense here."
     },
     "敵": {
       "verdict": "kept",
@@ -121,7 +121,7 @@
     },
     "斂": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Striking\" is close to the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
     },
     "杖": {
       "verdict": "corrected",
@@ -409,15 +409,15 @@
     },
     "鈔": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Metal\" is close to the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
     },
     "鈴": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Metal\" is close to the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
     },
     "錘": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Metal\" is close to the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
     },
     "錦": {
       "verdict": "kept",
@@ -425,11 +425,11 @@
     },
     "鐘": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Metal\" is close to the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
     },
     "鑰": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Metal\" is close to the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
     },
     "阱": {
       "verdict": "kept",
@@ -473,11 +473,11 @@
     },
     "靠": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Opposing\" is the label of 非 in this tree (\"wrong\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Opposing\" is close to the label of 非 in this tree (\"wrong\"), and no source gives the part another sense here."
     },
     "靶": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Leather\" is the label of 革 in this tree (\"animal hide\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Leather\" is close to the label of 革 in this tree (\"animal hide\"), and no source gives the part another sense here."
     },
     "預": {
       "verdict": "kept",
@@ -593,7 +593,7 @@
     },
     "屍": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Death\" is the label of 死 in this tree (\"dead\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Death\" is close to the label of 死 in this tree (\"dead\"), and no source gives the part another sense here."
     },
     "屏": {
       "verdict": "flagged",
@@ -625,7 +625,7 @@
     },
     "序": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"A building\" is close to the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
     },
     "座": {
       "verdict": "corrected",
@@ -633,15 +633,15 @@
     },
     "庭": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"A building\" is close to the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
     },
     "廁": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"A building\" is close to the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
     },
     "廊": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"A building\" is close to the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
     },
     "廓": {
       "verdict": "corrected",
@@ -649,7 +649,7 @@
     },
     "廠": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"A building\" is the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"A building\" is close to the label of 广 in this tree (\"shelter\"), and no source gives the part another sense here."
     },
     "廢": {
       "verdict": "corrected",
@@ -873,7 +873,7 @@
     },
     "梳": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Wood\" is the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Wood\" is close to the label of 木 in this tree (\"tree\"), and no source gives the part another sense here."
     },
     "棋": {
       "verdict": "corrected",
@@ -969,7 +969,7 @@
     },
     "歡": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"An open mouth\" is the label of 欠 in this tree (\"yawn\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"An open mouth\" is close to the label of 欠 in this tree (\"yawn\"), and no source gives the part another sense here."
     },
     "歷": {
       "verdict": "kept",
@@ -993,7 +993,7 @@
     },
     "毯": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Hair\" is the label of 毛 in this tree (\"fur\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Hair\" is close to the label of 毛 in this tree (\"fur\"), and no source gives the part another sense here."
     },
     "氛": {
       "verdict": "kept",
@@ -1129,11 +1129,11 @@
     },
     "爬": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"A claw\" is the label of 爪 in this tree (\"hand\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"A claw\" is close to the label of 爪 in this tree (\"hand\"), and no source gives the part another sense here."
     },
     "犯": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"A dog\" is the label of 犭 in this tree (\"animal\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"A dog\" is close to the label of 犭 in this tree (\"animal\"), and no source gives the part another sense here."
     },
     "狠": {
       "verdict": "corrected",
@@ -1401,7 +1401,7 @@
     },
     "細": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Thread\" is the label of 糹 in this tree (\"silk\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Thread\" is close to the label of 糹 in this tree (\"silk\"), and no source gives the part another sense here."
     },
     "紳": {
       "verdict": "corrected",
@@ -1441,7 +1441,7 @@
     },
     "綽": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Thread\" is the label of 糹 in this tree (\"silk\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Thread\" is close to the label of 糹 in this tree (\"silk\"), and no source gives the part another sense here."
     },
     "締": {
       "verdict": "corrected",
@@ -1577,7 +1577,7 @@
     },
     "致": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Striking\" is the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Striking\" is close to the label of 攵 in this tree (\"strike\"), and no source gives the part another sense here."
     },
     "芦": {
       "verdict": "corrected",
@@ -2028,20 +2028,20 @@
       "reason": "The line glosses no semantic part. \"A village\" is the label of 里 in this tree (\"village\"), and no source gives the part another sense here."
     },
     "銳": {
-      "verdict": "corrected",
-      "reason": "\"Metal\" became \"Gold\", the Wiktionary gloss \"gold\"."
+      "verdict": "kept",
+      "reason": "The gloss \"gold\" names 金 by its first sense; in 銳 (sharp) the part is metal, the label of 釒. \"Metal\" stays."
     },
     "銷": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Metal\" is close to the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
     },
     "鋒": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Metal\" is close to the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
     },
     "鋸": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Metal\" is the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Metal\" is close to the label of 金 in this tree (\"gold\"), and no source gives the part another sense here."
     },
     "鏈": {
       "verdict": "kept",
@@ -2069,7 +2069,7 @@
     },
     "闢": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"A door\" is the label of 門 in this tree (\"gate\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"A door\" is close to the label of 門 in this tree (\"gate\"), and no source gives the part another sense here."
     },
     "陪": {
       "verdict": "kept",
@@ -2093,7 +2093,7 @@
     },
     "鞏": {
       "verdict": "kept",
-      "reason": "The line glosses no semantic part. \"Leather\" is the label of 革 in this tree (\"animal hide\"), and no source gives the part another sense here."
+      "reason": "The line glosses no semantic part. \"Leather\" is close to the label of 革 in this tree (\"animal hide\"), and no source gives the part another sense here."
     },
     "韌": {
       "verdict": "kept",
@@ -2155,5 +2155,9 @@
       "verdict": "kept",
       "reason": "\"Teeth\" has the sense of the gloss \"tooth\"."
     }
+  },
+  "pictures": {
+    "nodes": "掄撐攔攙斃巸瘓癥癱艦莖蒐蔥蕩薑蘆違鑑鑒饒畕巔𡿺懲摟摻擋攏攬曠檔欄權歸𠬛澇瀟瀾癮禪稅糾綁緯纜臨莊蒼蓮蔭謁蘊蘭蘿誕諾謊謎謹譴賢斦賬贈贓軀迴遜邏銳鏈鏟鑽閡韌餌饋饞騷髒鱷",
+    "reason": "These 81 nodes show parts but have no pair of splits, so the stroke check cannot see them. Their pictures were opened (rule 17): each part has the strokes of its name."
   }
 }

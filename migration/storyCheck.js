@@ -16,7 +16,7 @@
  *   semantic part in the Wiktionary line of the node. A line that glosses no
  *   semantic part gives the node too: its word came from somewhere else.
  *
- * See components/STORY-CHECK.md.
+ * See the section "The story check" of components/REVIEW.md.
  */
 
 /** "Walking 辶 for the meaning": the word, then the part. The word holds no Han character. */
@@ -82,7 +82,11 @@ function meaningCheck(story, text) {
   const match = TEMPLATE.exec(story ?? '');
   if (!match) return null;
   const [, word, part] = match;
-  const glosses = semanticGlosses(text).flatMap((s) => s.glosses);
+  // The gloss of the part that the story names, when the line names that
+  // form. A line can name another form (水 for 氵), and then all glosses count.
+  const semantic = semanticGlosses(text);
+  const own = semantic.filter((s) => s.part === part);
+  const glosses = (own.length ? own : semantic).flatMap((s) => s.glosses);
   if (!glosses.length) return { kind: 'no gloss', part, word, glosses };
   const wanted = stemsOf(word);
   const given = stemsOf(glosses.join(' '));

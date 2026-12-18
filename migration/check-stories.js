@@ -10,6 +10,9 @@
  * - meaning: the template stories whose meaning word is not in the gloss of
  *   a semantic part of the Wiktionary line, or whose line glosses no part
  *
+ * It also names the nodes that show parts but have no pair of splits, which
+ * the stroke check cannot see.
+ *
  * A node leaves the list when components/story-checks.json records its
  * verdict: `corrected` (a committed file changed), `kept` (with a reason) or
  * `flagged` (an entry of breakdown-issues.md). The check is done when the list
@@ -89,6 +92,8 @@ function main() {
 
   const listed = { strokes: [], meaning: [] };
   let compared = 0;
+  // The nodes that show parts but have no pair of splits: the check cannot see them.
+  const unpaired = [];
   for (const node of nodes) {
     const count = inputs.strokeCounts[node.c];
     const splits = count === undefined ? null : splitsOf(context, node.c, count);
@@ -97,6 +102,7 @@ function main() {
       const conflicts = splitConflicts(splits.animcjk, splits.mmah);
       if (conflicts.length) listed.strokes.push({ c: node.c, conflicts, texts: [`${splits.set} ${splits.texts[0]}`, `makemeahanzi ${splits.texts[1]}`] });
     }
+    else if (node.levels.some((l) => l.p.length)) unpaired.push(node.c);
     const line = inputs.glyphs[node.c]?.text ?? null;
     for (const story of new Set(node.levels.map((l) => l.t).filter(Boolean))) {
       const found = meaningCheck(story, line);
@@ -118,6 +124,7 @@ function main() {
   if (problems.length) throw new Error(`story-checks.json has ${problems.length} problems:\n  ${problems.join('\n  ')}`);
 
   console.log(`${nodes.length} accepted nodes of ${date}. ${compared} have an AnimCJK and a Make Me a Hanzi split.`);
+  console.log(`${unpaired.length} nodes show parts and have no pair of splits: ${unpaired.join(' ')}`);
   const sections = [];
   for (const [check, rows] of Object.entries(listed)) {
     const pending = rows.filter((r) => !checks[check]?.[r.c]);

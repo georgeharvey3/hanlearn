@@ -68,9 +68,19 @@ describe('meaningCheck', () => {
     });
   });
 
-  it('reads only the word before the part that the template names', () => {
+  it('gives nothing for a story that names two parts', () => {
     const text = 'semantic 几 (“stool”) + semantic 夂 (“foot”)';
     expect(meaningCheck('A foot 夂 and a stool 几 for the meaning.', text)).toBeNull();
+  });
+
+  it('reads the gloss of the part that the story names, when the line names it', () => {
+    const text = 'semantic 彳 (“walk”) + semantic 夂 (“foot”)';
+    expect(meaningCheck('A walk 夂 for the meaning.', text)).toEqual({
+      kind: 'gloss',
+      part: '夂',
+      word: 'A walk',
+      glosses: ['foot'],
+    });
   });
 
   it('gives nothing for a story outside the template', () => {
