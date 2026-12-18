@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 852.
+Gaps: 853.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -486,6 +486,7 @@ Gaps: 852.
 | 1 | sound far | 沮 | 且 | jǔ vs qiě | 沮 |
 | 1 | sound far | 治 | 台 | zhì vs tái | 治 |
 | 1 | sound far | 況 | 兄 | kuàng vs xiōng | 況 |
+| 1 | sound far | 泄 | 世 | xiè vs shì | 泄 |
 | 1 | sound far | 泊 | 白 | pō vs bái | 泊 |
 | 1 | sound far | 泰 | 大 | tài vs dà | 泰 |
 | 1 | sound far | 泼 | 发 | pō vs fā | 泼 |

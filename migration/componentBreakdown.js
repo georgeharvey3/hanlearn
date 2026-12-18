@@ -763,11 +763,19 @@ function wordCharsOf(words) {
  */
 function cedictTradOf(words) {
   const out = {};
+  // A character that is its own traditional form too (僵 of 僵 and 殭, 干 of
+  // 干 and 乾) took over another character in a merge: it keeps its origin.
+  const own = new Set();
   for (const word of words) {
-    if ([...word.simp].length !== 1 || word.simp === word.trad) continue;
+    if ([...word.simp].length !== 1) continue;
+    if (word.simp === word.trad) {
+      own.add(word.simp);
+      continue;
+    }
     const list = (out[word.simp] ??= []);
     if (!list.includes(word.trad)) list.push(word.trad);
   }
+  for (const c of own) delete out[c];
   return out;
 }
 

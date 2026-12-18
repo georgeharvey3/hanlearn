@@ -926,5 +926,14 @@ describe('cedictTradOf', () => {
     ];
     expect(cedictTradOf(words)).toEqual({ 发: ['發', '髮'], 鸡: ['雞'] });
   });
+
+  it('gives no traditional form to a character that is its own traditional form too', () => {
+    // 僵 took over 殭 in a merge, and keeps an origin of its own.
+    const words = [
+      { simp: '僵', trad: '僵', meaning: 'rigid' },
+      { simp: '僵', trad: '殭', meaning: 'dead body' },
+    ];
+    expect(cedictTradOf(words)).toEqual({});
+  });
 });
 
