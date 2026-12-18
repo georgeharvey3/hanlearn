@@ -62,6 +62,39 @@ const RIVALS =
  */
 function originOf(char, src, seen = new Set(), asPart = false) {
   if (seen.has(char)) return { kind: 'unknown', source: null, parts: [] };
+  const origin = originFrom(char, src, seen, asPart);
+  const trad = simplifiedTradOf(char, src);
+  if (!trad) return origin;
+  // A simplified form with no Wiktionary text (#699): the parts of the
+  // traditional origin stay, and the type and the story say what it is. The
+  // story of the traditional form names parts that the form does not draw.
+  const { storyMissing, ...rest } = origin;
+  return { ...rest, simplified: true, simplifiedFrom: trad, story: `Simplified from ${trad}.` };
+}
+
+/**
+ * The traditional form of a simplified form with no Wiktionary text, from
+ * CC-CEDICT (#699), or undefined. An override, a loan and a side form keep
+ * their origin. Of two or more forms, the one that Wiktionary redirects to
+ * comes first, in its order (仅: 僅, not 奴; 尽: 盡, not 儘), then the one of an
+ * HSK word. A form built from
+ * the character is no traditional form of it (从 of 從).
+ */
+function simplifiedTradOf(char, src) {
+  const forms = (src.cedictTrad?.[char] ?? []).filter((t) => t !== char);
+  if (!forms.length || hasOverride(char, src) || formOf(char) !== char) return undefined;
+  if (src.loans[char] || src.loanTrad[char]) return undefined;
+  const g = src.glyphs[char];
+  if (g && (g.liushu?.length || (g.text ?? '').trim())) return undefined;
+  const trad =
+    (g?.redirects ?? []).find((r) => forms.includes(r)) ??
+    forms.find((t) => src.tradForms[char]?.has(t)) ??
+    forms[0];
+  return src.quiet || !builtFrom(trad, char, src) ? trad : undefined;
+}
+
+/** The origin of one character, before the simplified rule of originOf. */
+function originFrom(char, src, seen, asPart) {
   seen.add(char);
   // Our own overrides (origins.json) correct Make Me a Hanzi, so they apply
   // only where Wiktionary has no type tag: a tagged reading is better (務:
@@ -101,14 +134,20 @@ function originOf(char, src, seen = new Set(), asPart = false) {
   // 國 (囗 + 或), 廾 to 拱 (扌 + 共, 共 = 廾 + 口). Such a character is the
   // older one, and keeps an origin of its own. One such target is enough: 从
   // also redirects to 叢.
-  const redirects = !g
+  const cedict = simplifiedTradOf(char, src);
+  // On an entry with no text, a redirect can point to a variant or to one
+  // sense (閻 → 豔), not to a traditional form. With CC-CEDICT given, such a
+  // redirect counts only when an HSK word pairs the two (#699).
+  const redirects = cedict
+    ? [cedict]
+    : !g
     ? []
     : g.section
       ? own
         ? []
         : (g.redirects ?? []).filter((r) => src.tradForms[char]?.has(r))
       : g.liushu?.length === 0 && !g.text
-        ? (g.redirects ?? []).filter((r) => r !== char)
+        ? (g.redirects ?? []).filter((r) => r !== char && (!src.cedictTrad || src.tradForms[char]?.has(r)))
         : [];
   const redirect =
     src.quiet || !redirects.some((r) => builtFrom(r, char, src)) ? redirects[0] : undefined;
@@ -582,7 +621,8 @@ function asWrittenFor(child, parent, src) {
   child.kind = origin.kind === 'compound' ? 'fused' : origin.kind;
   if (origin.kind === 'compound') child.fusedFrom = 'compound';
   child.source = origin.source;
-  child.story = ownStory(form, src) ?? (src.finalGate ? undefined : origin.story);
+  child.simplified = origin.simplified;
+  child.story = ownStory(form, src) ?? (src.finalGate && !origin.simplified ? undefined : origin.story);
   // The drawn form reads as itself (关 guān), not as the named form (絲 sī):
   // only a sound part shows pinyin, the sound of the named form.
   child.y = child.role === 'sound' ? src.pinyinOf(form)[0] : undefined;
@@ -599,7 +639,10 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   const origin = originOf(char, src, new Set(), role !== null);
   // The stories file comes first, for every type (#618). After the final gate
   // of the review pass, it is the only source of a story.
-  const story = ownStory(char, src) ?? (src.finalGate ? undefined : origin.story);
+  // The template story of a simplified form is no prose of a source: it
+  // stays after the final gate too.
+  const own = ownStory(char, src);
+  const story = own ?? (src.finalGate && !origin.simplified ? undefined : origin.story);
   const parent = path[path.length - 1];
   const node = {
     c: char,
@@ -612,6 +655,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     source: origin.source,
     note: origin.note,
     simplifiedFrom: origin.simplifiedFrom,
+    simplified: origin.simplified,
     // The origin has a sound part, even when a simplification took it away (汉).
     phonetic: origin.phonetic || (origin.parts ?? []).some((p) => p.role === 'sound') || undefined,
     // Wiktionary and Make Me a Hanzi disagree on the type, and the stories
@@ -775,7 +819,24 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   }
   parts.sort((a, b) => a.s[0] - b.s[0]);
   node.parts = parts;
+  if (origin.simplified && own === undefined) node.story = simplifiedStory(origin.simplifiedFrom, parts, src);
   return node;
+}
+
+/**
+ * The template story of a simplified form with no Wiktionary text (#699):
+ * "Simplified from 撥: 发 replaces 發." A drawn part replaces a part of the
+ * traditional origin only when a source pairs the two: a one-character
+ * CC-CEDICT entry, or a Wiktionary simplification or redirect. No source
+ * pairs 冫 with 氵, so 决 is only "Simplified from 決."
+ */
+function simplifiedStory(trad, parts, src) {
+  const paired = (simp, old) => src.simpOf[old] === simp || (src.cedictTrad?.[simp] ?? []).includes(old);
+  const replaced = parts
+    .map((p) => [p.c, p.named ?? p.writtenFor])
+    .filter(([simp, old]) => simp && old && simp !== old && paired(simp, old))
+    .map(([simp, old]) => `${simp} replaces ${old}`);
+  return `Simplified from ${trad}${replaced.length ? `: ${replaced.join(' and ')}` : ''}.`;
 }
 
 /**
@@ -881,6 +942,7 @@ const TYPE_OF_KIND = {
 function typeOf(node) {
   // A fused part keeps the type of its origin: 共 is an ideogrammic compound,
   // though its modern form no longer shows the parts.
+  if (node.simplified) return 'simplified';
   const kind = node.kind === 'fused' && node.fusedFrom ? node.fusedFrom : node.kind;
   if (kind === 'compound') {
     const sound = (node.parts ?? []).some((p) => p.role === 'sound' && p.c);
@@ -948,6 +1010,7 @@ function sourcesOf({
   strokeCounts,
   medians = {},
   tradForms = {},
+  cedictTrad = null,
   inOrigin = {},
   byForm = {},
   reviewedOrigins = new Set(),
@@ -1008,6 +1071,7 @@ function sourcesOf({
     simplificationGaps: [],
     simpOf,
     tradForms,
+    cedictTrad,
     variantForms,
     medians,
     pinyinOf: (c) => {

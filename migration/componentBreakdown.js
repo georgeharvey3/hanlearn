@@ -756,6 +756,29 @@ function wordCharsOf(words) {
   return chars;
 }
 
+/**
+ * The traditional forms of each simplified character, from the one-character
+ * CC-CEDICT entries whose two forms differ (发: 發 and 髮). A simplified form
+ * with no Wiktionary text takes its type and its story from this pair (#699).
+ */
+function cedictTradOf(words) {
+  const out = {};
+  // A character that is its own traditional form too (僵 of 僵 and 殭, 干 of
+  // 干 and 乾) took over another character in a merge: it keeps its origin.
+  const own = new Set();
+  for (const word of words) {
+    if ([...word.simp].length !== 1) continue;
+    if (word.simp === word.trad) {
+      own.add(word.simp);
+      continue;
+    }
+    const list = (out[word.simp] ??= []);
+    if (!list.includes(word.trad)) list.push(word.trad);
+  }
+  for (const c of own) delete out[c];
+  return out;
+}
+
 /** The name of the breakdown file of a character: its code point in hex, "7919" for 礙. */
 const breakdownFileName = (char) => char.codePointAt(0).toString(16);
 
@@ -837,6 +860,7 @@ function buildBreakdowns({
   stories,
   medians,
   tradForms = {},
+  cedictTrad = {},
   words,
   finalGate = false,
   record = {},
@@ -883,6 +907,7 @@ function buildBreakdowns({
   const trees = buildMeaningTrees({
     index,
     tradForms,
+    cedictTrad,
     glyphs,
     entries,
     loans,
@@ -1192,4 +1217,5 @@ module.exports = {
   textsOf,
   wiktionaryComposition,
   wordCharsOf,
+  cedictTradOf,
 };

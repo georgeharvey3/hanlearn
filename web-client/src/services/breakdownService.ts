@@ -21,7 +21,8 @@ export type OriginType =
   | 'pictophonetic'
   | 'loan'
   | 'contested'
-  | 'unclear';
+  | 'unclear'
+  | 'simplified';
 
 /** One part, as the app reads it. */
 export interface BreakdownPart {

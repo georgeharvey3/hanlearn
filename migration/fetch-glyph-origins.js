@@ -13,7 +13,10 @@
  * traditional forms that a simplified character's entry points to. `text` is the start of the
  * etymology text, where Wiktionary puts the glyph origin.
  *
- * Usage: node migration/fetch-glyph-origins.js [--resume]
+ * Usage: node migration/fetch-glyph-origins.js [--resume] [--chars 娛变寉]
+ *
+ * --chars fetches only the characters given, again, and keeps every other
+ * entry (#699). Then run fetch-glyph-sections.js with the same --chars.
  */
 const fs = require('fs');
 const path = require('path');
@@ -35,8 +38,11 @@ for (const f of fs.readdirSync(BREAKDOWNS).filter((name) => /^[0-9a-f]+\.json$/.
   walk(JSON.parse(fs.readFileSync(path.join(BREAKDOWNS, f), 'utf8')));
 }
 
+const at = process.argv.indexOf('--chars');
+const only = at > 0 ? Array.from(process.argv[at + 1] ?? '') : null;
+
 const previous =
-  process.argv.includes('--resume') && fs.existsSync(OUT)
+  (only || process.argv.includes('--resume')) && fs.existsSync(OUT)
     ? JSON.parse(fs.readFileSync(OUT, 'utf8')).glyphs
     : {};
 
@@ -47,9 +53,10 @@ const urlOf = (c) => {
 
 async function glyphOf(c) {
   for (let attempt = 0; attempt < 3; attempt++) {
-    const res = await fetch(urlOf(c), { headers: { 'User-Agent': 'hanlearn-build' } });
-    if (res.status === 404) return null;
-    if (!res.ok) {
+    // A dropped connection is retried like a failed response.
+    const res = await fetch(urlOf(c), { headers: { 'User-Agent': 'hanlearn-build' } }).catch(() => null);
+    if (res?.status === 404) return null;
+    if (!res?.ok) {
       await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
       continue;
     }
@@ -59,7 +66,9 @@ async function glyphOf(c) {
     let text = '';
     const redirects = new Set();
     for (const e of lines) {
-      if (e.pos === 'soft-redirect') for (const r of e.redirects ?? []) redirects.add(r);
+      // A redirect can sit on an entry of any part of speech: kaikki.org gives
+      // 变 a "character" entry that redirects to 變 (#699).
+      for (const r of e.redirects ?? []) if (r !== c) redirects.add(r);
       for (const t of e.etymology_templates ?? []) {
         if (t.name === 'liushu' && t.args?.['1']) liushu.add(t.args['1']);
         if (t.name === 'categorize' && t.args?.['2'] === 'Han jiajie') loan = true;
@@ -80,7 +89,7 @@ async function main() {
   const glyphs = { ...previous };
   // An entry with no glyph data is fetched again: the first run kept no redirects.
   const empty = (g) => !g || (!g.text && !g.liushu.length && !g.redirects);
-  const todo = [...chars].filter((c) => !(c in glyphs) || empty(glyphs[c]));
+  const todo = only ?? [...chars].filter((c) => !(c in glyphs) || empty(glyphs[c]));
   let done = 0;
   const workers = Array.from({ length: 4 }, async () => {
     while (todo.length) {

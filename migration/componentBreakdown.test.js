@@ -14,6 +14,7 @@ import {
   strokeOrder,
   wiktionaryComposition,
   wordCharsOf,
+  cedictTradOf,
 } from './componentBreakdown';
 import { endsOf } from './strokeMedians';
 import { STORY_WORDS, VERDICTS, storyWords } from './meaningReview';
@@ -306,6 +307,37 @@ describe('the meaning tree of buildBreakdowns', () => {
     expect(shape(tree.p)).toBe('又(empty) 鸟(meaning)');
     // The traditional origin has a sound part, though the simplification took it away.
     expect(tree.k).toBe('pictophonetic');
+  });
+
+  describe('a simplified form with no Wiktionary text (#699)', () => {
+    // Recorded entries of wiktionary-glyphs.json.
+    const simplified = {
+      ...glyphs,
+      拨: glyph([], ''),
+      撥: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *paːd): semantic 手 (“hand”) + phonetic 發 (OC *pad).'),
+      发: { ...glyph([], 'Simplified from 發 in the 1956 Chinese Character Simplification Scheme by the People\'s Republic of China.'), redirects: ['發', '髮'], section: true },
+      發: glyph(['p'], 'Pictogram (象形) (OC *pad) — a bow firing an arrow.'),
+      决: glyph([], ''),
+      決: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *kʷeːd, *qʰʷeːd): semantic 氵 + phonetic 夬 (OC *kʷraːds).'),
+    };
+    const cedictTrad = { 拨: ['撥'], 发: ['發', '髮'], 决: ['決'] };
+    const built = (char, options = {}) => file(build([char], { glyphs: simplified, cedictTrad, ...options }), char);
+
+    it('keeps the split of the traditional origin, with the type simplified', () => {
+      const tree = built('拨');
+      expect(shape(tree.p)).toBe('扌(meaning) 发(sound)');
+      expect(tree.k).toBe('simplified');
+    });
+
+    it('names a replaced part that a source pairs, and no other', () => {
+      expect(built('拨').t).toBe('Simplified from 撥: 发 replaces 發.');
+      // No source pairs 冫 with 氵.
+      expect(built('决').t).toBe('Simplified from 決.');
+    });
+
+    it('takes the line of the stories file first', () => {
+      expect(built('决', { stories: { 决: 'Water 氵 breaks through a dyke.' } }).t).toBe('Water 氵 breaks through a dyke.');
+    });
   });
 
   it('does not split a character whose origin Wiktionary gives in two types', () => {
@@ -882,3 +914,26 @@ describe('wiktionaryComposition', () => {
     expect(wiktionaryComposition(gloss('好 (Kangxi radical 38, 6 strokes)'))).toBeNull();
   });
 });
+
+describe('cedictTradOf', () => {
+  it('gives the traditional forms of each simplified one-character entry', () => {
+    const words = [
+      { simp: '发', trad: '發', meaning: 'to send out' },
+      { simp: '发', trad: '髮', meaning: 'hair' },
+      { simp: '曰', trad: '曰', meaning: 'to speak/to say' },
+      { simp: '鸡', trad: '雞', meaning: 'fowl/chicken' },
+      { simp: '朋友', trad: '朋友', meaning: 'friend' },
+    ];
+    expect(cedictTradOf(words)).toEqual({ 发: ['發', '髮'], 鸡: ['雞'] });
+  });
+
+  it('gives no traditional form to a character that is its own traditional form too', () => {
+    // 僵 took over 殭 in a merge, and keeps an origin of its own.
+    const words = [
+      { simp: '僵', trad: '僵', meaning: 'rigid' },
+      { simp: '僵', trad: '殭', meaning: 'dead body' },
+    ];
+    expect(cedictTradOf(words)).toEqual({});
+  });
+});
+
