@@ -246,9 +246,12 @@ async function pagesOf(titles) {
   };
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   for (let attempt = 0; attempt < 5; attempt++) {
-    // A dropped connection is retried like a failed response.
-    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } }).catch(() => null);
-    const body = res ? await res.text() : '';
+    // A dropped or stalled connection is retried like a failed response.
+    const res = await fetch(url, {
+      headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(60000),
+    }).catch(() => null);
+    const body = res ? await res.text().catch(() => '') : '';
     if (res?.ok && body.startsWith('{')) {
       const json = JSON.parse(body);
       if (!json.error) {
