@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { hskCoverage, type HskIndex } from './hskCoverage';
+import { hskCoverage, hskListOf, type HskIndex } from './hskCoverage';
 import { Word } from '../types/models';
 
 const index: HskIndex = {
@@ -76,5 +76,36 @@ describe('hskCoverage', () => {
   it('ignores a word outside HSK', () => {
     const coverage = hskCoverage(index, [word(902, '猫', 'mao1', 2)]);
     expect(coverage.map((c) => c.notAdded)).toEqual([2, 2]);
+  });
+});
+
+describe('hskListOf', () => {
+  it('gives the HSK level of the word with the same id', () => {
+    expect(hskListOf(index, { id: 3, simp: '安静', pinyin: 'an1 jing4' })).toEqual({
+      id: 'hsk-2',
+      name: 'HSK 2',
+    });
+  });
+
+  it('gives the HSK level of a word added by hand: the same characters and pinyin', () => {
+    expect(hskListOf(index, { id: -5, simp: '爱', pinyin: 'ai4' })).toEqual({
+      id: 'hsk-1',
+      name: 'HSK 1',
+    });
+  });
+
+  it('matches by id before the characters and pinyin', () => {
+    expect(hskListOf(index, { id: 4, simp: '爱', pinyin: 'ai4' })).toEqual({
+      id: 'hsk-2',
+      name: 'HSK 2',
+    });
+  });
+
+  it('gives no HSK level to the same characters with another pinyin', () => {
+    expect(hskListOf(index, { id: 901, simp: '好', pinyin: 'hao4' })).toBeNull();
+  });
+
+  it('gives no HSK level to a word outside HSK', () => {
+    expect(hskListOf(index, { id: 902, simp: '猫', pinyin: 'mao1' })).toBeNull();
   });
 });

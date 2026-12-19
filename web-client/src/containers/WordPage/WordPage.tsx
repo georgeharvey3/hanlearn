@@ -13,6 +13,8 @@ import * as wordService from '../../services/wordService';
 import { getEntry, searchWord } from '../../services/dictionaryService';
 import { reportError } from '../../services/errorReporting';
 import { LoadTimeoutError, trackLoad } from '../../services/loadTracker';
+import { loadHskIndex } from '../../services/premadeListService';
+import { HskIndex, hskListOf } from '../../utils/hskCoverage';
 import { isCovered } from '../../utils/wordBank';
 import { hanziOf, isCustomWord } from '../../utils/wordPage';
 import { routes, wordPath } from '../../components/Navigation/navLinks';
@@ -133,6 +135,7 @@ const WordPageBody: React.FC<Props> = ({
   const [charIndex, setCharIndex] = useState(0);
   const [adding, setAdding] = useState(false);
   const [otherReadings, setOtherReadings] = useState<Word[]>([]);
+  const [hskIndex, setHskIndex] = useState<HskIndex | null>(null);
 
   const owned = storeWord ?? readOwned;
   const word = owned ?? entry;
@@ -177,6 +180,20 @@ const WordPageBody: React.FC<Props> = ({
     // The store word ends the load; a later change to it needs no new read.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wordId, userId, authInitialized, attempt]);
+
+  // The HSK index loads beside the word, outside the load that the page waits
+  // on: the page never waits for the chip, and a failed index shows no chip.
+  useEffect(() => {
+    let cancelled = false;
+    loadHskIndex()
+      .then((index) => {
+        if (!cancelled) setHskIndex(index);
+      })
+      .catch((error) => reportError(error, { feature: 'word-page-hsk' }));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // The other entries with the same characters: 行 háng beside 行 xíng.
   const text = word ? word[charSet] : '';
@@ -257,6 +274,7 @@ const WordPageBody: React.FC<Props> = ({
             <WordHeader
               word={word}
               owned={owned}
+              hskLevel={hskIndex && hskListOf(hskIndex, word)?.name}
               charSet={charSet}
               onCharSet={setCharSet}
               onAdd={add}
