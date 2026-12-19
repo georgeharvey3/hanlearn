@@ -74,8 +74,9 @@ export function loadPremadeEntries(listId: string): Promise<Word[]> {
 }
 
 /**
- * The HSK index of the Dashboard's coverage card: one row for each word of
- * the catalogue, much smaller than the list files (#271).
+ * The HSK index of the Dashboard's coverage card and of the HSK level chip of
+ * the word page: one row for each word of the catalogue, much smaller than
+ * the list files (#271, #686).
  */
 export function loadHskIndex(): Promise<HskIndex> {
   if (!hskIndex) {

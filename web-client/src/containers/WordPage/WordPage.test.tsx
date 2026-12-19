@@ -26,6 +26,9 @@ vi.mock('../../services/ttsService', () => ({
   prefetch: vi.fn(),
   stopAll: vi.fn(),
 }));
+vi.mock('../../services/premadeListService', () => ({
+  loadHskIndex: vi.fn(),
+}));
 vi.mock('../../services/errorReporting', () => ({
   reportError: vi.fn(),
 }));
@@ -48,6 +51,9 @@ import { getEntry, searchWord } from '../../services/dictionaryService';
 import { getSegmentedSentence } from '../../services/sentenceService';
 import { breakdownOf } from '../../services/breakdownService';
 import { loadCharData } from '../../utils/charDataLoader';
+import { loadHskIndex } from '../../services/premadeListService';
+import { reportError } from '../../services/errorReporting';
+import { HskIndex } from '../../utils/hskCoverage';
 import { clearReadingLookups } from '../../components/WordPage/useCharacterReadings';
 import { Word } from '../../types/models';
 import { makeDirections } from '../../utils/directions';
@@ -100,6 +106,19 @@ const LOOKUP: Record<string, Word[]> = {
   學習: [studied()],
 };
 
+/** 学习 and 老铁 in HSK 1, 银行 in the top band; 好 hǎo but not hào. */
+const HSK_INDEX: HskIndex = {
+  lists: [
+    { id: 'hsk-1', name: 'HSK 1' },
+    { id: 'hsk-7-9', name: 'HSK 7–9' },
+  ],
+  words: [
+    [101, '学习', 'xue2 xi2', 0],
+    [77, '老铁', 'lao3 tie3', 0],
+    [202, '银行', 'yin2 hang2', 1],
+  ],
+};
+
 const sentenceOf = (target: string): SegmentedSentence => ({
   id: 's1',
   chinese: {
@@ -147,6 +166,7 @@ describe('WordPage', () => {
     vi.mocked(loadCharData).mockImplementation(() => undefined);
     mockedWordService.getUserWord.mockResolvedValue(null);
     mockedWordService.addWordToList.mockResolvedValue(null);
+    vi.mocked(loadHskIndex).mockResolvedValue(HSK_INDEX);
   });
 
   it('shows a word of the learner, its sentence and its progress, with no dictionary entry call', async () => {
@@ -369,5 +389,80 @@ describe('WordPage', () => {
     expect(await screen.findByTestId('character-panel-拉')).toBeInTheDocument();
     // A character with no breakdown shows no switch and no placeholder.
     expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+  });
+
+  describe('HSK level chip', () => {
+    const custom = (pinyin: string) =>
+      studied({ id: -3, simp: '老铁', trad: '老鐵', pinyin, meaning: 'close friend (slang)' });
+
+    it('shows the HSK level of a word of the learner', async () => {
+      renderPage(101, { words: [studied()] });
+
+      expect(await screen.findByText('HSK 1')).toBeInTheDocument();
+    });
+
+    it('shows the top band for an entry that the learner does not have', async () => {
+      renderPage(202, { state: { entry: BANK } });
+
+      expect(await screen.findByText('HSK 7–9')).toBeInTheDocument();
+    });
+
+    it('shows the HSK level of a custom word with the characters and pinyin of an HSK word', async () => {
+      renderPage(-3, { words: [custom('lao3 tie3')] });
+
+      expect(await screen.findByText('HSK 1')).toBeInTheDocument();
+    });
+
+    it('shows no chip for the same characters with another pinyin', async () => {
+      renderPage(-3, { words: [custom('lao3 tie1')] });
+
+      await waitFor(() => expect(loadHskIndex).toHaveBeenCalled());
+      await act(async () => {});
+      expect(screen.queryByText(/^HSK /)).not.toBeInTheDocument();
+    });
+
+    it('shows no chip for a word outside HSK', async () => {
+      renderPage(303, {
+        state: { entry: { ...BANK, id: 303, simp: '猫', trad: '貓', pinyin: 'mao1' } },
+      });
+
+      await waitFor(() => expect(loadHskIndex).toHaveBeenCalled());
+      await act(async () => {});
+      expect(screen.getByRole('heading', { name: '貓' })).toBeInTheDocument();
+      expect(screen.queryByText(/^HSK /)).not.toBeInTheDocument();
+    });
+
+    it('shows the page with no chip while the index loads', async () => {
+      vi.mocked(loadHskIndex).mockReturnValue(new Promise(() => {}));
+      renderPage(101, { words: [studied()] });
+
+      expect(screen.getByRole('heading', { name: '學習' })).toBeInTheDocument();
+      expect(screen.queryByText('HSK 1')).not.toBeInTheDocument();
+    });
+
+    it('shows the page with no chip, and reports the error, when the index fails to load', async () => {
+      const error = new Error('offline');
+      vi.mocked(loadHskIndex).mockRejectedValue(error);
+      renderPage(101, { words: [studied()] });
+
+      await waitFor(() =>
+        expect(reportError).toHaveBeenCalledWith(error, { feature: 'word-page-hsk' }),
+      );
+      expect(screen.getByRole('heading', { name: '學習' })).toBeInTheDocument();
+      expect(screen.queryByText('HSK 1')).not.toBeInTheDocument();
+    });
+
+    it('shows no chip under the cover of a word due soon, and shows it when the cover lifts', async () => {
+      const user = userEvent.setup();
+      renderPage(101, { words: [studied({ due_date: ymd(0) })] });
+
+      await waitFor(() => expect(loadHskIndex).toHaveBeenCalled());
+      await act(async () => {});
+      expect(screen.queryByText('HSK 1')).not.toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: new RegExp(copy.wordBank.showWord) }));
+
+      expect(screen.getByText('HSK 1')).toBeInTheDocument();
+    });
   });
 });
