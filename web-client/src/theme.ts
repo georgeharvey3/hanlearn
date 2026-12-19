@@ -43,6 +43,8 @@ export const colors = {
   borderStrong: '#d6c8b4', // the outline of a control, where a divider is too faint
   // The pale block a widget shows in place of its content while it loads.
   skeleton: '#efe9e1',
+  // A tag with no state, such as the HSK level of a word.
+  neutralSurface: '#efe9e1',
   // A calendar day with no study, and a day ahead.
   blankDay: '#f6f2ec',
 } as const;

@@ -33,11 +33,6 @@ export interface HskLevelCoverage {
 /** One premade list of the HSK index: `hsk-3`, "HSK 3". */
 export type HskList = HskIndex['lists'][number];
 
-/**
- * The key of the second match rule of `findInBank`: the same simplified
- * characters and pinyin. `hskListOf` and `hskCoverage` both match by it, so
- * the chip of the word page and the coverage card never disagree.
- */
 const formKey = (simp: string, pinyin: string) => `${simp} ${pinyin}`;
 
 interface HskLookup {
@@ -45,47 +40,56 @@ interface HskLookup {
   byForm: Map<string, number>;
 }
 
-// The index loads once and never changes, so its maps are built once.
+// `loadHskIndex` keeps one index object in memory, so its maps are built once.
 const lookups = new WeakMap<HskIndex, HskLookup>();
 
 const lookupOf = (index: HskIndex): HskLookup => {
   let lookup = lookups.get(index);
   if (!lookup) {
     lookup = { byId: new Map(), byForm: new Map() };
-    for (const [id, simp, pinyin, list] of index.words) {
-      lookup.byId.set(id, list);
-      lookup.byForm.set(formKey(simp, pinyin), list);
-    }
+    index.words.forEach(([id, simp, pinyin], row) => {
+      lookup!.byId.set(id, row);
+      lookup!.byForm.set(formKey(simp, pinyin), row);
+    });
     lookups.set(index, lookup);
   }
   return lookup;
 };
 
 /**
- * The HSK level of one word: the list of the HSK word with the same id, or
- * else with the same simplified characters and pinyin. Null for a word
- * outside HSK. See "HSK level" in CONTEXT.md.
+ * The HSK word that a word matches, as its row in the index, by the rule of
+ * `findInBank`: the same id, or else the same simplified characters and
+ * pinyin. `hskLevelOf` and `hskCoverage` both match by it, so the chip of the
+ * word page and the coverage card never disagree.
  */
-export function hskListOf(
+const hskRowOf = (index: HskIndex, word: Pick<Word, 'id' | 'simp' | 'pinyin'>): number | null => {
+  const { byId, byForm } = lookupOf(index);
+  return byId.get(word.id) ?? byForm.get(formKey(word.simp, word.pinyin)) ?? null;
+};
+
+/**
+ * The HSK level of one word: the HSK list of the word that it matches. Null
+ * for a word outside HSK. See "HSK level" in CONTEXT.md.
+ */
+export function hskLevelOf(
   index: HskIndex,
   word: Pick<Word, 'id' | 'simp' | 'pinyin'>,
 ): HskList | null {
-  const { byId, byForm } = lookupOf(index);
-  const list = byId.get(word.id) ?? byForm.get(formKey(word.simp, word.pinyin));
-  return list === undefined ? null : index.lists[list];
+  const row = hskRowOf(index, word);
+  return row === null ? null : index.lists[index.words[row][3]];
 }
 
 /**
- * The coverage of each HSK level, in the order of the index. A collection
- * word matches an HSK word by the rule of `findInBank`: the same id, or the
- * same simplified characters and pinyin. So a word added by hand counts.
+ * The coverage of each HSK level, in the order of the index. Each collection
+ * word counts at the HSK word that it matches (`hskRowOf`), so a word added
+ * by hand counts. When two words match one HSK word, the one with its id
+ * counts.
  */
 export function hskCoverage(index: HskIndex, words: Word[]): HskLevelCoverage[] {
-  const byId = new Map<number, Word>();
-  const byForm = new Map<string, Word>();
+  const held = new Map<number, Word>();
   for (const word of words) {
-    byId.set(word.id, word);
-    byForm.set(formKey(word.simp, word.pinyin), word);
+    const row = hskRowOf(index, word);
+    if (row !== null && (!held.has(row) || index.words[row][0] === word.id)) held.set(row, word);
   }
 
   const coverage = index.lists.map((list) => ({
@@ -96,12 +100,12 @@ export function hskCoverage(index: HskIndex, words: Word[]): HskLevelCoverage[] 
     levels: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } as Record<number, number>,
   }));
 
-  for (const [id, simp, pinyin, list] of index.words) {
-    const row = coverage[list];
-    row.total += 1;
-    const held = byId.get(id) ?? byForm.get(formKey(simp, pinyin));
-    if (held) row.levels[held.level ?? 1] += 1;
-    else row.notAdded += 1;
-  }
+  index.words.forEach(([, , , list], row) => {
+    const level = coverage[list];
+    level.total += 1;
+    const word = held.get(row);
+    if (word) level.levels[word.level ?? 1] += 1;
+    else level.notAdded += 1;
+  });
   return coverage;
 }

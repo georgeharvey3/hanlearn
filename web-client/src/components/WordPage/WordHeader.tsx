@@ -7,6 +7,7 @@ import VolumeUpOutlinedIcon from '@mui/icons-material/VolumeUpOutlined';
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
 import { Word } from '../../types/models';
+import { HskList } from '../../utils/hskCoverage';
 import { formatPinyin } from '../../utils/pinyinMarks';
 import { isCustomWord, sensesOf } from '../../utils/wordPage';
 import { hanziSx } from '../Test/Study/parts';
@@ -80,7 +81,7 @@ const OwnWordTag: React.FC = () => (
  * The HSK level of the word, beside its pinyin: the name of its HSK list, as
  * the index gives it. It has no action.
  */
-const HskLevelChip: React.FC<{ name: string }> = ({ name }) => (
+const HskLevelChip: React.FC<{ level: HskList }> = ({ level }) => (
   <Box
     component="span"
     sx={{
@@ -90,7 +91,7 @@ const HskLevelChip: React.FC<{ name: string }> = ({ name }) => (
       px: 1,
       ml: 1,
       borderRadius: '11px',
-      bgcolor: colors.skeleton,
+      bgcolor: colors.neutralSurface,
       color: colors.textSecondary,
       fontFamily: fonts.body,
       fontSize: 12,
@@ -99,7 +100,7 @@ const HskLevelChip: React.FC<{ name: string }> = ({ name }) => (
       whiteSpace: 'nowrap',
     }}
   >
-    {name}
+    {level.name}
   </Box>
 );
 
@@ -153,8 +154,8 @@ interface Props {
   word: Word;
   /** The learner's word, or null when the learner does not have the entry. */
   owned: Word | null;
-  /** The name of the word's HSK list, `HSK 3`; none for a word outside HSK or before the index loads. */
-  hskLevel?: string | null;
+  /** The HSK level of the word; none outside HSK, or before the index loads. */
+  hskLevel?: HskList | null;
   charSet: CharSet;
   onCharSet: (set: CharSet) => void;
   onAdd: () => void;
@@ -165,7 +166,8 @@ interface Props {
 
 /**
  * The top of the word page: the hanzi, the pinyin with the HSK level, the
- * meaning that the learner studies, play, and Add for an entry that the learner does not have.
+ * meaning that the learner studies, play, and Add for an entry that the
+ * learner does not have.
  */
 const WordHeader: React.FC<Props> = ({
   word,
@@ -191,7 +193,7 @@ const WordHeader: React.FC<Props> = ({
           <Box sx={{ fontSize: 17, fontWeight: 600, color: colors.primaryDark }}>
             <span lang="zh-Latn">{formatPinyin(word.pinyin)}</span>
             {isCustomWord(word) && <OwnWordTag />}
-            {hskLevel && <HskLevelChip name={hskLevel} />}
+            {hskLevel && <HskLevelChip level={hskLevel} />}
           </Box>
           <Box
             sx={{

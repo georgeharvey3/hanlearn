@@ -14,7 +14,7 @@ import { getEntry, searchWord } from '../../services/dictionaryService';
 import { reportError } from '../../services/errorReporting';
 import { LoadTimeoutError, trackLoad } from '../../services/loadTracker';
 import { loadHskIndex } from '../../services/premadeListService';
-import { HskIndex, hskListOf } from '../../utils/hskCoverage';
+import { HskIndex, hskLevelOf } from '../../utils/hskCoverage';
 import { isCovered } from '../../utils/wordBank';
 import { hanziOf, isCustomWord } from '../../utils/wordPage';
 import { routes, wordPath } from '../../components/Navigation/navLinks';
@@ -274,7 +274,7 @@ const WordPageBody: React.FC<Props> = ({
             <WordHeader
               word={word}
               owned={owned}
-              hskLevel={hskIndex && hskListOf(hskIndex, word)?.name}
+              hskLevel={hskIndex && hskLevelOf(hskIndex, word)}
               charSet={charSet}
               onCharSet={setCharSet}
               onAdd={add}
