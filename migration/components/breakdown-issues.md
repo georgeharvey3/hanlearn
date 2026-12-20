@@ -124,8 +124,15 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 - **A simplified form with no Wiktionary text.** Found by batch 4. The
   Wiktionary entry of a simplified form is empty, and the node takes the
   story of its traditional form, with no committed file that links the two:
-  带 条 诸 贞 规 间 贱 黾 齿 聂 镸. Flagged. Possible build correction: read
-  the traditional form from CC-CEDICT, as the side forms read `formOf`.
+  带 条 诸 贞 规 间 贱 黾 齿 聂 镸. Flagged. Status (#699): build
+  correction. Such a node takes its traditional form from CC-CEDICT, keeps
+  the split of the traditional origin, and gets the type "simplified" and the
+  story "Simplified from X." A replaced part is named only when CC-CEDICT or
+  Wiktionary pairs the two forms. A character that CC-CEDICT also gives as
+  its own traditional form (僵, 丰) keeps its origin. The 378 nodes with the
+  template story and no line in `stories.json` wait for a review batch.
+  A simplified form whose entry has a "Simplified from" note (将 责 签) still
+  takes the story of its traditional form.
 - **A collapsed leaf shows the type ideographic.** Found by batch 4. A
   compound node that a tree draws as one part, with no parts of its own,
   shows the type ideographic, because `typeOf` finds no sound part: 唯 材
