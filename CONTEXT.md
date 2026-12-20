@@ -101,6 +101,8 @@ A tap puts it into the search field. Do not call it a "suggestion", a
 
 The **HSK coverage** of one HSK level is how the words of that level split across the learner's whole collection: the words not added, and the words at each level from 1 to 5. It has no threshold and no single percent. A word that the learner added by hand counts the same as one from a premade list. Each HSK word is in exactly one HSK level, so no word counts twice.
 
+The **HSK level** of a word is the HSK 3.0 list that holds it: HSK 1 to HSK 6, or HSK 7–9. A word matches an HSK word by the same dictionary entry, or by the same simplified characters and pinyin, so a word added by hand has the HSK level of its entry. A word outside the HSK lists has no HSK level. Always write "HSK level" in full: a bare **level** is the band of an interval.
+
 ## Stability, difficulty and interval
 
 FSRS schedules the reviews. It holds two numbers for the memory of one
