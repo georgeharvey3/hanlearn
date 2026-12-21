@@ -32,9 +32,15 @@ describe('isTransientError', () => {
     ['a plain bug', new Error('Cannot read properties of undefined')],
     [
       'a Firestore lite request the server refused',
-      firestoreError('permission-denied', 'Request failed with error: Missing or insufficient permissions.'),
+      firestoreError(
+        'permission-denied',
+        'Request failed with error: Missing or insufficient permissions.',
+      ),
     ],
-    ['a Firestore lite server error', firestoreError('unknown', 'Request failed with error: Bad Gateway')],
+    [
+      'a Firestore lite server error',
+      firestoreError('unknown', 'Request failed with error: Bad Gateway'),
+    ],
     ['a string', 'Load failed'],
     ['null', null],
   ])('is false for %s', (_, error) => {
