@@ -213,6 +213,23 @@ this file before batch 2. Batches after the pilot have 500 nodes. A session
 can split a batch between reviewers that write no committed file, then apply
 their changes in one place.
 
+## The story check
+
+Batches 7, 8 and 9 did not open the pictures, and their template stories
+took the meaning word from earlier stories (#698). Run
+`node migration/check-stories.js --date 2026-12-18` to list the accepted
+nodes of that date that need a second look:
+
+- strokes: the nodes whose AnimCJK split and Make Me a Hanzi split disagree
+  (rule 17);
+- meaning: the template stories whose meaning word is not in the Wiktionary
+  gloss of the semantic part, or whose line glosses no part.
+
+Record the verdict of each listed node in `story-checks.json`: `corrected`,
+`kept` or `flagged`, with a reason. A corrected or flagged node goes through
+`review-meanings.js --chars` and `--done` again. The check is done when the
+script lists no pending node.
+
 ## The final gate
 
 The last pull request of the pass sets `FINAL_GATE` to `true` in

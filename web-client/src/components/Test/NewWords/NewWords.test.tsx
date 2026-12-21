@@ -20,6 +20,7 @@ vi.mock('../../../utils/charDataLoader', () => ({
 }));
 vi.mock('../../../services/sentenceService', () => ({ getSegmentedSentence: vi.fn() }));
 vi.mock('../../../services/errorReporting', () => ({ reportError: vi.fn() }));
+vi.mock('../../../utils/soundEffects', () => ({ playSuccess: vi.fn() }));
 vi.mock('../../../services/ttsService', () => ({
   speak: vi.fn(),
   prefetch: vi.fn(),
@@ -38,6 +39,7 @@ import { Breakdown, breakdownOf } from '../../../services/breakdownService';
 import { loadCharData } from '../../../utils/charDataLoader';
 import { getSegmentedSentence } from '../../../services/sentenceService';
 import * as ttsService from '../../../services/ttsService';
+import { playSuccess } from '../../../utils/soundEffects';
 import { clearCharacterGlossCache } from '../ComponentReview/glossCache';
 import { copy } from '../../../copy';
 
@@ -391,6 +393,7 @@ describe('NewWords — Speak', () => {
 
     expect(screen.getByText('Heard')).toBeInTheDocument();
     expect(screen.getByText('Well said')).toBeInTheDocument();
+    expect(playSuccess).toHaveBeenCalledTimes(1);
   });
 
   it('says "Check the tones" when only a tone is wrong', async () => {
@@ -406,6 +409,7 @@ describe('NewWords — Speak', () => {
 
     expect(screen.getByText('Check the tones')).toBeInTheDocument();
     expect(screen.getByText('náo')).toBeInTheDocument();
+    expect(playSuccess).not.toHaveBeenCalled();
   });
 
   it('says it heard nothing when the recognizer ends without a result', async () => {
@@ -444,7 +448,10 @@ describe('NewWords — Write', () => {
 
     expect(screen.getByRole('img', { name: 'Trace 电 here' })).toBeInTheDocument();
 
+    expect(playSuccess).not.toHaveBeenCalled();
     act(() => completeTrace());
+    // Each traced character plays the success sound as it flashes.
+    expect(playSuccess).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('img', { name: 'Trace 电 here' })).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1000));
     expect(screen.getByRole('img', { name: 'Trace 脑 here' })).toBeInTheDocument();
@@ -452,6 +459,7 @@ describe('NewWords — Write', () => {
     act(() => completeTrace());
     act(() => vi.advanceTimersByTime(1000));
     expect(screen.getByText('Traced')).toBeInTheDocument();
+    expect(playSuccess).toHaveBeenCalledTimes(2);
 
     await user.click(screen.getByRole('button', { name: 'Next word' }));
     expect(screen.getByText('2 / 2')).toBeInTheDocument();

@@ -22,10 +22,21 @@ const NETWORK_MESSAGES = [
   /network request failed/i,
 ];
 
+// The Firestore lite SDK wraps a fetch that never got a response in a
+// FirestoreError with code 'unknown', and builds its message from the missing
+// status text: "Request failed with error: undefined" (Sentry HANLEARN-J).
+// A real HTTP error carries the server's message or status text instead.
+const FIRESTORE_LITE_DROPPED = /^Request failed with error: undefined$/;
+
+function isFirestoreLiteDropped(code: unknown, message: unknown): boolean {
+  return code === 'unknown' && typeof message === 'string' && FIRESTORE_LITE_DROPPED.test(message);
+}
+
 export function isTransientError(error: unknown): boolean {
   if (typeof error !== 'object' || error === null) return false;
   const { code, message } = error as { code?: unknown; message?: unknown };
   if (typeof code === 'string' && TRANSIENT_CODES.has(code)) return true;
+  if (isFirestoreLiteDropped(code, message)) return true;
   return typeof message === 'string' && NETWORK_MESSAGES.some((pattern) => pattern.test(message));
 }
 

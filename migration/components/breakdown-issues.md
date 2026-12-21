@@ -124,8 +124,15 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 - **A simplified form with no Wiktionary text.** Found by batch 4. The
   Wiktionary entry of a simplified form is empty, and the node takes the
   story of its traditional form, with no committed file that links the two:
-  带 条 诸 贞 规 间 贱 黾 齿 聂 镸. Flagged. Possible build correction: read
-  the traditional form from CC-CEDICT, as the side forms read `formOf`.
+  带 条 诸 贞 规 间 贱 黾 齿 聂 镸. Flagged. Status (#699): build
+  correction. Such a node takes its traditional form from CC-CEDICT, keeps
+  the split of the traditional origin, and gets the type "simplified" and the
+  story "Simplified from X." A replaced part is named only when CC-CEDICT or
+  Wiktionary pairs the two forms. A character that CC-CEDICT also gives as
+  its own traditional form (僵, 丰) keeps its origin. The 378 nodes with the
+  template story and no line in `stories.json` wait for a review batch.
+  A simplified form whose entry has a "Simplified from" note (将 责 签) still
+  takes the story of its traditional form.
 - **A collapsed leaf shows the type ideographic.** Found by batch 4. A
   compound node that a tree draws as one part, with no parts of its own,
   shows the type ideographic, because `typeOf` finds no sound part: 唯 材
@@ -150,6 +157,26 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   pinyin of these parts.
 
 ## Entries
+
+### Story check flags (#698)
+
+The check of the stories of batches 7-9 (`node migration/check-stories.js --date 2026-12-18`). Each node is flagged in `reviews.json` and in `story-checks.json`.
+
+- **鄰:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **防:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **附:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **陸:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **隕:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A mound". Pattern "The origin names only the side form 阝".
+- **屏:** Wiktionary: "semantic 尸 + phonetic 并", with no gloss. Make Me a Hanzi names another part: "semantic 户, door". The story says "A body".
+- **屢:** Wiktionary: "semantic 尸 + phonetic 婁", with no gloss. The story says "A body"; no source says how a body gives "often".
+- **層:** Wiktionary: "semantic 尸 + phonetic 曾", with no gloss. The story says "A body", from the label of 尸; no source says why a body means a storey, and none gives 尸 another sense here.
+- **形:** Wiktionary: "phonetic 井 + semantic 彡", with no gloss. 彡 is hair, ornament or light rays, and no source says which one 形 (form) takes. Make Me a Hanzi: "Sunlight 彡 streaming through a window".
+- **影:** Wiktionary: "phonetic 景 + semantic 彡. The original meaning is \"shadow\"", with no gloss of 彡. The entry of 彡 relates 影 to "ornament"; Make Me a Hanzi says "sunlight". No source decides.
+- **郊:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **階:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **際:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **障:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
+- **險:** Wiktionary names the side form 阝 with no gloss, and the part shows "mound or town". The story says "A hill". Pattern "The origin names only the side form 阝".
 
 ### Batch 9 flags (#629)
 

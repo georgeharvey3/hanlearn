@@ -292,6 +292,10 @@ export const copy = {
         label: 'Origin unclear',
         explain: 'Nobody knows its origin.',
       },
+      simplified: {
+        label: 'Simplified',
+        explain: 'A simpler form of a traditional character.',
+      },
     },
     backTo: (part: string) => `‹ Back to ${part}`,
     startAgain: 'Start again',

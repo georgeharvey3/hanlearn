@@ -8,6 +8,7 @@ import { copy } from '../../../copy';
 import { colors } from '../../../theme';
 import { loadCharData, onCharDataError } from '../../../utils/charDataLoader';
 import { parseMeanings } from '../../../utils/meaningUtils';
+import { playSuccess } from '../../../utils/soundEffects';
 import { Word } from '../../../types/models';
 
 const TRACE_SIZE = 260;
@@ -47,6 +48,7 @@ const TraceBox: React.FC<{ char: string; onDone: () => void }> = ({ char, onDone
       // learner sees the whole character before the next one replaces it.
       writer.quiz({
         onComplete: () => {
+          playSuccess();
           timer = setTimeout(() => done.current(), FLASH_MS);
         },
       });

@@ -37,6 +37,7 @@ vi.mock('../../services/wordService', async () => {
 });
 vi.mock('../../services/analyticsService', () => ({ trackFeatureUsage: vi.fn() }));
 vi.mock('../../services/errorReporting', () => ({ reportError: vi.fn() }));
+vi.mock('../../utils/soundEffects', () => ({ playSuccess: vi.fn() }));
 // The real conversion, which a test can hold back to type during it.
 vi.mock('../../utils/charSet', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../utils/charSet')>();
@@ -51,6 +52,7 @@ import { saveGrade } from '../../services/sentencePracticeService';
 import { forgetPendingSentenceFiles, getSegmentedSentence } from '../../services/sentenceService';
 import { LOAD_SLOW_MS, LOAD_TIMEOUT_MS } from '../../services/loadTracker';
 import { toCharSet } from '../../utils/charSet';
+import { playSuccess } from '../../utils/soundEffects';
 import * as ttsService from '../../services/ttsService';
 import { searchWord } from '../../services/dictionaryService';
 import { addWordToList } from '../../services/wordService';
@@ -183,6 +185,7 @@ function renderTab(
 beforeEach(() => {
   localStorage.clear();
   vi.mocked(saveGrade).mockClear();
+  vi.mocked(playSuccess).mockClear();
   vi.mocked(ttsService.speak).mockClear();
   vi.mocked(ttsService.prefetch).mockClear();
   vi.mocked(getSegmentedSentence).mockImplementation(async (simp, _charSet, id) =>
@@ -349,6 +352,18 @@ describe('the Comprehend tab', () => {
     expect(saveGrade).toHaveBeenCalledTimes(1);
     expect(saveGrade).toHaveBeenCalledWith('user-1', expect.objectContaining({ grade: 'wrong' }));
     expect(screen.getByRole('status')).toHaveTextContent('Wrong');
+    expect(playSuccess).not.toHaveBeenCalled();
+  });
+
+  it('plays the success sound on a right pick', async () => {
+    const user = userEvent.setup();
+    setQueue([STUDY]);
+    renderTab('comprehend', false);
+
+    await user.click(await screen.findByRole('button', { name: 'I 学习 Chinese.' }));
+
+    expect(saveGrade).toHaveBeenCalledWith('user-1', expect.objectContaining({ grade: 'right' }));
+    expect(playSuccess).toHaveBeenCalledTimes(1);
   });
 
   it('offers no report of a single option', async () => {
@@ -525,6 +540,8 @@ describe('the Compose tab', () => {
       }),
     );
 
+    expect(playSuccess).toHaveBeenCalledTimes(1);
+
     await user.click(screen.getByRole('button', { name: 'Next' }));
     expect(await screen.findByText(/1 right/)).toBeInTheDocument();
     expect(saveGrade).toHaveBeenCalledTimes(1);
@@ -556,6 +573,7 @@ describe('the Compose tab', () => {
     expect(screen.getByLabelText('Your answer')).toHaveValue('学习我在中文');
     expect(screen.queryByText('Original')).not.toBeInTheDocument();
     expect(saveGrade).not.toHaveBeenCalled();
+    expect(playSuccess).not.toHaveBeenCalled();
 
     // Only the latest attempt shows its marks. A gap marks missing characters,
     // and does not show them.
@@ -584,6 +602,8 @@ describe('the Compose tab', () => {
     await attempt(user, '我学习中文');
 
     expect(await screen.findByText('Right on attempt 2')).toBeInTheDocument();
+    // The match plays the success sound, though the grade is wrong.
+    expect(playSuccess).toHaveBeenCalledTimes(1);
     expect(saveGrade).toHaveBeenCalledTimes(1);
     expect(saveGrade).toHaveBeenCalledWith(
       'user-1',

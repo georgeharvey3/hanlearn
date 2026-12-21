@@ -42,6 +42,7 @@ import {
   slotLine,
 } from '../../utils/tiles';
 import { toCharSet } from '../../utils/charSet';
+import { playSuccess } from '../../utils/soundEffects';
 import {
   TaskLoadError,
   TaskLoading,
@@ -408,8 +409,12 @@ const ComposeTask: React.FC<Props> = ({
     if (!mounted.current) return;
     setChecking(false);
     setMessage('');
-    if (check.match) finish(false);
-    else setMarks(check.groups);
+    // Any attempt that matches plays the success sound, also one that the
+    // grade counts wrong because it was not the first.
+    if (check.match) {
+      playSuccess();
+      finish(false);
+    } else setMarks(check.groups);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

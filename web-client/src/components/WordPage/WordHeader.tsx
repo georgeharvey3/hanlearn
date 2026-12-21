@@ -7,6 +7,7 @@ import VolumeUpOutlinedIcon from '@mui/icons-material/VolumeUpOutlined';
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
 import { Word } from '../../types/models';
+import { HskList } from '../../utils/hskCoverage';
 import { formatPinyin } from '../../utils/pinyinMarks';
 import { isCustomWord, sensesOf } from '../../utils/wordPage';
 import { hanziSx } from '../Test/Study/parts';
@@ -76,6 +77,33 @@ const OwnWordTag: React.FC = () => (
   </Box>
 );
 
+/**
+ * The HSK level of the word, beside its pinyin: the name of its HSK list, as
+ * the index gives it. It has no action.
+ */
+const HskLevelChip: React.FC<{ level: HskList }> = ({ level }) => (
+  <Box
+    component="span"
+    sx={{
+      display: 'inline-flex',
+      alignItems: 'center',
+      height: 22,
+      px: 1,
+      ml: 1,
+      borderRadius: '11px',
+      bgcolor: colors.neutralSurface,
+      color: colors.textSecondary,
+      fontFamily: fonts.body,
+      fontSize: 12,
+      fontWeight: 600,
+      verticalAlign: 'middle',
+      whiteSpace: 'nowrap',
+    }}
+  >
+    {level.name}
+  </Box>
+);
+
 /** The two forms of the word, as a switch that sets the form of the whole page. */
 const FormSwitch: React.FC<{ word: Word; value: CharSet; onChange: (set: CharSet) => void }> = ({
   word,
@@ -126,6 +154,8 @@ interface Props {
   word: Word;
   /** The learner's word, or null when the learner does not have the entry. */
   owned: Word | null;
+  /** The HSK level of the word; none outside HSK, or before the index loads. */
+  hskLevel?: HskList | null;
   charSet: CharSet;
   onCharSet: (set: CharSet) => void;
   onAdd: () => void;
@@ -135,12 +165,14 @@ interface Props {
 }
 
 /**
- * The top of the word page: the hanzi, the pinyin, the meaning that the
- * learner studies, play, and Add for an entry that the learner does not have.
+ * The top of the word page: the hanzi, the pinyin with the HSK level, the
+ * meaning that the learner studies, play, and Add for an entry that the
+ * learner does not have.
  */
 const WordHeader: React.FC<Props> = ({
   word,
   owned,
+  hskLevel,
   charSet,
   onCharSet,
   onAdd,
@@ -161,6 +193,7 @@ const WordHeader: React.FC<Props> = ({
           <Box sx={{ fontSize: 17, fontWeight: 600, color: colors.primaryDark }}>
             <span lang="zh-Latn">{formatPinyin(word.pinyin)}</span>
             {isCustomWord(word) && <OwnWordTag />}
+            {hskLevel && <HskLevelChip level={hskLevel} />}
           </Box>
           <Box
             sx={{
