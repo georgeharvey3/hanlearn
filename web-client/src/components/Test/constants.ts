@@ -1,20 +1,7 @@
-import { Howl } from 'howler';
-
-import successSound from '../../assets/sounds/success1.wav';
-import failSound from '../../assets/sounds/failure1.wav';
-
 import { DIRECTIONS, DirectionResult, WordScore } from '../../types/models';
 import { Props, TestState } from './types';
 
-export const beep = new Howl({
-  src: [successSound],
-  volume: 0.5,
-});
-
-export const fail = new Howl({
-  src: [failSound],
-  volume: 0.7,
-});
+export { beep, fail } from '../../utils/soundEffects';
 
 export const createInitialState = (props: Props): TestState => {
   const charSet = (localStorage.getItem('charSet') as 'simp' | 'trad') || 'trad';

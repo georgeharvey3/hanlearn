@@ -35,6 +35,7 @@ import {
   speak,
 } from './shared';
 import { formatPinyin } from '../../utils/pinyinMarks';
+import { playSuccess } from '../../utils/soundEffects';
 
 const mapStateToProps = (state: RootState) => ({
   synthAvailable: state.settings.synthAvailable,
@@ -208,6 +209,7 @@ const ComprehendTask: React.FC<Props> = ({
     if (picked !== null || !sentence) return;
     setPicked(option.id);
     setTextShown(true);
+    if (option.id === sentence.id) playSuccess();
     onCheck({
       grade: option.id === sentence.id ? 'right' : 'wrong',
       mode: useSound ? 'audio' : 'text',

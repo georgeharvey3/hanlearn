@@ -9,6 +9,7 @@ import { colors } from '../../../theme';
 import { formatPinyin } from '../../../utils/pinyinMarks';
 import { Word } from '../../../types/models';
 import { onFinalTranscript } from '../../../utils/speechTranscript';
+import { playSuccess } from '../../../utils/soundEffects';
 
 const matchColor: Record<SyllableMatch, string> = {
   match: colors.success,
@@ -71,10 +72,9 @@ const SpeakStep: React.FC<SpeakStepProps> = ({
     recognizer.addEventListener('audiostart', () => setAttempt({ status: 'listening' }));
     onFinalTranscript(recognizer, (transcript) => {
       heard = true;
-      setAttempt({
-        status: 'heard',
-        ...compareSpeech(transcript, word.pinyin),
-      });
+      const comparison = compareSpeech(transcript, word.pinyin);
+      if (comparison.result === 'match') playSuccess();
+      setAttempt({ status: 'heard', ...comparison });
       onSpoken();
     });
     recognizer.addEventListener('end', () => {
