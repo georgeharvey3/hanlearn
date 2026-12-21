@@ -7,6 +7,11 @@ const callableError = (code: string) => Object.assign(new Error(code), { code })
 const aiLoadFailed = callableError('AI/error');
 aiLoadFailed.message =
   'AI: Error fetching from https://firebasevertexai.googleapis.com/...: Load failed (firebasevertexai.googleapis.com)';
+// What the Firestore lite SDK threw in Sentry issue HANLEARN-J: its fetch got
+// no response, so the error has no status and no status text
+const firestoreError = (code: string, message: string) =>
+  Object.assign(new Error(message), { code, name: 'FirebaseError' });
+const liteDropped = firestoreError('unknown', 'Request failed with error: undefined');
 
 describe('isTransientError', () => {
   it.each([
@@ -16,6 +21,7 @@ describe('isTransientError', () => {
     ['a Safari fetch failure', new TypeError('Load failed')],
     ['a Chrome fetch failure', new TypeError('Failed to fetch')],
     ['an AI request that failed to load', aiLoadFailed],
+    ['a Firestore lite request with no response', liteDropped],
   ])('is true for %s', (_, error) => {
     expect(isTransientError(error)).toBe(true);
   });
@@ -24,6 +30,17 @@ describe('isTransientError', () => {
     ['a bad argument', callableError('functions/invalid-argument')],
     ['a rate limit', callableError('functions/resource-exhausted')],
     ['a plain bug', new Error('Cannot read properties of undefined')],
+    [
+      'a Firestore lite request the server refused',
+      firestoreError(
+        'permission-denied',
+        'Request failed with error: Missing or insufficient permissions.',
+      ),
+    ],
+    [
+      'a Firestore lite server error',
+      firestoreError('unknown', 'Request failed with error: Bad Gateway'),
+    ],
     ['a string', 'Load failed'],
     ['null', null],
   ])('is false for %s', (_, error) => {
