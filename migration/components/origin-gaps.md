@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 831.
+Gaps: 783.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -22,7 +22,6 @@ Gaps: 831.
 | 8 | no parts | 化 |  | Ideogrammic compound (會意 /会意) of two 人 (“person”), one upright (亻) and one upsid | 化 华 花 訛 讹 貨 货 靴 |
 | 8 | no parts | 多 |  | Ideogrammic compound (會意 /会意) – two pieces of meat (肉). In the bronze script, 肉  | 侈 哆 多 够 夠 夥 爹 移 |
 | 8 | no parts | 戋 |  | Simplified from 戔 | 残 浅 溅 盏 线 贱 践 钱 |
-| 8 | no story | 畐 | 畐 |  | 副 富 幅 福 蔔 輻 辐 逼 |
 | 7 | too few strokes | 呑 |  | 3/7 strokes | 僑 喬 嬌 橋 矯 轎 驕 |
 | 7 | no parts | 戔 |  | He Linyi: Ideogrammic compound (會意 /会意) (OC *zlaːn): two 戈 (“spear”) facing each | 殘 淺 濺 盞 賤 踐 錢 |
 | 7 | sound far | 奇 | 可 | qí vs kě | 倚 奇 寄 椅 畸 騎 骑 |
@@ -54,7 +53,6 @@ Gaps: 831.
 | 4 | sound far | 贊 | 兟 | zàn vs shēn | 攢 讚 贊 鑽 |
 | 4 | sound far | 邦 | 丰 | bāng vs fēng | 帮 綁 绑 邦 |
 | 4 | simplification | 难 |  | Unorthodox variant Simplified from 難 (elimination of left component to 又) found in the Ming dynasty orthographic dictionary 《俗書刊誤》. | 摊 滩 瘫 难 |
-| 3 | no strokes | 屬 | 㞑 蜀 | 㞑 + 蜀 | 囑 屬 矚 |
 | 3 | too few strokes | 宿 |  | 5/11 strokes | 宿 縮 缩 |
 | 3 | too few strokes | 悤 |  | 4/11 strokes | 總 聰 蔥 |
 | 3 | no parts | 北 |  | Ideogrammic compound (會意 /会意) – two men back to back. Originally meaning “back”; | 乖 北 背 |
@@ -72,7 +70,6 @@ Gaps: 831.
 | 3 | sound far | 臧 | 戕 | zāng vs qiāng | 臟 藏 贓 |
 | 3 | sound far | 覽 | 監 | lǎn vs jiān | 攬 纜 覽 |
 | 3 | sound far | 賁 | 卉 | bì vs huì | 噴 墳 憤 |
-| 3 | no story | 宁 | 宁 |  | 宁 拧 貯 |
 | 2 | too few strokes | 㗊 |  | 3/12 strokes | 器 鱷 |
 | 2 | too few strokes | 亭 |  | 2/9 strokes | 亭 停 |
 | 2 | too few strokes | 熏 |  | 4/14 strokes | 熏 薰 |
@@ -128,50 +125,6 @@ Gaps: 831.
 | 2 | simplification | 竞 |  | Simplified from 競 (elimination of 竞), a duplication of this character. | 竞 競 |
 | 2 | simplification | 罢 |  | Simplified from 𮊒 (elimination of 䏍). Officially adopted as the simplified form of 罷 in the Chinese Character Simplification Scheme (《漢字簡化方案》) in 1956. | 摆 罢 |
 | 2 | simplification | 虑 |  | Simplified from 慮 (elimination of 田). | 滤 虑 |
-| 1 | no strokes | 举 | 舉 | 舉 | 举 |
-| 1 | no strokes | 修 | 攸 | 攸 + 彡 | 修 |
-| 1 | no strokes | 兜 | 𠑹 皃 | 𠑹 + 皃 | 兜 |
-| 1 | no strokes | 典 | 冊 丌 | 冊 + 丌 | 典 |
-| 1 | no strokes | 剛 | 刚 | 山 + 刚 | 剛 |
-| 1 | no strokes | 勝 | 朕 | 朕 + 力 | 勝 |
-| 1 | no strokes | 命 | 令 | 口 + 令 | 命 |
-| 1 | no strokes | 商 | 章 | 冏 + 章 | 商 |
-| 1 | no strokes | 嚴 | 喦 | 喦 + 敢 | 嚴 |
-| 1 | no strokes | 奔 | 止 | 人 + 止 | 奔 |
-| 1 | no strokes | 奪 | 衣 雀 又 | 衣 + 雀 + 又 | 奪 |
-| 1 | no strokes | 嬰 | 癭 | 貝 + 癭 | 嬰 |
-| 1 | no strokes | 對 | 丵 又 | 丵 + 土 + 又 | 對 |
-| 1 | no strokes | 局 | 句 | 尸 + 句 | 局 |
-| 1 | no strokes | 帘 | 竹 廉 | 竹 + 廉 | 帘 |
-| 1 | no strokes | 庶 | 石 | 石 + 火 | 遮 |
-| 1 | no strokes | 彙 | 㣇 胃 | 㣇 + 胃 | 彙 |
-| 1 | no strokes | 愛 | 旡 | 旡 + 心 | 愛 |
-| 1 | no strokes | 慶 | 廌 | 廌 + 心 | 慶 |
-| 1 | no strokes | 截 | 雀 | 雀 + 戈 | 截 |
-| 1 | no strokes | 承 | 卩 廾 | 卩 + 廾 | 承 |
-| 1 | no strokes | 拋 | 𡯄 | 手 + 𡯄 | 拋 |
-| 1 | no strokes | 拜 | 𠦪 | 扌 + 𠦪 | 拜 |
-| 1 | no strokes | 智 | 子 | 大 + 口 + 子 | 智 |
-| 1 | no strokes | 来 | 來 | 來 | 来 |
-| 1 | no strokes | 殼 | 㱿 | 几 + 㱿 | 殼 |
-| 1 | no strokes | 毁 | 火 毀 | 火 + 毀 | 毁 |
-| 1 | no strokes | 渠 | 榘 | 水 + 榘 | 渠 |
-| 1 | no strokes | 疌 | 屮 又 | 屮 + 又 + 止 | 捷 |
-| 1 | no strokes | 盐 | 監 鹵 | 監 + 鹵 | 盐 |
-| 1 | no strokes | 羲 | 𫤫 義 | 𫤫 + 義 | 犧 |
-| 1 | no strokes | 肥 | 肉 妃 | 肉 + 妃 | 肥 |
-| 1 | no strokes | 膚 | 肉 盧 | 肉 + 盧 | 膚 |
-| 1 | no strokes | 臱 | 丙 | 自 + 丙 | 邊 |
-| 1 | no strokes | 葛 | 艹 曷 | 艹 + 曷 | 蔼 |
-| 1 | no strokes | 虐 | 虎 人 | 虎 + 人 | 虐 |
-| 1 | no strokes | 陣 | 東 東 攴 | 東 + 東 + 攴 | 陣 |
-| 1 | no strokes | 隨 | 𡐦 | 辵 + 𡐦 | 隨 |
-| 1 | no strokes | 雍 | 邕 | 邕 | 擁 |
-| 1 | no strokes | 飲 | 酉 口 | 酉 + 人 + 口 | 飲 |
-| 1 | no strokes | 麦 | 麥 來 | 麥 + 來 + 夂 | 麦 |
-| 1 | no strokes | 黎 | 黍 利 | 黍 + 利 | 黎 |
-| 1 | no strokes | 龸 | 八 向 | 八 + 向 | 尝 |
-| 1 | no strokes | 𧶠 | 𡍬 | 𡍬 + 貝 | 贖 |
 | 1 | too few strokes | 䙴 |  | 2/11 strokes | 遷 |
 | 1 | too few strokes | 叠 |  | 0/13 strokes | 叠 |
 | 1 | too few strokes | 廛 |  | 3/15 strokes | 纏 |
@@ -197,6 +150,7 @@ Gaps: 831.
 | 1 | no parts | 溫 |  | Originally written as 𥁕 (OC *quːn), later a phono-semantic compound (形聲 /形声) wi | 溫 |
 | 1 | no parts | 甦 |  | Variant form of 蘇. Ideogrammic compound (會意 /会意): from 更生 (“to be reborn”). | 甦 |
 | 1 | no parts | 省 |  | Originally 眚. In oracle bone script, an phono-semantic compound (形聲 /形声, OC *sre | 省 |
+| 1 | no parts | 窃 |  |  | 窃 |
 | 1 | no parts | 竊 |  | In the Warring States period, the character existed in the forms 𢿑 and 𱡡; the  | 竊 |
 | 1 | no parts | 興 |  | Ideogrammic compound (會意 /会意) – four hands (舁) lifting an object. | 興 |
 | 1 | no parts | 苏 |  | Simplified from 蘇 (穌 → 办) via the cursive script. | 苏 |
@@ -651,7 +605,6 @@ Gaps: 831.
 | 1 | sound far | 蝇 | 黾 | yíng vs miǎn | 蝇 |
 | 1 | sound far | 蠅 | 黽 | yíng vs miǎn | 蠅 |
 | 1 | sound far | 蠻 | 䜌 | mán vs luán | 蠻 |
-| 1 | sound far | 衅 | 半 | xìn vs bàn | 衅 |
 | 1 | sound far | 衔 | 钅 | xián vs jīn | 衔 |
 | 1 | sound far | 街 | 圭 | jiē vs guī | 街 |
 | 1 | sound far | 衡 | 行 | héng vs xíng | 衡 |
@@ -836,7 +789,6 @@ Gaps: 831.
 | 1 | sound far | 默 | 黑 | mò vs hēi | 默 |
 | 1 | sound far | 點 | 占 | diǎn vs zhàn | 點 |
 | 1 | sound far | 龐 | 龍 | páng vs lóng | 龐 |
-| 1 | no story | 叒 | 叒 |  | 叠 |
 | 1 | simplification | 堕 |  | Simplified from 墮 (elimination of 工). | 堕 |
 | 1 | simplification | 奋 |  | Simplified from 奮 (elimination of 隹). Compare 夺. This was traced back to a blockprint of 《嶺南逸史》 from 1862-92. | 奋 |
 | 1 | simplification | 寻 |  | Simplified from 尋 (elimination of 工 and 口) | 寻 |

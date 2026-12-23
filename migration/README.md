@@ -332,7 +332,7 @@ Claude Code sessions review each node of the meaning trees one time (#618). `com
 
 `components/reviews.json` maps each node to the hash of its level, its verdict and the date. A change to the node changes its hash, and the node goes back to the queue.
 
-`FINAL_GATE` in `build-dictionary.js` stays `false` until the pass is complete. After the pass, a story comes only from `stories.json`, and a node with no line there stops the build.
+`FINAL_GATE` in `build-dictionary.js` is `true` since #701. A story comes only from `stories.json`, and a node with no line there stops the build. A shape with no origin type needs no line. A node that no source settles has the line "Not explained: our sources do not settle how this was formed."
 
 ## Handwriting Template Build
 
