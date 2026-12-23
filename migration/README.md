@@ -164,6 +164,18 @@ The committed sources are in `components/`:
 
 `npm --prefix migration run fetch:makemeahanzi` downloads the Make Me a Hanzi and Hanzi Writer files again. Then `npm --prefix migration run fetch:animcjk` downloads the AnimCJK file again. `npm --prefix migration run fetch:wiktionary` downloads the Wiktionary file again. kaikki.org keeps only its latest extraction, so a new download gives the data of a new dump. The build uses no network. The rules are pure, in `componentBreakdown.js`.
 
+### Tranches beyond HSK
+
+The build writes a breakdown for the HSK characters and for the characters of the finished **tranches** of `components/tranches.json` (#685). A tranche is the next 500 characters by SUBTLEX-CH character frequency (`components/source/subtlex-ch-chr.tsv`, CC BY, see `subtlex-ch-NOTICE.txt`) that have stroke data, have a one-character CC-CEDICT entry and have no breakdown. Each one brings its CC-CEDICT traditional forms that have stroke data. The rules are pure, in [breakdownTranches.js](breakdownTranches.js).
+
+A character joins the build only when its tranche is finished, so the final gate stays valid. For each tranche:
+
+1. `node migration/next-tranche.js --write` adds the next tranche as the open tranche. `review-meanings.js` reads the open tranche, and `build:dict` does not.
+2. `node migration/fetch-glyph-origins.js --chars <chars>`, then `node migration/fetch-glyph-sections.js --chars <chars>`, with the `chars` of the tranche.
+3. Add the definitions that the new named parts need.
+4. Write the stories and review the new nodes (`review-meanings.js`, `components/REVIEW.md`).
+5. `node migration/next-tranche.js --finish`, then `npm run build:dict`, and diff `wiktionary-differences.md`.
+
 ### The acjk text
 
 An acjk text gives the parts of one character in stroke order, with the stroke count of each part: `續⿰糹.6賣15`. The first 6 strokes of 續 are 糹, and the next 15 are 賣. A count is the number of strokes that this character gives the part. AnimCJK names a part by the form that the character draws. The right side of 聯 is `𢇇11`, not 絲.
