@@ -111,7 +111,8 @@ Do not change the other fields. Do not remove a line.
 
 ### Stories
 
-7. Every node gets one line in `stories.json`, in your own words. Make Me a
+7. Every node gets one line in `stories.json`, in your own words. A shape
+   with no origin type is the only exception (rule 16). Make Me a
    Hanzi is evidence only. Do not copy its text or the text of Wiktionary.
 8. A story is one sentence of 15 words or fewer, in plain English. The limit
    is provisional: the pilot batch tests it.

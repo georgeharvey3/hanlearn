@@ -929,8 +929,7 @@ function buildBreakdowns({
   // The nodes of the review pass (#618), and the nodes with no story line,
   // which fail the build after the final gate.
   const nodes = nodesOf(trees.files);
-  // A shape with no origin type (䒑 in 前) takes no line: the story of its
-  // parent says what it was (REVIEW.md, rule 16; decided 2026-12-17, #629).
+  // A shape with no origin type takes no line: see isTypelessShape.
   const storyless = finalGate
     ? nodes
         .filter((n) => !storyTexts[n.c] && !isTypelessShape(n))
