@@ -287,11 +287,11 @@ const COMPONENTS_DIR = path.join(__dirname, 'components');
 const REVIEWS_PATH = path.join(COMPONENTS_DIR, 'reviews.json');
 
 /**
- * The final gate of the review pass (#618). The last pull request of the pass
- * sets it to true: a story then comes only from stories.json, and a node with
- * no line there fails the build.
+ * The final gate of the review pass (#618), on since #701: a story comes only
+ * from stories.json, and a node with no line there fails the build. A shape
+ * with no origin type is the only exception (REVIEW.md, rule 16).
  */
-const FINAL_GATE = false;
+const FINAL_GATE = true;
 
 /**
  * The inputs of buildBreakdowns for the HSK characters of `catalogue`, from

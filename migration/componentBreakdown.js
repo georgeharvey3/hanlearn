@@ -38,7 +38,7 @@
  */
 
 const { buildMeaningTrees } = require('./meaningTree');
-const { nodesOf, reviewCounts, unmappedNodes } = require('./meaningReview');
+const { isTypelessShape, nodesOf, reviewCounts, unmappedNodes } = require('./meaningReview');
 
 /**
  * The text of one line of the stories, labels, origins or definitions file.
@@ -929,7 +929,13 @@ function buildBreakdowns({
   // The nodes of the review pass (#618), and the nodes with no story line,
   // which fail the build after the final gate.
   const nodes = nodesOf(trees.files);
-  const storyless = finalGate ? nodes.map((n) => n.c).filter((c) => !storyTexts[c]).sort() : [];
+  // A shape with no origin type takes no line: see isTypelessShape.
+  const storyless = finalGate
+    ? nodes
+        .filter((n) => !storyTexts[n.c] && !isTypelessShape(n))
+        .map((n) => n.c)
+        .sort()
+    : [];
   // The parts that a meaning tree shows: only their labels stay in the labels file.
   const shown = new Set();
   const show = (parts) => {

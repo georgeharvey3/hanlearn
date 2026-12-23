@@ -111,7 +111,8 @@ Do not change the other fields. Do not remove a line.
 
 ### Stories
 
-7. Every node gets one line in `stories.json`, in your own words. Make Me a
+7. Every node gets one line in `stories.json`, in your own words. A shape
+   with no origin type is the only exception (rule 16). Make Me a
    Hanzi is evidence only. Do not copy its text or the text of Wiktionary.
 8. A story is one sentence of 15 words or fewer, in plain English. The limit
    is provisional: the pilot batch tests it.
@@ -232,7 +233,15 @@ script lists no pending node.
 
 ## The final gate
 
-The last pull request of the pass sets `FINAL_GATE` to `true` in
-`build-dictionary.js`. A story then comes only from `stories.json`, with no
-fallback to Make Me a Hanzi. A node with no line in `stories.json` fails the
-build.
+`FINAL_GATE` is `true` in `build-dictionary.js` since #701. A story comes
+only from `stories.json`, with no fallback to Make Me a Hanzi. A node with no
+line in `stories.json` fails the build. A shape with no origin type (rule 16)
+is the only exception.
+
+A node that no committed source settles takes the
+line of an unsolved node, and its verdict stays `flagged`:
+
+`"宏": { "story": "Not explained: our sources do not settle how this was formed.", "reason": "…" }`
+
+The reason gives the doubt of the flag. A later source that settles the node
+replaces the line with a real story, and the verdict becomes `changed`.
