@@ -622,6 +622,15 @@ describe('the meaning tree of buildBreakdowns', () => {
     expect(told.storyless).toEqual([]);
   });
 
+  it('asks no story line after the final gate of a shape with no origin type', () => {
+    // 䒑 is a shape of 前 with no origin type: the story of 前 says what it was.
+    const gated = build(['前'], { finalGate: true });
+    const shape = gated.nodes.find((n) => n.c === '䒑');
+    expect(shape.levels.every((level) => level.k === null)).toBe(true);
+    expect(gated.storyless).not.toContain('䒑');
+    expect(gated.storyless).toContain('前');
+  });
+
   it('lists no node with no story line before the final gate', () => {
     expect(build(['木']).storyless).toEqual([]);
   });
