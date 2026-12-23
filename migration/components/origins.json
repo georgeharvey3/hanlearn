@@ -1,5 +1,6 @@
 {
   "origins": {
+    "𣶒": {"type": "pictographic", "hint": "A basin with water", "reason": "Wiktionary for 淵: \"Originally 𣶒 in oracle bone script; Pictogram (象形) of a basin with water\" (#701)."},
     "了": { "type": "pictographic", "hint": "A child swaddled in blankets; compare 子" },
     "举": { "type": "ideographic", "hint": "Simplified form of 舉" },
     "义": { "type": "pictophonetic", "phonetic": "乂" },

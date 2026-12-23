@@ -197,6 +197,13 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 The 433 nodes that #699 and #700 made stale, reviewed again before the final gate: 354 changed and 79 flagged. Each flagged node below takes the line of an unsolved node in `stories.json` (REVIEW.md, "The final gate"), except a shape with no origin type. A "Proposed" note gives a change to `origins.json`, `labels.json` or `definitions.json` that the reviewer thought needed; none is applied.
 
+**Status of the proposals (follow-up of #701):**
+
+- Applied: 灷 takes the label "embers", ⺈ in 负 "person" and 业 in 虚 "hill" (`labels.json`), and 𣶒 the type pictographic (`origins.json`). 灷, 负, 虚 and 𣶒 have story lines.
+- Fixed in the build, pattern "A new sound part shows the old part's label": in a simplified form, a sound part that no source pairs with the part it replaced keeps its own name, label and sound (因 in 烟, not 垔 "block"). It changes 12 trees: 垒 础 阶 佣 岭 拥 汹 涌 烟 牺 赏 鳄. A simplified form of the part (韦 for 韋), or the form that a note gives (𢀖 for 巠), still stands for the part.
+- Not applied, no source: 荆 (刂 for 刅), 豁 (Make Me a Hanzi only) and 贼 (the cross of 戎).
+- Not applied, they need a split in `definitions.json` or a build change: 渊 (no parts), 牵 (大 + 冖 for 玄) and 适 (a redirect that the build reads as its own origin).
+
 - **䒑:** Shape with no origin type: no line (rule 16)
 - **呑:** Shape only: the top of 喬 in all 7 trees, but the node has the type ideographic with no source; Wiktionary for 呑 has no text and redirects to 吞, which has no glyph origin.
 - **业:** In 虚, 业 stands for the hill 丘 (Wiktionary for 虛: "semantic 丘 (“hill”) … retains the shape of 丠"), but there the node shows "Simplified from 業" and the label "business"; 业 needs two origins (rule 14).
