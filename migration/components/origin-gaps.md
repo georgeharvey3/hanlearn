@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 853.
+Gaps: 852.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -84,10 +84,8 @@ Gaps: 853.
 | 2 | too few strokes | 阴 |  | 0/6 strokes | 荫 阴 |
 | 2 | too few strokes | 齒 |  | 4/15 strokes | 齒 齡 |
 | 2 | no parts | 乎 |  | Ideogrammic compound (會意 /会意) and phono-semantic compound (形聲 /形声, OC *ɢaː): sem | 乎 呼 |
-| 2 | no parts | 備 |  | Phono-semantic (形聲 /形声, OC *brɯɡs) and ideogrammic compound (會意 /会意): a person ( | 備 憊 |
 | 2 | no parts | 兴 |  |  | 举 兴 |
 | 2 | no parts | 圣 |  | Unorthodox variant of 聖 found in the Ming dynasty orthographic dictionaries 《俗書刊 | 圣 怪 |
-| 2 | no parts | 奚 |  | Ideogrammic compound (會意 /会意): a hand (爪) grabbing a person (大) by their braids  | 溪 雞 |
 | 2 | no parts | 敢 |  | ideogrammic compound (會意 /会意): a hand (又) using a capturing tool (𰅱) to hunt a  | 嚴 敢 |
 | 2 | no parts | 猒 |  | In bronze inscriptions, ideogrammic compound (會意 /会意): a dog 犬 eating 口 (“mouth” | 厭 壓 |
 | 2 | no parts | 頻 |  | Originally 瀕, ideogrammic compound (會意 /会意): a person 頁 near the water's edge 涉, | 蘋 頻 |
@@ -175,7 +173,6 @@ Gaps: 853.
 | 1 | no strokes | 毕 | 田 𠦒 | 田 + 𠦒 | 毕 |
 | 1 | no strokes | 渠 | 榘 | 水 + 榘 | 渠 |
 | 1 | no strokes | 灵 | 霝 玉 | 霝 + 玉 | 灵 |
-| 1 | no strokes | 獄 | 㹜 | 㹜 + 言 | 獄 |
 | 1 | no strokes | 画 | 聿 規 | 聿 + 規 | 画 |
 | 1 | no strokes | 疌 | 屮 又 | 屮 + 又 + 止 | 捷 |
 | 1 | no strokes | 盐 | 監 鹵 | 監 + 鹵 | 盐 |
@@ -186,10 +183,12 @@ Gaps: 853.
 | 1 | no strokes | 膚 | 肉 盧 | 肉 + 盧 | 膚 |
 | 1 | no strokes | 臱 | 丙 | 自 + 丙 | 邊 |
 | 1 | no strokes | 节 | 竹 即 | 竹 + 即 | 节 |
+| 1 | no strokes | 葛 | 艹 曷 | 艹 + 曷 | 蔼 |
 | 1 | no strokes | 虐 | 虎 人 | 虎 + 人 | 虐 |
 | 1 | no strokes | 陣 | 東 東 攴 | 東 + 東 + 攴 | 陣 |
 | 1 | no strokes | 隨 | 𡐦 | 辵 + 𡐦 | 隨 |
 | 1 | no strokes | 雍 | 邕 | 邕 | 擁 |
+| 1 | no strokes | 飲 | 酉 口 | 酉 + 人 + 口 | 飲 |
 | 1 | no strokes | 麦 | 麥 來 | 麥 + 來 + 夂 | 麦 |
 | 1 | no strokes | 黎 | 黍 利 | 黍 + 利 | 黎 |
 | 1 | no strokes | 龸 | 八 向 | 八 + 向 | 尝 |

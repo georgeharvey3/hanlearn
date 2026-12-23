@@ -21,7 +21,8 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   file then gives that character its meaning, and the app shows a meaning
   and pinyin that have nothing to do with the strokes. Entries: 丅 (fixed),
   那, 击, 我, 皮. **Status:** decided 2026-12-17: a part with the role shape
-  or empty shows no label and no pinyin. The build correction is open.
+  or empty shows no label and no pinyin. **Fixed (#700):** `meaningTree.js`
+  gives a shape or empty part no label and no pinyin.
 - **Found by the Wiktionary check.** `wiktionary-differences.md` lists each
   split that differs from Wiktionary (#563). The check found 獄, 击, 那, 我
   and 皮. It cannot find 酉 or 丅, because Wiktionary gives the same split.
@@ -137,14 +138,19 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   compound node that a tree draws as one part, with no parts of its own,
   shows the type ideographic, because `typeOf` finds no sound part: 唯 材
   (pictophonetic in their own trees). Batches 2 and 3 accepted 9 such nodes.
-  The batch accepts them too, because the story is right. A build correction
-  can keep the type of the node's own origin.
+  The batch accepts them too, because the story is right. **Fixed (#700):**
+  a part written for a form with a sound part keeps the type pictophonetic.
 - **The origin names only the side form 阝.** Found by batch 5. Wiktionary
   gives "semantic 阝" and names neither 阜 nor 邑, so `byForm` gives no
   label, and the part shows "mound or town": 阻 陌 院 隘. Flagged. A
   correction can read the side of the part: 阝 at the left is 阜, and at the
   right it is 邑. It needs a source for that rule. 限 names ⻖ "mound" and
-  takes an `inOrigin` line.
+  takes an `inOrigin` line. **Fixed (#700):** `sideForm` in
+  `meaningTree.js` reads the side. The Unicode NamesList is the source: ⻖
+  U+2ED6 is the "form used on left side" (radical 170, 阜), and ⻏ U+2ECF the
+  "form used on right side" (radical 163, 邑). The `inOrigin` line of 限 is
+  now redundant. 隕 stays flagged: its origin names 𨸏, and no committed
+  source links 𨸏 to 阜.
 - **Open questions for the maintainer.** Decided 2026-12-17 (#629).
   (1) A node with competing theories (言 凶 司 告 乃 乙 兆 永) keeps a story
   that names each theory and takes no side. The `about` line of
@@ -156,7 +162,40 @@ Causes that more than one entry shares. Fill this in as entries repeat.
   look-alike pattern: their build correction removes the label and the
   pinyin of these parts.
 
+- **Build corrections of #700.** The status of each cause of the issue:
+  1. Shape labels: fixed (see "A shape name given a meaning").
+  2. Simplified parts: fixed in the build. A group with no name in a
+     simplified form takes the name of the form that its Wiktionary note
+     gives (紧 𰀡, 径 𢀖, 蛮 𰁜, 瞒 𬜯, 莹 𫇦, 酱 丬 夕), when the stroke count
+     agrees. The stroke count comes from AnimCJK, or from the sum of the
+     Wiktionary composition. Otherwise the group opens into the parts that
+     the stroke index names (罚 罒 讠, 腾 朕, 颖 顷). A form that another piece
+     already shows names no second piece (伤 𠂉 + 力).
+  3. Missed contested readings: `origins.json` lines mark 枚 煩 討 質 進 鮮 弱
+     帥 耿 contested, and each story names both readings. Decided: 殷 is not
+     contested. Wiktionary gives two attested oracle bone forms, not two
+     theories, and the tree takes the form that is drawn. 學 was already
+     contested.
+  4. Roles against Wiktionary: the build skips a reading line that names
+     itself an error (李: Wiktionary calls the Shuowen reading "erroneous").
+     `origins.json` lines fix 盟 岩 幹 飲; 幹 has two sound parts. Decided:
+     陶 and 關 need no change. The tree already gives the later reading that
+     Wiktionary gives ("Now … semantic 阝 + phonetic 匋"; 關 "evolved into …
+     phonetic 𢇅").
+  5. Small patterns: the side form 阝 and the collapsed leaf are fixed (see
+     their patterns). Redirects: 遀 and 昷 take the type none. Decided: 搁 and
+     擱 stay flagged under "No source". The build already ignores their
+     redirect. Parts named in prose: `origins.json` lines fix 備 and 奚, and
+     "Origin uncertain" now reads as unclear (克, and also 卯). 般 was fixed
+     before.
+  The review batch of #700 checked the 329 nodes that the corrections changed.
+  Its new flag is 兑, in the entries below.
+
 ## Entries
+
+### Build correction flags (#700)
+
+- **兑:** The tree now names the top 㕣 and gives it the role sound: the Shuowen reading of 兌, "phonetic 㕣 + semantic 儿". Wiktionary first gives 兌 as 八 + 口 + 人, and the tree of 兌 tells the rival readings. So 兑 takes one side of a contested origin (rule 5).
 
 ### Story check flags (#698)
 

@@ -340,6 +340,88 @@ describe('the meaning tree of buildBreakdowns', () => {
     });
   });
 
+  it('gives a part with the role shape or empty no label and no pinyin (#700)', () => {
+    // REVIEW.md rule 16: whatever character names its strokes.
+    for (const part of file(build(['休']), '休').p) {
+      expect(part).toMatchObject({ r: 'shape', l: null });
+      expect(part).not.toHaveProperty('y');
+    }
+    const [hand] = file(build(['鸡']), '鸡').p;
+    expect(hand).toMatchObject({ c: '又', r: 'empty', l: null });
+    expect(hand).not.toHaveProperty('y');
+  });
+
+  describe('the build corrections of #700', () => {
+    // Recorded entries of wiktionary-glyphs.json.
+    const recorded = {
+      ...glyphs,
+      紧: glyph([], 'Simplified from 緊 (臤 → 𰀡).'),
+      緊: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *kinʔ): phonetic 臤 (OC *kʰaːn) + semantic 糸.'),
+      径: glyph([], 'Simplified from 徑 (巠 → 𢀖) based on the table of 54 simplified radical components.'),
+      徑: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *keːŋs): semantic 彳 + phonetic 巠 (OC *keːŋ).'),
+      罚: glyph([], 'Simplified from 罰 (言 → 讠).'),
+      罰: glyph(['ic'], 'Ideogrammic compound (會意 /会意): semantic 詈 (“abuse verbally”) + semantic 刀 (“knife”). To abuse verbally and to use a knife improperly represent a crime.'),
+      腾: glyph([], 'Simplified from 騰 (馬 → 马).'),
+      騰: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *l\'ɯːŋ): phonetic 朕 (OC *l\'ɯmʔ) + semantic 馬 (“horse”) – a horse\'s gallop, prance.'),
+      阻: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *ʔsraʔ): semantic 阝 + phonetic 且 (OC *sʰjaːʔ).'),
+      郊: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *kreːw): phonetic 交 (OC *kreːw) + semantic 阝.'),
+      李: glyph(
+        ['psc'],
+        'Oracle bone script: Phono-semantic compound (形聲 /形声, OC *rɯʔ): phonetic 來 (OC *m·rɯːɡ, “wheat”) + semantic 子. The phonetic part 來 became gradually corrupted to yield 木 (“tree”).\n' +
+          'Shuowen erroneously remarks that this is a phono-semantic compound (形聲 /形声, OC *rɯʔ): semantic 木 (“tree”) + phonetic 子 (OC *ʔslɯʔ).',
+      ),
+      維: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *ɢʷi): semantic 糸 (“thread”) + abbreviated phonetic 唯 (OC *ɢʷi, *ɢʷiʔ).'),
+      唯: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *ɢʷi, *ɢʷiʔ): semantic 口 (“mouth”) + phonetic 隹 (OC *ɢʷiʔ, *ɢʷiʔ).'),
+      伤: glyph([], 'Simplified from 傷 (昜 → 力).'),
+      傷: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *qʰjaŋ): semantic 亻 + abbreviated phonetic 𥏻 (OC *qʰjaŋ).'),
+    };
+    const built = (char, options = {}) => file(build([char], { glyphs: recorded, ...options }), char);
+
+    it('names a piece by the form that the simplification note gives, with the stroke count of its composition', () => {
+      // AnimCJK names the strokes 収, a look-alike; Wiktionary gives 𰀡 as ⿲丨丨又.
+      expect(shape(built('紧', { compositions: { '𰀡': '⿲丨丨又' } }).p)).toBe('𰀡(empty) 糸(meaning)');
+      expect(shape(built('紧').p)).toBe('収(empty) 糸(meaning)');
+    });
+
+    it('takes the form of the note over a look-alike name', () => {
+      // AnimCJK names the strokes 圣. The role of 𢀖 depends on its reading,
+      // which only the full stroke index gives (sound, as 巠, in the build).
+      expect(shape(built('径').p)).toBe('彳(meaning) 圣(empty)');
+      expect(shape(built('径', { formCounts: { '𢀖': 5 } }).p)).toMatch(/^彳\(meaning\) 𢀖\(/);
+    });
+
+    it('splits the strokes left in a simplified form into the groups the stroke index names', () => {
+      expect(shape(built('罚').p)).toBe('罒(empty) 讠(empty) 刂(meaning)');
+    });
+
+    it('names a group with no name by the missing part with its stroke count', () => {
+      expect(shape(built('腾').p)).toBe('朕(sound) 马(meaning)');
+    });
+
+    it('names no second piece by a form that another piece already shows', () => {
+      // The note gives 力; the stroke index already names the lower piece 力.
+      expect(shape(built('伤').p)).not.toMatch(/力.*力/);
+    });
+
+    it('gives the side form 阝 the label of its side', () => {
+      const byForm = { 阝: { 阜: { label: 'mound' }, 邑: { label: 'town' } } };
+      const labels = { labels: {}, byForm };
+      expect(built('阻', { labels }).p[0]).toMatchObject({ c: '阝', l: 'mound', w: '阜' });
+      expect(built('郊', { labels }).p[1]).toMatchObject({ c: '阝', l: 'town', w: '邑' });
+    });
+
+    it('takes no reading that Wiktionary calls an error', () => {
+      const tree = built('李');
+      expect(shape(tree.p)).toBe('木(sound) 子(meaning)');
+      expect(tree.p[0]).toMatchObject({ w: '來' });
+    });
+
+    it('gives a part drawn as another form the type of that form', () => {
+      // 隹 is a picture; the part stands for 唯, a meaning-and-sound compound.
+      expect(built('維').p[1]).toMatchObject({ c: '隹', w: '唯', k: 'pictophonetic' });
+    });
+  });
+
   it('does not split a character whose origin Wiktionary gives in two types', () => {
     const result = build(['東']);
     expect(file(result, '東')).toMatchObject({ p: null, k: 'contested' });

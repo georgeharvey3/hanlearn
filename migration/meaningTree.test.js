@@ -8,6 +8,7 @@ describe('parseSimplified', () => {
     expect(parseSimplified({ text: 'Simplified from 鷄 (奚 → 又 and 鳥 → 鸟)' })).toEqual({
       from: '鷄',
       replaced: { 奚: '又', 鳥: '鸟' },
+      forms: ['又', '鸟'],
     });
   });
 
@@ -15,6 +16,7 @@ describe('parseSimplified', () => {
     expect(parseSimplified({ text: 'Simplified from 漢 (elimination of right component to 又 (yòu))' })).toEqual({
       from: '漢',
       replaced: {},
+      forms: [],
     });
     expect(parseSimplified({ text: 'Pictogram (象形) – a tree.' })).toBeNull();
   });
@@ -23,6 +25,14 @@ describe('parseSimplified', () => {
     expect(parseSimplified({ text: 'Variant of 聯. Simplified from 聯 (𢇇 → 关). Compare 関 from 關.' })).toEqual({
       from: '聯',
       replaced: { '𢇇': '关' },
+      forms: ['关'],
+    });
+  });
+
+  it('gives each form on the right of an arrow, an IDS too (#700)', () => {
+    expect(parseSimplified({ text: 'Simplified from 醬 (將 → ⿰丬夕)' })).toMatchObject({
+      replaced: { 將: '丬' },
+      forms: ['丬', '夕'],
     });
     expect(parseSimplified({ text: 'Pictogram.\nAlso Simplified from 開.' })).toBeNull();
     expect(parseSimplified({ text: 'Considered a simplified form of 別.' })).toBeNull();
@@ -203,6 +213,21 @@ describe('originOf', () => {
 
   it('gives a compound with no named parts, not a dispute, when the text names no parts with "+"', () => {
     expect(originOf('比', src)).toMatchObject({ kind: 'compound', parts: [], unnamed: true });
+  });
+
+  it('reads "Origin uncertain" as an unclear origin (#700)', () => {
+    const text = 'Origin uncertain. Oracle bone and bronze forms consist of 由 (or simply 口) over a sideways-standing basin.';
+    const own = sourcesOf({ index: {}, glyphs: { 克: { liushu: [], loan: false, text } }, entries, strokeCounts: {} });
+    expect(originOf('克', own)).toMatchObject({ kind: 'unclear', parts: [] });
+  });
+
+  it('gives an override two sound parts and no meaning part (#700)', () => {
+    const origins = { 幹: { type: 'pictophonetic', phonetic: ['倝', '干'], reason: 'Wiktionary: both phonetic.' } };
+    const own = sourcesOf({ index: {}, glyphs: {}, entries, strokeCounts: {}, origins });
+    expect(originOf('幹', own).parts).toEqual([
+      { c: '倝', role: 'sound' },
+      { c: '干', role: 'sound' },
+    ]);
   });
 });
 
