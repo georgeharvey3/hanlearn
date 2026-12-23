@@ -1,8 +1,6 @@
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { connect, ConnectedProps } from 'react-redux';
 import { Box } from '@mui/material';
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
-import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
@@ -34,6 +32,7 @@ import {
   readUseSound,
   speak,
 } from './shared';
+import { Options } from './TaskParts';
 import { formatPinyin } from '../../utils/pinyinMarks';
 import { playSuccess } from '../../utils/soundEffects';
 
@@ -65,13 +64,6 @@ interface OwnProps {
 type Props = ConnectedProps<typeof connector> & OwnProps;
 
 type Load = 'loading' | 'error' | 'ready';
-
-/** The border and the background of an option, after the pick: the answer and a wrong pick. */
-const OPTION_COLORS = {
-  plain: { border: colors.divider, background: colors.card },
-  answer: { border: colors.success, background: colors.successSurface },
-  picked: { border: colors.error, background: colors.errorSurface },
-};
 
 /** The options in a random order, so that the place of the right one tells nothing. */
 function shuffled<T>(items: T[]): T[] {
@@ -115,7 +107,6 @@ const ComprehendTask: React.FC<Props> = ({
   const [options, setOptions] = useState<SentenceOption[]>([]);
   const [picked, setPicked] = useState<string | null>(null);
   const hasPicked = picked !== null;
-  const descriptionId = useId();
   const [synthLoading, setSynthLoading] = useState(false);
   const [openWord, setOpenWord] = useState<SentenceWord | null>(null);
 
@@ -230,8 +221,6 @@ const ComprehendTask: React.FC<Props> = ({
     return <TaskLoadError word={word[charSet]} onSkip={onSkip} onRetry={fetchSentence} />;
   }
   if (load === 'loading' || !sentence) return <TaskLoading />;
-
-  const pickedRight = picked === sentence.id;
 
   const wordButton = (entry: SentenceWord, key: React.Key) => (
     <SentenceWordButton
@@ -369,75 +358,7 @@ const ComprehendTask: React.FC<Props> = ({
             </PillToggle>
           )}
         </StudyCard>
-        {hasPicked && (
-          <Box
-            role="status"
-            sx={{
-              mt: 2,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 0.75,
-              color: pickedRight ? colors.success : colors.error,
-              fontSize: 15,
-              fontWeight: 600,
-            }}
-          >
-            {pickedRight ? (
-              <CheckRoundedIcon sx={{ fontSize: 18 }} />
-            ) : (
-              <CloseRoundedIcon sx={{ fontSize: 18 }} />
-            )}
-            {pickedRight ? copy.sentenceTabs.right : copy.sentenceTabs.wrong}
-          </Box>
-        )}
-        <Box
-          role="group"
-          aria-label={copy.sentence.options}
-          sx={{ mt: hasPicked ? 1 : 2, display: 'flex', flexDirection: 'column', gap: 1 }}
-        >
-          {options.map((option) => {
-            const isAnswer = option.id === sentence.id;
-            const isPicked = option.id === picked;
-            const marked = hasPicked && (isAnswer || isPicked);
-            const { border, background } =
-              OPTION_COLORS[
-                !hasPicked ? 'plain' : isAnswer ? 'answer' : isPicked ? 'picked' : 'plain'
-              ];
-            return (
-              <React.Fragment key={option.id}>
-                <Box
-                  component="button"
-                  type="button"
-                  onClick={() => onPick(option)}
-                  aria-describedby={marked ? `${descriptionId}-${option.id}` : undefined}
-                  sx={{
-                    p: 1.75,
-                    textAlign: 'left',
-                    fontFamily: fonts.body,
-                    fontSize: 17,
-                    lineHeight: 1.4,
-                    color: colors.text,
-                    cursor: hasPicked ? 'default' : 'pointer',
-                    borderRadius: 1,
-                    border: `1px solid ${border}`,
-                    bgcolor: background,
-                  }}
-                >
-                  {option.english}
-                </Box>
-                {marked && (
-                  <Box
-                    component="span"
-                    id={`${descriptionId}-${option.id}`}
-                    sx={{ display: 'none' }}
-                  >
-                    {isAnswer ? copy.sentence.answerOption : copy.sentence.pickedOption}
-                  </Box>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </Box>
+        <Options options={options} answer={sentence.id} picked={picked} onPick={onPick} />
         {hasPicked && (
           <ReportSentenceButton
             key={`${word.id}-${sentence.id}`}

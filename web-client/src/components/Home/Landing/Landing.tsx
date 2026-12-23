@@ -1,5 +1,5 @@
-// The page a visitor sees before an account exists: a phone that plays a
-// session, the five ways a word is tested, and the features, all on paper.
+// The page a visitor sees before an account exists: the hero with a fan of
+// phones, then one section with a live phone for each main feature (#647).
 // Then the finale: the ink painting of the old
 // banner, shown once, uncovered and full-bleed. It bleeds out from the red sun
 // like ink dropped in water, mist gathers at its centre, and the HanLearn
@@ -10,8 +10,8 @@ import Box from '@mui/material/Box';
 import { copy } from '../../../copy';
 import { colors, fonts } from '../../../theme';
 import { LogoMark, Wordmark } from '../../Logo/Logo';
-import Features from './Features';
-import FiveWays from './FiveWays';
+import FeatureSection from './FeatureSection';
+import { features } from './features';
 import InkPainting, { FULL_RADIUS, IH, IW } from './InkPainting';
 import { Ctas, FullBleed, LandingGlobals } from './layout';
 import { easeInOut, easeOut, span, useGutter, useSectionProgress, useStageScale } from './motion';
@@ -161,12 +161,11 @@ const Landing: React.FC = () => {
     <>
       <LandingGlobals />
       <ProductHero />
-      <FullBleed bg={colors.paper}>
-        <FiveWays />
-      </FullBleed>
-      <FullBleed bg={colors.paper}>
-        <Features />
-      </FullBleed>
+      {features.map((feature, i) => (
+        <FullBleed key={feature.id}>
+          <FeatureSection feature={feature} reverse={i % 2 === 1} />
+        </FullBleed>
+      ))}
       {/* Cancel the page's bottom gutter, so the painting meets the bottom edge. */}
       <FullBleed sx={{ mb: `-${gutter}px` }}>
         <PaintingFinale />
