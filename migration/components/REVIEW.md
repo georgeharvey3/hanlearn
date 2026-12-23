@@ -235,4 +235,12 @@ script lists no pending node.
 The last pull request of the pass sets `FINAL_GATE` to `true` in
 `build-dictionary.js`. A story then comes only from `stories.json`, with no
 fallback to Make Me a Hanzi. A node with no line in `stories.json` fails the
-build.
+build. A shape with no origin type (rule 16) is the only exception.
+
+The gate is on since #701. A node that no committed source settles takes the
+line of an unsolved node, and its verdict stays `flagged`:
+
+`"宏": { "story": "UNSOLVED_LINE", "reason": "…" }`
+
+The reason gives the doubt of the flag. A later source that settles the node
+replaces the line with a real story, and the verdict becomes `changed`.

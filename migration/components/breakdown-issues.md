@@ -193,6 +193,90 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 ## Entries
 
+### Final gate flags (#701)
+
+The 433 nodes that #699 and #700 made stale, reviewed again before the final gate: 354 changed and 79 flagged. Each flagged node below takes the line of an unsolved node in `stories.json` (REVIEW.md, "The final gate"), except a shape with no origin type. A "Proposed" note gives a change to `origins.json`, `labels.json` or `definitions.json` that the reviewer thought needed; none is applied.
+
+- **䒑:** Shape with no origin type: no line (rule 16)
+- **呑:** Shape only: the top of 喬 in all 7 trees, but the node has the type ideographic with no source; Wiktionary for 呑 has no text and redirects to 吞, which has no glyph origin.
+- **业:** In 虚, 业 stands for the hill 丘 (Wiktionary for 虛: "semantic 丘 (“hill”) … retains the shape of 丠"), but there the node shows "Simplified from 業" and the label "business"; 业 needs two origins (rule 14).
+- **亾:** Shape with no origin type: no line (rule 16)
+- **𠀃:** Shape with no origin type: no line (rule 16)
+- **乚:** No own origin: Wiktionary redirects 乚 to 乙 and 隱 with no text, but 乚 shows the role sound in 瘾 and meaning in 乱 with the label "bent hook" and no type.
+- **厽:** Shape with no origin type: no line (rule 16)
+- **叐:** Shape with no origin type: no line (rule 16)
+- **萧:** Simplified from 蕭, but Wiktionary for 蕭 has no text; the roles (艹 sound cǎo, 肃 meaning) come from Make Me a Hanzi only.
+- **𫠣:** No own origin: Wiktionary has no text and redirects to 柬, and Make Me a Hanzi has no entry, but 𫠣 is the sound part of 拣 in 3 trees with no type.
+- **𰀡:** Shape with no origin type: no line (rule 16)
+- **𰁜:** Shape with no origin type: no line (rule 16)
+- **㢆:** No source: Wiktionary has no text and redirects to 廛, which has no text; the node is the sound part of 缠 with no type, and 广 and 里 are shapes.
+- **㳄:** No source: Wiktionary redirects 㳄 to 涎, which has no entry; the type and the roles (氵 meaning, 欠 sound) come from Make Me a Hanzi only.
+- **丆:** Shape with no origin type: no line (rule 16)
+- **对:** In 对, 又 replaces the left part 丵 of 對 and 寸 is the old hand 又 (Wiktionary for 對: "In the seal script, 又 has become the related 寸"), but the tree gives 又 "right hand" with the role meaning and 寸 the role empty.
+- **岂:** 己 shows the role sound, but Wiktionary for 豈 gives no sound part ("Possibly a variation of 壴 with the top part modified"); the role comes from Make Me a Hanzi only.
+- **昷:** No source: Wiktionary has no text and redirects to 溫 and 𣌬; 溫 holds 昷 ("Originally written as 𥁕"). The node is the sound part of 瘟 with no type, and 日 and 皿 are shapes.
+- **遀:** No source: Wiktionary redirects 遀 to 隋 and 隨, which hold it; the node is the sound part of 髓 with no type, and 左 月 辶 are shapes.
+- **间:** 日 shows the role empty, but Wiktionary for 間 says it is 閒 "with 月 (“moon”) replaced by 日 (“day”)", and for 閒 the moon 月 is a meaning part.
+- **𰃮:** No own origin: Wiktionary has no text and redirects to 𦥯, but 𰃮 is the sound part of 搅 in 2 trees with no type, the label "to learn" and the pinyin xué; the node draws 𭕄 and 冖.
+- **净:** 争 shows the role sound, but Wiktionary for 淨 gives no type or parts ("Likely related to 清"); the role comes from Make Me a Hanzi only.
+- **帘:** 帘 takes the type and the story of 簾 ("semantic 竹 + phonetic 廉"), but draws 穴 and 巾; no source says what they were, and the story names 𥫗 and 廉, which are not drawn (rule 6).
+- **抠:** 区 shows the role sound and 扌 the role meaning, but Wiktionary for 摳 gives no type or parts (only a Proto-Sino-Tibetan etymology); the roles come from Make Me a Hanzi only.
+- **毁:** 毁 stands for 毀, 燬 and 譭; the tree tells the origin of 燬 (火 + 毀) but draws 臼, 工 and 殳 of 毀 as shapes, and Wiktionary gives three readings of 毀 (Sears, Liu Zhao, Shuowen).
+- **瘾:** The tree splits 隐 into 阝, 刍, 丿, 乚 and two 丶 and gives the sound to 乚 alone; Wiktionary for 癮 gives "semantic 疒 + phonetic 隱", so 隐 (from 隱) should be the one sound part. Same cause as 腻.
+- **绝:** CC-CEDICT gives 絶, which has no Wiktionary entry; Wiktionary for 絕 gives "semantic 糹 + semantic 刀 + phonetic 巴" and "Most likely unrelated to 色", so 色 as the sound part has no source.
+- **腻:** The tree splits 贰 into 弍 and 贝 and gives the sound to 弍, and makes 月 empty; Wiktionary for 膩 gives "semantic 肉 (“meat”) + phonetic 貳", so 月 should be the meaning and 贰 (from 貳) the one sound part. Same cause as 瘾.
+- **葛:** Wiktionary has no entry for 葛; the type pictophonetic comes from Make Me a Hanzi only, the tree draws no parts, and the node has no story.
+- **衅:** Wiktionary has no glyph origin for 釁 or 衅, and 衅 (血 + 半) is not a form of 釁; the roles 血 meaning and 半 sound come from Make Me a Hanzi only.
+- **辫:** Wiktionary for 辮 gives only "Exopassive of 編", no glyph origin; the roles come from Make Me a Hanzi, and the tree gives the first 辛 the sound and the second 辛 empty, where AnimCJK reads the pair as 辡.
+- **钳:** Wiktionary has no glyph origin for 鉗 or 钳; the roles 钅 meaning and 甘 sound come from Make Me a Hanzi only.
+- **阎:** Wiktionary has no glyph origin for 閻 (it redirects to 豔); the roles 门 meaning and 臽 sound come from Make Me a Hanzi only.
+- **驰:** Wiktionary has no glyph origin for 馳 or 驰; the roles 马 meaning and 也 sound come from Make Me a Hanzi only.
+- **䚯:** Shape with no origin type: no line (rule 16)
+- **丄:** 丄 has no Wiktionary origin (it redirects to 上); in 牡 Wiktionary says 丄 is "here unrelated to 上" with "Various explanations", so the label "above" and the meaning role have no source.
+- **丢:** The tree gives 一 stroke 3, which is a stroke of 去, and makes 丿 empty; Wiktionary for 丟 gives "一 (“one (once)”) + 去", and no source says that 丿 of 丢 replaces 一.
+- **丱:** Wiktionary has no origin for 丱 (it redirects to 礦); the type and the story "Two braids 丱 of hair" are Make Me a Hanzi text, and in 虛 Wiktionary says the lower part "retains the shape of 丠".
+- **佣:** Wiktionary for 傭 gives only "Cognate with 用", no glyph origin; the type pictophonetic and the roles come from Make Me a Hanzi only.
+- **侠:** Wiktionary has no glyph origin for 俠 or 侠; the roles 亻 meaning and 夹 sound come from Make Me a Hanzi only.
+- **傚:** Wiktionary has no glyph origin for 傚 (it redirects to 效); the type pictophonetic and the roles 亻 meaning and 效 sound come from Make Me a Hanzi only.
+- **兇:** Wiktionary has no glyph origin for 兇 (it redirects to 凶), and the tree has no type; 凶 and 儿 are shapes with no source for their roles.
+- **剷:** Wiktionary has no glyph origin for 剷 (it redirects to 鏟); the type pictophonetic and the roles 産 sound and 刂 meaning come from Make Me a Hanzi only.
+- **劵:** No source: the Wiktionary text is empty and only points to 倦 and 券. The type and the roles come from Make Me a Hanzi only.
+- **収:** Shape with no origin type: no line (rule 16)
+- **吩:** No source: the Wiktionary text is empty and only points to 噴. The type and the roles come from Make Me a Hanzi only.
+- **嘿:** No source: the Wiktionary text is empty and only points to 默. The type and the roles come from Make Me a Hanzi only.
+- **圾:** No source: the Wiktionary text is empty and only points to 岌. The type and the roles come from Make Me a Hanzi only.
+- **奥:** Wiktionary for 奧 gives two lineages (宀 + 釆 + 𠬞, or a 勹/匚 form with 匊) and does not say what the shapes 丿 冂 米 大 were (rule 6).
+- **擱:** No source: the Wiktionary text is empty and only points to 閣. The type and the roles come from Make Me a Hanzi only.
+- **攢:** No source: the Wiktionary text is empty and only points to 鑽. The type and the roles come from Make Me a Hanzi only.
+- **朕:** No source gives the origin of 朕: Wiktionary has no entry, and the node has no parts.
+- **汹:** The sound part 凶 shows the label "breast", which is the meaning of the old part 匈; labels.json gives 凶 "fierce". Pattern: the sound part of a simplified form takes the label of the old part it replaces. Proposed: Same cause in 烟 (因 "block", from 垔), 牺 (西 "an ancient emperor", from 羲) and 础 (出 "clear", from 楚). Add to Patterns of breakdown-issues.md. Story when fixed: "Simplified from 洶: 凶 replaces 匈 beside water 氵." (洶 has no Wiktionary text.)
+- **渊:** The tree of 渊 has no parts, but Wiktionary for 淵 says the bronze form added "the semantic component 氵" to a "Pictogram (象形) of a basin with water". Proposed: The picture shows 渊 in black: 氵 should be a meaning part, and the rest the basin between banks.
+- **灷:** 灷 shows the label "close", but Wiktionary gives "fire that can be handled, embers, hot coals"; and its parts 火 and 廾 are not drawn in 送, so the story must say what the 关 shape was. Proposed: labels.json: give 灷 the label "embers" (Wiktionary: "火 (“fire”) + 廾 (“hands”) – fire that can be handled, embers, hot coals"). Story: "Fire 火 held in two hands 廾: embers; now written 关."
+- **烟:** The sound part 因 shows the label "block", the meaning of the old part 垔; labels.json gives 因 "cause". Pattern: the sound part of a simplified form takes the label of the old part it replaces. Proposed: Same cause as 汹, 牺 and 础. Story when fixed: "Simplified from 煙: 因 replaces 垔 as the sound, beside fire 火." (Wiktionary for 煙: "semantic 火 (“fire”) + phonetic 垔".)
+- **牵:** The top of 牵 is drawn 大 over 冖 (AnimCJK 牵⿳大3冖2牛), but the tree names these 5 strokes 玄, the sound part of 牽 (rule 17). Proposed: Wiktionary for 牽: "phonetic 玄 + semantic 牛 (“cow, ox”) — leading an ox by hand". 牽 keeps 冖 under 玄, so 大 replaces 玄 and 冖 stays; definitions.json needs the split 大 + 冖 + 牛.
+- **牺:** The sound part 西 shows the label "an ancient emperor", the meaning of the old part 羲; labels.json gives 西 "west". Pattern: the sound part of a simplified form takes the label of the old part it replaces. Proposed: Same cause as 汹, 烟 and 础. Story when fixed: "Simplified from 犧: 西 replaces 羲 as the sound, beside ox 牜." (Wiktionary for 犧: "semantic 牛 (“ox”) + phonetic 羲".)
+- **犾:** No source gives the origin of 犾: Wiktionary redirects to 㹜, which has no glyph text, and the node has no parts.
+- **眇:** No source gives the origin of 眇: Wiktionary redirects to 妙, whose origin is "semantic 女 (“woman”) + phonetic 少" and so does not fit 目.
+- **础:** The sound part 出 shows the label "clear", the meaning of the old part 楚; labels.json gives 出 "go out". Pattern: the sound part of a simplified form takes the label of the old part it replaces. Proposed: Same cause as 汹, 烟 and 牺. Story when fixed: "Simplified from 礎: 出 replaces 楚 as the sound, beside stone 石." (Wiktionary for 礎: "semantic 石 (“stone”) + phonetic 楚 … a plinth".)
+- **窃:** The tree marks 切 as the sound part, but Wiktionary for 竊 names only "phonetic 禼" with 米 and 攴, and no source says that 切 gives the sound of 窃.
+- **荆:** Wiktionary for 荊 gives "semantic 艹 + phonetic 井 + semantic 刅", but the tree shows 开 and 刂 as empty parts, and no source says that 刂 is 刅. Proposed: Wiktionary for 开: "As a component … originally derives from 井 (such as in 刑, 型)". A possible line, if 刂 for 刅 is accepted: "From 荊: grass 艹, sound 井, now 开, and a blade 刅, now 刂."
+- **萨:** Wiktionary for 薩 calls it "a blend of 𦵮—a variant of 薛 … and 土" for a Sanskrit sound, but the tree gives 艹 the role meaning with the label grass.
+- **虚:** The part 业 has the role meaning with the label "business", but Wiktionary for 虛 says the meaning part is 丘 "hill", kept in the shape of 丠. Proposed: labels.json inOrigin "业": { "虚": { "label": "hill", "reason": "Wiktionary for 虛: \"phonetic 虍 + semantic 丘 (“hill”). The lower component retains the shape of 丠\"." } }. Then the line: "Simplified from 虛: 业 replaces 丘, a hill; 虍 gave the sound."
+- **豁:** Wiktionary for 豁 has no glyph origin, only a redirect to 划, so the type and the roles (谷 meaning, 害 sound) come from Make Me a Hanzi alone. Proposed: Make Me a Hanzi: 豁 "⿰害谷", pictophonetic, phonetic 害, semantic 谷. If the main session accepts it (rule 11), a line: "A valley 谷 for the meaning; 害 gave the sound."
+- **负:** The part ⺈ has the role meaning with the label "knife top", but Wiktionary for 負 says ⺈ here is a person. Proposed: labels.json inOrigin "⺈": { "负": { "label": "person", "reason": "Wiktionary for 負: \"Ideogrammic compound: ⺈ (“person”) + 貝 (“cowry”).\"" } }. Then the line: "Simplified from 負: a person ⺈ with shell money; 贝 replaces 貝."
+- **贼:** The tree gives strokes 5-6 (the cross inside 戎) to 则, but Wiktionary for 賊 says the modern form was "reinterpreted as a compound of 貝 (“money”) and 戎 (“weapon”)", and no source says that 刂 became that cross. Proposed: Wiktionary for 賊: "phonetic 則 + semantic 戈 (“weapon”). This was later reinterpreted as a compound of 貝 and 戎 to produce the modern form."
+- **适:** Wiktionary redirects 适 to 適, but the node has type pictophonetic and the 適 story (啻, drawn 啇), while the picture draws 舌 with role empty; it should be simplified from 適, with 舌 replacing 啇. Proposed: origins.json: give 适 the type simplified from 適 (Wiktionary for 适: redirects ["適"]), so the build note reads "Simplified from 適: 舌 replaces 啇."
+- **闲:** Wiktionary redirects 闲 to both 閒 and 閑; the note names only 閒 (門 + 月, "moonlight peeking through a door"), but the picture draws 木, which 閒 does not hold.
+- **陨:** The note "Simplified from 隕: 员 replaces 員" leaves 阝 unchanged, but 阝 has role empty; in 隕 it is the meaning part ("A mound 阝 for the meaning; 員 gave the sound").
+- **饮:** The node splits 欠 into ⺈ (empty) and 人 (meaning) with 饣 empty, but the 飲 tree keeps 飠 and 欠 whole as shapes; no source gives this split or these roles.
+- **鹤:** The note "Simplified from 鶴: 鸟 replaces 鳥" leaves 隺 unchanged, but 隺 has role empty; in 鶴 it is the sound part (Wiktionary: "phonetic 寉 + semantic 鳥", drawn 隺).
+- **𠮛:** Shape with no origin type: no line (rule 16).
+- **𣶒:** No origin type, but it is the meaning part of 淵 with label "abyss", and Wiktionary for 淵 says "Originally 𣶒 … Pictogram (象形) of a basin with water"; it needs a type before it gets a line. Proposed: origins.json: "𣶒": type pictographic, reason Wiktionary for 淵: "Originally 𣶒 in oracle bone script; Pictogram (象形) of a basin with water". Story then: "A basin with water; the old form of 淵."
+- **𤰈:** Shape with no origin type: no line (rule 16).
+- **𥝢:** Shape with no origin type: no line (rule 16).
+- **𫇦:** Shape with no origin type: no line (rule 16).
+- **𬜯:** Shape with no origin type: no line (rule 16).
+
 ### Build correction flags (#700)
 
 - **兑:** The tree now names the top 㕣 and gives it the role sound: the Shuowen reading of 兌, "phonetic 㕣 + semantic 儿". Wiktionary first gives 兌 as 八 + 口 + 人, and the tree of 兌 tells the rival readings. So 兑 takes one side of a contested origin (rule 5).
