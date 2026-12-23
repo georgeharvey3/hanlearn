@@ -372,6 +372,8 @@ describe('the meaning tree of buildBreakdowns', () => {
       ),
       維: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *ɢʷi): semantic 糸 (“thread”) + abbreviated phonetic 唯 (OC *ɢʷi, *ɢʷiʔ).'),
       唯: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *ɢʷi, *ɢʷiʔ): semantic 口 (“mouth”) + phonetic 隹 (OC *ɢʷiʔ, *ɢʷiʔ).'),
+      伤: glyph([], 'Simplified from 傷 (昜 → 力).'),
+      傷: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *qʰjaŋ): semantic 亻 + abbreviated phonetic 𥏻 (OC *qʰjaŋ).'),
     };
     const built = (char, options = {}) => file(build([char], { glyphs: recorded, ...options }), char);
 
@@ -394,6 +396,11 @@ describe('the meaning tree of buildBreakdowns', () => {
 
     it('names a group with no name by the missing part with its stroke count', () => {
       expect(shape(built('腾').p)).toBe('朕(sound) 马(meaning)');
+    });
+
+    it('names no second piece by a form that another piece already shows', () => {
+      // The note gives 力; the stroke index already names the lower piece 力.
+      expect(shape(built('伤').p)).not.toMatch(/力.*力/);
     });
 
     it('gives the side form 阝 the label of its side', () => {

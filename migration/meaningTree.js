@@ -760,8 +760,10 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
    * look-alike (圣 for 𢀖 in 径, 収 for 𰀡 in 紧) or not at all. A form with
    * no stroke count in any source names nothing (〢 of 监).
    */
-  const byNote = (q) => {
-    const free = (origin.replacedForms ?? []).filter((f) => f !== q.c && !parts.some((x) => x.c === f));
+  const byNote = (q, others = []) => {
+    const free = (origin.replacedForms ?? []).filter(
+      (f) => f !== q.c && !parts.some((x) => x.c === f) && !others.some((x) => x.c === f),
+    );
     const fit = free.filter((f) => src.formStrokes(f) === q.s.length);
     return fit.length === 1 ? renamed(q, fit[0]) : q;
   };
@@ -910,7 +912,9 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     // explains are the simplification: an empty part. Each piece keeps the
     // name that the stroke index or the simplification note gives it (罚: 罒
     // and 讠; 紧: 𰀡), so a story can name each shape (#700).
-    const pieces = piecesOf(index, rest).map(byNote);
+    // A form that another piece already shows names no second piece (伤: 𠂉 stays 𠂉 above 力).
+    const found = piecesOf(index, rest);
+    const pieces = found.map((q) => byNote(q, found));
     const shown = pieces.some((q) => q.c) ? pieces : [{ c: null, s: rest }];
     for (const q of shown)
       parts.push({ c: q.c ?? null, s: q.s, role: 'empty', kind: 'empty', replaces: `part of ${origin.simplifiedFrom}`, gaps: [] });

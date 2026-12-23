@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 853.
+Gaps: 852.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -173,7 +173,6 @@ Gaps: 853.
 | 1 | no strokes | 毕 | 田 𠦒 | 田 + 𠦒 | 毕 |
 | 1 | no strokes | 渠 | 榘 | 水 + 榘 | 渠 |
 | 1 | no strokes | 灵 | 霝 玉 | 霝 + 玉 | 灵 |
-| 1 | no strokes | 獄 | 㹜 | 㹜 + 言 | 獄 |
 | 1 | no strokes | 画 | 聿 規 | 聿 + 規 | 画 |
 | 1 | no strokes | 疌 | 屮 又 | 屮 + 又 + 止 | 捷 |
 | 1 | no strokes | 盐 | 監 鹵 | 監 + 鹵 | 盐 |
