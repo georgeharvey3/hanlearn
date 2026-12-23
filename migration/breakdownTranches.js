@@ -36,13 +36,13 @@ function nextTranche({ ranking, strokeChars, cedictChars, cedictTrad = {}, cover
   const heads = [];
   const chars = [];
   const taken = new Set();
-  const open = (c) => strokeChars.has(c) && !covered.has(c) && !taken.has(c);
+  const free = (c) => strokeChars.has(c) && !covered.has(c) && !taken.has(c);
   for (const c of ranking) {
     if (heads.length >= size) break;
-    if (!open(c) || !cedictChars.has(c)) continue;
+    if (!free(c) || !cedictChars.has(c)) continue;
     heads.push(c);
     for (const form of [c, ...(cedictTrad[c] ?? [])]) {
-      if (!open(form)) continue;
+      if (!free(form)) continue;
       taken.add(form);
       chars.push(form);
     }
@@ -73,4 +73,4 @@ function trancheInputs(tranches, cedictTrad, { open = false } = {}) {
   return { chars, tradForms };
 }
 
-module.exports = { TRANCHE_SIZE, subtlexRanking, nextTranche, trancheInputs };
+module.exports = { subtlexRanking, nextTranche, trancheInputs };

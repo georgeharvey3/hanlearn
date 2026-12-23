@@ -83,7 +83,7 @@ function main() {
   if (!date) throw new Error('Give the review date of the batches: --date 2026-12-18');
   const { words } = readCleanCedict();
   const { catalogue } = resolveHsk(words);
-  const inputs = breakdownInputs(words, catalogue, { open: true });
+  const inputs = breakdownInputs(words, catalogue);
   const result = buildBreakdowns(inputs);
   const context = breakdownContext(inputs);
   const record = readJson(REVIEWS_PATH).reviews;

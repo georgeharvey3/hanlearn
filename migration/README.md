@@ -166,7 +166,7 @@ The committed sources are in `components/`:
 
 ### Tranches beyond HSK
 
-The build writes a breakdown for the HSK characters and for the characters of the finished **tranches** of `components/tranches.json` (#685). A tranche is the next 500 characters by SUBTLEX-CH character frequency (`components/source/subtlex-ch-chr.tsv`, CC BY, see `subtlex-ch-NOTICE.txt`) that have stroke data, have a one-character CC-CEDICT entry and have no breakdown. Each one brings its CC-CEDICT traditional forms that have stroke data. The rules are pure, in [breakdownTranches.js](breakdownTranches.js).
+The build writes a breakdown for the HSK characters and for the characters of the finished **tranches** of `components/tranches.json` (#685). A tranche is the next 500 characters by SUBTLEX-CH character frequency (`components/source/subtlex-ch-chr.tsv`, CC BY, see `subtlex-ch-NOTICE.txt`) that have Hanzi Writer stroke data (`stroke-counts.json`; the build draws no character from AnimCJK alone), have a one-character CC-CEDICT entry that is more than a radical note, and have no breakdown. Each one brings its CC-CEDICT traditional forms that have stroke data. The rules are pure, in [breakdownTranches.js](breakdownTranches.js).
 
 A character joins the build only when its tranche is finished, so the final gate stays valid. For each tranche:
 
@@ -174,7 +174,7 @@ A character joins the build only when its tranche is finished, so the final gate
 2. `node migration/fetch-glyph-origins.js --chars <chars>`, then `node migration/fetch-glyph-sections.js --chars <chars>`, with the `chars` of the tranche.
 3. Add the definitions that the new named parts need.
 4. Write the stories and review the new nodes (`review-meanings.js`, `components/REVIEW.md`).
-5. `node migration/next-tranche.js --finish`, then `npm run build:dict`, and diff `wiktionary-differences.md`.
+5. `node migration/next-tranche.js --finish` (it fails when a character of the tranche has no definition in any source), then `npm run build:dict`, and diff `wiktionary-differences.md`.
 
 ### The acjk text
 
