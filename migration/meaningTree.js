@@ -870,6 +870,13 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
         : { c: null, s: drawn.s, l: null, role: p.role, kind: 'unknown', gaps: [] };
       // The simplified form of the part (顷 of 頃) is the part, as a found part is.
       if (drawn.c && drawn.c === p.alt) child.named = p.c;
+      // In a simplified form, a sound part that no source pairs with the
+      // missing part replaced it as a new sound (因 for 垔 in 烟, 介 for 皆 in
+      // 阶): it keeps its own name, label and sound (#701). A simplified form
+      // of the part (韦 for 韋), or the form that the note gives (𢀖 for 巠), is
+      // still that part.
+      else if (drawn.c && origin.simplifiedFrom && p.role === 'sound' && !formPair(drawn.c, p.c, src) && !(origin.replacedForms ?? []).includes(drawn.c))
+        child.replaces = p.c;
       else if (drawn.c !== p.c) child.writtenFor = p.c;
       applyForm(child, char, src, index.s);
       asWrittenFor(child, char, src);
@@ -924,6 +931,18 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   if (origin.simplified && own === undefined) node.story = simplifiedStory(origin.simplifiedFrom, parts, src);
   return node;
 }
+
+/**
+ * Whether a source gives `simp` as a form of `old`: a Wiktionary
+ * simplification, redirect or replaced part (巠 → 𢀖), a one-character
+ * CC-CEDICT entry, or a variant.
+ */
+const formPair = (simp, old, src) =>
+  src.simpOf[old] === simp ||
+  (src.cedictForms?.[simp] ?? []).includes(old) ||
+  formOf(simp) === formOf(old) ||
+  (src.partForms?.[old] ?? []).includes(simp) ||
+  (src.variantForms?.[old] ?? []).includes(simp);
 
 /**
  * The template story of a simplified form with no Wiktionary text (#699):
@@ -1115,6 +1134,7 @@ function sourcesOf({
   compositions = {},
   tradForms = {},
   cedictTrad = null,
+  cedictForms = {},
   inOrigin = {},
   byForm = {},
   reviewedOrigins = new Set(),
@@ -1123,10 +1143,13 @@ function sourcesOf({
   finalGate = false,
 }) {
   const simpOf = {};
+  const partForms = {};
   for (const [c, g] of Object.entries(glyphs)) {
     if (!g) continue;
     const s = parseSimplified(g);
     if (s) simpOf[s.from] = c;
+    // The replaced parts of a note (径: 巠 → 𢀖) pair a part with its form too.
+    for (const [old, to] of Object.entries(s?.replaced ?? {})) if (!partForms[old]?.includes(to)) (partForms[old] ??= []).push(to);
     for (const r of g.redirects ?? []) if (!simpOf[r]) simpOf[r] = c;
   }
   // The variant forms of each character, from the entries that say so (間:
@@ -1176,6 +1199,8 @@ function sourcesOf({
     simpOf,
     tradForms,
     cedictTrad,
+    cedictForms,
+    partForms,
     variantForms,
     medians,
     pinyinOf: (c) => {

@@ -1,5 +1,6 @@
 {
   "labels": {
+    "灷": {"label": "embers", "reason": "Wiktionary for 灷: \"火 (“fire”) + 廾 (“hands”) – fire that can be handled, embers, hot coals\". The part showed \"close\" (#701)."},
     "一": "one",
     "丨": "vertical stroke",
     "冂": "down box",
@@ -774,6 +775,12 @@
     }
   },
   "inOrigin": {
+    "⺈": {
+      "负": {"label": "person", "reason": "Wiktionary for 負: \"Ideogrammic compound: ⺈ (“person”) + 貝 (“cowry”)\". The part showed \"knife top\" (#701)."}
+    },
+    "业": {
+      "虚": {"label": "hill", "reason": "Wiktionary for 虛: \"phonetic 虍 + semantic 丘 (“hill”). The lower component retains the shape of 丠\". The part showed \"business\" (#701)."}
+    },
     "月": {
       "脂": {"label": "flesh", "reason": "Wiktionary for 脂: \"semantic 月 (“meat”) + phonetic 旨\". The part showed \"moon\", because the origin names 月 and not ⺼ (#698)."},
       "背": {"label": "flesh", "reason": "Wiktionary for 背: \"phonetic 北 + semantic 月 (“meat”)\". The part showed \"moon\", because the origin names 月 and not ⺼ (#698)."},

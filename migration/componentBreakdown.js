@@ -760,8 +760,10 @@ function wordCharsOf(words) {
  * The traditional forms of each simplified character, from the one-character
  * CC-CEDICT entries whose two forms differ (发: 發 and 髮). A simplified form
  * with no Wiktionary text takes its type and its story from this pair (#699).
+ * With `merged`, a character that is its own traditional form too keeps its
+ * other forms (广: 廣): the pairs of a part in a simplified form (#701).
  */
-function cedictTradOf(words) {
+function cedictTradOf(words, { merged = false } = {}) {
   const out = {};
   // A character that is its own traditional form too (僵 of 僵 and 殭, 干 of
   // 干 and 乾) took over another character in a merge: it keeps its origin.
@@ -775,7 +777,7 @@ function cedictTradOf(words) {
     const list = (out[word.simp] ??= []);
     if (!list.includes(word.trad)) list.push(word.trad);
   }
-  for (const c of own) delete out[c];
+  if (!merged) for (const c of own) delete out[c];
   return out;
 }
 
@@ -861,6 +863,7 @@ function buildBreakdowns({
   medians,
   tradForms = {},
   cedictTrad = {},
+  cedictForms = {},
   formCounts = {},
   compositions = {},
   words,
@@ -910,6 +913,7 @@ function buildBreakdowns({
     index,
     tradForms,
     cedictTrad,
+    cedictForms,
     glyphs,
     entries,
     loans,

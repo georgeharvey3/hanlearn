@@ -335,6 +335,25 @@ describe('the meaning tree of buildBreakdowns', () => {
       expect(built('决').t).toBe('Simplified from 決.');
     });
 
+    it('gives a new sound part its own name and label, not those of the part it replaced (#701)', () => {
+      // 烟 writes 因 (yīn) where 煙 has the sound part 垔 (yīn): 因 is a new
+      // sound part, not 垔 written in another shape.
+      const tree = file(
+        build(['烟'], {
+          glyphs: {
+            ...simplified,
+            烟: { ...glyph([], ''), redirects: ['煙'] },
+            煙: glyph(['psc'], 'Phono-semantic compound (形聲 /形声, OC *qiːn): semantic 火 (“fire”) + phonetic 垔 (OC *qin).'),
+          },
+          cedictTrad: { 烟: ['煙'] },
+        }),
+        '烟',
+      );
+      const sound = tree.p.find((p) => p.r === 'sound');
+      expect(sound).toMatchObject({ c: '因', l: 'cause', y: 'yīn' });
+      expect(sound).not.toHaveProperty('w');
+    });
+
     it('takes the line of the stories file first', () => {
       expect(built('决', { stories: { 决: 'Water 氵 breaks through a dyke.' } }).t).toBe('Water 氵 breaks through a dyke.');
     });

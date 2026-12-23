@@ -338,6 +338,7 @@ function breakdownInputs(words, catalogue) {
     compositions: readJson(sourceDir, 'wiktionary.json').compositions,
     words: wordCharsOf(words),
     cedictTrad: cedictTradOf(words),
+    cedictForms: cedictTradOf(words, { merged: true }),
     finalGate: FINAL_GATE,
     record: readJson(REVIEWS_PATH).reviews,
   };
