@@ -330,6 +330,12 @@ function breakdownInputs(words, catalogue) {
     loans: readJson(COMPONENTS_DIR, 'loans.json'),
     stories: readJson(COMPONENTS_DIR, 'stories.json').stories,
     medians,
+    // The stroke count of a rare form that no median above draws (𢀖 𰀡), for
+    // the forms of a simplification note (#700).
+    formCounts: Object.fromEntries(
+      Object.entries(readJson(sourceDir, 'animcjk-medians.json').medians).map(([c, m]) => [c, m.length]),
+    ),
+    compositions: readJson(sourceDir, 'wiktionary.json').compositions,
     words: wordCharsOf(words),
     cedictTrad: cedictTradOf(words),
     finalGate: FINAL_GATE,

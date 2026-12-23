@@ -55,6 +55,9 @@ const HEDGE = /\b(possibly|perhaps|probably|unclear|uncertain|disputed|unknown|i
 const RIVALS =
   /\b(?:two|various|several|multiple|different) (?:different |possible )*(?:theories|interpretations|explanations)\b|^conflation of|alternative interpretation|matter of debate|\b(?:likely|may have)\b.*\b(?:pictogram|ideogram)|^(?:alternatively|otherwise),? (?:it's )?(?:an? |the )?(?:pictogram|ideogram|according|open)/i;
 
+/** The lead of a line that calls its reading an error (Shuowen "erroneously", "mistakes it for"). */
+const ERROR = /\b(?:erroneous(?:ly)?|mistakes?|mistaken(?:ly)?|incorrect(?:ly)?|wrongly)\b/i;
+
 /**
  * The origin of one character from the sources, before any stroke match.
  * Gives { kind, source, parts: [{ c, role }], story?, simplifiedFrom?, replaced? }.
@@ -204,6 +207,7 @@ function originFrom(char, src, seen, asPart) {
       parts: simplify(base.parts),
       altParts: base.altParts?.map(simplify),
       simplifiedFrom: trad,
+      replacedForms: simp?.forms?.length ? simp.forms : undefined,
       // The traditional origin has a sound part, even when the simplification took it away (鸡 of 鷄).
       phonetic: base.phonetic || base.parts.some((p) => p.role === 'sound') || undefined,
       story: base.story,
@@ -211,9 +215,10 @@ function originFrom(char, src, seen, asPart) {
     };
   }
 
-  // Wiktionary says that nobody knows the origin (是: "Unclear. Possibly …").
+  // Wiktionary says that nobody knows the origin (是: "Unclear. Possibly …";
+  // 克: "Origin uncertain. …", #700).
   // The guess after it is no story.
-  if (g && !g.liushu?.length && /^(unclear|uncertain|unknown|origin unknown|obscure)\b/i.test(g.text ?? ''))
+  if (g && !g.liushu?.length && /^(unclear|uncertain|unknown|origin (?:unknown|uncertain|unclear)|obscure)\b/i.test(g.text ?? ''))
     return { kind: 'unclear', source: 'wiktionary', parts: [], story: loan };
 
   // An entry with no type tag can still give the parts in its text: 漢 is
@@ -261,7 +266,9 @@ function originFrom(char, src, seen, asPart) {
     // An entry can give one reading per line (埋: "Originally written 薶, …:
     // 艸 + 貍", then "Later changed to 埋, …: 土 + 里"). The tree takes the
     // first reading whose parts are drawn.
-    const lines = g.text.split('\n').slice(0, 4);
+    // A reading that Wiktionary calls an error is no reading (李: "Shuowen
+    // erroneously remarks that this is … semantic 木 + phonetic 子") (#700).
+    const lines = g.text.split('\n').slice(0, 4).filter((l) => !ERROR.test(l.split(':')[0]));
     const parse = (psc) => lines.map((l) => parseCompound(l, psc)).filter((r) => r.length > 1);
     let readings = parse(g.liushu.includes('psc'));
     // An entry tagged both ways can give only its meaning reading, with "+"
@@ -341,7 +348,8 @@ function overrideOrigin(char, o) {
   if (o.type === 'pictophonetic') {
     const parts = [];
     if (o.semantic) parts.push({ c: o.semantic, role: 'meaning' });
-    if (o.phonetic) parts.push({ c: o.phonetic, role: 'sound' });
+    // Two sound parts and no meaning part (幹: 倝 + 干) (#700).
+    for (const c of [].concat(o.phonetic ?? [])) parts.push({ c, role: 'sound' });
     return { kind: 'compound', source: 'ours', parts };
   }
   // `parts` names the meaning parts in order, a part as many times as it is
@@ -382,12 +390,16 @@ function parseSimplified(g) {
   const m = new RegExp(`^${note}`, 'iu').exec(g.text ?? '') ?? new RegExp(`\\.\\s+${note}`, 'iu').exec(first);
   if (!m) return null;
   const replaced = {};
+  // Every form on the right of an arrow, an IDS too (將 → ⿰丬夕): the forms
+  // that the simplified character draws in place of the old ones (#700).
+  const forms = [];
   for (const r of (m[2] ?? '').matchAll(/(\S+)\s*→\s*(\S+)/g)) {
     const a = firstHan(r[1]);
     const b = firstHan(r[2]);
     if (a) replaced[a] = b ?? '';
+    for (const c of r[2]) if (HAN.test(c) && !forms.includes(c)) forms.push(c);
   }
-  return { from: m[1], replaced };
+  return { from: m[1], replaced, forms };
 }
 
 /** The named parts of the first line of a Wiktionary glyph origin. */
@@ -563,12 +575,43 @@ function nodeWithStrokes(node, strokes) {
 }
 
 /**
+ * The roles whose part shows no label and no pinyin (REVIEW.md rule 16,
+ * #700): the part is there by its form, so the character that names its
+ * strokes (丅 in 嚴, 友 in 爰) says nothing about it.
+ */
+const UNNAMED_ROLES = new Set(['shape', 'empty']);
+
+/**
+ * The groups of the stroke index that hold exactly `strokes`, as few as can
+ * be: a named group is one piece, and a group with no name opens into its
+ * parts. A stroke that no group holds alone is a piece of its own.
+ */
+function piecesOf(node, strokes) {
+  const one = nodeWithStrokes(node, strokes);
+  if (one && (one.c || !one.p)) return [one];
+  const want = new Set(strokes);
+  const out = [];
+  const visit = (n) => {
+    for (const q of n.p ?? []) {
+      if (!q.s.some((s) => want.has(s))) continue;
+      if (q.s.every((s) => want.has(s)) && (q.c || !q.p)) out.push(q);
+      else visit(q);
+    }
+  };
+  visit(node);
+  const held = new Set(out.flatMap((q) => q.s));
+  for (const s of strokes) if (!held.has(s)) out.push({ c: null, s: [s] });
+  return out.sort((a, b) => a.s[0] - b.s[0]);
+}
+
+/**
  * The pinyin that a node shows (#618): a sound part always shows its pinyin,
  * and any other node only when its character is a word. A side form (氵 扌
  * 辶) and a shape that is no character show none. With no `words` (a test
  * fixture), every node keeps the pinyin of the stroke index.
  */
 function shownPinyin(char, y, role, src) {
+  if (UNNAMED_ROLES.has(role)) return undefined;
   if (role === 'sound') return y ?? (char ? src.pinyinOf(char)[0] : undefined);
   if (!src.words) return y;
   return char && src.words.has(char) ? y : undefined;
@@ -583,10 +626,10 @@ function shownPinyin(char, y, role, src) {
  * drawn form itself (月 in 明), only the label changes. A shape part, or a
  * form that no origin names, keeps the label that names both.
  */
-function applyForm(child, parent, src) {
+function applyForm(child, parent, src, parentStrokes) {
   const forms = src.byForm[child.c];
   if (!forms || child.role === 'shape') return;
-  const form = child.writtenFor ?? child.named ?? child.c;
+  const form = sideForm(child, parentStrokes) ?? child.writtenFor ?? child.named ?? child.c;
   if (forms[form] === undefined) return;
   src.usedForms.add(`${child.c} as ${form}`);
   // A label for this one parent (inOrigin) still comes first.
@@ -601,6 +644,27 @@ function applyForm(child, parent, src) {
   child.story = ownStory(form, src) ?? fallback;
   // The drawn form reads as itself (yuè), not as the named form: only a sound part shows pinyin.
   if (child.role !== 'sound') child.y = undefined;
+}
+
+/**
+ * The full form of a side form that its side names (#700). The Unicode
+ * NamesList gives ⻖ (U+2ED6) as the variant of radical 170 阜 "used on left
+ * side", and ⻏ (U+2ECF) as the variant of radical 163 邑 "used on right
+ * side": https://www.unicode.org/Public/UCD/latest/ucd/NamesList.txt. An
+ * origin that names only 阝 (阻: "semantic 阝") leaves the side to tell
+ * which: the first strokes of the parent are its left side, the last its
+ * right. A form that the origin names (阜 in 陳, 邑 in 都) comes first.
+ */
+const SIDES = { '⻖': '阜', '⻏': '邑' };
+function sideForm(child, parentStrokes) {
+  const named = child.writtenFor ?? child.named ?? child.c;
+  if (SIDES[named]) return SIDES[named];
+  if (named !== '阝' || child.c !== '阝' || !parentStrokes?.length) return undefined;
+  const first = Math.min(...parentStrokes);
+  const last = Math.max(...parentStrokes);
+  if (child.s.includes(first) && !child.s.includes(last)) return '阜';
+  if (child.s.includes(last) && !child.s.includes(first)) return '邑';
+  return undefined;
 }
 
 /**
@@ -620,6 +684,9 @@ function asWrittenFor(child, parent, src) {
   if (label && src.labelIn(child.c, parent) === undefined) child.l = label;
   child.kind = origin.kind === 'compound' ? 'fused' : origin.kind;
   if (origin.kind === 'compound') child.fusedFrom = 'compound';
+  // The type of the named form's own origin: 唯 is a meaning-and-sound
+  // compound, though the part shows none of its parts (#700).
+  child.phonetic = origin.phonetic || (origin.parts ?? []).some((p) => p.role === 'sound') || undefined;
   child.source = origin.source;
   child.simplified = origin.simplified;
   child.story = ownStory(form, src) ?? (src.finalGate && !origin.simplified ? undefined : origin.story);
@@ -647,7 +714,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   const node = {
     c: char,
     s: index.s,
-    l: (parent && src.labelIn?.(char, parent)) ?? index.l,
+    l: UNNAMED_ROLES.has(role) ? null : (parent && src.labelIn?.(char, parent)) ?? index.l,
     y: shownPinyin(char, index.y, role, src),
     role,
     kind: origin.kind,
@@ -684,6 +751,20 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     [p.c, ...(p.alts ?? []), p.alt, ...(src.variantForms?.[p.c] ?? []).flatMap((v) => [v, src.simpOf[v]])].filter(
       Boolean,
     );
+  /** A drawn group under the name `c`: the stroke index gave it no name, or a look-alike's. */
+  const renamed = (q, c) => ({ ...q, c, l: src.labelOf?.(c) ?? null, y: src.pinyinOf(c)[0] });
+  /**
+   * A group of a simplified form that the simplification note names: the
+   * note gives the form that replaced an old part (緊: 臤 → 𰀡), and the
+   * group has the stroke count of the form. AnimCJK can name it by a
+   * look-alike (圣 for 𢀖 in 径, 収 for 𰀡 in 紧) or not at all. A form with
+   * no stroke count in any source names nothing (〢 of 监).
+   */
+  const byNote = (q) => {
+    const free = (origin.replacedForms ?? []).filter((f) => f !== q.c && !parts.some((x) => x.c === f));
+    const fit = free.filter((f) => src.formStrokes(f) === q.s.length);
+    return fit.length === 1 ? renamed(q, fit[0]) : q;
+  };
   /** The drawn part of each part of a reading, the strokes they take, and the parts not drawn. */
   const match = (list) => {
     const taken = new Set();
@@ -715,12 +796,12 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   const parts = [];
   for (const [p, found] of hits) {
     if (p.role === 'empty') {
-      parts.push({ c: found.c, s: found.s, l: found.l, y: shownPinyin(found.c, found.y, 'empty', src), role: 'empty', kind: 'empty', replaces: p.replaces, gaps: [] });
+      parts.push({ c: found.c, s: found.s, l: null, role: 'empty', kind: 'empty', replaces: p.replaces, gaps: [] });
       continue;
     }
     const child = meaningTreeOf(found.c, found, src, p.role, [...path, char]);
     if (p.c !== found.c) child.named = p.c;
-    applyForm(child, char, src);
+    applyForm(child, char, src, index.s);
     if (p.role === 'sound') {
       const cp = src.pinyinOf(char);
       const pp = found.y ? [found.y] : src.pinyinOf(found.c);
@@ -756,28 +837,39 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   // as 己 in 改, 卩 as 儿 in 見, 惪 as 𢛳 in 德). Two or more missing parts
   // prove nothing about which drawn part is which (疑), so they stay missing.
   if (missing.length === 1 && parts.length > 0) {
-    const drawn = nodeWithStrokes(index, rest);
+    const [p] = missing;
+    // In a simplified form, the strokes left can be in no one group (颖: 顷
+    // drawn around 禾).
+    let drawn = nodeWithStrokes(index, rest) ?? (origin.simplifiedFrom && rest.length > 1 ? { c: null, s: rest, l: null } : null);
+    // A group that the stroke index leaves with no name, and that holds the
+    // strokes of the missing part, is that part (腾: 朕; 颖: 頃 as 顷) (#700).
+    const own = drawn && !drawn.c && [p.c, p.alt].find((n) => n && src.formStrokes(n) === drawn.s.length);
+    if (own) drawn = renamed(drawn, own);
+    else if (drawn && origin.simplifiedFrom) drawn = byNote(drawn);
+    // A group with no name in a simplified form is left to the pieces below.
+    if (drawn && !drawn.c && origin.simplifiedFrom) drawn = null;
     if (drawn && drawn.s.length > 1) {
-      const [p] = missing;
       // In a simplified form, a drawn part that neither reads as the missing
       // part nor is its simplified character is a mark that replaced it (品 → 㐅
       // in 区): an empty part.
       const reads = (a, b) =>
         src.pinyinOf(a).some((x) => src.pinyinOf(b).some((y) => stripTone(x) === stripTone(y)));
-      if (origin.simplifiedFrom && !(drawn.c && (src.simpOf[p.c] === drawn.c || reads(drawn.c, p.c)))) {
-        parts.push({ c: drawn.c, s: drawn.s, l: drawn.l, y: shownPinyin(drawn.c, drawn.y, 'empty', src), role: 'empty', kind: 'empty', replaces: p.c, gaps: [] });
+      const same = drawn.c && (drawn.c === p.c || drawn.c === p.alt);
+      if (origin.simplifiedFrom && !(drawn.c && (same || src.simpOf[p.c] === drawn.c || reads(drawn.c, p.c)))) {
+        parts.push({ c: drawn.c, s: drawn.s, l: null, role: 'empty', kind: 'empty', replaces: p.c, gaps: [] });
         drawn.s.forEach((s) => taken.add(s));
         missing.length = 0;
         rest = [];
       }
     }
     if (missing.length === 1 && drawn) {
-      const [p] = missing;
       const child = drawn.c
         ? meaningTreeOf(drawn.c, drawn, src, p.role, [...path, char])
         : { c: null, s: drawn.s, l: null, role: p.role, kind: 'unknown', gaps: [] };
-      child.writtenFor = p.c;
-      applyForm(child, char, src);
+      // The simplified form of the part (顷 of 頃) is the part, as a found part is.
+      if (drawn.c && drawn.c === p.alt) child.named = p.c;
+      else if (drawn.c !== p.c) child.writtenFor = p.c;
+      applyForm(child, char, src, index.s);
       asWrittenFor(child, char, src);
       // A sound part gives the sound of the part it is written for: 𠃌 in 成
       // has no reading of its own, but gives the sound of 丁.
@@ -811,11 +903,17 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     node.fusedFrom = origin.kind;
     return withShapes(node, index, src, [...path, char]);
   }
-  if (rest.length) {
+  if (rest.length && !origin.simplifiedFrom) {
+    parts.push({ c: null, s: rest, role: 'unexplained', kind: 'unexplained', gaps: [] });
+  } else if (rest.length) {
     // In a simplified form, strokes that no part of the traditional origin
-    // explains are the simplification: an empty part.
-    const role = origin.simplifiedFrom ? 'empty' : 'unexplained';
-    parts.push({ c: null, s: rest, role, kind: role, replaces: origin.simplifiedFrom ? `part of ${origin.simplifiedFrom}` : undefined, gaps: [] });
+    // explains are the simplification: an empty part. Each piece keeps the
+    // name that the stroke index or the simplification note gives it (罚: 罒
+    // and 讠; 紧: 𰀡), so a story can name each shape (#700).
+    const pieces = piecesOf(index, rest).map(byNote);
+    const shown = pieces.some((q) => q.c) ? pieces : [{ c: null, s: rest }];
+    for (const q of shown)
+      parts.push({ c: q.c ?? null, s: q.s, role: 'empty', kind: 'empty', replaces: `part of ${origin.simplifiedFrom}`, gaps: [] });
   }
   parts.sort((a, b) => a.s[0] - b.s[0]);
   node.parts = parts;
@@ -1009,6 +1107,8 @@ function sourcesOf({
   origins = {},
   strokeCounts,
   medians = {},
+  formCounts = {},
+  compositions = {},
   tradForms = {},
   cedictTrad = null,
   inOrigin = {},
@@ -1079,6 +1179,26 @@ function sourcesOf({
       return own.length ? own : partPinyin[c] ? [partPinyin[c]] : [];
     },
     strokeCount: (c) => strokeCounts[c] ?? medians[c]?.length ?? null,
+    /**
+     * The stroke count of a form, rare forms too (#700): the medians, then
+     * the AnimCJK medians, then the sum of the parts of its Wiktionary
+     * composition (𰀡 is ⿲丨丨又: 4). Null when no source gives it.
+     */
+    formStrokes: (c, seen = new Set()) => {
+      const n = src.strokeCount(c) ?? formCounts[c];
+      if (n != null) return n;
+      const ids = (compositions[c] ?? '').split(/\s|\(/)[0];
+      if (!ids || seen.has(c)) return null;
+      const comps = [...ids].filter((x) => HAN.test(x) && x !== c);
+      if (!comps.length) return null;
+      let sum = 0;
+      for (const x of comps) {
+        const k = src.formStrokes(x, new Set([...seen, c]));
+        if (k == null) return null;
+        sum += k;
+      }
+      return sum;
+    },
     // The labels file first: the label of a form that is drawn as another
     // form (丂 drawn as 丁) is in no stroke index.
     labelOf: (c) => {

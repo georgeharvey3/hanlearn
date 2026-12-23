@@ -784,7 +784,6 @@
       "限": {"label": "mound", "reason": "Wiktionary for 限: \"semantic ⻖ (“mound”) + phonetic 艮\". The part showed \"mound or town\", because the origin names the side form ⻖."}
     },
     "口": {
-      "韋": {"label": "enclosure", "reason": "Wiktionary for 韋: \"舛 + 囗 – footsteps around an enclosure\". The drawn 口 stands for 囗 and showed \"mouth\"."},
       "右": {"label": "mark", "reason": "Wiktionary: for 右: \"in bronze inscriptions, a meaningless 口 component was added as a distinguishing mark\". The part showed \"mouth\". The type stays as tagged, \"phonetic 又 + semantic 口\": one reading, not two."},
       "㕣": {"label": "valley", "reason": "Wiktionary: for 㕣: \"valley 口 in between two mountain walls\". Not \"mouth\"."}
     },
@@ -801,14 +800,14 @@
     "一": {
       "血": {"label": "drop of blood", "reason": "Wiktionary for 血: \"一 (“drop of blood”) + 皿 (“container”)\". The part shows \"one\"."}
     },
-    "㕣": {
-      "冏": {"label": "opening", "reason": "Wiktionary for 冏: \"a mouth in the middle (口) to indicate an opening\". AnimCJK names the strokes 㕣 only by shape, and the label \"a marsh at the foot of the hills\" has nothing to do with 冏."}
-    },
     "丰": {
       "㓞": {"label": "carving", "reason": "Wiktionary for 㓞: \"Originally 丯, pictogram of something carved/engraved … phonetic 丯 + semantic 刀\". The part is drawn as 丰 and shows \"plenty\"."}
     },
     "囗": {
       "因": {"label": "mat", "reason": "Wiktionary for 因: \"囗 (“sheet”) + 大 (“person”) – man on a mattress\". The part shows \"enclosure\"."}
+    },
+    "幺": {
+      "奚": {"label": "braids", "reason": "Wiktionary: for 奚: \"a hand (爪) grabbing a person (大) by their braids (幺)\". The part showed \"thread\" (#700)."}
     },
     "大": {
       "因": {"label": "person", "reason": "Wiktionary for 因: \"囗 (“sheet”) + 大 (“person”)\". The part shows \"big\"."},
@@ -821,15 +820,6 @@
     },
     "旡": {
       "既": {"label": "kneeling person", "reason": "Wiktionary for 既: \"旡 (“kneeling figure”)\". The part shows \"choke\"."}
-    },
-    "隶": {
-      "康": {"label": "rice", "reason": "Wiktionary for 康: \"庚 (“threshing tools”) + 米 (“rice”) … the rice at the bottom is still well visible … Unrelated to 隶\". AnimCJK names the strokes 隶 by shape; the part shows \"attached\"."}
-    },
-    "夕": {
-      "舛": {"label": "left foot", "reason": "Wiktionary for 舛: \"夊 + 𡕒 – two feet facing in the same direction … the left foot has changed shape\". AnimCJK names the left foot 夕 by shape; it shows \"evening\"."}
-    },
-    "㐄": {
-      "舛": {"label": "right foot", "reason": "Wiktionary for 舛: \"two feet facing in the same direction … the right foot … still resembles the form in earlier script\". The part shows \"to stride\"."}
     },
     "十": {
       "支": {"label": "bamboo branch", "reason": "Wiktionary for 支: \"十 (“(half of 竹) branch of bamboo”)\". The label \"ten\" is the usual sense."},
@@ -849,29 +839,14 @@
       "詹": {"label": "breath", "reason": "Wiktionary: for 詹: \"八 (“breath coming from the mouth; divide”)\". Words pour out: the breath sense fits (rule 13)."},
       "㕣": {"label": "mountain walls", "reason": "Wiktionary: for 㕣: \"valley 口 in between two mountain walls represented by near-parallel lines 八\"."}
     },
-    "艹": {
-      "蒦": {"label": "top of owl", "reason": "Wiktionary for 蒦: \"雈 (“owl”) + 又 (“hand”)\". AnimCJK draws the top of 雈 as 艹; it is not grass."}
-    },
-    "隻": {
-      "蒦": {"label": "bird in hand", "reason": "Wiktionary for 蒦: \"雈 (“owl”) + 又 (“hand”) – to catch\". For 隻: \"隹 (“short-tailed bird”) + 又 (“hand”)\". The label \"only\" names the word, not the strokes."}
-    },
     "三": {
       "畺": {"label": "boundaries", "reason": "Wiktionary for 畺: \"三 (“boundaries”) + 畕 (“fields”)\". The label \"three\" is the usual sense."}
-    },
-    "昚": {
-      "尞": {"label": "burning wood", "reason": "Wiktionary for 尞: \"木 (“tree”) with dots around it representing flames – sacrifice with firewood\"; the 日 came from \"呂 … added as a phonetic component\". The label \"to be cautious\" names a look-alike."}
-    },
-    "小": {
-      "尞": {"label": "fire", "reason": "Wiktionary for 尞: \"火 (“fire”) was added to emphasize the fire used in the sacrifice\"; Shuowen: \"眘 (“serious”) + 火 (“fire”)\". The label \"small\" names a look-alike."}
     },
     "囱": {
       "窗": {"label": "window", "reason": "Wiktionary for 窗: \"穴 (“hole”) + 囱 (“window”)\". The label \"chimney\" is the modern sense."}
     },
     "戈": {
       "戠": {"label": "stake", "reason": "Wiktionary for 戠: \"the second component was originally 弋, a wooden pole with a pointed end to be implanted in the ground and not a weapon\"."}
-    },
-    "吕": {
-      "营": {"label": "palace", "reason": "Wiktionary for 营: \"Simplified from 營 (炏 → 艹 and 呂 → 吕)\". For 營: \"abbreviated semantic 宮 (“palace”)\"."}
     },
     "酋": {
       "尊": {"label": "wine", "reason": "Wiktionary for 尊: \"酋 (“wine”) + 寸 (“hand”)\"."}
@@ -888,9 +863,6 @@
       "参": {"label": "light rays", "reason": "参 is simplified from 參. Wiktionary for 彡: \"in 參 they represent the light rays of three stars\"."},
       "參": {"label": "light rays", "reason": "Wiktionary for 彡: \"in 參 they represent the light rays of three stars\". Wiktionary for 參: \"彡 (“light rays”)\"."}
     },
-    "正": {
-      "延": {"label": "foot and mark", "reason": "Wiktionary: for 延: \"止 (“foot”)\" and \"The stroke at the top started being added as a distinguishing mark\". The drawn 正 is that stroke over 止, not \"correct\" (look-alike, rule 21)."}
-    },
     "舟": {
       "般": {"label": "tray", "reason": "Wiktionary: for 般: \"The proto-form of 盤 was later corrupted into 舟\". CC-CEDICT 盤: \"tray; plate; dish\". Not \"boat\"."}
     },
@@ -899,24 +871,8 @@
       "段": {"label": "hammer in hand", "reason": "Wiktionary: for 段: \"a hammer in hand … 殳 was the pictogram of a hammer\"."},
       "殸": {"label": "mallet", "reason": "Wiktionary for 殸: \"殳 (“hand holding a hammer or a mallet”)\"."}
     },
-    "苟": {
-      "敬": {"label": "kneeling figure", "reason": "Wiktionary: for 敬: \"茍 (“kneeling person or sitting dog”)\". The drawn 苟 \"careless\" is a look-alike of 茍 (rule 21). The pinyin gǒu is still that of 苟: CC-CEDICT 茍 is jí."}
-    },
-    "曲": {
-      "曹": {"label": "two bundles", "reason": "Wiktionary: for 曹: \"two bundles 東 … The top two 東 have merged and now resemble 曲 with an extra stroke … Unrelated to 曲\"."}
-    },
-    "曰": {
-      "曹": {"label": "added mark", "reason": "Wiktionary: for 曹: \"囗 was added as a distinguishing mark, which corrupted into 甘 in bronze inscriptions and 曰 in Seal Script\"."}
-    },
     "白": {
-      "樂": {"label": "thumb or sound", "reason": "Wiktionary: for 樂: \"a 白 component was added in between the two strings, which may either represent the thumb (fiddling) or a phonetic part\"."},
       "皇": {"label": "plume", "reason": "Wiktionary: for 皇: \"semantic 𤼽\", \"a single plume of a 鳳凰 (peacock)\". The drawn 白 stands for 𤼽 and would show \"white\"."}
-    },
-    "弋": {
-      "武": {"label": "dagger-axe", "reason": "Wiktionary: for 武: \"the 戈 component is written above the 止 component\". The drawn 弋 is part of that 戈, not \"peg\" (look-alike, rule 21)."}
-    },
-    "幺": {
-      "奚": {"label": "braids", "reason": "Wiktionary: for 奚: \"a hand (爪) grabbing a person (大) by their braids (幺)\"."}
     },
     "𠂇": {
       "戎": {"label": "shield", "reason": "Wiktionary: for 戎: \"甲 (“shield”) + 戈\". The drawn 𠂇 stands for 甲 here."}
@@ -930,15 +886,6 @@
     },
     "臣": {
       "臧": {"label": "eye", "reason": "Wiktionary: for 臧: \"臣 (“eye”) … slaves in ancient China were blinded\"."}
-    },
-    "廾": {
-      "葬": {"label": "grass", "reason": "Wiktionary: for 葬: \"茻 (“grass”) … bottom is simplified to 廾\". Not \"two hands\"."}
-    },
-    "步": {
-      "頻": {"label": "water's edge", "reason": "Wiktionary: for 頻: \"a person 頁 near the water's edge 涉 … The water component 氵 was removed\". The drawn 步 is 涉 without 氵."}
-    },
-    "頁": {
-      "頻": {"label": "person", "reason": "Wiktionary: for 頻: \"a person 頁 near the water's edge\"."}
     },
     "龷": {
       "昔": {"label": "rough texture", "reason": "Wiktionary for 昔: \"The phonetic top component originally depicted \\\"rough/wrinkled\\\" or \\\"intertwined\\\" textures\". The label \"twenty\" names only the shape."}
