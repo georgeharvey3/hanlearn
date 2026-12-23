@@ -118,6 +118,32 @@ const OPTION_COLORS = {
   picked: { border: colors.error, background: colors.errorSurface },
 };
 
+/** The line that says how a task went. */
+export const Outcome: React.FC<{ right: boolean; sx?: SystemStyleObject<Theme> }> = ({
+  right,
+  sx,
+}) => (
+  <Box
+    role="status"
+    sx={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.75,
+      color: right ? colors.success : colors.error,
+      fontSize: 15,
+      fontWeight: 600,
+      ...sx,
+    }}
+  >
+    {right ? (
+      <CheckRoundedIcon sx={{ fontSize: 18 }} />
+    ) : (
+      <CloseRoundedIcon sx={{ fontSize: 18 }} />
+    )}
+    {right ? copy.sentenceTabs.right : copy.sentenceTabs.wrong}
+  </Box>
+);
+
 /** The English options of a sentence. After the pick, the outcome shows above them. */
 export const Options: React.FC<{
   options: readonly SentenceOption[];
@@ -134,27 +160,7 @@ export const Options: React.FC<{
   const descriptionId = useId();
   return (
     <>
-      {hasPicked && (
-        <Box
-          role="status"
-          sx={{
-            mt: 2,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 0.75,
-            color: pickedRight ? colors.success : colors.error,
-            fontSize: 15,
-            fontWeight: 600,
-          }}
-        >
-          {pickedRight ? (
-            <CheckRoundedIcon sx={{ fontSize: 18 }} />
-          ) : (
-            <CloseRoundedIcon sx={{ fontSize: 18 }} />
-          )}
-          {pickedRight ? copy.sentenceTabs.right : copy.sentenceTabs.wrong}
-        </Box>
-      )}
+      {hasPicked && <Outcome right={pickedRight} sx={{ mt: 2 }} />}
       <Box
         role="group"
         aria-label={copy.sentence.options}

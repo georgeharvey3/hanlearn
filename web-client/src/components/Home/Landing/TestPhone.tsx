@@ -1,7 +1,8 @@
-// The Test phone: the study screen on the landing page, built from the session's own parts (StudyTop, StudyCard, StatusLine,
-// StudyButton). It plays three questions by itself; a tap hands it to the
-// visitor, who then answers them for real: a flashcard, a typed pinyin
-// answer, and a character written by hand with Hanzi Writer's quiz.
+// The Test phone: the study screen on the landing page, built from the
+// session's own parts (StudyTop, StudyCard, StatusLine, StudyButton). It plays
+// three questions by itself. A tap hands it to the visitor, who then answers
+// them for real: a flashcard, a typed pinyin answer, and a character written
+// by hand with Hanzi Writer's quiz.
 import React from 'react';
 import Box from '@mui/material/Box';
 
@@ -79,8 +80,14 @@ const WritingQuiz: React.FC<{ char: string; size: number; onDone: () => void }> 
       charDataLoader: loadCharData,
       onLoadCharDataError: onCharDataError,
     });
-    writer.quiz({ onComplete: () => setTimeout(() => done.current(), 500) });
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    writer.quiz({
+      onComplete: () => {
+        timer = setTimeout(() => done.current(), 500);
+      },
+    });
     return () => {
+      clearTimeout(timer);
       writer.cancelQuiz();
       el.innerHTML = '';
     };

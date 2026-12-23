@@ -11,6 +11,13 @@ import { StudyButton, hanziSx } from '../../Test/Study/parts';
 import { useLandingActions } from './layout';
 import { REDUCED_MOTION, prefersReducedMotion } from './motion';
 
+/** Take an element out of the tab order, the accessibility tree and the pointer's reach. */
+export const useInert = (ref: React.RefObject<HTMLElement | null>, inert: boolean) =>
+  // React 18 has no `inert` prop.
+  React.useLayoutEffect(() => {
+    ref.current?.toggleAttribute('inert', inert);
+  }, [ref, inert]);
+
 /** The props of each demo phone. */
 export interface DemoPhoneProps {
   width: number;
@@ -130,9 +137,9 @@ const DemoPhone: React.FC<{ demo: Demo; width: number; children: React.ReactNode
   const pillRef = React.useRef<HTMLButtonElement>(null);
   const waiting = auto && !still;
 
+  // First, because an inert screen takes no focus.
+  useInert(screenRef, auto);
   React.useLayoutEffect(() => {
-    // React 18 has no `inert` prop.
-    screenRef.current?.toggleAttribute('inert', auto);
     if (!moveFocus.current) return;
     moveFocus.current = false;
     (auto ? pillRef : screenRef).current?.focus({ preventScroll: true });

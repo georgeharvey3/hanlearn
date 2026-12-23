@@ -3,10 +3,9 @@
 // so it needs no word, no sentence file and no setting.
 import React from 'react';
 import { Box } from '@mui/material';
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 
 import { copy } from '../../../copy';
-import { colors, fonts } from '../../../theme';
+import { colors } from '../../../theme';
 import {
   AttemptMark,
   alignAttempt,
@@ -14,7 +13,7 @@ import {
   normalizeAnswer,
 } from '../../../utils/answerCompare';
 import { Highlight } from '../../Sentences/shared';
-import { AttemptMarks, Options, tileRowSx, tileSx } from '../../Sentences/TaskParts';
+import { AttemptMarks, Options, Outcome, tileRowSx, tileSx } from '../../Sentences/TaskParts';
 import { Overline, StudyButton, StudyCard, hanziSx } from '../../Test/Study/parts';
 import { composeDemo as compose, comprehendDemo as comprehend } from './demoData';
 import { DemoChoice, DemoHeader } from './DemoHeader';
@@ -131,21 +130,7 @@ const SentencePhone: React.FC<DemoPhoneProps> = ({ width, still }) => {
           <Box component="p" lang="zh-Latn" sx={pinyinSx}>
             {compose.pinyin}
           </Box>
-          <Box
-            role="status"
-            sx={{
-              mt: 0.5,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 0.75,
-              color: colors.success,
-              fontSize: 15,
-              fontWeight: 600,
-            }}
-          >
-            <CheckRoundedIcon sx={{ fontSize: 18 }} />
-            {copy.sentenceTabs.right}
-          </Box>
+          <Outcome right sx={{ mt: 0.5 }} />
         </StudyCard>
       ) : (
         <>
@@ -214,12 +199,7 @@ const SentencePhone: React.FC<DemoPhoneProps> = ({ width, still }) => {
         <>
           <DemoHeader demo={demo}>
             {TABS.map((value) => (
-              <DemoChoice
-                key={value}
-                on={value === tab}
-                onClick={() => setTab(value)}
-                sx={{ fontFamily: fonts.body }}
-              >
+              <DemoChoice key={value} on={value === tab} onClick={() => setTab(value)}>
                 {copy.sentenceTabs[value]}
               </DemoChoice>
             ))}

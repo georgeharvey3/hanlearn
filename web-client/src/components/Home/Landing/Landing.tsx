@@ -1,9 +1,9 @@
 // The page a visitor sees before an account exists: the hero with a fan of
 // phones, then one section with a live phone for each main feature (#647).
-// Then the finale: the ink painting of the old
-// banner, shown once, uncovered and full-bleed. It bleeds out from the red sun
-// like ink dropped in water, mist gathers at its centre, and the HanLearn
-// wordmark and a last call to sign up appear in the mist.
+// Then the finale: the ink painting of the old banner, shown once, uncovered
+// and full-bleed. It bleeds out from the red sun like ink dropped in water,
+// mist gathers at its centre, and the HanLearn wordmark and a last call to
+// sign up appear in the mist.
 import React from 'react';
 import Box from '@mui/material/Box';
 

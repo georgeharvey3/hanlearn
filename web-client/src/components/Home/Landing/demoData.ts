@@ -22,14 +22,14 @@ export const testCards: DemoCard[] = [
 export const missedDue = '1 day';
 
 /** A part of a demo character: `strokes` are its strokes in the character. */
-export interface DemoPart {
+interface DemoPart {
   char: string;
   strokes: number[];
   meaning: string;
   pinyin?: string;
 }
 
-export interface DemoCharacter {
+interface DemoCharacter {
   char: string;
   parts: DemoPart[];
   story: string;

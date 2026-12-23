@@ -6,7 +6,7 @@ import ButtonBase from '@mui/material/ButtonBase';
 
 import { copy } from '../../../copy';
 import { colors, fonts } from '../../../theme';
-import { phoneHeight } from './DemoPhone';
+import { phoneHeight, useInert } from './DemoPhone';
 import { Feature, features, sectionId } from './features';
 import { REDUCED_MOTION, prefersReducedMotion } from './motion';
 
@@ -36,10 +36,7 @@ const jumpTo = (id: Feature['id']) => {
 const FanPhone: React.FC<{ feature: Feature }> = ({ feature: { id, Phone } }) => {
   const { side, top, z } = places[id];
   const pictureRef = React.useRef<HTMLDivElement>(null);
-  React.useLayoutEffect(() => {
-    // React 18 has no `inert` prop.
-    pictureRef.current?.toggleAttribute('inert', true);
-  }, []);
+  useInert(pictureRef, true);
 
   // Only this phone moves: up, and a little further out. The box that takes
   // the pointer stays in place, so the phone does not flicker at its edge.

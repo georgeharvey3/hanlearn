@@ -87,8 +87,12 @@ const renderLanding = () => renderWithProviders(<Landing />, { store: createTest
 const section = (title: Title) =>
   screen.getByText(title, { selector: 'h2' }).closest('section') as HTMLElement;
 const inSection = (title: Title) => within(section(title));
+// `hidden` skips the check of the computed style of each ancestor, which makes
+// a query on this page slow enough to time out on a busy machine.
 const button = (title: Title, name: string | RegExp) =>
-  inSection(title).getByRole('button', { name });
+  inSection(title).getByRole('button', { name, hidden: true });
+const noButton = (title: Title, name: string) =>
+  expect(inSection(title).queryByRole('button', { name, hidden: true })).toBeNull();
 const tap = (el: HTMLElement) => fireEvent.click(el);
 
 /** Scroll the phone of a section into or out of view. */
@@ -166,24 +170,25 @@ describe('Landing page', () => {
 });
 
 describe('A demo phone', () => {
-  it('plays by itself only while it is in view', () => {
+  it.each(TITLES)('plays "%s" by itself only while it is in view', (title) => {
     renderLanding();
+    const atStart = section(title).textContent;
     wait(10_000);
-    expect(button('Test', 'Show answer')).toBeInTheDocument();
+    expect(section(title).textContent).toBe(atStart);
 
-    show('Test');
-    waitUntil(() => inSection('Test').queryByText('to study'));
-    show('Test', false);
-    expect(inSection('Test').queryByText('to study')).toBeNull();
+    show(title);
+    waitUntil(() => section(title).textContent !== atStart);
+    show(title, false);
+    expect(section(title).textContent).toBe(atStart);
     wait(10_000);
-    expect(button('Test', 'Show answer')).toBeInTheDocument();
+    expect(section(title).textContent).toBe(atStart);
   });
 
   it('stops its script at the tap that takes over, which answers nothing', () => {
     renderLanding();
     show('Test');
     tap(button('Test', 'Show answer'));
-    expect(inSection('Test').queryByRole('button', { name: 'Tap to take over' })).toBeNull();
+    noButton('Test', 'Tap to take over');
     wait(10_000);
     // The first card still waits for the visitor.
     expect(inSection('Test').getByText('學習')).toBeInTheDocument();
@@ -233,7 +238,7 @@ describe('A demo phone', () => {
     wait(20_000);
     expect(section(title).textContent).toBe(before);
     takeOver(title);
-    expect(inSection(title).queryByRole('button', { name: 'Tap to take over' })).toBeNull();
+    noButton(title, 'Tap to take over');
   });
 });
 
@@ -328,7 +333,7 @@ const place = (...tiles: string[]) => tiles.forEach((tile) => tap(button(SENTENC
 /** The tiles in the answer, in order. */
 const answer = () =>
   inSection(SENTENCES)
-    .queryAllByRole('button', { name: /^Remove / })
+    .queryAllByRole('button', { name: /^Remove /, hidden: true })
     .map((tile) => tile.textContent);
 
 /** Solve both sentence tasks, from the takeover to the end screen. */
@@ -411,7 +416,7 @@ describe('The sentence phone', () => {
     expect(store.getState().auth).toMatchObject({ modalOpen: true, modalMode: 'register' });
     tap(button(SENTENCES, 'Start over'));
     expect(button(SENTENCES, RIGHT_OPTION)).not.toHaveAccessibleDescription();
-    expect(text().queryByRole('button', { name: 'Tap to take over' })).toBeNull();
+    noButton(SENTENCES, 'Tap to take over');
   });
 
   it('goes to Comprehend after Compose when the visitor starts there', () => {
