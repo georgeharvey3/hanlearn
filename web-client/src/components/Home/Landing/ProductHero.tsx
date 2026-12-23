@@ -3,14 +3,13 @@ import Box from '@mui/material/Box';
 
 import { copy } from '../../../copy';
 import { colors } from '../../../theme';
-import HeroPhone from './HeroPhone';
 import { Ctas, FullBleed } from './layout';
 import { useGutter, useStageScale } from './motion';
+import PhoneFan from './PhoneFan';
 
 /**
- * The first screen: the promise, the actions, and a phone that runs the study
- * screen by itself until the visitor taps it and answers for real. Under it,
- * the facts.
+ * The first screen: the promise, the actions, and a fan of three phones,
+ * one for each main feature. Under it, the facts.
  */
 const ProductHero: React.FC = () => {
   const { phone, topBar } = useGutter();
@@ -69,7 +68,7 @@ const ProductHero: React.FC = () => {
               </Box>
               <Ctas align={phone ? 'center' : 'flex-start'} />
             </Box>
-            <HeroPhone width={phone ? 280 : 310} />
+            <PhoneFan />
           </Box>
 
           <Box
