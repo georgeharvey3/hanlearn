@@ -89,6 +89,10 @@ Do not change the other fields. Do not remove a line.
 3. To override Wiktionary, you need a named scholarly source that the
    maintainer can fetch. Add the override to `origins.json`. Its `reason`
    quotes the source and gives its URL.
+   When Wiktionary has no text, the Shuowen is such a source. Quote its line
+   and its URL, for example `https://www.shuowen.org/view/6728` for 惟. The
+   repository `shuowenjiezi/shuowen` on GitHub holds the text of each entry
+   in `data/<number>.json`.
 4. If you have a doubt and no source, flag the node.
 5. If the origin is contested, keep "Not explained". The story names each
    theory in 15 words or fewer and takes no side (#610, #629).

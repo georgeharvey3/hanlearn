@@ -1,5 +1,7 @@
 {
   "labels": {
+    "㲃": {"label": "to bend", "reason": "Shuowen (https://www.shuowen.org/view/1965): “揉屈也。”"},
+    "㸒": {"label": "to seek", "reason": "Shuowen (https://www.shuowen.org/view/5219): “近求也。”"},
     "𡈼": {"label": "person on soil", "reason": "Wiktionary: \"A human (亻) standing on soil (土)\"."},
     "蠆": {"label": "scorpion", "reason": "Wiktionary: 蠆 \"represents the original meaning of 萬\", and 萬 is a scorpion."},
     "螾": {"label": "earthworm", "reason": "CC-CEDICT and Wiktionary: 螾 is 蚓."},
@@ -780,6 +782,9 @@
     }
   },
   "inOrigin": {
+    "𦣻": {
+      "戛": {"label": "head", "reason": "Wiktionary for 戛: \"𦣻 (“head”)\"."}
+    },
     "㐆": {"殷": {"label": "swollen belly", "reason": "Wiktionary, 殷: \"㐆 (“person with a swollen belly”)\"."}},
     "⺈": {
       "负": {"label": "person", "reason": "Wiktionary for 負: \"Ideogrammic compound: ⺈ (“person”) + 貝 (“cowry”)\". The part showed \"knife top\" (#701)."}
@@ -975,6 +980,10 @@
     "⿱廿⿻口夫": "𦰩"
   },
   "names": {
+    "夐": {
+      "l": "remote",
+      "y": "xiòng"
+    },
     "㐫": {
       "l": "fierce (old form)",
       "y": "xiōng"

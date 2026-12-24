@@ -81,6 +81,12 @@
     { "text": "局⿸尸3句4", "reason": "Wiktionary: \"semantic 尸 + phonetic 句\". Our reading of the strokes: 𠃌 and 口 are 句, whose 勹 lost its first stroke." },
     { "text": "句⿹𠃌1口3", "reason": "The form of 句 in 局. Our reading of the strokes, see 局." },
     { "text": "命⿻令:3口3令:2", "reason": "Wiktionary: \"semantic 口 (“mouth”) + phonetic 令\". Our reading of the strokes: 亼 and 卩 are the 5 strokes of 令, around 口." },
+    { "text": "咎⿱⿰夂3人2口3", "reason": "Wiktionary: \"夊 (“foot”) + 人 (“person”). Later 口 was added\". Our reading of the strokes: 人 is the 2 strokes that AnimCJK calls 卜 in 处." },
+    { "text": "廄⿸广3㲃9", "reason": "Wiktionary: \"semantic 广 (“house”) + phonetic 㲃\". Our reading of the strokes: the last 4 are 殳, not 旡." },
+    { "text": "㲃⿰艮5殳4", "reason": "The form of 㲃 in 廄. 艮 is the drawn shape, as in 既." },
+    { "text": "匿⿷匸:1若9匸:1", "reason": "Our reading of the strokes: the form of 匿 in 暱, whose 艹 has 4 strokes." },
+    { "text": "瓊⿰王4夐15", "reason": "Wiktionary: \"semantic 玉 (“jade”) + phonetic 夐\". Our reading of the strokes: 夐 has 15 strokes here." },
+    { "text": "夐⿱⿱⺈2⿵冂2八2⿱目5攵4", "reason": "The form of 夐 in 瓊: ⺈, 冂, 八, 目 and 攵." },
     { "text": "前⿱䒑3⿰月4刂2", "groups": false, "reason": "Wiktionary: \"In the current form, 止 is simplified to 䒑 and 舟 to 月. The current form with an additional 刀 (“knife”) is the original form of 剪.\" 月 and 刂 are two parts of the origin. 俞: \"Unrelated to 前, 刖\"." }
   ]
 }

@@ -171,8 +171,8 @@ The build writes a breakdown for the HSK characters and for the characters of th
 A character joins the build only when its tranche is finished, so the final gate stays valid. For each tranche:
 
 1. `node migration/next-tranche.js --write` adds the next tranche as the open tranche. `review-meanings.js` reads the open tranche, and `build:dict` does not.
-2. `node migration/fetch-glyph-origins.js --chars <chars>`, then `node migration/fetch-glyph-sections.js --chars <chars>`, with the `chars` of the tranche.
-3. Add the definitions that the new named parts need.
+2. `node migration/fetch-glyph-origins.js --chars <chars>`, then `node migration/fetch-glyph-sections.js --chars <chars>`, with the `chars` of the tranche. Then run the two scripts again for each new part that has no entry (㲃 in 廄) and for each traditional form with no stroke data (鐸 of 铎). Do not add an entry for a part that only HSK characters use, because it changes their reviewed trees.
+3. Add the definitions that the new named parts need. A label in `labels` changes every tree: a label on a group keeps the group whole (𦣻 in 夏). Use `inOrigin` for a label that one character needs.
 4. Write the stories and review the new nodes (`review-meanings.js`, `components/REVIEW.md`).
 5. `node migration/next-tranche.js --finish` (it fails when a character of the tranche has no definition in any source), then `npm run build:dict`, and diff `wiktionary-differences.md`.
 
