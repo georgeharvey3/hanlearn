@@ -42,6 +42,7 @@ const { cleanDictionary, isUnclean } = require('./cleanMeaning');
 const { endsOf } = require('./strokeMedians');
 const { templatesOf } = require('./handwritingTemplates');
 const { variantsOf } = require('./breakdownVariants');
+const { trancheInputs } = require('./breakdownTranches');
 
 /**
  * The HSK 3.0 bands of the catalogue, from drkameleon/complete-hsk-vocabulary
@@ -287,17 +288,32 @@ const COMPONENTS_DIR = path.join(__dirname, 'components');
 const REVIEWS_PATH = path.join(COMPONENTS_DIR, 'reviews.json');
 
 /**
- * The final gate of the review pass (#618). The last pull request of the pass
- * sets it to true: a story then comes only from stories.json, and a node with
- * no line there fails the build.
+ * The final gate of the review pass (#618), on since #701: a story comes only
+ * from stories.json, and a node with no line there fails the build. A shape
+ * with no origin type is the only exception (REVIEW.md, rule 16).
  */
-const FINAL_GATE = false;
+const FINAL_GATE = true;
 
 /**
- * The inputs of buildBreakdowns for the HSK characters of `catalogue`, from
- * the committed files, with no network. `words` is the clean CC-CEDICT.
+ * Whether a false "Not explained" line fails the build (falselyUnsolved in
+ * meaningTree.js). On since the review of the 107 false lines (#629).
  */
-function breakdownInputs(words, catalogue) {
+const UNSOLVED_GATE = true;
+
+/**
+ * The tranches of the breakdowns beyond HSK 3.0, in SUBTLEX-CH order (#685).
+ * `node migration/next-tranche.js` adds the next one.
+ */
+const TRANCHES_PATH = path.join(COMPONENTS_DIR, 'tranches.json');
+
+/**
+ * The inputs of buildBreakdowns for the HSK characters of `catalogue` and the
+ * characters of the finished tranches, from the committed files, with no
+ * network. `words` is the clean CC-CEDICT. With `open`, the unfinished
+ * tranche joins too: the review tools read it, and build:dict never does,
+ * because the final gate fails a node with no story.
+ */
+function breakdownInputs(words, catalogue, { open = false } = {}) {
   const sourceDir = path.join(COMPONENTS_DIR, 'source');
   const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(...parts), 'utf8'));
   const chars = catalogue.flatMap((list) =>
@@ -315,6 +331,11 @@ function breakdownInputs(words, catalogue) {
       if (c !== trad[i]) (tradForms[c] ??= new Set()).add(trad[i]);
     });
   }
+  const tranches = trancheInputs(readJson(TRANCHES_PATH).tranches, cedictTradOf(words, { merged: true }), { open });
+  chars.push(...tranches.chars);
+  for (const [c, forms] of Object.entries(tranches.tradForms)) {
+    for (const form of forms) (tradForms[c] ??= new Set()).add(form);
+  }
   const medians = readJson(sourceDir, 'stroke-medians.json').medians;
   return {
     chars,
@@ -330,8 +351,15 @@ function breakdownInputs(words, catalogue) {
     loans: readJson(COMPONENTS_DIR, 'loans.json'),
     stories: readJson(COMPONENTS_DIR, 'stories.json').stories,
     medians,
+    // The stroke count of a rare form that no median above draws (𢀖 𰀡), for
+    // the forms of a simplification note (#700).
+    formCounts: Object.fromEntries(
+      Object.entries(readJson(sourceDir, 'animcjk-medians.json').medians).map(([c, m]) => [c, m.length]),
+    ),
+    compositions: readJson(sourceDir, 'wiktionary.json').compositions,
     words: wordCharsOf(words),
     cedictTrad: cedictTradOf(words),
+    cedictForms: cedictTradOf(words, { merged: true }),
     finalGate: FINAL_GATE,
     record: readJson(REVIEWS_PATH).reviews,
   };
@@ -393,6 +421,14 @@ function buildComponentBreakdowns(words, catalogue, outputDir) {
       'After the final gate, every node needs a line in migration/components/stories.json. ' +
         'These nodes have none: ' + result.storyless.join(' '),
     );
+  }
+  if (result.falselyUnsolved.length) {
+    const text =
+      'These nodes say "our sources do not settle", but Wiktionary gives their origin. Give each ' +
+      'one a real story, or quote the doubt of the source in "disputed" (REVIEW.md, "The final gate"): ' +
+      result.falselyUnsolved.join(', ');
+    if (UNSOLVED_GATE) throw new Error(text);
+    console.log(result.falselyUnsolved.length + ' nodes to review. ' + text);
   }
   if (result.unmapped.length) {
     throw new Error(
@@ -915,4 +951,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { breakdownInputs, COMPONENTS_DIR, REVIEWS_PATH, readCedict, readCleanCedict, emptiedReport, chengyuRowsOf, resolveHsk, sentenceInputs, GENERATED_PATH, BLOCKED_PATH, DISTRACTORS_PATH, BLOCKED_DISTRACTORS_PATH };
+module.exports = { breakdownInputs, COMPONENTS_DIR, TRANCHES_PATH, REVIEWS_PATH, readCedict, readCleanCedict, emptiedReport, chengyuRowsOf, resolveHsk, sentenceInputs, GENERATED_PATH, BLOCKED_PATH, DISTRACTORS_PATH, BLOCKED_DISTRACTORS_PATH };

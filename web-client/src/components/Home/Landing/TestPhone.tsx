@@ -1,15 +1,14 @@
-// A phone that runs the study screen on the landing page,
-// built from the session's own parts (StudyTop, StudyCard, StatusLine,
-// StudyButton). It plays three questions by itself; a tap hands it to the
-// visitor, who then answers them for real: a flashcard, a typed pinyin
-// answer, and a character written by hand with Hanzi Writer's quiz.
+// The Test phone: the study screen on the landing page, built from the
+// session's own parts (StudyTop, StudyCard, StatusLine, StudyButton). It plays
+// three questions by itself. A tap hands it to the visitor, who then answers
+// them for real: a flashcard, a typed pinyin answer, and a character written
+// by hand with Hanzi Writer's quiz.
 import React from 'react';
 import Box from '@mui/material/Box';
-import ButtonBase from '@mui/material/ButtonBase';
 
 import { copy } from '../../../copy';
 import { colors, fonts } from '../../../theme';
-import { loadCharData } from '../../../utils/charDataLoader';
+import { loadCharData, onCharDataError } from '../../../utils/charDataLoader';
 import StudyTop from '../../Test/Study/StudyTop';
 import {
   CardRule,
@@ -20,10 +19,10 @@ import {
   StudyCard,
   hanziSx,
 } from '../../Test/Study/parts';
-import { DemoCard, missedDue, phoneCards as cards } from './demoData';
-import { useLandingActions } from './layout';
+import { DemoCard, missedDue, testCards as cards } from './demoData';
+import DemoPhone, { DemoEnd, DemoPhoneProps, useDemo, useScript } from './DemoPhone';
+import { prefersReducedMotion } from './motion';
 import { StrokeChar, useStrokeData } from './StrokeChar';
-import { formatPinyin } from '../../../utils/pinyinMarks';
 
 // The handwriting card's character.
 const writeChar = cards.find((c) => c.kind === 'write')?.answer ?? '';
@@ -79,9 +78,16 @@ const WritingQuiz: React.FC<{ char: string; size: number; onDone: () => void }> 
       drawingColor: colors.text,
       outlineColor: colors.outline,
       charDataLoader: loadCharData,
+      onLoadCharDataError: onCharDataError,
     });
-    writer.quiz({ onComplete: () => setTimeout(() => done.current(), 500) });
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    writer.quiz({
+      onComplete: () => {
+        timer = setTimeout(() => done.current(), 500);
+      },
+    });
     return () => {
+      clearTimeout(timer);
       writer.cancelQuiz();
       el.innerHTML = '';
     };
@@ -112,11 +118,9 @@ const PracticeGrid: React.FC<{ size: number; children: React.ReactNode }> = ({
   </Box>
 );
 
-const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
-  const { signUp } = useLandingActions();
-  const [auto, setAuto] = React.useState(true);
+const TestPhone: React.FC<DemoPhoneProps> = ({ width, still }) => {
   const [index, setIndex] = React.useState(0);
-  const [phase, setPhase] = React.useState<Phase>('ask');
+  const [phase, setPhase] = React.useState<Phase>(still ? 'reveal' : 'ask');
   const [typed, setTyped] = React.useState('');
   const [tone, setTone] = React.useState<StatusTone>('neutral');
   const [grade, setGrade] = React.useState<'pass' | 'lapse' | 'fail' | null>(null);
@@ -126,8 +130,6 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
 
   const card = cards[index];
   const [goodStrokes] = useStrokeData([writeChar]);
-  const screenW = width - 20;
-  const height = Math.round(width * (width > 300 ? 1.85 : 2.05));
 
   const reset = React.useCallback((i: number) => {
     setIndex(i);
@@ -138,7 +140,15 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
     setDraw(0);
   }, []);
 
-  const next = React.useCallback(() => {
+  const start = () => {
+    setAnswered(0);
+    setFinished(false);
+    reset(0);
+  };
+  const demo = useDemo({ still, onTakeOver: start, onRestart: start });
+  const { auto } = demo;
+
+  const next = () => {
     if (!auto) {
       setAnswered((n) => n + 1);
       if (index === cards.length - 1) {
@@ -147,58 +157,43 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
       }
     }
     reset((index + 1) % cards.length);
-  }, [auto, index, reset]);
+  };
 
   // The script the phone plays by itself.
-  React.useEffect(() => {
-    if (!auto) return undefined;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
-    if (card.kind === 'flash') {
-      at(1300, () => setPhase('reveal'));
-      at(2600, () => setGrade('pass'));
-      at(3100, () => {
-        setTone('success');
-        setPhase('graded');
-      });
-      at(4900, next);
-    } else if (card.kind === 'type') {
-      card.demo
-        .split('')
-        .forEach((_, i) => at(900 + i * 130, () => setTyped(card.demo.slice(0, i + 1))));
-      const typedAt = 900 + card.demo.length * 130;
-      at(typedAt + 500, () => {
-        setTone('success');
-        setPhase('graded');
-      });
-      at(typedAt + 2400, next);
-    } else {
-      const start = 900;
-      const steps = 40;
-      for (let i = 1; i <= steps; i++) at(start + i * 50, () => setDraw(i / steps));
-      at(start + steps * 50 + 300, () => {
-        setTone('success');
-        setPhase('graded');
-      });
-      at(start + steps * 50 + 2200, next);
-    }
-    return () => timers.forEach(clearTimeout);
-  }, [auto, card, next]);
-
-  const takeOver = () => {
-    if (!auto) return;
-    setAuto(false);
-    setAnswered(0);
-    setFinished(false);
-    reset(0);
-  };
-
-  // The X hands the phone back: the script plays again from the first card.
-  const resumeAuto = () => {
-    setAuto(true);
-    setFinished(false);
-    reset(0);
-  };
+  useScript(
+    demo.playing,
+    (at) => {
+      if (card.kind === 'flash') {
+        at(1300, () => setPhase('reveal'));
+        at(2600, () => setGrade('pass'));
+        at(3100, () => {
+          setTone('success');
+          setPhase('graded');
+        });
+        at(4900, next);
+      } else if (card.kind === 'type') {
+        card.demo
+          .split('')
+          .forEach((_, i) => at(900 + i * 130, () => setTyped(card.demo.slice(0, i + 1))));
+        const typedAt = 900 + card.demo.length * 130;
+        at(typedAt + 500, () => {
+          setTone('success');
+          setPhase('graded');
+        });
+        at(typedAt + 2400, next);
+      } else {
+        const drawAt = 900;
+        const steps = 40;
+        for (let i = 1; i <= steps; i++) at(drawAt + i * 50, () => setDraw(i / steps));
+        at(drawAt + steps * 50 + 300, () => {
+          setTone('success');
+          setPhase('graded');
+        });
+        at(drawAt + steps * 50 + 2200, next);
+      }
+    },
+    [card],
+  );
 
   const checkTyped = () => {
     const g = gradePinyin(typed);
@@ -222,6 +217,10 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
     setTone('error');
     setPhase('graded');
     if (card.kind !== 'write') return;
+    if (prefersReducedMotion()) {
+      setDraw(1);
+      return;
+    }
     setDraw(0);
     const steps = 40;
     for (let i = 1; i <= steps; i++)
@@ -237,37 +236,7 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
   const writer = 150;
 
   const screen = finished ? (
-    <Box
-      sx={{
-        flex: 1,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 2,
-        textAlign: 'center',
-      }}
-    >
-      <Box sx={{ ...hanziSx(64), color: colors.primaryDark }}>{copy.shell.loadingMark}</Box>
-      <Box sx={{ fontSize: 22, fontWeight: 700 }}>{copy.test.status.finished}</Box>
-      <Box sx={{ fontSize: 15, color: colors.textSecondary }}>
-        {copy.landing.phone.done(answered)}
-      </Box>
-      <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 1, mt: 1 }}>
-        <StudyButton variant="primary" onClick={signUp}>
-          {copy.landing.startLearning}
-        </StudyButton>
-        <StudyButton
-          onClick={() => {
-            setFinished(false);
-            setAnswered(0);
-            reset(0);
-          }}
-        >
-          {copy.landing.phone.again}
-        </StudyButton>
-      </Box>
-    </Box>
+    <DemoEnd onAgain={start}>{copy.landing.phone.done(answered)}</DemoEnd>
   ) : (
     <>
       {/* No way out while the phone plays itself: the X shows once the
@@ -284,7 +253,7 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
           done={index + (phase === 'graded' ? 1 : 0)}
           total={cards.length}
           position={index + 1}
-          onEnd={resumeAuto}
+          onEnd={demo.release}
         />
       </Box>
       <Prompt sx={{ mt: 2, mb: 1.25 }}>
@@ -302,7 +271,7 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
           <>
             <CardRule />
             <Box sx={{ fontSize: 20 }}>{card.answer}</Box>
-            <Box sx={{ fontSize: 15, color: colors.primaryDark }}>{formatPinyin(card.pinyin)}</Box>
+            <Box sx={{ fontSize: 15, color: colors.primaryDark }}>{card.pinyin}</Box>
           </>
         )}
         {phase === 'graded' && card.kind === 'type' && (
@@ -369,7 +338,7 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
 
       {/* The controls at the foot, as in a session. */}
       {card.kind === 'flash' && phase === 'ask' && (
-        <StudyButton variant="primary" onClick={() => !auto && setPhase('reveal')}>
+        <StudyButton variant="primary" onClick={() => setPhase('reveal')}>
           {copy.test.showAnswer}
         </StudyButton>
       )}
@@ -379,13 +348,13 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
             {copy.test.didYouKnow}
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
-            <StudyButton pressed={grade === 'fail'} onClick={() => !auto && gradeFlash('fail')}>
+            <StudyButton pressed={grade === 'fail'} onClick={() => gradeFlash('fail')}>
               {copy.test.gradeFail}
             </StudyButton>
-            <StudyButton pressed={grade === 'lapse'} onClick={() => !auto && gradeFlash('lapse')}>
+            <StudyButton pressed={grade === 'lapse'} onClick={() => gradeFlash('lapse')}>
               {copy.test.gradeLapse}
             </StudyButton>
-            <StudyButton pressed={grade === 'pass'} onClick={() => !auto && gradeFlash('pass')}>
+            <StudyButton pressed={grade === 'pass'} onClick={() => gradeFlash('pass')}>
               {copy.test.gradePass}
             </StudyButton>
           </Box>
@@ -421,8 +390,8 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
               '&:focus': { borderColor: colors.primaryDark },
             }}
           />
-          <StudyButton onClick={() => !auto && giveUp()}>{copy.test.iDontKnow}</StudyButton>
-          <StudyButton variant="primary" disabled={!typed} onClick={() => !auto && checkTyped()}>
+          <StudyButton onClick={giveUp}>{copy.test.iDontKnow}</StudyButton>
+          <StudyButton variant="primary" disabled={!typed} onClick={checkTyped}>
             {copy.test.check}
           </StudyButton>
         </Box>
@@ -444,86 +413,10 @@ const HeroPhone: React.FC<{ width: number }> = ({ width }) => {
   );
 
   return (
-    <Box sx={{ position: 'relative', flexShrink: 0 }}>
-      <Box
-        onPointerDown={takeOver}
-        sx={{
-          position: 'relative',
-          width,
-          height,
-          boxSizing: 'border-box',
-          p: '10px',
-          borderRadius: '44px',
-          bgcolor: '#1d1a17',
-          boxShadow: '0 40px 80px -30px rgba(43, 38, 34, 0.55), 0 0 0 1px rgba(0,0,0,0.4)',
-        }}
-      >
-        <Box
-          sx={{
-            position: 'relative',
-            width: screenW,
-            height: height - 20,
-            borderRadius: '34px',
-            overflow: 'hidden',
-            bgcolor: colors.paper,
-            color: colors.text,
-            fontFamily: fonts.body,
-            display: 'flex',
-            flexDirection: 'column',
-            px: 2,
-            pt: '34px',
-            pb: 2.5,
-            boxSizing: 'border-box',
-            textAlign: 'left',
-          }}
-        >
-          {/* The camera notch. */}
-          <Box
-            sx={{
-              position: 'absolute',
-              top: 10,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: 86,
-              height: 24,
-              borderRadius: 12,
-              bgcolor: '#1d1a17',
-            }}
-          />
-          {screen}
-        </Box>
-      </Box>
-      <ButtonBase
-        onClick={takeOver}
-        sx={{
-          position: 'absolute',
-          left: '50%',
-          bottom: -18,
-          transform: 'translateX(-50%)',
-          px: 2,
-          height: 36,
-          borderRadius: 1,
-          bgcolor: colors.primaryLight,
-          color: colors.white,
-          fontFamily: fonts.body,
-          fontSize: 14,
-          fontWeight: 600,
-          whiteSpace: 'nowrap',
-          boxShadow: '0 8px 20px -8px rgba(184, 50, 63, 0.6)',
-          opacity: auto ? 1 : 0,
-          pointerEvents: auto ? 'auto' : 'none',
-          transition: 'opacity 300ms',
-          '@keyframes nudge': {
-            '0%, 100%': { transform: 'translateX(-50%) translateY(0)' },
-            '50%': { transform: 'translateX(-50%) translateY(-4px)' },
-          },
-          animation: 'nudge 2.4s ease-in-out infinite',
-        }}
-      >
-        {copy.landing.phone.takeOver}
-      </ButtonBase>
-    </Box>
+    <DemoPhone demo={demo} width={width}>
+      {screen}
+    </DemoPhone>
   );
 };
 
-export default HeroPhone;
+export default TestPhone;

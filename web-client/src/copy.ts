@@ -653,19 +653,37 @@ export const copy = {
       { value: 'Smart', label: 'review scheduling' },
       { value: 'Free', label: 'with no ads' },
     ],
-    // The phone in the hero, which plays a short session.
+    // The demo phones: a script plays each one until the visitor taps it.
     phone: {
       takeOver: 'Tap to take over',
+      // The X that hands a phone back to its script
+      watch: 'Watch the demo',
       draw: 'Write the character',
       again: 'Start over',
+      // The mark on the last screen, always in traditional characters
+      doneMark: '學',
       done: (n: number) => `${n} words reviewed`,
+      doneSentences: '2 sentences practised',
       next: (due: string) => `Next review in ${due}`,
       // "Give the meaning for", by the kind of card.
       category: { flash: 'meaning', type: 'pinyin', write: 'character' },
     },
-    fiveWays: {
-      headline: 'One word, from every angle.',
-      sub: 'Characters, sound and meaning, tested in every direction.',
+    // One section for each main feature, with its demo phone.
+    sections: {
+      test: { glyph: '測', title: 'Test', body: 'Each word, tested in five directions.' },
+      breakdown: {
+        glyph: '拆',
+        title: 'Character breakdown',
+        body: 'Tap a part to see what it means.',
+      },
+      sentences: {
+        glyph: '句',
+        title: 'Comprehend and compose',
+        body: 'Read and write sentences.',
+      },
+    },
+    // The five directions, listed next to the Test phone.
+    directions: {
       steps: [
         'Understand the characters',
         'Recognise the sound',
@@ -675,30 +693,8 @@ export const copy = {
       ],
       faces: { char: 'Characters', pinyin: 'Sound', meaning: 'Meaning' },
     },
-    features: [
-      {
-        glyph: '查',
-        title: 'Look up any word',
-        body: 'Search in hanzi, pinyin or English and add a word to your list.',
-      },
-      {
-        glyph: '拆',
-        title: 'Character breakdown',
-        body: 'See the parts that build each character.',
-      },
-      {
-        glyph: '句',
-        title: 'Sentences',
-        body: 'Read and write sentences with the words you know.',
-      },
-      {
-        glyph: '成',
-        title: 'Chengyu of the day',
-        body: 'A new four-character idiom every day.',
-      },
-    ],
     // The Analects' opening line: learn, and review in time.
-    proverb: '学而时习之',
+    proverb: '學而時習之',
     proverbGloss: 'Learn, and review it often.',
   },
 } as const;

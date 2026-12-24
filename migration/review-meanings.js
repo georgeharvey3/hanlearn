@@ -63,7 +63,7 @@ const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 function build() {
   const { words } = readCleanCedict();
   const { catalogue } = resolveHsk(words);
-  const inputs = breakdownInputs(words, catalogue);
+  const inputs = breakdownInputs(words, catalogue, { open: true });
   return { inputs, result: buildBreakdowns(inputs) };
 }
 

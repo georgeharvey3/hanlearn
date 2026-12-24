@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   evidenceOf,
+  isTypelessShape,
   nodeHash,
   nodesOf,
   recordVerdicts,
@@ -327,6 +328,26 @@ describe('recordVerdicts and unmapped shapes', () => {
   it('records a flag of such a node', () => {
     const { problems } = recordVerdicts({ record: {}, nodes: nodesOf(前), verdicts: { 前: 'flagged' }, date: '2026-12-04' });
     expect(problems).toEqual([]);
+  });
+});
+
+describe('isTypelessShape', () => {
+  const level = (k) => ({ k, t: null, p: [] });
+  const shapeNode = (k, roles) => ({ levels: [level(k)], uses: [roles.map((role) => ({ role, trees: 1 }))] });
+
+  it('holds a node with no type that each parent holds as a shape or an empty part', () => {
+    expect(isTypelessShape(shapeNode(null, ['shape']))).toBe(true);
+    expect(isTypelessShape(shapeNode(null, ['shape', 'empty']))).toBe(true);
+  });
+
+  it('does not hold a typeless character with a role of its own, or its own tree', () => {
+    expect(isTypelessShape(shapeNode(null, ['sound', 'shape']))).toBe(false);
+    expect(isTypelessShape(shapeNode(null, [null]))).toBe(false);
+    expect(isTypelessShape(shapeNode(null, []))).toBe(false);
+  });
+
+  it('does not hold a node with an origin type', () => {
+    expect(isTypelessShape(shapeNode('pictographic', ['shape']))).toBe(false);
   });
 });
 

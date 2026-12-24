@@ -1,8 +1,7 @@
 import React, { KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { connect, ConnectedProps } from 'react-redux';
-import { Box, Theme, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Box, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
-import { SystemStyleObject } from '@mui/system';
 
 import { copy } from '../../copy';
 import { colors, fonts } from '../../theme';
@@ -53,6 +52,7 @@ import {
   speak,
   writeComposeInput,
 } from './shared';
+import { AttemptMarks, TILE_GAP, tileRowSx, tileSx } from './TaskParts';
 
 const mapStateToProps = (state: RootState) => ({
   synthAvailable: state.settings.synthAvailable,
@@ -112,56 +112,6 @@ type TileSource = 'placed' | 'left';
 
 /** The distance in pixels around the answer row that still drops into it. */
 const DROP_MARGIN = 24;
-
-/** The space in pixels between two tiles. */
-const TILE_GAP = 6;
-
-const tileRowSx = { display: 'flex', flexWrap: 'wrap', gap: `${TILE_GAP}px` } as const;
-
-/** One tile: a character or a segment on a key, large enough to tap. */
-const tileSx = {
-  minWidth: 44,
-  height: 44,
-  boxSizing: 'border-box',
-  px: 1,
-  py: 0,
-  border: `1px solid ${colors.borderStrong}`,
-  borderRadius: 1,
-  bgcolor: colors.white,
-  color: colors.text,
-  fontFamily: fonts.hanzi,
-  fontSize: 24,
-  lineHeight: 1,
-  cursor: 'pointer',
-} as const;
-
-/** The look of each mark: a colour, and a shape that does not need the colour. */
-const markSx: Record<Exclude<AttemptMark['kind'], 'gap'>, SystemStyleObject<Theme>> = {
-  placed: { bgcolor: colors.successSurface, color: colors.success },
-  misplaced: {
-    bgcolor: colors.warningSurface,
-    color: colors.warningText,
-    borderBottom: `2px dashed ${colors.warningText}`,
-  },
-  extra: { bgcolor: colors.errorSurface, color: colors.error, textDecoration: 'line-through' },
-};
-
-const markBoxSx = {
-  minWidth: 32,
-  height: 40,
-  boxSizing: 'border-box',
-  px: 0.5,
-  borderRadius: '3px',
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  ...hanziSx(26, { lineHeight: 1 }),
-} as const;
-
-const gapSx = {
-  ...markBoxSx,
-  border: `2px dashed ${colors.borderStrong}`,
-} as const;
 
 /** The distance in pixels that a pointer moves before a press becomes a drag. */
 const DRAG_START = 6;
@@ -651,50 +601,7 @@ const ComposeTask: React.FC<Props> = ({
   });
 
   // The marks of the latest wrong attempt, above the input or the placed tiles.
-  const marksView = marks && (
-    <>
-      <Overline component="span" sx={{ mt: 2.5 }}>
-        {copy.sentence.lastAttempt}
-      </Overline>
-      <Box
-        role="group"
-        aria-label={copy.sentence.lastAttempt}
-        lang="zh"
-        sx={{ mt: 1, display: 'flex', flexWrap: 'wrap', gap: 0.75 }}
-      >
-        {marks.map((group, i) =>
-          group.length === 1 && group[0].kind === 'gap' ? (
-            <Box key={i} component="span" role="img" aria-label={copy.sentence.gap} sx={gapSx} />
-          ) : (
-            // One tile: its characters side by side in one box, each with its mark.
-            <Box
-              key={i}
-              component="span"
-              sx={{ display: 'inline-flex', borderRadius: '3px', overflow: 'hidden' }}
-            >
-              {group.map((mark, j) =>
-                mark.kind === 'gap' ? null : (
-                  <Box
-                    key={j}
-                    component="span"
-                    role="img"
-                    aria-label={copy.sentence[mark.kind](mark.char)}
-                    sx={{
-                      ...markBoxSx,
-                      ...markSx[mark.kind],
-                      ...(group.length > 1 && { borderRadius: 0 }),
-                    }}
-                  >
-                    {mark.char}
-                  </Box>
-                ),
-              )}
-            </Box>
-          ),
-        )}
-      </Box>
-    </>
-  );
+  const marksView = marks && <AttemptMarks marks={marks} />;
 
   return (
     <>

@@ -282,6 +282,19 @@ function unmappedNodes(nodes, record = {}) {
     .sort(compareText);
 }
 
+/**
+ * A shape with no origin type: no level of the node has a type, and each
+ * parent holds it as a shape or an empty part (䒑 in 前). It takes no story
+ * line, because the story of its parent says what it was (rule 16 of
+ * REVIEW.md, decided 2026-12-17). A typeless character with a role of its
+ * own (a sound or a meaning part) is no shape: it needs a line.
+ */
+function isTypelessShape(node) {
+  if (node.levels.some((level) => level.k)) return false;
+  const roles = node.uses.flat().map((use) => use.role);
+  return roles.length > 0 && roles.every((role) => role === 'shape' || role === 'empty');
+}
+
 /** The counts of `build:dict`: reviewed, stale, flagged and unreviewed nodes. */
 function reviewCounts(nodes, record = {}) {
   const counts = { reviewed: 0, stale: 0, flagged: 0, unreviewed: 0 };
@@ -297,6 +310,7 @@ module.exports = {
   STORY_WORDS,
   VERDICTS,
   evidenceOf,
+  isTypelessShape,
   levelOf,
   nodeHash,
   nodesOf,

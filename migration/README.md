@@ -164,6 +164,18 @@ The committed sources are in `components/`:
 
 `npm --prefix migration run fetch:makemeahanzi` downloads the Make Me a Hanzi and Hanzi Writer files again. Then `npm --prefix migration run fetch:animcjk` downloads the AnimCJK file again. `npm --prefix migration run fetch:wiktionary` downloads the Wiktionary file again. kaikki.org keeps only its latest extraction, so a new download gives the data of a new dump. The build uses no network. The rules are pure, in `componentBreakdown.js`.
 
+### Tranches beyond HSK
+
+The build writes a breakdown for the HSK characters and for the characters of the finished **tranches** of `components/tranches.json` (#685). A tranche is the next 500 characters by SUBTLEX-CH character frequency (`components/source/subtlex-ch-chr.tsv`, CC BY, see `subtlex-ch-NOTICE.txt`) that have Hanzi Writer stroke data (`stroke-counts.json`; the build draws no character from AnimCJK alone), have a one-character CC-CEDICT entry that is more than a radical note, and have no breakdown. Each one brings its CC-CEDICT traditional forms that have stroke data. The rules are pure, in [breakdownTranches.js](breakdownTranches.js).
+
+A character joins the build only when its tranche is finished, so the final gate stays valid. For each tranche:
+
+1. `node migration/next-tranche.js --write` adds the next tranche as the open tranche. `review-meanings.js` reads the open tranche, and `build:dict` does not.
+2. `node migration/fetch-glyph-origins.js --chars <chars>`, then `node migration/fetch-glyph-sections.js --chars <chars>`, with the `chars` of the tranche.
+3. Add the definitions that the new named parts need.
+4. Write the stories and review the new nodes (`review-meanings.js`, `components/REVIEW.md`).
+5. `node migration/next-tranche.js --finish` (it fails when a character of the tranche has no definition in any source), then `npm run build:dict`, and diff `wiktionary-differences.md`.
+
 ### The acjk text
 
 An acjk text gives the parts of one character in stroke order, with the stroke count of each part: `續⿰糹.6賣15`. The first 6 strokes of 續 are 糹, and the next 15 are 賣. A count is the number of strokes that this character gives the part. AnimCJK names a part by the form that the character draws. The right side of 聯 is `𢇇11`, not 絲.
@@ -332,7 +344,7 @@ Claude Code sessions review each node of the meaning trees one time (#618). `com
 
 `components/reviews.json` maps each node to the hash of its level, its verdict and the date. A change to the node changes its hash, and the node goes back to the queue.
 
-`FINAL_GATE` in `build-dictionary.js` stays `false` until the pass is complete. After the pass, a story comes only from `stories.json`, and a node with no line there stops the build.
+`FINAL_GATE` in `build-dictionary.js` is `true` since #701. A story comes only from `stories.json`, and a node with no line there stops the build. A shape with no origin type needs no line. A node that no source settles has the line "Not explained: our sources do not settle how this was formed."
 
 ## Handwriting Template Build
 

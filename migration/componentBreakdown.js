@@ -37,8 +37,8 @@
  *   buildBreakdowns.
  */
 
-const { buildMeaningTrees } = require('./meaningTree');
-const { nodesOf, reviewCounts, unmappedNodes } = require('./meaningReview');
+const { buildMeaningTrees, falselyUnsolved } = require('./meaningTree');
+const { isTypelessShape, nodesOf, reviewCounts, unmappedNodes } = require('./meaningReview');
 
 /**
  * The text of one line of the stories, labels, origins or definitions file.
@@ -760,8 +760,10 @@ function wordCharsOf(words) {
  * The traditional forms of each simplified character, from the one-character
  * CC-CEDICT entries whose two forms differ (发: 發 and 髮). A simplified form
  * with no Wiktionary text takes its type and its story from this pair (#699).
+ * With `merged`, a character that is its own traditional form too keeps its
+ * other forms (广: 廣): the pairs of a part in a simplified form (#701).
  */
-function cedictTradOf(words) {
+function cedictTradOf(words, { merged = false } = {}) {
   const out = {};
   // A character that is its own traditional form too (僵 of 僵 and 殭, 干 of
   // 干 and 乾) took over another character in a merge: it keeps its origin.
@@ -775,7 +777,7 @@ function cedictTradOf(words) {
     const list = (out[word.simp] ??= []);
     if (!list.includes(word.trad)) list.push(word.trad);
   }
-  for (const c of own) delete out[c];
+  if (!merged) for (const c of own) delete out[c];
   return out;
 }
 
@@ -828,6 +830,8 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  *   drawn and leaves a shape unmapped (unmappedShapes in meaningReview.js)
  * - `storyless`: after the final gate (`finalGate`), the nodes with no line
  *   in the stories file. Empty before it
+ * - `falselyUnsolved`: the nodes that say "our sources do not settle", though
+ *   Wiktionary names their parts (falselyUnsolved in meaningTree.js)
  *
  * The meaning trees read `glyphs` (the Wiktionary glyph origins), `loans`,
  * `stories` and `medians` too: see sourcesOf in meaningTree.js. They also
@@ -861,6 +865,9 @@ function buildBreakdowns({
   medians,
   tradForms = {},
   cedictTrad = {},
+  cedictForms = {},
+  formCounts = {},
+  compositions = {},
   words,
   finalGate = false,
   record = {},
@@ -904,10 +911,11 @@ function buildBreakdowns({
     collect(breakdown.p, [char]);
     index[breakdownFileName(char)] = breakdown;
   }
-  const trees = buildMeaningTrees({
+  const treeInputs = {
     index,
     tradForms,
     cedictTrad,
+    cedictForms,
     glyphs,
     entries,
     loans,
@@ -916,16 +924,27 @@ function buildBreakdowns({
     reviewedOrigins,
     strokeCounts,
     medians,
+    formCounts,
+    compositions,
     inOrigin,
     byForm,
     labels: textsOf(labels?.labels ?? {}, 'label'),
     words,
     finalGate,
-  });
+    // The unsolved lines whose doubt is the doubt of the source itself.
+    disputed: new Set(Object.entries(stories ?? {}).filter(([, line]) => line?.disputed).map(([c]) => c)),
+  };
+  const trees = buildMeaningTrees(treeInputs);
   // The nodes of the review pass (#618), and the nodes with no story line,
   // which fail the build after the final gate.
   const nodes = nodesOf(trees.files);
-  const storyless = finalGate ? nodes.map((n) => n.c).filter((c) => !storyTexts[c]).sort() : [];
+  // A shape with no origin type takes no line: see isTypelessShape.
+  const storyless = finalGate
+    ? nodes
+        .filter((n) => !storyTexts[n.c] && !isTypelessShape(n))
+        .map((n) => n.c)
+        .sort()
+    : [];
   // The parts that a meaning tree shows: only their labels stay in the labels file.
   const shown = new Set();
   const show = (parts) => {
@@ -945,6 +964,7 @@ function buildBreakdowns({
     unusedStories: trees.unusedStories,
     nodes,
     storyless,
+    falselyUnsolved: falselyUnsolved(treeInputs, nodes.map((n) => n.c)),
     unmapped: unmappedNodes(nodes, record),
     reviews: reviewCounts(nodes, record),
     missing,
