@@ -789,6 +789,8 @@
     "⺈": {
       "负": {"label": "person", "reason": "Wiktionary for 負: \"Ideogrammic compound: ⺈ (“person”) + 貝 (“cowry”)\". The part showed \"knife top\" (#701)."}
     },
+    "圥": {"埶": {"label": "sapling", "reason": "Wiktionary, 埶: \"木 (“sapling”)\", now 圥."}},
+    "丸": {"埶": {"label": "kneeling person", "reason": "Wiktionary, 埶: \"丮 (“kneeling person; to hold”)\", now 丸."}},
     "业": {
       "虚": {"label": "hill", "reason": "Wiktionary for 虛: \"phonetic 虍 + semantic 丘 (“hill”). The lower component retains the shape of 丠\". The part showed \"business\" (#701)."}
     },

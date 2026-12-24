@@ -280,7 +280,7 @@ The labels file holds the learner label of the most frequent parts in HSK 1–7 
 
 `byForm` in the labels file gives a label for each form of a part with two origins: `"月": { "月": "moon", "⺼": "flesh", "肉": "flesh" }`. When the origin of the parent names one of these forms (semantic ⺼ in 肝), the part takes its label and its story, and `w` names the form. A shape part, or a part that no origin names, keeps its label from `labels` ("moon or flesh"). The build stops when a form of `byForm` is in no tree.
 
-A part drawn as another form is the form that the origin names: 可 names 丂, and its strokes draw 丁. The part takes the label, the story and the type of 丂, `w` names it, and it shows no parts of 丁. Only a sound part shows pinyin, the sound of 丂. The part is a level of the review node of 丂.
+A part drawn as another form is the form that the origin names: 可 names 丂, and its strokes draw 丁. The part takes the label, the story and the type of 丂, `w` names it, and it shows no parts of 丁. Only a sound part shows pinyin, the sound of 丂. The part is a level of the review node of 丂. The build finds such a part only when it is the one part that is missing. When more parts changed, a line of `origins.json` names each drawn form: `{ "c": "木", "as": "圥" }` in 埶.
 
 `inOrigin` in the labels file gives the label of a part in the origin of one parent: `"月": { "明": "moon", "肝": "flesh" }`. It comes before `labels`.
 

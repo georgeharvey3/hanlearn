@@ -1,5 +1,6 @@
 {
   "origins": {
+    "埶": {"type": "ideographic", "parts": [{"c": "木", "as": "圥"}, "土", {"c": "丮", "as": "丸"}], "reason": "Wiktionary, 埶: \"木 (“sapling”) + 丮 (“kneeling person; to hold”) … Sometimes 土 (“soil”) was added underneath the sapling; the two then merged into unrelated 坴, with the top component 圥 resulting from corruption of 木. The 丮 component … evolved into 丸\"."},
     "歌": {"type": "pictophonetic", "semantic": "欠", "phonetic": "哥", "reason": "Wiktionary tags 歌 as phono-semantic and names no parts. Make Me a Hanzi: 欠 + 哥."},
     "净": {"type": "pictophonetic", "semantic": "冫", "phonetic": "争", "reason": "Simplified from 淨. Make Me a Hanzi: pictophonetic, 冫 + 争."},
     "虏": {"type": "pictophonetic", "semantic": "力", "phonetic": "虍", "reason": "Wiktionary: simplified from 虜 (男 → 力). Make Me a Hanzi: pictophonetic, 力 + 虍."},

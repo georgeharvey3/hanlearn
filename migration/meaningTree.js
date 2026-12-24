@@ -353,10 +353,11 @@ function overrideOrigin(char, o) {
     return { kind: 'compound', source: 'ours', parts };
   }
   // `parts` names the meaning parts in order, a part as many times as it is
-  // drawn (从: 人 + 人). Else each Han character of the hint names one part.
+  // drawn (从: 人 + 人). A part `{ c, as }` is drawn as another form, which the
+  // source names (埶: 木, now 圥). Else each Han character of the hint names one part.
   const named = o.parts ?? [...new Set(Array.from(o.hint ?? '').filter((c) => c !== char && HAN.test(c)))];
   if (named.length === 0) return { kind: 'unknown', source: 'ours', parts: [], story: o.hint };
-  return { kind: 'compound', source: 'ours', parts: named.map((c) => ({ c, role: 'meaning' })), story: o.hint };
+  return { kind: 'compound', source: 'ours', parts: named.map((p) => ({ ...(typeof p === 'string' ? { c: p } : { c: p.c, as: p.as }), role: 'meaning' })), story: o.hint };
 }
 
 /**
@@ -753,7 +754,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   };
   if (path.includes(char)) return node;
   // A shape is there by its form. The origin of the character that draws it
-  // (坴 = 圥 + 土) is no part of this tree (埶: a sapling, now 坴), so a shape
+  // (幸 = 犬 + 羊) is no part of this tree (執: handcuffs, now 幸), so a shape
   // never opens, and the story of a compound, which names those parts, goes.
   if (role === 'shape') {
     if (origin.kind === 'compound') Object.assign(node, { kind: 'shape', story: undefined, simplified: undefined, phonetic: undefined, gaps: [] });
@@ -777,7 +778,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   // A part can be drawn as a variant form of it (閒 as 間 in 簡), or as the
   // simplified form of that variant (间 in 简).
   const namesOf = (p) =>
-    [p.c, ...(p.c === '肉' ? ['⺼'] : []), ...(p.alts ?? []), p.alt, ...(src.variantForms?.[p.c] ?? []).flatMap((v) => [v, src.simpOf[v]])].filter(
+    p.as ? [p.as] : [p.c, ...(p.c === '肉' ? ['⺼'] : []), ...(p.alts ?? []), p.alt, ...(src.variantForms?.[p.c] ?? []).flatMap((v) => [v, src.simpOf[v]])].filter(
       Boolean,
     );
   /** A drawn group under the name `c`: the stroke index gave it no name, or a look-alike's. */
@@ -831,10 +832,12 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
       continue;
     }
     const child = meaningTreeOf(found.c, found, src, p.role, [...path, char]);
-    if (p.c !== found.c) child.named = p.c;
+    if (p.as) child.writtenFor = p.c;
+    else if (p.c !== found.c) child.named = p.c;
     // The flesh ⺼ is 肉 as a part: 月 in 腻 is the 肉 that the origin names.
     if (p.c === '肉' && found.c !== '肉') child.named = '⺼';
     applyForm(child, char, src, index.s);
+    if (p.as) asWrittenFor(child, char, src);
     if (p.role === 'sound') {
       const cp = src.pinyinOf(char);
       const pp = found.y ? [found.y] : src.pinyinOf(found.c);

@@ -174,8 +174,10 @@ Do not change the other fields. Do not remove a line.
     such a part: the build correction removes them (#629). A shape with no
     origin type (乛 䒑) gets no line in `stories.json`: the story of its
     parent says what the shape was (rule 6). A shape never opens into its own
-    parts, and shows no story of a compound: 坴 in 埶 is a sapling, so its own
-    origin 圥 + 土 is no part of that tree.
+    parts, and shows no story of a compound: 幸 in 執 is handcuffs, so its own
+    origin 犬 + 羊 is no part of that tree. When the source says what each
+    drawn part was, do not leave a shape: give the parts in `origins.json`,
+    with `as` for the drawn form (埶: 木, now 圥).
 
 ### Strokes
 
@@ -209,6 +211,7 @@ shapes:
 | `labels.json` `byForm` | `"月": { "⺼": { "label": "flesh", "reason": "…" } }` |
 | `labels.json` `inOrigin` | `"月": { "肝": { "label": "flesh", "reason": "…" } }` |
 | `origins.json` | `"了": { "type": "pictographic", "hint": "…", "reason": "…" }`. For no origin: `{ "type": "none", "reason": "…" }` |
+| `origins.json`, a part drawn as another form | `"埶": { "type": "ideographic", "parts": [{ "c": "木", "as": "圥" }, "土", { "c": "丮", "as": "丸" }], "reason": "…" }` |
 | `definitions.json` | `{ "text": "酉⿻兀:1日:2兀:2日:2", "reason": "…" }` |
 | `definitions.json`, no group names | `{ "text": "前⿱䒑3⿰月4刂2", "groups": false, "reason": "…" }`. The build then names no group of the line: ⿰月刂 stays 月 and 刂, not 刖 |
 
