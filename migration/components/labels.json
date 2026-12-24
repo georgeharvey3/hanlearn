@@ -1,5 +1,14 @@
 {
   "labels": {
+    "𡈼": {"label": "person on soil", "reason": "Wiktionary: \"A human (亻) standing on soil (土)\"."},
+    "蠆": {"label": "scorpion", "reason": "Wiktionary: 蠆 \"represents the original meaning of 萬\", and 萬 is a scorpion."},
+    "螾": {"label": "earthworm", "reason": "CC-CEDICT and Wiktionary: 螾 is 蚓."},
+    "囘": {"label": "to turn", "reason": "Wiktionary redirects 囘 to 回."},
+    "㕞": {"label": "to brush", "reason": "Wiktionary redirects 㕞 to 刷."},
+    "𠑹": {"label": "cover", "reason": "Wiktionary, 兜: \"𠑹 (“cover”)\"."},
+    "皃": {"label": "head", "reason": "Wiktionary, 兜: \"皃 (“head”)\"."},
+    "廌": {"label": "antelope", "reason": "Wiktionary, 慶: \"廌 (“antelope”)\"."},
+    "㞑": {"label": "tail", "reason": "Wiktionary, 屬: \"㞑 (“tail”)\"."},
     "灷": {"label": "embers", "reason": "Wiktionary for 灷: \"火 (“fire”) + 廾 (“hands”) – fire that can be handled, embers, hot coals\". The part showed \"close\" (#701)."},
     "一": "one",
     "丨": "vertical stroke",
@@ -666,7 +675,6 @@
     "囱": "chimney",
     "𠃌": "turning hook",
     "𠃍": "turning stroke",
-    "𠃋": "angle stroke",
     "𠃊": "corner stroke",
     "㇏": "right-falling stroke",
     "㇇": "turn and slant",
@@ -761,8 +769,7 @@
   "byForm": {
     "月": {
       "月": {"label": "moon", "reason": "Wiktionary for 月: \"pictographic representation of a crescent moon\". The origin of the parent names 月 (明: \"日 (“sun”) + 月 (“moon”)\")."},
-      "⺼": {"label": "flesh", "reason": "Wiktionary names ⺼ in the origin of the parent: 肝 \"semantic ⺼ (“flesh; body part”)\"."},
-      "肉": {"label": "flesh", "reason": "Wiktionary names 肉 in the origin of the parent (腸, 腹). Wiktionary for 肉: \"Stylized into 月 when next to a phonetic component\". Make Me a Hanzi for 肉: \"meat; flesh\"."}
+      "⺼": {"label": "flesh", "reason": "Wiktionary names ⺼ in the origin of the parent: 肝 \"semantic ⺼ (“flesh; body part”)\"."}
     },
     "阝": {
       "阜": {"label": "mound", "reason": "Wiktionary names 阜 in the origin of the parent: 陳 \"semantic 阜 (“mound”)\"."},
@@ -773,6 +780,7 @@
     }
   },
   "inOrigin": {
+    "㐆": {"殷": {"label": "swollen belly", "reason": "Wiktionary, 殷: \"㐆 (“person with a swollen belly”)\"."}},
     "⺈": {
       "负": {"label": "person", "reason": "Wiktionary for 負: \"Ideogrammic compound: ⺈ (“person”) + 貝 (“cowry”)\". The part showed \"knife top\" (#701)."}
     },
@@ -908,6 +916,8 @@
       "登": {"label": "raised stand", "reason": "Wiktionary for 登: \"豆 (“pictogrammic of raised object; stepping stone”)\". \"bean\" is a later meaning."}
     },
     "日": {
+      "亘": {"label": "to turn", "reason": "Wiktionary, 亘: the middle was 囘, a form of 回, now written 日."},
+      "鲁": {"label": "mouth", "reason": "Wiktionary, 魯: \"魚 + 口 (“mouth”)\", now written 日."},
       "星": {"label": "stars", "reason": "Wiktionary for 星: \"phonetic 晶 (“twinkling stars”) … 晶 was later simplified into 日.\" The part shows \"sun\" with the pinyin jīng."},
       "間": {"label": "sun", "reason": "Wiktionary for 間: \"*月 (“moon”) replaced by *日 (“day”)\". The part is 日, not 月."}
     },

@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 780.
+Gaps: 770.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -25,14 +25,12 @@ Gaps: 780.
 | 7 | no parts | 戔 |  | He Linyi: Ideogrammic compound (會意 /会意) (OC *zlaːn): two 戈 (“spear”) facing each | 殘 淺 濺 盞 賤 踐 錢 |
 | 7 | sound far | 奇 | 可 | qí vs kě | 倚 奇 寄 椅 畸 騎 骑 |
 | 6 | no parts | 卓 |  | Ideogrammic compound (會意 /会意) of a child (子) with a type of flag (ㅏ) on their he | 卓 悼 掉 綽 绰 罩 |
-| 6 | no parts | 复 |  | Ideogrammic compound (會意 /会意). | 复 履 復 腹 複 覆 |
-| 6 | no parts | 夹 |  |  | 侠 夹 峡 挟 狭 颊 |
-| 6 | no parts | 夾 |  | Ideogrammic compound (會意 /会意) – one person (大) holding two other people (人) unde | 俠 夾 峽 挾 狹 頰 |
 | 6 | sound far | 曷 | 匃 | hé vs gài | 喝 揭 歇 渴 竭 遏 |
 | 5 | too few strokes | 票 |  | 0/11 strokes | 標 漂 票 飄 飘 |
 | 5 | no parts | 介 |  | Ideogrammic compound (會意 /会意): 人 (“person”) + two marks encompassing, indicating | 介 价 尬 界 阶 |
 | 5 | no parts | 卒 |  | There were 5 forms of 卒 in Shang oracle bone script (Qiu, 1990; Xuan, 2012): | 卒 碎 粹 翠 醉 |
 | 5 | no parts | 堇 |  | Ideogrammic compound (會意 /会意) — a person (大) being burned in a sacrificial cerem | 僅 勤 艱 謹 谨 |
+| 5 | no parts | 复 |  | Ideogrammic compound (會意 /会意). | 复 復 腹 複 覆 |
 | 5 | sound far | 闌 | 柬 | lán vs jiǎn | 攔 欄 瀾 爛 蘭 |
 | 5 | simplification | 乡 |  | Simplified from 鄉 (elimination of 郎) | 乡 嚮 擁 鄉 響 |
 | 5 | simplification | 产 |  | Simplified from 産 (a variant of 產) by removing 生. | 产 剷 鏟 铲 颜 |
@@ -98,12 +96,9 @@ Gaps: 780.
 | 2 | sound far | 朔 | 屰 | shuò vs nì | 塑 溯 |
 | 2 | sound far | 條 | 攸 | tiáo vs yōu | 條 滌 |
 | 2 | sound far | 波 | 皮 | bō vs pí | 婆 波 |
-| 2 | sound far | 疾 | 疒 | jí vs nè | 嫉 疾 |
-| 2 | sound far | 疾 | 大 | jí vs dà | 嫉 疾 |
+| 2 | sound far | 约 | 勺 | yuē vs sháo | 约 药 |
 | 2 | sound far | 羕 | 𦍌 | yàng vs rèn | 樣 漾 |
 | 2 | sound far | 荅 | 合 | dā vs hé | 塔 搭 |
-| 2 | sound far | 萧 | 艹 | xiāo vs cǎo | 潇 萧 |
-| 2 | sound far | 蕭 | 艹 | xiāo vs cǎo | 瀟 蕭 |
 | 2 | sound far | 貇 | 艮 | kūn vs gěn | 墾 懇 |
 | 2 | sound far | 賈 | 覀 | jiǎ vs xī | 價 賈 |
 | 2 | sound far | 贲 | 卉 | bì vs huì | 喷 愤 |
@@ -115,7 +110,6 @@ Gaps: 780.
 | 2 | sound far | 颠 | 真 | diān vs zhēn | 巅 颠 |
 | 2 | sound far | 養 | 𦍌 | yǎng vs rèn | 癢 養 |
 | 2 | simplification | 务 |  | Simplified from 務 (elimination of 矛) | 务 雾 |
-| 2 | simplification | 壳 |  | Simplified from 殻 (elimination of 殳). | 壳 殼 |
 | 2 | simplification | 备 |  | Simplified from 俻 (elimination of 亻), a variant of 備. Officially adopted as the simplified form of 備 in the Chinese Character Simplification Scheme (《漢字簡化方案》) in 1956. | 备 惫 |
 | 2 | simplification | 岛 |  | Simplified from 島 (bottom component 山 (shān) remains unchanged) based on radical simplification of 鳥 /鸟 to 鸟. | 岛 捣 |
 | 2 | simplification | 竞 |  | Simplified from 競 (elimination of 竞), a duplication of this character. | 竞 競 |
@@ -131,6 +125,7 @@ Gaps: 780.
 | 1 | too few strokes | 选 |  | 0/9 strokes | 选 |
 | 1 | too few strokes | 阳 |  | 0/6 strokes | 阳 |
 | 1 | too few strokes | 陋 |  | 2/8 strokes | 陋 |
+| 1 | no parts | 㱿 |  | Originally ideogrammic compound (會意 /会意): a hand with a weapon-like object (殳) - | 殼 |
 | 1 | no parts | 丽 |  | Ideogrammic compound (會意 /会意) - Two people. Current form resembles the upper par | 丽 |
 | 1 | no parts | 侃 |  | Multiple explanations. Most consider the character an Ideogrammic compound (會意). | 侃 |
 | 1 | no parts | 兴 |  |  | 兴 |
@@ -141,13 +136,11 @@ Gaps: 780.
 | 1 | no parts | 得 |  | Ideogrammic compound (會意 /会意). The ancient form of 得 is 㝵, composed of 貝 (“cowry | 得 |
 | 1 | no parts | 扫 |  | Simplified from 掃 (冖 → ∅ and 巾 → ∅). Compare 妇 from 婦. | 扫 |
 | 1 | no parts | 掃 |  | Ideogrammic compound (會意 /会意) – a 手 (“hand”) with a 帚 (“broomstick”). | 掃 |
-| 1 | no parts | 歌 |  |  | 歌 |
 | 1 | no parts | 毫 |  | Phono-semantic compound (形聲 /形声, OC *ɡaːw): abbreviated 高 + 毛. | 毫 |
 | 1 | no parts | 温 |  | An unorthodox variant Simplified from 溫 (𥁕 → 昷) which can be found in various h | 温 |
 | 1 | no parts | 溫 |  | Originally written as 𥁕 (OC *quːn), later a phono-semantic compound (形聲 /形声) wi | 溫 |
 | 1 | no parts | 甦 |  | Variant form of 蘇. Ideogrammic compound (會意 /会意): from 更生 (“to be reborn”). | 甦 |
 | 1 | no parts | 省 |  | Originally 眚. In oracle bone script, an phono-semantic compound (形聲 /形声, OC *sre | 省 |
-| 1 | no parts | 窃 |  |  | 窃 |
 | 1 | no parts | 竊 |  | In the Warring States period, the character existed in the forms 𢿑 and 𱡡; the  | 竊 |
 | 1 | no parts | 興 |  | Ideogrammic compound (會意 /会意) – four hands (舁) lifting an object. | 興 |
 | 1 | no parts | 苏 |  | Simplified from 蘇 (穌 → 办) via the cursive script. | 苏 |
@@ -169,6 +162,7 @@ Gaps: 780.
 | 1 | sound far | 侮 | 每 | wǔ vs měi | 侮 |
 | 1 | sound far | 俄 | 我 | é vs wǒ | 俄 |
 | 1 | sound far | 信 | 亻 | xìn vs rén | 信 |
+| 1 | sound far | 修 | 攸 | xiū vs yōu | 修 |
 | 1 | sound far | 倍 | 咅 | bèi vs pǒu | 倍 |
 | 1 | sound far | 倔 | 屈 | jué vs qū | 倔 |
 | 1 | sound far | 借 | 昔 | jiè vs xī | 借 |
@@ -181,8 +175,6 @@ Gaps: 780.
 | 1 | sound far | 净 | 争 | jìng vs zhēng | 净 |
 | 1 | sound far | 凉 | 京 | liáng vs jīng | 凉 |
 | 1 | sound far | 凝 | 疑 | níng vs yí | 凝 |
-| 1 | sound far | 凯 | 几 | kǎi vs jǐ | 凯 |
-| 1 | sound far | 凱 | 几 | kǎi vs jǐ | 凱 |
 | 1 | sound far | 划 | 戈 | huà vs gē | 划 |
 | 1 | sound far | 创 | 仓 | chuàng vs cāng | 创 |
 | 1 | sound far | 刻 | 亥 | kè vs hài | 刻 |
@@ -195,7 +187,6 @@ Gaps: 780.
 | 1 | sound far | 勋 | 员 | xūn vs yuán | 勋 |
 | 1 | sound far | 勘 | 甚 | kān vs shén | 勘 |
 | 1 | sound far | 勛 | 員 | xūn vs yuán | 勛 |
-| 1 | sound far | 匠 | 匚 | jiàng vs fāng | 匠 |
 | 1 | sound far | 匿 | 若 | nì vs ruò | 匿 |
 | 1 | sound far | 协 | 十 | xié vs shí | 协 |
 | 1 | sound far | 協 | 十 | xié vs shí | 協 |
@@ -304,6 +295,7 @@ Gaps: 780.
 | 1 | sound far | 憤 | 賁 | fèn vs bì | 憤 |
 | 1 | sound far | 懾 | 聶 | shè vs niè | 懾 |
 | 1 | sound far | 戚 | 尗 | qī vs shū | 戚 |
+| 1 | sound far | 截 | 雀 | jié vs què | 截 |
 | 1 | sound far | 戳 | 翟 | chuō vs dí | 戳 |
 | 1 | sound far | 所 | 戶 | suǒ vs hù | 所 |
 | 1 | sound far | 扑 | 卜 | pū vs bo | 扑 |
@@ -482,7 +474,6 @@ Gaps: 780.
 | 1 | sound far | 環 | 睘 | huán vs qióng | 環 |
 | 1 | sound far | 略 | 各 | lüè vs gè | 略 |
 | 1 | sound far | 疼 | 冬 | téng vs dōng | 疼 |
-| 1 | sound far | 瘾 | 乚 | yǐn vs gōu | 瘾 |
 | 1 | sound far | 癌 | 嵒 | ái vs yán | 癌 |
 | 1 | sound far | 的 | 勺 | de vs sháo | 的 |
 | 1 | sound far | 皱 | 刍 | zhòu vs chú | 皱 |
@@ -539,12 +530,11 @@ Gaps: 780.
 | 1 | sound far | 緊 | 臤 | jǐn vs qiān | 緊 |
 | 1 | sound far | 緒 | 者 | xù vs zhě | 緒 |
 | 1 | sound far | 線 | 泉 | xiàn vs quán | 線 |
-| 1 | sound far | 縕 | 皿 | yūn vs mǐn | 蘊 |
+| 1 | sound far | 縕 | 昷 | yūn vs wēn | 蘊 |
 | 1 | sound far | 績 | 責 | jī vs zé | 績 |
 | 1 | sound far | 繁 | 敏 | fán vs mǐn | 繁 |
 | 1 | sound far | 繡 | 肅 | xiù vs sù | 繡 |
 | 1 | sound far | 繩 | 黽 | shéng vs miǎn | 繩 |
-| 1 | sound far | 约 | 勺 | yuē vs sháo | 约 |
 | 1 | sound far | 纽 | 丑 | niǔ vs chǒu | 纽 |
 | 1 | sound far | 组 | 且 | zǔ vs qiě | 组 |
 | 1 | sound far | 给 | 合 | gěi vs hé | 给 |
@@ -554,7 +544,7 @@ Gaps: 780.
 | 1 | sound far | 绪 | 者 | xù vs zhě | 绪 |
 | 1 | sound far | 绳 | 黾 | shéng vs miǎn | 绳 |
 | 1 | sound far | 绽 | 定 | zhàn vs dìng | 绽 |
-| 1 | sound far | 缊 | 皿 | yūn vs mǐn | 蕴 |
+| 1 | sound far | 缊 | 昷 | yūn vs wēn | 蕴 |
 | 1 | sound far | 缺 | 夬 | quē vs guài | 缺 |
 | 1 | sound far | 羞 | 丑 | xiū vs chǒu | 羞 |
 | 1 | sound far | 翁 | 公 | wēng vs gōng | 翁 |
@@ -578,7 +568,7 @@ Gaps: 780.
 | 1 | sound far | 腔 | 空 | qiāng vs kōng | 腔 |
 | 1 | sound far | 腳 | 卻 | jiǎo vs què | 腳 |
 | 1 | sound far | 腺 | 泉 | xiàn vs quán | 腺 |
-| 1 | sound far | 腻 | 弍 | nì vs èr | 腻 |
+| 1 | sound far | 腻 | 贰 | nì vs èr | 腻 |
 | 1 | sound far | 膊 | 尃 | bó vs fū | 膊 |
 | 1 | sound far | 膠 | 翏 | jiāo vs liù | 膠 |
 | 1 | sound far | 膩 | 貳 | nì vs èr | 膩 |
@@ -594,7 +584,6 @@ Gaps: 780.
 | 1 | sound far | 薄 | 溥 | báo vs pǔ | 薄 |
 | 1 | sound far | 藍 | 監 | lán vs jiān | 藍 |
 | 1 | sound far | 藥 | 樂 | yào vs lè | 藥 |
-| 1 | sound far | 虔 | 文 | qián vs wén | 虔 |
 | 1 | sound far | 虧 | 雐 | kuī vs hū | 虧 |
 | 1 | sound far | 蛇 | 它 | shé vs tā | 蛇 |
 | 1 | sound far | 蛙 | 圭 | wā vs guī | 蛙 |
@@ -705,7 +694,7 @@ Gaps: 780.
 | 1 | sound far | 酷 | 告 | kù vs gào | 酷 |
 | 1 | sound far | 酸 | 夋 | suān vs qūn | 酸 |
 | 1 | sound far | 醋 | 昔 | cù vs xī | 醋 |
-| 1 | sound far | 醞 | 皿 | yùn vs mǐn | 醞 |
+| 1 | sound far | 醞 | 昷 | yùn vs wēn | 醞 |
 | 1 | sound far | 針 | 十 | zhēn vs shí | 針 |
 | 1 | sound far | 釣 | 勺 | diào vs sháo | 釣 |
 | 1 | sound far | 鉗 | 甘 | qián vs gān | 鉗 |
@@ -787,6 +776,7 @@ Gaps: 780.
 | 1 | sound far | 點 | 占 | diǎn vs zhàn | 點 |
 | 1 | sound far | 龐 | 龍 | páng vs lóng | 龐 |
 | 1 | simplification | 堕 |  | Simplified from 墮 (elimination of 工). | 堕 |
+| 1 | simplification | 壳 |  | Simplified from 殻 (elimination of 殳). | 壳 |
 | 1 | simplification | 奋 |  | Simplified from 奮 (elimination of 隹). Compare 夺. This was traced back to a blockprint of 《嶺南逸史》 from 1862-92. | 奋 |
 | 1 | simplification | 寻 |  | Simplified from 尋 (elimination of 工 and 口) | 寻 |
 | 1 | simplification | 庆 |  | Simplified from 慶 (elimination of bottom right component to 大) in the 1956 Chinese Character Simplification Scheme by the People's Republic of China. This character is not known to have existed prior to that. | 庆 |

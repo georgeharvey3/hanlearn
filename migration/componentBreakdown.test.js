@@ -804,7 +804,7 @@ describe('the committed files', () => {
   /** The trees of a few characters, with the stroke lines and `stories` in place of the committed stories. */
   const withStories = (stories) =>
     buildBreakdowns({
-      chars: [...'局命勝稽勢朕令句尸口'],
+      chars: [...'局命勝稽勢朕令句尸口腻姜'],
       ...sources,
       medians: readJson(SOURCE, 'stroke-medians.json').medians,
       labels: committedLabels,
@@ -908,12 +908,27 @@ describe('the committed files', () => {
     expect(sapling).toEqual({ c: '坴', s: range(0, 7), l: null, r: 'shape' });
   });
 
-  it('list a node that says no source settles it, though Wiktionary names its parts', () => {
+  it('list a node that says no source settles it, though Wiktionary gives its origin', () => {
     const line = { story: UNSOLVED_STORY, reason: 'test' };
     const list = (story) => withStories({ 局: story }).falselyUnsolved;
     expect(list(line)).toEqual(['局: 尸 + 句']);
     expect(list({ ...line, disputed: 'a quote' })).toEqual([]);
     expect(list('A body 尸')).toEqual([]);
+    // Wiktionary says that 尸 is a picture.
+    expect(withStories({ 尸: line }).falselyUnsolved).toEqual(['尸: picture']);
+  });
+
+  it('leave no node of the committed files with a false line of an unsolved node', () => {
+    expect(result.falselyUnsolved).toEqual([]);
+  });
+
+  it('match the 肉 of an origin to the drawn 月, as flesh', () => {
+    expect(treeOf('腻')[0]).toMatchObject({ c: '月', w: '⺼', r: 'meaning', l: 'flesh' });
+  });
+
+  it('give a sound part that is a side form the pinyin of its full form', () => {
+    // Make Me a Hanzi reads 𦍌 as rèn.
+    expect(treeOf('姜')[0]).toMatchObject({ c: '𦍌', r: 'sound', y: 'yáng' });
   });
 
   it('give 凶 and 丷 a learner label, not the dictionary sense', () => {

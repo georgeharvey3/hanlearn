@@ -296,9 +296,9 @@ const FINAL_GATE = true;
 
 /**
  * Whether a false "Not explained" line fails the build (falselyUnsolved in
- * meaningTree.js). Set it to true when the review of the listed nodes is done.
+ * meaningTree.js). On since the review of the 107 false lines (#629).
  */
-const UNSOLVED_GATE = false;
+const UNSOLVED_GATE = true;
 
 /**
  * The tranches of the breakdowns beyond HSK 3.0, in SUBTLEX-CH order (#685).
@@ -424,7 +424,7 @@ function buildComponentBreakdowns(words, catalogue, outputDir) {
   }
   if (result.falselyUnsolved.length) {
     const text =
-      'These nodes say "our sources do not settle", but Wiktionary names their parts. Give each ' +
+      'These nodes say "our sources do not settle", but Wiktionary gives their origin. Give each ' +
       'one a real story, or quote the doubt of the source in "disputed" (REVIEW.md, "The final gate"): ' +
       result.falselyUnsolved.join(', ');
     if (UNSOLVED_GATE) throw new Error(text);

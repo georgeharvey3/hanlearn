@@ -262,8 +262,8 @@ its origin, and its verdict stays `flagged`:
 The reason gives the doubt of the flag. A later source that settles the node
 replaces the line with a real story, and the verdict becomes `changed`.
 
-`build:dict` lists each node that has this line though Wiktionary names its
-parts. The line is false there: give the node a real story. If the source
+`build:dict` fails when a node has this line though Wiktionary names its parts
+or says that it is a picture or a sign. The line is false there: give the node
+a real story. If the source
 itself doubts the origin, tell each reading in the story (rule 5). If that
-does not fit, add `"disputed"` to the line, with the quote of the doubt. The
-list fails the build when `UNSOLVED_GATE` in `build-dictionary.js` is `true`.
+does not fit, add `"disputed"` to the line, with the quote of the doubt.

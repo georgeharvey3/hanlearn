@@ -627,7 +627,14 @@ function piecesOf(node, strokes) {
  */
 function shownPinyin(char, y, role, src) {
   if (UNNAMED_ROLES.has(role)) return undefined;
-  if (role === 'sound') return y ?? (char ? src.pinyinOf(char)[0] : undefined);
+  if (role === 'sound') {
+    // A side form gives the sound of its full form (𦍌 of 羊: yáng). Make Me a
+    // Hanzi has a stray reading for some side forms. 𠂆 has a reading of its
+    // own (yì), and only some of its uses are 厂.
+    const full = char && formOf(char);
+    if (full && full !== char && char !== '𠂆' && src.pinyinOf(full).length) return src.pinyinOf(full)[0];
+    return y ?? (char ? src.pinyinOf(char)[0] : undefined);
+  }
   if (!src.words) return y;
   return char && src.words.has(char) ? y : undefined;
 }
@@ -770,7 +777,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   // A part can be drawn as a variant form of it (閒 as 間 in 簡), or as the
   // simplified form of that variant (间 in 简).
   const namesOf = (p) =>
-    [p.c, ...(p.alts ?? []), p.alt, ...(src.variantForms?.[p.c] ?? []).flatMap((v) => [v, src.simpOf[v]])].filter(
+    [p.c, ...(p.c === '肉' ? ['⺼'] : []), ...(p.alts ?? []), p.alt, ...(src.variantForms?.[p.c] ?? []).flatMap((v) => [v, src.simpOf[v]])].filter(
       Boolean,
     );
   /** A drawn group under the name `c`: the stroke index gave it no name, or a look-alike's. */
@@ -825,6 +832,8 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     }
     const child = meaningTreeOf(found.c, found, src, p.role, [...path, char]);
     if (p.c !== found.c) child.named = p.c;
+    // The flesh ⺼ is 肉 as a part: 月 in 腻 is the 肉 that the origin names.
+    if (p.c === '肉' && found.c !== '肉') child.named = '⺼';
     applyForm(child, char, src, index.s);
     if (p.role === 'sound') {
       const cp = src.pinyinOf(char);
@@ -1358,18 +1367,19 @@ function buildMeaningTrees(raw) {
 const UNSOLVED_STORY = 'Not explained: our sources do not settle how this was formed.';
 
 /**
- * The nodes with the line of an unsolved node, though Wiktionary names their
- * parts, as "c: parts" (局: 尸 + 句). The line is false there: the origin is
- * known, and only a stroke match, a label or a reading is missing. A line with
- * `disputed`, a quote of the doubt that the source itself gives, is true.
+ * The nodes with the line of an unsolved node, though Wiktionary gives their
+ * origin: a compound, as "c: parts" (局: 尸 + 句), or a picture or a sign, as
+ * "c: picture" (眔). The line is false there: only a stroke match, a label or
+ * a reading is missing. A line with `disputed`, a quote of the doubt that the
+ * source itself gives, is true.
  */
 function falselyUnsolved(raw, chars) {
   const src = { ...sourcesOf(raw), quiet: true };
   return chars
     .filter((c) => raw.stories?.[c] === UNSOLVED_STORY && !raw.disputed?.has(c))
     .map((c) => [c, originOf(c, src)])
-    .filter(([, o]) => o.kind === 'compound' && /^wiktionary/.test(o.source ?? '') && o.parts.length > 1)
-    .map(([c, o]) => `${c}: ${o.parts.map((p) => p.c).join(' + ')}`)
+    .filter(([, o]) => /^wiktionary/.test(o.source ?? '') && ['compound', 'picture', 'indicative'].includes(o.kind))
+    .map(([c, o]) => `${c}: ${o.parts.map((p) => p.c).join(' + ') || o.kind}`)
     .sort();
 }
 
