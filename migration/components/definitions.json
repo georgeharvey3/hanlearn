@@ -58,6 +58,9 @@
     "出⿱屮3凵2",
     "縣⿰県9系7",
     "具⿳目5一1八2",
+    { "text": "局⿸尸3句4", "reason": "Wiktionary: \"semantic 尸 + phonetic 句\". Our reading of the strokes: 𠃌 and 口 are 句, whose 勹 lost its first stroke." },
+    { "text": "句⿹𠃌1口3", "reason": "The form of 句 in 局. Our reading of the strokes, see 局." },
+    { "text": "命⿻令:3口3令:2", "reason": "Wiktionary: \"semantic 口 (“mouth”) + phonetic 令\". Our reading of the strokes: 亼 and 卩 are the 5 strokes of 令, around 口." },
     { "text": "前⿱䒑3⿰月4刂2", "groups": false, "reason": "Wiktionary: \"In the current form, 止 is simplified to 䒑 and 舟 to 月. The current form with an additional 刀 (“knife”) is the original form of 剪.\" 月 and 刂 are two parts of the origin. 俞: \"Unrelated to 前, 刖\"." }
   ]
 }

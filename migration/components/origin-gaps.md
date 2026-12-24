@@ -12,35 +12,32 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 783.
+Gaps: 780.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
-| 12 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 关 凑 吞 天 奏 娱 揍 添 湊 舔 誤 误 |
 | 9 | no parts | 兼 |  | Ideogrammic compound (會意 /会意): Hand 又 (as in 肀) holding two grain stalks 禾. Comp | 兼 嫌 廉 歉 簾 謙 谦 賺 赚 |
 | 9 | sound far | 反 | 𠂆 | fǎn vs yì | 反 叛 扳 板 版 贩 返 飯 饭 |
 | 8 | no parts | 化 |  | Ideogrammic compound (會意 /会意) of two 人 (“person”), one upright (亻) and one upsid | 化 华 花 訛 讹 貨 货 靴 |
 | 8 | no parts | 多 |  | Ideogrammic compound (會意 /会意) – two pieces of meat (肉). In the bronze script, 肉  | 侈 哆 多 够 夠 夥 爹 移 |
 | 8 | no parts | 戋 |  | Simplified from 戔 | 残 浅 溅 盏 线 贱 践 钱 |
-| 7 | too few strokes | 呑 |  | 3/7 strokes | 僑 喬 嬌 橋 矯 轎 驕 |
+| 7 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 吞 天 娱 添 舔 誤 误 |
 | 7 | no parts | 戔 |  | He Linyi: Ideogrammic compound (會意 /会意) (OC *zlaːn): two 戈 (“spear”) facing each | 殘 淺 濺 盞 賤 踐 錢 |
 | 7 | sound far | 奇 | 可 | qí vs kě | 倚 奇 寄 椅 畸 騎 骑 |
-| 7 | sound far | 曷 | 匃 | hé vs gài | 喝 揭 歇 渴 竭 藹 遏 |
 | 6 | no parts | 卓 |  | Ideogrammic compound (會意 /会意) of a child (子) with a type of flag (ㅏ) on their he | 卓 悼 掉 綽 绰 罩 |
-| 6 | no parts | 吉 |  | Ideogrammic compound (會意 /会意) – originally 圭 and 口 in the oracle bone script. Th | 吉 檯 洁 結 结 臺 |
 | 6 | no parts | 复 |  | Ideogrammic compound (會意 /会意). | 复 履 復 腹 複 覆 |
 | 6 | no parts | 夹 |  |  | 侠 夹 峡 挟 狭 颊 |
 | 6 | no parts | 夾 |  | Ideogrammic compound (會意 /会意) – one person (大) holding two other people (人) unde | 俠 夾 峽 挾 狹 頰 |
-| 6 | no parts | 用 |  | Phono-semantic compound (形聲 /形声): formed by adding a handle to 同 (OC *lˤoŋ). | 佣 傭 庸 憊 拥 用 |
-| 6 | simplification | 产 |  | Simplified from 産 (a variant of 產) by removing 生. | 产 剷 薩 鏟 铲 颜 |
+| 6 | sound far | 曷 | 匃 | hé vs gài | 喝 揭 歇 渴 竭 遏 |
 | 5 | too few strokes | 票 |  | 0/11 strokes | 標 漂 票 飄 飘 |
 | 5 | no parts | 介 |  | Ideogrammic compound (會意 /会意): 人 (“person”) + two marks encompassing, indicating | 介 价 尬 界 阶 |
 | 5 | no parts | 卒 |  | There were 5 forms of 卒 in Shang oracle bone script (Qiu, 1990; Xuan, 2012): | 卒 碎 粹 翠 醉 |
 | 5 | no parts | 堇 |  | Ideogrammic compound (會意 /会意) — a person (大) being burned in a sacrificial cerem | 僅 勤 艱 謹 谨 |
-| 5 | sound far | 臤 | 臣 | qiān vs chén | 堅 緊 腎 豎 賢 |
 | 5 | sound far | 闌 | 柬 | lán vs jiǎn | 攔 欄 瀾 爛 蘭 |
 | 5 | simplification | 乡 |  | Simplified from 鄉 (elimination of 郎) | 乡 嚮 擁 鄉 響 |
+| 5 | simplification | 产 |  | Simplified from 産 (a variant of 產) by removing 生. | 产 剷 鏟 铲 颜 |
 | 4 | no parts | 冓 |  | Ideogrammic compound (會意 /会意) – two fish (魚) with their mouths facing each other | 構 溝 講 購 |
+| 4 | no parts | 吉 |  | Ideogrammic compound (會意 /会意) – originally 圭 and 口 in the oracle bone script. Th | 吉 洁 結 结 |
 | 4 | no parts | 奏 |  | Ideogrammic compound (會意 /会意): two hands (廾) holding an object, perhaps a musica | 凑 奏 揍 湊 |
 | 4 | sound far | 㒸 | 豕 | suì vs shǐ | 墜 遂 隊 隧 |
 | 4 | sound far | 代 | 弋 | dài vs yì | 代 袋 貸 贷 |
@@ -49,14 +46,14 @@ Gaps: 783.
 | 4 | sound far | 巟 | 亡 | huāng vs wáng | 慌 荒 謊 谎 |
 | 4 | sound far | 星 | 生 | xīng vs shēng | 星 猩 腥 醒 |
 | 4 | sound far | 留 | 卯 | liú vs mǎo | 溜 留 瘤 遛 |
-| 4 | sound far | 苟 | 句 | gǒu vs jù | 擎 敬 警 驚 |
+| 4 | sound far | 臤 | 臣 | qiān vs chén | 堅 緊 腎 賢 |
 | 4 | sound far | 贊 | 兟 | zàn vs shēn | 攢 讚 贊 鑽 |
 | 4 | sound far | 邦 | 丰 | bāng vs fēng | 帮 綁 绑 邦 |
 | 4 | simplification | 难 |  | Unorthodox variant Simplified from 難 (elimination of left component to 又) found in the Ming dynasty orthographic dictionary 《俗書刊誤》. | 摊 滩 瘫 难 |
 | 3 | too few strokes | 宿 |  | 5/11 strokes | 宿 縮 缩 |
 | 3 | too few strokes | 悤 |  | 4/11 strokes | 總 聰 蔥 |
-| 3 | no parts | 北 |  | Ideogrammic compound (會意 /会意) – two men back to back. Originally meaning “back”; | 乖 北 背 |
 | 3 | no parts | 曹 |  | Originally 㯥 (cáo), an ideogrammic compound (會意 /会意): two bundles 東. The origina | 槽 糟 遭 |
+| 3 | no parts | 用 |  | Phono-semantic compound (形聲 /形声): formed by adding a handle to 同 (OC *lˤoŋ). | 佣 拥 用 |
 | 3 | no parts | 章 |  | Ideogrammic compound (會意 /会意): A chisel 辛 piercing a piece of untreated jade in  | 彰 章 障 |
 | 3 | sound far | 壯 | 爿 | zhuàng vs qiáng | 壯 莊 裝 |
 | 3 | sound far | 委 | 禾 | wěi vs hé | 委 矮 萎 |
@@ -70,14 +67,13 @@ Gaps: 783.
 | 3 | sound far | 臧 | 戕 | zāng vs qiāng | 臟 藏 贓 |
 | 3 | sound far | 覽 | 監 | lǎn vs jiān | 攬 纜 覽 |
 | 3 | sound far | 賁 | 卉 | bì vs huì | 噴 墳 憤 |
-| 2 | too few strokes | 㗊 |  | 3/12 strokes | 器 鱷 |
 | 2 | too few strokes | 亭 |  | 2/9 strokes | 亭 停 |
 | 2 | too few strokes | 熏 |  | 4/14 strokes | 熏 薰 |
 | 2 | too few strokes | 累 |  | 0/11 strokes | 累 螺 |
 | 2 | too few strokes | 阴 |  | 0/6 strokes | 荫 阴 |
 | 2 | too few strokes | 齒 |  | 4/15 strokes | 齒 齡 |
 | 2 | no parts | 乎 |  | Ideogrammic compound (會意 /会意) and phono-semantic compound (形聲 /形声, OC *ɢaː): sem | 乎 呼 |
-| 2 | no parts | 兴 |  |  | 举 兴 |
+| 2 | no parts | 北 |  | Ideogrammic compound (會意 /会意) – two men back to back. Originally meaning “back”; | 北 背 |
 | 2 | no parts | 圣 |  | Unorthodox variant of 聖 found in the Ming dynasty orthographic dictionaries 《俗書刊 | 圣 怪 |
 | 2 | no parts | 敢 |  | ideogrammic compound (會意 /会意): a hand (又) using a capturing tool (𰅱) to hunt a  | 嚴 敢 |
 | 2 | no parts | 猒 |  | In bronze inscriptions, ideogrammic compound (會意 /会意): a dog 犬 eating 口 (“mouth” | 厭 壓 |
@@ -85,6 +81,7 @@ Gaps: 783.
 | 2 | sound far | 你 | 尔 | nǐ vs ěr | 你 您 |
 | 2 | sound far | 匡 | 王 | kuāng vs wáng | 框 筐 |
 | 2 | sound far | 厓 | 圭 | yá vs guī | 崖 涯 |
+| 2 | sound far | 唯 | 隹 | wéi vs zhuī | 唯 雖 |
 | 2 | sound far | 壮 | 丬 | zhuàng vs qiáng | 壮 装 |
 | 2 | sound far | 太 | 大 | tài vs dà | 太 汰 |
 | 2 | sound far | 完 | 元 | wán vs yuán | 完 院 |
@@ -101,7 +98,6 @@ Gaps: 783.
 | 2 | sound far | 朔 | 屰 | shuò vs nì | 塑 溯 |
 | 2 | sound far | 條 | 攸 | tiáo vs yōu | 條 滌 |
 | 2 | sound far | 波 | 皮 | bō vs pí | 婆 波 |
-| 2 | sound far | 淮 | 隹 | huái vs zhuī | 匯 準 |
 | 2 | sound far | 疾 | 疒 | jí vs nè | 嫉 疾 |
 | 2 | sound far | 疾 | 大 | jí vs dà | 嫉 疾 |
 | 2 | sound far | 羕 | 𦍌 | yàng vs rèn | 樣 漾 |
@@ -137,6 +133,7 @@ Gaps: 783.
 | 1 | too few strokes | 陋 |  | 2/8 strokes | 陋 |
 | 1 | no parts | 丽 |  | Ideogrammic compound (會意 /会意) - Two people. Current form resembles the upper par | 丽 |
 | 1 | no parts | 侃 |  | Multiple explanations. Most consider the character an Ideogrammic compound (會意). | 侃 |
+| 1 | no parts | 兴 |  |  | 兴 |
 | 1 | no parts | 凿 |  | Ideogrammic compound (會意 /会意) – (⿱丵臼*) A chisel inside of a mortar, an ancient f | 凿 |
 | 1 | no parts | 听 |  | From 𠯸 (phonetic 厅 (tīng)). | 听 |
 | 1 | no parts | 寻 |  | Simplified from 尋 (elimination of 工 and 口) | 寻 |
@@ -217,7 +214,6 @@ Gaps: 783.
 | 1 | sound far | 哇 | 圭 | wa vs guī | 哇 |
 | 1 | sound far | 哨 | 肖 | shào vs xiào | 哨 |
 | 1 | sound far | 唉 | 矣 | āi vs yǐ | 唉 |
-| 1 | sound far | 唯 | 隹 | wéi vs zhuī | 唯 |
 | 1 | sound far | 唾 | 垂 | tuò vs chuí | 唾 |
 | 1 | sound far | 啤 | 卑 | pí vs bēi | 啤 |
 | 1 | sound far | 啸 | 肃 | xiào vs sù | 啸 |
@@ -435,6 +431,7 @@ Gaps: 783.
 | 1 | sound far | 涼 | 京 | liáng vs jīng | 涼 |
 | 1 | sound far | 淆 | 肴 | xiáo vs yáo | 淆 |
 | 1 | sound far | 淨 | 爭 | jìng vs zhēng | 淨 |
+| 1 | sound far | 淮 | 隹 | huái vs zhuī | 匯 |
 | 1 | sound far | 渐 | 斩 | jiàn vs zhǎn | 渐 |
 | 1 | sound far | 渗 | 参 | shèn vs cān | 渗 |
 | 1 | sound far | 渦 | 咼 | wō vs guō | 渦 |

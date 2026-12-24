@@ -171,6 +171,8 @@ The breakdown splits the part into other parts than Wiktionary.
 | 墟 | 土 虚 | ⿰土虛 | 墟 |
 | 吳 | 口 夬 | ⿺⿱𠃑大口 | 娛 |
 | 寨 | 𡨄 朩 | ⿱𡨄木 | 寨 |
+| 局 | 尸 句 | ⿸尸⿹𠃌口 | 局 |
+| 句 | 𠃌 口 | ⿹勹口 | 局 |
 | 屆 | 尸 𠙽 | ⿸尸凷 | 屆 |
 | 展 | 尸 龷 𧘇 | ⿸尸⿱龷⿰𠄌⿺乀丿(GJKV) or ⿸尸⿸⿱龷𠄌⿺乀丿(HT) | 展 |
 | 席 | 广 廿 巾 | ⿸𲟁巾 or ⿸广𫷄 | 席 |

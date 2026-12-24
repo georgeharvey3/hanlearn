@@ -97,6 +97,7 @@
     "備": { "type": "pictophonetic", "semantic": "亻", "phonetic": "𤰈", "reason": "Wiktionary: \"Phono-semantic and ideogrammic compound: a person (亻) carrying a quiver (𤰈 OC *bɯɡ) – \\\"ready; prepared\\\"\". The parser reads no parts from a line that names them in prose, so the node had no parts (#700)." },
     "奚": { "type": "ideographic", "parts": ["爪", "幺", "大"], "reason": "Wiktionary: \"Ideogrammic compound: a hand (爪) grabbing a person (大) by their braids (幺) – “servant; slave”\". The parser reads no parts from a line that names them in prose, so the three parts showed as shapes (#700)." },
     "遀": { "type": "none", "reason": "Wiktionary has no text for 遀 and redirects it to 隋 and 隨, which are built from it. The build gave 遀 the origin of 隋, \"隓 + 肉\", which does not fit 遀. No source gives an origin of its own (#700)." },
-    "昷": { "type": "none", "reason": "Wiktionary has no text for 昷 and redirects it to 溫, which is built from it (\"Originally written as 𥁕, later … with 氵 added\"). The build gave 昷 the story of 溫. No source gives an origin of its own (#700)." }
+    "昷": { "type": "none", "reason": "Wiktionary has no text for 昷 and redirects it to 溫, which is built from it (\"Originally written as 𥁕, later … with 氵 added\"). The build gave 昷 the story of 溫. No source gives an origin of its own (#700)." },
+    "隼": { "type": "pictophonetic", "semantic": "隹", "reason": "Wiktionary: \"The upper component is a reference to a bird with a short tail … used both as a semantic and phonetic component\". Make Me a Hanzi gave the sound to 十." }
   }
 }

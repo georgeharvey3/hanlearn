@@ -17,6 +17,7 @@ import {
   cedictTradOf,
 } from './componentBreakdown';
 import { endsOf } from './strokeMedians';
+import { UNSOLVED_STORY } from './meaningTree';
 import { STORY_WORDS, VERDICTS, storyWords } from './meaningReview';
 
 const COMPONENTS = path.join(__dirname, 'components');
@@ -476,6 +477,15 @@ describe('the meaning tree of buildBreakdowns', () => {
     );
   });
 
+  it('keeps the role of a part that is drawn when one other part has no strokes', () => {
+    const one = { 監: glyph(['psc'], 'Phono-semantic compound (形聲 /形声): semantic 皿 (“dish”) + phonetic 龘.') };
+    const roles = (g) => file(build(['監'], { glyphs: g }), '監').p.map((p) => `${p.c} ${p.r}`);
+    expect(roles(one)).toEqual(['臣 shape', '丿 shape', '一 shape', '一 shape', '皿 meaning']);
+    // Two missing parts prove nothing about the part that is drawn.
+    const two = { 監: glyph(['ic'], 'Ideogrammic compound (會意 /会意): 皿 (“dish”) + 龘 (“dragons”) + 齉 (“snuffle”).') };
+    expect(roles(two)).toEqual(['臣 shape', '丿 shape', '一 shape', '一 shape', '皿 shape']);
+  });
+
   it('drops the gap of a part with no strokes when the atom has a story line', () => {
     const result = build(['休'], { stories: { 休: 'A person resting' } });
     expect(result.gaps.filter((g) => g.type === 'no strokes' && g.char === '休')).toEqual([]);
@@ -791,6 +801,21 @@ describe('the committed files', () => {
     stories: readJson(COMPONENTS, 'stories.json').stories,
   });
 
+  /** The trees of a few characters, with the stroke lines and `stories` in place of the committed stories. */
+  const withStories = (stories) =>
+    buildBreakdowns({
+      chars: [...'局命勝稽勢朕令句尸口'],
+      ...sources,
+      medians: readJson(SOURCE, 'stroke-medians.json').medians,
+      labels: committedLabels,
+      origins: readJson(COMPONENTS, 'origins.json').origins,
+      glyphs: readJson(SOURCE, 'wiktionary-glyphs.json').glyphs,
+      loans: readJson(COMPONENTS, 'loans.json'),
+      stories,
+    });
+  const drawn = withStories(readJson(COMPONENTS, 'stories.json').stories);
+  const treeOf = (char) => drawn.files[breakdownFileName(char)].p;
+
   it('split every part until it is one stroke', () => {
     // One expect for the whole set: an expect for each of the many parts is too slow for the timeout.
     const wrong = Object.values(result.index).flatMap((file) =>
@@ -853,6 +878,42 @@ describe('the committed files', () => {
       expect(story, char).toBeTruthy();
       expect(storyWords(story), char).toBeLessThanOrEqual(STORY_WORDS);
     }
+  });
+
+  it('match a part to strokes in two places only when they draw it stroke by stroke', () => {
+    const top = (char) => treeOf(char).map((p) => `${p.c} ${p.r}`);
+    // 朕 is 月 and the top of 劵.
+    expect(top('勝')).toEqual(['朕 sound', '力 meaning']);
+    // 禾 and 尤 have the 9 strokes of 頁, but they do not draw it.
+    expect(top('稽')).toEqual(['禾 shape', '尤 shape', '旨 sound']);
+  });
+
+  it('show 句 in 局 and 令 in 命, by our reading of the strokes', () => {
+    expect(treeOf('局').map((p) => [p.c, p.r, p.s])).toEqual([['尸', 'meaning', [0, 1, 2]], ['句', 'sound', [3, 4, 5, 6]]]);
+    expect(treeOf('命').map((p) => [p.c, p.r, p.s])).toEqual([['令', 'sound', [0, 1, 2, 6, 7]], ['口', 'meaning', [3, 4, 5]]]);
+  });
+
+  it('open no shape, and give it no story of a compound', () => {
+    const open = [];
+    const visit = (top, parts) => {
+      for (const part of parts ?? []) {
+        if (part.r === 'shape' && part.p) open.push(`${top} > ${part.c}`);
+        visit(top, part.p);
+      }
+    };
+    for (const file of [...Object.values(drawn.files), ...Object.values(result.files)]) visit(file.c, file.p);
+    expect(open).toEqual([]);
+    // 坴 in 勢 is a sapling: the sound part 圥 "mushroom" of 坴 is no part of it.
+    const [sapling] = treeOf('勢')[0].p;
+    expect(sapling).toEqual({ c: '坴', s: range(0, 7), l: null, r: 'shape' });
+  });
+
+  it('list a node that says no source settles it, though Wiktionary names its parts', () => {
+    const line = { story: UNSOLVED_STORY, reason: 'test' };
+    const list = (story) => withStories({ 局: story }).falselyUnsolved;
+    expect(list(line)).toEqual(['局: 尸 + 句']);
+    expect(list({ ...line, disputed: 'a quote' })).toEqual([]);
+    expect(list('A body 尸')).toEqual([]);
   });
 
   it('give 凶 and 丷 a learner label, not the dictionary sense', () => {

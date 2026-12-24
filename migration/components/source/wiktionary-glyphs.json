@@ -1,6 +1,6 @@
 {
  "source": "https://kaikki.org/dictionary/Chinese/meaning/<char>/<char>/<char>.jsonl",
- "fetched": "2026-12-18",
+ "fetched": "2026-12-24",
  "glyphs": {
   "⺀": null,
   "⺄": null,
@@ -23091,6 +23091,13 @@
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): abbreviated 冎 (“bone”) + 肉 (“meat”) – meat attached to the bone. Originally 肎 or 𦘫; the top component was later corrupted to 止."
   },
+  "肰": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): semantic 肉 (“meat”) + semantic 犬 (“dog”)."
+  },
   "育": {
    "liushu": [],
    "loan": false,
@@ -25727,6 +25734,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *tos, *tjos): semantic 言 + phonetic 主 (OC *tjoʔ)."
   },
+  "詈": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 网 (“net”) + 言 (“speech; word”). The net is perhaps a reference to the act of punishing somebody after a verbal abuse when such an abuse is considered an offence. The original version is 𧧧."
+  },
   "詐": {
    "liushu": [
     "psc"
@@ -28145,6 +28159,13 @@
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 林 (“vegetation”) + 辰 (“hoe”) — to remove weeds.\nIn the bronze inscriptions, a semantic 田 was added.\nThe 林 later corrupted into 𦥑 and the 田 into 囟 and in the clerical script they finally combined into 曲.\nProbably Sino-Tibetan. Cognate with 耨 (OC *noːɡs, *nuːɡ, “hoe, rake; to weed”), possibly derived from it with the terminative suffix *-ŋ for action with a goal, i.e. \"to get a field hoed\" > \"cultivated\"; compare 亡 (OC *maŋ, “to disappear”) from 無 (OC *ma, “(there is) no”) (Schuessler, 2007).\nHuang (2000), Norman (1983) and Zhou (1986) hypothesised that this is the same etymon as 儂 (OC *nuːŋ, “person, I, me”). See there for more."
   },
+  "辵": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 彳 (“walk”) + 止 (“foot” or “to stop”). A more conservative and obsolete version is 𣥆. The bottom part is now stylized as 龰."
+  },
   "辶": {
    "liushu": [],
    "loan": false,
@@ -30460,6 +30481,12 @@
    ],
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 隹 (“short-tailed bird”) + 又 (“hand”).\nTo hold one bird is 隻; to hold two birds is 雙.\nFrom Proto-Sino-Tibetan *kV-tek (“one”)."
+  },
+  "隼": {
+   "liushu": [],
+   "loan": false,
+   "text": "The upper component is a reference to a bird with a short tail, in this case a falcon, and is used both as a semantic and phonetic component. Originally, it was written as 鵻. Then it became 隼 and eventually 鶽.",
+   "section": true
   },
   "隽": {
    "liushu": [],

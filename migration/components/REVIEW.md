@@ -74,7 +74,8 @@ Do not change the other fields. Do not remove a line.
 - `ok`: the node is correct as it is. A node with this verdict needs a line in
   `stories.json` already.
 - `changed`: you changed a committed file, and the node is now correct.
-- `flagged`: you have a doubt and no source. Add an entry to
+- `flagged`: you have a doubt about the origin and no source, or you cannot
+  find a sourced part in the picture. Add an entry to
   `breakdown-issues.md` and change nothing. The node stays unreviewed: the
   record keeps the flag, and the node does not come back until its hash
   changes.
@@ -104,10 +105,19 @@ Do not change the other fields. Do not remove a line.
    only the old parts does not explain the picture. The build fails on a
    reviewed node whose story names a part that is not drawn and leaves a
    shape unnamed (`unmappedShapes`). The node itself and the form that the
-   story comes from ("Simplified from 見") do not count. If the source does
-   not say what a shape was, flag the node. If a shape holds the strokes of
-   two old parts (刖 for 月 and 刂), correct the split in `definitions.json`
-   (rule 18).
+   story comes from ("Simplified from 見") do not count. If a shape holds the
+   strokes of two old parts (刖 for 月 and 刂), correct the split in
+   `definitions.json` (rule 18).
+
+   An origin needs a source. The match of a sourced part to its strokes does
+   not: it is your visual judgement. If the source names a part (局: 尸 + 句),
+   open the picture and find the strokes that draw it (𠃌 and 口 are 句 with
+   one stroke less). Then write the split in `definitions.json`
+   (`局⿸尸3句4`, and `句⿹𠃌1口3` for the changed form), or name the shapes
+   in the story. Start the reason with the quote of the source, and call the
+   match "Our reading of the strokes". Do not flag a node only because no
+   source describes its strokes. Flag it only when you looked at the picture
+   and cannot find the part. If you cannot open the picture, stop the review.
 
 ### Stories
 
@@ -156,7 +166,9 @@ Do not change the other fields. Do not remove a line.
     its strokes (友 in 爰). Do not flag a node for the label or the pinyin of
     such a part: the build correction removes them (#629). A shape with no
     origin type (乛 䒑) gets no line in `stories.json`: the story of its
-    parent says what the shape was (rule 6).
+    parent says what the shape was (rule 6). A shape never opens into its own
+    parts, and shows no story of a compound: 坴 in 埶 is a sapling, so its own
+    origin 圥 + 土 is no part of that tree.
 
 ### Strokes
 
@@ -238,10 +250,20 @@ only from `stories.json`, with no fallback to Make Me a Hanzi. A node with no
 line in `stories.json` fails the build. A shape with no origin type (rule 16)
 is the only exception.
 
-A node that no committed source settles takes the
-line of an unsolved node, and its verdict stays `flagged`:
+A flag is not a result. Before the pass ends, each flagged node gets a second
+look. A label, a pinyin or a split that is wrong is a correction to make, not
+a reason to say that the origin is unknown.
+
+A node takes the line of an unsolved node only when no committed source gives
+its origin, and its verdict stays `flagged`:
 
 `"宏": { "story": "Not explained: our sources do not settle how this was formed.", "reason": "…" }`
 
 The reason gives the doubt of the flag. A later source that settles the node
 replaces the line with a real story, and the verdict becomes `changed`.
+
+`build:dict` lists each node that has this line though Wiktionary names its
+parts. The line is false there: give the node a real story. If the source
+itself doubts the origin, tell each reading in the story (rule 5). If that
+does not fit, add `"disputed"` to the line, with the quote of the doubt. The
+list fails the build when `UNSOLVED_GATE` in `build-dictionary.js` is `true`.
