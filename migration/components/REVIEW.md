@@ -142,6 +142,9 @@ Do not change the other fields. Do not remove a line.
     concrete image that does not contradict Wiktionary, the story can keep
     the image in your own words. The reason says so. The pilot dropped the
     potter's wheel of 土, and the maintainer objected.
+    If Wiktionary gives no parts at all, the meaning part and the sound part
+    of Make Me a Hanzi are enough for a story (抖: 扌 and 斗). The reason names
+    Make Me a Hanzi as the only source.
 12. If a sound part sounds far from its character, and the source gives its
     role, keep the role. The story tells the old sound.
 
