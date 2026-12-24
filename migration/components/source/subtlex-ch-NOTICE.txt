@@ -1,0 +1,18 @@
+subtlex-ch-chr.tsv is the character frequency list SUBTLEX-CH-CHR, converted
+from GB18030 to UTF-8 with no other change. It comes from the file "Files S1"
+of the supporting information of:
+
+  Cai, Q., & Brysbaert, M. (2010). SUBTLEX-CH: Chinese Word and Character
+  Frequencies Based on Film Subtitles. PLoS ONE 5(6): e10729.
+  https://doi.org/10.1371/journal.pone.0010729
+
+Download:
+  https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0010729.s002
+
+The article is distributed under the terms of the Creative Commons Attribution
+License, which permits unrestricted use, distribution, and reproduction in any
+medium, provided the original author and source are credited. PLOS publishes
+the supporting information of an article under the same licence.
+
+HanLearn uses the list only to order the characters that get a component
+breakdown after the HSK 3.0 characters (#685). No breakdown file holds its data.

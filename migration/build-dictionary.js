@@ -42,6 +42,7 @@ const { cleanDictionary, isUnclean } = require('./cleanMeaning');
 const { endsOf } = require('./strokeMedians');
 const { templatesOf } = require('./handwritingTemplates');
 const { variantsOf } = require('./breakdownVariants');
+const { trancheInputs } = require('./breakdownTranches');
 
 /**
  * The HSK 3.0 bands of the catalogue, from drkameleon/complete-hsk-vocabulary
@@ -294,10 +295,19 @@ const REVIEWS_PATH = path.join(COMPONENTS_DIR, 'reviews.json');
 const FINAL_GATE = true;
 
 /**
- * The inputs of buildBreakdowns for the HSK characters of `catalogue`, from
- * the committed files, with no network. `words` is the clean CC-CEDICT.
+ * The tranches of the breakdowns beyond HSK 3.0, in SUBTLEX-CH order (#685).
+ * `node migration/next-tranche.js` adds the next one.
  */
-function breakdownInputs(words, catalogue) {
+const TRANCHES_PATH = path.join(COMPONENTS_DIR, 'tranches.json');
+
+/**
+ * The inputs of buildBreakdowns for the HSK characters of `catalogue` and the
+ * characters of the finished tranches, from the committed files, with no
+ * network. `words` is the clean CC-CEDICT. With `open`, the unfinished
+ * tranche joins too: the review tools read it, and build:dict never does,
+ * because the final gate fails a node with no story.
+ */
+function breakdownInputs(words, catalogue, { open = false } = {}) {
   const sourceDir = path.join(COMPONENTS_DIR, 'source');
   const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(...parts), 'utf8'));
   const chars = catalogue.flatMap((list) =>
@@ -314,6 +324,11 @@ function breakdownInputs(words, catalogue) {
     simp.forEach((c, i) => {
       if (c !== trad[i]) (tradForms[c] ??= new Set()).add(trad[i]);
     });
+  }
+  const tranches = trancheInputs(readJson(TRANCHES_PATH).tranches, cedictTradOf(words, { merged: true }), { open });
+  chars.push(...tranches.chars);
+  for (const [c, forms] of Object.entries(tranches.tradForms)) {
+    for (const form of forms) (tradForms[c] ??= new Set()).add(form);
   }
   const medians = readJson(sourceDir, 'stroke-medians.json').medians;
   return {
@@ -922,4 +937,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { breakdownInputs, COMPONENTS_DIR, REVIEWS_PATH, readCedict, readCleanCedict, emptiedReport, chengyuRowsOf, resolveHsk, sentenceInputs, GENERATED_PATH, BLOCKED_PATH, DISTRACTORS_PATH, BLOCKED_DISTRACTORS_PATH };
+module.exports = { breakdownInputs, COMPONENTS_DIR, TRANCHES_PATH, REVIEWS_PATH, readCedict, readCleanCedict, emptiedReport, chengyuRowsOf, resolveHsk, sentenceInputs, GENERATED_PATH, BLOCKED_PATH, DISTRACTORS_PATH, BLOCKED_DISTRACTORS_PATH };
