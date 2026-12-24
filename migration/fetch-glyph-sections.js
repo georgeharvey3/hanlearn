@@ -262,7 +262,9 @@ async function pagesOf(titles) {
         return out;
       }
     }
-    await new Promise((r) => setTimeout(r, 10000 * (attempt + 1)));
+    // Wiktionary tells a client over its rate limit how long to wait (429).
+    const wait = Number(res?.headers.get('retry-after')) || 10 * (attempt + 1);
+    await new Promise((r) => setTimeout(r, (wait + 1) * 1000));
   }
   throw new Error(`Wiktionary failed 5 times for ${titles.join('')}`);
 }
@@ -307,9 +309,10 @@ async function main() {
       found++;
     }
     console.log(`${Math.min(i + 50, todo.length)} read, ${found} with a Glyph origin section`);
+    // Saved after each request, so that a failure loses no finished work.
+    fs.writeFileSync(FILE, JSON.stringify({ ...file, sections: API }, null, 1) + '\n');
     await new Promise((r) => setTimeout(r, 3000));
   }
-  fs.writeFileSync(FILE, JSON.stringify({ ...file, sections: API }, null, 1) + '\n');
   console.log(`Done: ${found} entries took their Glyph origin section`);
 }
 
