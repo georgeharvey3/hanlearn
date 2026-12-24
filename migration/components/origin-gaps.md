@@ -12,63 +12,75 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 882.
+Gaps: 972.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
-| 10 | sound far | 反 | 𠂆 | fǎn vs yì | 反 叛 扳 板 版 贩 返 阪 飯 饭 |
-| 10 | sound far | 曷 | 匃 | hé vs gài | 喝 揭 歇 渴 竭 葛 蝎 蠍 褐 遏 |
-| 9 | no parts | 兼 |  | Ideogrammic compound (會意 /会意): Hand 又 (as in 肀) holding two grain stalks 禾. Comp | 兼 嫌 廉 歉 簾 謙 谦 賺 赚 |
+| 12 | sound far | 反 | 𠂆 | fǎn vs yì | 反 叛 坂 扳 板 版 皈 贩 返 阪 飯 饭 |
+| 11 | no parts | 兼 |  | Ideogrammic compound (會意 /会意): Hand 又 (as in 肀) holding two grain stalks 禾. Comp | 兼 嫌 廉 歉 簾 謙 谦 賺 赚 鐮 镰 |
+| 11 | sound far | 曷 | 匃 | hé vs gài | 喝 揭 歇 渴 竭 羯 葛 蝎 蠍 褐 遏 |
+| 10 | too few strokes | 票 |  | 0/11 strokes | 剽 嫖 標 漂 瓢 票 鏢 镖 飄 飘 |
+| 10 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 吞 吴 天 娱 昊 添 舔 蚕 誤 误 |
+| 10 | no parts | 戋 |  | Simplified from 戔 | 栈 残 浅 溅 盏 笺 线 贱 践 钱 |
+| 9 | no parts | 戔 |  | He Linyi: Ideogrammic compound (會意 /会意) (OC *zlaːn): two 戈 (“spear”) facing each | 棧 殘 淺 濺 盞 箋 賤 踐 錢 |
 | 9 | sound far | 奇 | 可 | qí vs kě | 倚 奇 寄 崎 椅 琦 畸 騎 骑 |
-| 8 | too few strokes | 票 |  | 0/11 strokes | 嫖 標 漂 票 鏢 镖 飄 飘 |
+| 9 | sound far | 安 | 女 | ān vs nǚ | 安 按 案 氨 胺 銨 铵 鞍 鼹 |
 | 8 | no parts | 化 |  | Ideogrammic compound (會意 /会意) of two 人 (“person”), one upright (亻) and one upsid | 化 华 花 訛 讹 貨 货 靴 |
+| 8 | no parts | 卒 |  | There were 5 forms of 卒 in Shang oracle bone script (Qiu, 1990; Xuan, 2012): | 卒 悴 瘁 碎 粹 翠 萃 醉 |
 | 8 | no parts | 多 |  | Ideogrammic compound (會意 /会意) – two pieces of meat (肉). In the bronze script, 肉  | 侈 哆 多 够 夠 夥 爹 移 |
-| 8 | no parts | 天 |  | Oracle bone script: a frontal standing man (大) with four head variants: | 吞 吴 天 娱 添 舔 誤 误 |
-| 8 | no parts | 戋 |  | Simplified from 戔 | 残 浅 溅 盏 线 贱 践 钱 |
-| 7 | no parts | 戔 |  | He Linyi: Ideogrammic compound (會意 /会意) (OC *zlaːn): two 戈 (“spear”) facing each | 殘 淺 濺 盞 賤 踐 錢 |
+| 7 | too few strokes | 齒 |  | 4/15 strokes | 嚙 齒 齡 齦 齧 齪 齷 |
+| 7 | sound far | 留 | 卯 | liú vs mǎo | 榴 溜 留 瘤 遛 餾 馏 |
+| 7 | simplification | 乡 |  | Simplified from 鄉 (elimination of 郎) | 乡 嚮 擁 甕 鄉 雍 響 |
 | 6 | no parts | 介 |  | Ideogrammic compound (會意 /会意): 人 (“person”) + two marks encompassing, indicating | 介 价 尬 界 芥 阶 |
-| 6 | no parts | 卒 |  | There were 5 forms of 卒 in Shang oracle bone script (Qiu, 1990; Xuan, 2012): | 卒 碎 粹 翠 萃 醉 |
 | 6 | no parts | 卓 |  | Ideogrammic compound (會意 /会意) of a child (子) with a type of flag (ㅏ) on their he | 卓 悼 掉 綽 绰 罩 |
-| 6 | sound far | 安 | 女 | ān vs nǚ | 安 按 案 氨 胺 鞍 |
+| 6 | sound far | 代 | 弋 | dài vs yì | 代 岱 袋 貸 贷 黛 |
 | 6 | sound far | 宛 | 夗 | wǎn vs yuàn | 婉 宛 惋 碗 腕 豌 |
+| 6 | sound far | 番 | 釆 | fān vs biàn | 播 潘 番 翻 蕃 藩 |
+| 6 | sound far | 皇 | 王 | huáng vs wáng | 凰 徨 惶 煌 皇 蝗 |
 | 6 | sound far | 闌 | 柬 | lán vs jiǎn | 攔 欄 瀾 爛 蘭 闌 |
 | 6 | simplification | 产 |  | Simplified from 産 (a variant of 產) by removing 生. | 产 剷 谚 鏟 铲 颜 |
+| 5 | too few strokes | 累 |  | 0/11 strokes | 摞 累 螺 騾 骡 |
 | 5 | no parts | 冓 |  | Ideogrammic compound (會意 /会意) – two fish (魚) with their mouths facing each other | 構 溝 篝 講 購 |
 | 5 | no parts | 吉 |  | Ideogrammic compound (會意 /会意) – originally 圭 and 口 in the oracle bone script. Th | 吉 桔 洁 結 结 |
 | 5 | no parts | 堇 |  | Ideogrammic compound (會意 /会意) — a person (大) being burned in a sacrificial cerem | 僅 勤 艱 謹 谨 |
 | 5 | no parts | 复 |  | Ideogrammic compound (會意 /会意). | 复 復 腹 複 覆 |
-| 5 | sound far | 代 | 弋 | dài vs yì | 代 袋 貸 贷 黛 |
+| 5 | no parts | 曹 |  | Originally 㯥 (cáo), an ideogrammic compound (會意 /会意): two bundles 東. The origina | 嘈 曹 槽 糟 遭 |
+| 5 | sound far | 㒸 | 豕 | suì vs shǐ | 墜 遂 邃 隊 隧 |
 | 5 | sound far | 君 | 尹 | jūn vs yǐn | 君 窘 群 裙 郡 |
+| 5 | sound far | 太 | 大 | tài vs dà | 太 汰 肽 鈦 钛 |
+| 5 | sound far | 委 | 禾 | wěi vs hé | 委 痿 矮 萎 魏 |
 | 5 | sound far | 星 | 生 | xīng vs shēng | 惺 星 猩 腥 醒 |
-| 5 | sound far | 留 | 卯 | liú vs mǎo | 榴 溜 留 瘤 遛 |
-| 5 | simplification | 乡 |  | Simplified from 鄉 (elimination of 郎) | 乡 嚮 擁 鄉 響 |
-| 4 | too few strokes | 累 |  | 0/11 strokes | 累 螺 騾 骡 |
-| 4 | too few strokes | 齒 |  | 4/15 strokes | 齒 齡 齪 齷 |
+| 5 | sound far | 荅 | 合 | dā vs hé | 剳 嗒 塔 搭 瘩 |
+| 5 | sound far | 邦 | 丰 | bāng vs fēng | 帮 梆 綁 绑 邦 |
 | 4 | no parts | 奏 |  | Ideogrammic compound (會意 /会意): two hands (廾) holding an object, perhaps a musica | 凑 奏 揍 湊 |
-| 4 | no parts | 曹 |  | Originally 㯥 (cáo), an ideogrammic compound (會意 /会意): two bundles 東. The origina | 曹 槽 糟 遭 |
+| 4 | no parts | 敢 |  | ideogrammic compound (會意 /会意): a hand (又) using a capturing tool (𰅱) to hunt a  | 嚴 敢 橄 瞰 |
 | 4 | no parts | 用 |  | Phono-semantic compound (形聲 /形声): formed by adding a handle to 同 (OC *lˤoŋ). | 佣 拥 用 甭 |
 | 4 | no parts | 章 |  | Ideogrammic compound (會意 /会意): A chisel 辛 piercing a piece of untreated jade in  | 彰 章 蟑 障 |
-| 4 | sound far | 㒸 | 豕 | suì vs shǐ | 墜 遂 隊 隧 |
-| 4 | sound far | 委 | 禾 | wěi vs hé | 委 矮 萎 魏 |
+| 4 | sound far | 匡 | 王 | kuāng vs wáng | 匡 框 眶 筐 |
 | 4 | sound far | 完 | 元 | wán vs yuán | 完 浣 烷 院 |
 | 4 | sound far | 巟 | 亡 | huāng vs wáng | 慌 荒 謊 谎 |
-| 4 | sound far | 番 | 釆 | fān vs biàn | 播 潘 番 翻 |
-| 4 | sound far | 皇 | 王 | huáng vs wáng | 凰 惶 煌 皇 |
+| 4 | sound far | 波 | 皮 | bō vs pí | 啵 婆 波 菠 |
 | 4 | sound far | 義 | 我 | yì vs wǒ | 儀 義 蟻 議 |
 | 4 | sound far | 臤 | 臣 | qiān vs chén | 堅 緊 腎 賢 |
-| 4 | sound far | 荅 | 合 | dā vs hé | 嗒 塔 搭 瘩 |
 | 4 | sound far | 覽 | 監 | lǎn vs jiān | 攬 欖 纜 覽 |
 | 4 | sound far | 贊 | 兟 | zàn vs shēn | 攢 讚 贊 鑽 |
-| 4 | sound far | 邦 | 丰 | bāng vs fēng | 帮 綁 绑 邦 |
 | 4 | simplification | 难 |  | Unorthodox variant Simplified from 難 (elimination of left component to 又) found in the Ming dynasty orthographic dictionary 《俗書刊誤》. | 摊 滩 瘫 难 |
+| 3 | too few strokes | 亭 |  | 2/9 strokes | 亭 停 婷 |
 | 3 | too few strokes | 宿 |  | 5/11 strokes | 宿 縮 缩 |
 | 3 | too few strokes | 悤 |  | 4/11 strokes | 總 聰 蔥 |
 | 3 | too few strokes | 熏 |  | 4/14 strokes | 熏 薰 醺 |
-| 3 | no parts | 敢 |  | ideogrammic compound (會意 /会意): a hand (又) using a capturing tool (𰅱) to hunt a  | 嚴 敢 橄 |
+| 3 | no parts | 猒 |  | In bronze inscriptions, ideogrammic compound (會意 /会意): a dog 犬 eating 口 (“mouth” | 厭 壓 魘 |
+| 3 | sound far | 位 | 立 | wèi vs lì | 位 涖 蒞 |
+| 3 | sound far | 助 | 且 | zhù vs qiě | 助 鋤 锄 |
+| 3 | sound far | 厓 | 圭 | yá vs guī | 崖 捱 涯 |
 | 3 | sound far | 壯 | 爿 | zhuàng vs qiáng | 壯 莊 裝 |
 | 3 | sound far | 宅 | 乇 | zhái vs tuō | 宅 詫 诧 |
+| 3 | sound far | 察 | 祭 | chá vs jì | 嚓 察 擦 |
+| 3 | sound far | 店 | 占 | diàn vs zhàn | 店 惦 掂 |
+| 3 | sound far | 恩 | 因 | ēn vs yīn | 嗯 恩 摁 |
 | 3 | sound far | 感 | 咸 | gǎn vs xián | 感 憾 撼 |
-| 3 | sound far | 波 | 皮 | bō vs pí | 婆 波 菠 |
+| 3 | sound far | 朔 | 屰 | shuò vs nì | 塑 朔 溯 |
+| 3 | sound far | 江 | 工 | jiāng vs gōng | 江 鴻 鸿 |
 | 3 | sound far | 约 | 勺 | yuē vs sháo | 哟 约 药 |
 | 3 | sound far | 署 | 者 | shǔ vs zhě | 曙 署 薯 |
 | 3 | sound far | 臧 | 戕 | zāng vs qiāng | 臟 藏 贓 |
@@ -76,41 +88,41 @@ Gaps: 882.
 | 3 | sound far | 顛 | 真 | diān vs zhēn | 巔 癲 顛 |
 | 3 | sound far | 颠 | 真 | diān vs zhēn | 巅 癫 颠 |
 | 2 | too few strokes | 㗊 |  | 3/12 strokes | 嚣 囂 |
-| 2 | too few strokes | 亭 |  | 2/9 strokes | 亭 停 |
 | 2 | too few strokes | 阴 |  | 0/6 strokes | 荫 阴 |
 | 2 | no parts | 乎 |  | Ideogrammic compound (會意 /会意) and phono-semantic compound (形聲 /形声, OC *ɢaː): sem | 乎 呼 |
 | 2 | no parts | 北 |  | Ideogrammic compound (會意 /会意) – two men back to back. Originally meaning “back”; | 北 背 |
 | 2 | no parts | 圣 |  | Unorthodox variant of 聖 found in the Ming dynasty orthographic dictionaries 《俗書刊 | 圣 怪 |
-| 2 | no parts | 猒 |  | In bronze inscriptions, ideogrammic compound (會意 /会意): a dog 犬 eating 口 (“mouth” | 厭 壓 |
 | 2 | no parts | 頻 |  | Originally 瀕, ideogrammic compound (會意 /会意): a person 頁 near the water's edge 涉, | 蘋 頻 |
 | 2 | sound far | 丕 | 不 | pī vs bù | 呸 胚 |
 | 2 | sound far | 你 | 尔 | nǐ vs ěr | 你 您 |
+| 2 | sound far | 倍 | 咅 | bèi vs pǒu | 倍 蓓 |
 | 2 | sound far | 劉 | 卯 | liú vs mǎo | 劉 瀏 |
-| 2 | sound far | 匡 | 王 | kuāng vs wáng | 框 筐 |
 | 2 | sound far | 匿 | 若 | nì vs ruò | 匿 暱 |
-| 2 | sound far | 厓 | 圭 | yá vs guī | 崖 涯 |
 | 2 | sound far | 否 | 不 | fǒu vs bù | 否 痞 |
 | 2 | sound far | 唯 | 隹 | wéi vs zhuī | 唯 雖 |
 | 2 | sound far | 壮 | 丬 | zhuàng vs qiáng | 壮 装 |
-| 2 | sound far | 太 | 大 | tài vs dà | 太 汰 |
 | 2 | sound far | 宣 | 亘 | xuān vs gèn | 喧 宣 |
-| 2 | sound far | 察 | 祭 | chá vs jì | 察 擦 |
 | 2 | sound far | 岛 | 鸟 | dǎo vs niǎo | 岛 捣 |
 | 2 | sound far | 島 | 鳥 | dǎo vs niǎo | 島 搗 |
 | 2 | sound far | 巷 | 共 | xiàng vs gòng | 巷 港 |
 | 2 | sound far | 库 | 车 | kù vs chē | 库 裤 |
-| 2 | sound far | 店 | 占 | diàn vs zhàn | 店 惦 |
 | 2 | sound far | 庫 | 車 | kù vs chē | 庫 褲 |
 | 2 | sound far | 彎 | 䜌 | wān vs luán | 彎 灣 |
 | 2 | sound far | 彥 | 厂 | yàn vs chǎng | 諺 顏 |
-| 2 | sound far | 恩 | 因 | ēn vs yīn | 嗯 恩 |
+| 2 | sound far | 惠 | 叀 | huì vs zhuān | 惠 穗 |
 | 2 | sound far | 敄 | 矛 | wù vs máo | 務 霧 |
 | 2 | sound far | 最 | 取 | zuì vs qǔ | 撮 最 |
-| 2 | sound far | 朔 | 屰 | shuò vs nì | 塑 溯 |
+| 2 | sound far | 朁 | 兓 | cǎn vs jīn | 潛 蠶 |
 | 2 | sound far | 條 | 攸 | tiáo vs yōu | 條 滌 |
 | 2 | sound far | 歇 | 曷 | xiē vs hé | 歇 蠍 |
+| 2 | sound far | 泊 | 白 | pō vs bái | 泊 箔 |
+| 2 | sound far | 泰 | 大 | tài vs dà | 傣 泰 |
 | 2 | sound far | 洛 | 各 | luò vs gè | 洛 落 |
+| 2 | sound far | 洼 | 圭 | wā vs guī | 洼 窪 |
 | 2 | sound far | 海 | 每 | hǎi vs měi | 嗨 海 |
+| 2 | sound far | 涖 | 位 | lì vs wèi | 涖 蒞 |
+| 2 | sound far | 滕 | 朕 | téng vs zhèn | 滕 藤 |
+| 2 | sound far | 答 | 合 | dá vs hé | 劄 答 |
 | 2 | sound far | 約 | 勺 | yuē vs sháo | 喲 約 |
 | 2 | sound far | 羕 | 𦍌 | yàng vs rèn | 樣 漾 |
 | 2 | sound far | 翁 | 公 | wēng vs gōng | 嗡 翁 |
@@ -122,9 +134,12 @@ Gaps: 882.
 | 2 | sound far | 路 | 各 | lù vs gè | 路 露 |
 | 2 | sound far | 都 | 者 | dōu vs zhě | 嘟 都 |
 | 2 | sound far | 鄭 | 奠 | zhèng vs diàn | 擲 鄭 |
+| 2 | sound far | 閔 | 文 | mǐn vs wén | 憫 閔 |
+| 2 | sound far | 闵 | 文 | mǐn vs wén | 悯 闵 |
 | 2 | sound far | 阑 | 柬 | lán vs jiǎn | 澜 阑 |
 | 2 | sound far | 阿 | 可 | ā vs kě | 啊 阿 |
 | 2 | sound far | 雁 | 厂 | yàn vs chǎng | 赝 雁 |
+| 2 | sound far | 霜 | 相 | shuāng vs xiāng | 孀 霜 |
 | 2 | sound far | 養 | 𦍌 | yǎng vs rèn | 癢 養 |
 | 2 | sound far | 馮 | 冫 | féng vs bīng | 憑 馮 |
 | 2 | simplification | 务 |  | Simplified from 務 (elimination of 矛) | 务 雾 |
@@ -143,6 +158,7 @@ Gaps: 882.
 | 1 | too few strokes | 狄 |  | 3/7 strokes | 狄 |
 | 1 | too few strokes | 环 |  | 0/8 strokes | 环 |
 | 1 | too few strokes | 癟 |  | 5/19 strokes | 癟 |
+| 1 | too few strokes | 縈 |  | 6/16 strokes | 縈 |
 | 1 | too few strokes | 螢 |  | 6/16 strokes | 螢 |
 | 1 | too few strokes | 选 |  | 0/9 strokes | 选 |
 | 1 | too few strokes | 阳 |  | 0/6 strokes | 阳 |
@@ -180,7 +196,6 @@ Gaps: 882.
 | 1 | sound far | 仍 | 乃 | réng vs nǎi | 仍 |
 | 1 | sound far | 他 | 也 | tā vs yě | 他 |
 | 1 | sound far | 仙 | 山 | xiān vs shān | 仙 |
-| 1 | sound far | 位 | 立 | wèi vs lì | 位 |
 | 1 | sound far | 作 | 乍 | zuò vs zhà | 作 |
 | 1 | sound far | 佳 | 圭 | jiā vs guī | 佳 |
 | 1 | sound far | 侈 | 多 | chǐ vs duō | 侈 |
@@ -189,9 +204,10 @@ Gaps: 882.
 | 1 | sound far | 俄 | 我 | é vs wǒ | 俄 |
 | 1 | sound far | 信 | 亻 | xìn vs rén | 信 |
 | 1 | sound far | 修 | 攸 | xiū vs yōu | 修 |
-| 1 | sound far | 倍 | 咅 | bèi vs pǒu | 倍 |
+| 1 | sound far | 俳 | 非 | pái vs fēi | 俳 |
 | 1 | sound far | 倔 | 屈 | jué vs qū | 倔 |
 | 1 | sound far | 借 | 昔 | jiè vs xī | 借 |
+| 1 | sound far | 倪 | 兒 | ní vs ér | 倪 |
 | 1 | sound far | 债 | 责 | zhài vs zé | 债 |
 | 1 | sound far | 偶 | 禺 | ǒu vs yú | 偶 |
 | 1 | sound far | 偷 | 俞 | tōu vs yú | 偷 |
@@ -202,6 +218,7 @@ Gaps: 882.
 | 1 | sound far | 况 | 兄 | kuàng vs xiōng | 况 |
 | 1 | sound far | 净 | 争 | jìng vs zhēng | 净 |
 | 1 | sound far | 凉 | 京 | liáng vs jīng | 凉 |
+| 1 | sound far | 凋 | 周 | diāo vs zhōu | 凋 |
 | 1 | sound far | 凝 | 疑 | níng vs yí | 凝 |
 | 1 | sound far | 划 | 戈 | huà vs gē | 划 |
 | 1 | sound far | 创 | 仓 | chuàng vs cāng | 创 |
@@ -209,11 +226,12 @@ Gaps: 882.
 | 1 | sound far | 剝 | 彔 | bō vs lù | 剝 |
 | 1 | sound far | 割 | 害 | gē vs hài | 割 |
 | 1 | sound far | 創 | 倉 | chuàng vs cāng | 創 |
-| 1 | sound far | 助 | 且 | zhù vs qiě | 助 |
 | 1 | sound far | 劫 | 去 | jié vs qù | 劫 |
 | 1 | sound far | 勋 | 员 | xūn vs yuán | 勋 |
 | 1 | sound far | 勘 | 甚 | kān vs shén | 勘 |
 | 1 | sound far | 勛 | 員 | xūn vs yuán | 勛 |
+| 1 | sound far | 勝 | 朕 | shèng vs zhèn | 勝 |
+| 1 | sound far | 匧 | 夾 | qiè vs jiā | 愜 |
 | 1 | sound far | 协 | 十 | xié vs shí | 协 |
 | 1 | sound far | 協 | 十 | xié vs shí | 協 |
 | 1 | sound far | 博 | 尃 | bó vs fū | 博 |
@@ -226,6 +244,8 @@ Gaps: 882.
 | 1 | sound far | 吼 | 孔 | hǒu vs kǒng | 吼 |
 | 1 | sound far | 呕 | 区 | ǒu vs qū | 呕 |
 | 1 | sound far | 呛 | 仓 | qiāng vs cāng | 呛 |
+| 1 | sound far | 咀 | 且 | jǔ vs qiě | 咀 |
+| 1 | sound far | 咄 | 出 | duō vs chū | 咄 |
 | 1 | sound far | 咖 | 加 | kā vs jiā | 咖 |
 | 1 | sound far | 咬 | 交 | yǎo vs jiāo | 咬 |
 | 1 | sound far | 哇 | 圭 | wa vs guī | 哇 |
@@ -233,7 +253,10 @@ Gaps: 882.
 | 1 | sound far | 唆 | 夋 | suō vs qūn | 唆 |
 | 1 | sound far | 唉 | 矣 | āi vs yǐ | 唉 |
 | 1 | sound far | 唾 | 垂 | tuò vs chuí | 唾 |
+| 1 | sound far | 啄 | 豖 | zhuó vs chù | 啄 |
+| 1 | sound far | 啜 | 叕 | chuài vs zhuó | 啜 |
 | 1 | sound far | 啤 | 卑 | pí vs bēi | 啤 |
+| 1 | sound far | 啮 | 齿 | niè vs chǐ | 啮 |
 | 1 | sound far | 啸 | 肃 | xiào vs sù | 啸 |
 | 1 | sound far | 喊 | 咸 | hǎn vs xián | 喊 |
 | 1 | sound far | 喋 | 枼 | dié vs yè | 喋 |
@@ -247,18 +270,22 @@ Gaps: 882.
 | 1 | sound far | 嘯 | 肅 | xiào vs sù | 嘯 |
 | 1 | sound far | 噴 | 賁 | pēn vs bì | 噴 |
 | 1 | sound far | 嚇 | 赫 | xià vs hè | 嚇 |
+| 1 | sound far | 嚙 | 齒 | niè vs chǐ | 嚙 |
 | 1 | sound far | 嚷 | 襄 | rǎng vs xiāng | 嚷 |
 | 1 | sound far | 圼 | 日 | niè vs rì | 捏 |
 | 1 | sound far | 坎 | 欠 | kǎn vs qiàn | 坎 |
+| 1 | sound far | 垠 | 艮 | yín vs gěn | 垠 |
 | 1 | sound far | 垫 | 执 | diàn vs zhí | 垫 |
 | 1 | sound far | 埃 | 矣 | āi vs yǐ | 埃 |
 | 1 | sound far | 埋 | 里 | mái vs lǐ | 埋 |
 | 1 | sound far | 域 | 或 | yù vs huò | 域 |
+| 1 | sound far | 堑 | 斩 | qiàn vs zhǎn | 堑 |
 | 1 | sound far | 堪 | 甚 | kān vs shén | 堪 |
 | 1 | sound far | 堵 | 者 | dǔ vs zhě | 堵 |
 | 1 | sound far | 塊 | 鬼 | kuài vs guǐ | 塊 |
 | 1 | sound far | 塑 | 朔 | sù vs shuò | 塑 |
 | 1 | sound far | 填 | 真 | tián vs zhēn | 填 |
+| 1 | sound far | 塹 | 斬 | qiàn vs zhǎn | 塹 |
 | 1 | sound far | 墅 | 野 | shù vs yě | 墅 |
 | 1 | sound far | 墊 | 執 | diàn vs zhí | 墊 |
 | 1 | sound far | 墙 | 啬 | qiáng vs sè | 墙 |
@@ -284,6 +311,7 @@ Gaps: 882.
 | 1 | sound far | 孽 | 薛 | niè vs xuē | 孽 |
 | 1 | sound far | 寂 | 叔 | jì vs shū | 寂 |
 | 1 | sound far | 寨 | 𡨄 | zhài vs xià | 寨 |
+| 1 | sound far | 寰 | 睘 | huán vs qióng | 寰 |
 | 1 | sound far | 尬 | 介 | gà vs jiè | 尬 |
 | 1 | sound far | 尴 | 监 | gān vs jiān | 尴 |
 | 1 | sound far | 尷 | 監 | gān vs jiān | 尷 |
@@ -294,6 +322,7 @@ Gaps: 882.
 | 1 | sound far | 巡 | 巛 | xún vs chuān | 巡 |
 | 1 | sound far | 巧 | 丂 | qiǎo vs kǎo | 巧 |
 | 1 | sound far | 帖 | 占 | tiē vs zhàn | 帖 |
+| 1 | sound far | 帷 | 隹 | wéi vs zhuī | 帷 |
 | 1 | sound far | 幢 | 童 | chuáng vs tóng | 幢 |
 | 1 | sound far | 幫 | 封 | bāng vs fēng | 幫 |
 | 1 | sound far | 庞 | 龙 | páng vs lóng | 庞 |
@@ -321,9 +350,9 @@ Gaps: 882.
 | 1 | sound far | 悅 | 兌 | yuè vs duì | 悅 |
 | 1 | sound far | 悔 | 每 | huǐ vs měi | 悔 |
 | 1 | sound far | 悚 | 束 | sǒng vs shù | 悚 |
+| 1 | sound far | 悴 | 卒 | cuì vs zú | 悴 |
 | 1 | sound far | 悼 | 卓 | dào vs zhuō | 悼 |
 | 1 | sound far | 惟 | 隹 | wéi vs zhuī | 惟 |
-| 1 | sound far | 惠 | 叀 | huì vs zhuān | 惠 |
 | 1 | sound far | 惡 | 亞 | è vs yà | 惡 |
 | 1 | sound far | 愁 | 秋 | chóu vs qiū | 愁 |
 | 1 | sound far | 愤 | 贲 | fèn vs bì | 愤 |
@@ -355,12 +384,14 @@ Gaps: 882.
 | 1 | sound far | 押 | 甲 | yā vs jiǎ | 押 |
 | 1 | sound far | 拓 | 石 | tà vs shí | 拓 |
 | 1 | sound far | 拙 | 出 | zhuō vs chū | 拙 |
+| 1 | sound far | 拚 | 弁 | pàn vs biàn | 拚 |
 | 1 | sound far | 拨 | 发 | bō vs fā | 拨 |
 | 1 | sound far | 择 | 𠬤 | zé vs yì | 择 |
 | 1 | sound far | 拼 | 并 | pīn vs bìng | 拼 |
 | 1 | sound far | 拽 | 曳 | zhuāi vs yè | 拽 |
 | 1 | sound far | 拾 | 合 | shí vs hé | 拾 |
 | 1 | sound far | 挑 | 兆 | tiāo vs zhào | 挑 |
+| 1 | sound far | 挝 | 过 | wō vs guò | 挝 |
 | 1 | sound far | 挟 | 夹 | xié vs jiā | 挟 |
 | 1 | sound far | 挥 | 军 | huī vs jūn | 挥 |
 | 1 | sound far | 挨 | 矣 | āi vs yǐ | 挨 |
@@ -369,13 +400,16 @@ Gaps: 882.
 | 1 | sound far | 捉 | 足 | zhuō vs zú | 捉 |
 | 1 | sound far | 捎 | 肖 | shāo vs xiào | 捎 |
 | 1 | sound far | 损 | 员 | sǔn vs yuán | 损 |
+| 1 | sound far | 捱 | 厓 | ái vs yá | 捱 |
 | 1 | sound far | 掉 | 卓 | diào vs zhuō | 掉 |
 | 1 | sound far | 掐 | 臽 | qiā vs xiàn | 掐 |
 | 1 | sound far | 排 | 非 | pái vs fēi | 排 |
 | 1 | sound far | 掘 | 屈 | jué vs qū | 掘 |
 | 1 | sound far | 掠 | 京 | lüè vs jīng | 掠 |
+| 1 | sound far | 掣 | 制 | chè vs zhì | 掣 |
 | 1 | sound far | 措 | 昔 | cuò vs xī | 措 |
 | 1 | sound far | 揣 | 耑 | chuāi vs duān | 揣 |
+| 1 | sound far | 揩 | 皆 | kāi vs jiē | 揩 |
 | 1 | sound far | 揭 | 曷 | jiē vs hé | 揭 |
 | 1 | sound far | 揮 | 軍 | huī vs jūn | 揮 |
 | 1 | sound far | 損 | 員 | sǔn vs yuán | 損 |
@@ -394,6 +428,7 @@ Gaps: 882.
 | 1 | sound far | 播 | 番 | bō vs fān | 播 |
 | 1 | sound far | 撮 | 最 | cuō vs zuì | 撮 |
 | 1 | sound far | 撰 | 巽 | zhuàn vs xùn | 撰 |
+| 1 | sound far | 撾 | 過 | wō vs guò | 撾 |
 | 1 | sound far | 擇 | 睪 | zé vs yì | 擇 |
 | 1 | sound far | 擴 | 廣 | kuò vs guǎng | 擴 |
 | 1 | sound far | 攘 | 襄 | rǎng vs xiāng | 攘 |
@@ -403,6 +438,7 @@ Gaps: 882.
 | 1 | sound far | 数 | 娄 | shù vs lóu | 数 |
 | 1 | sound far | 敲 | 高 | qiāo vs gāo | 敲 |
 | 1 | sound far | 數 | 婁 | shù vs lóu | 數 |
+| 1 | sound far | 斛 | 角 | hú vs jiǎo | 槲 |
 | 1 | sound far | 斜 | 余 | xié vs yú | 斜 |
 | 1 | sound far | 施 | 也 | shī vs yě | 施 |
 | 1 | sound far | 旭 | 九 | xù vs jiǔ | 旭 |
@@ -410,13 +446,13 @@ Gaps: 882.
 | 1 | sound far | 晓 | 尧 | xiǎo vs yáo | 晓 |
 | 1 | sound far | 晚 | 免 | wǎn vs miǎn | 晚 |
 | 1 | sound far | 晝 | 聿 | zhòu vs yù | 晝 |
+| 1 | sound far | 晦 | 每 | huì vs měi | 晦 |
 | 1 | sound far | 晾 | 京 | liàng vs jīng | 晾 |
 | 1 | sound far | 暑 | 者 | shǔ vs zhě | 暑 |
 | 1 | sound far | 暗 | 音 | àn vs yīn | 暗 |
 | 1 | sound far | 曉 | 堯 | xiǎo vs yáo | 曉 |
 | 1 | sound far | 曝 | 暴 | pù vs bào | 曝 |
 | 1 | sound far | 曬 | 麗 | shài vs lì | 曬 |
-| 1 | sound far | 朁 | 兓 | cǎn vs jīn | 潛 |
 | 1 | sound far | 朴 | 卜 | pǔ vs bo | 朴 |
 | 1 | sound far | 朽 | 丂 | xiǔ vs kǎo | 朽 |
 | 1 | sound far | 枕 | 冘 | zhěn vs yín | 枕 |
@@ -426,10 +462,12 @@ Gaps: 882.
 | 1 | sound far | 柴 | 此 | chái vs cǐ | 柴 |
 | 1 | sound far | 柵 | 冊 | zhà vs cè | 柵 |
 | 1 | sound far | 栅 | 册 | zhà vs cè | 栅 |
+| 1 | sound far | 栈 | 戋 | zhàn vs jiān | 栈 |
 | 1 | sound far | 梁 | 刅 | liáng vs chuāng | 梁 |
 | 1 | sound far | 梢 | 肖 | shāo vs xiào | 梢 |
 | 1 | sound far | 梭 | 夋 | suō vs qūn | 梭 |
 | 1 | sound far | 棒 | 奉 | bàng vs fèng | 棒 |
+| 1 | sound far | 棧 | 戔 | zhàn vs jiān | 棧 |
 | 1 | sound far | 棵 | 果 | kē vs guǒ | 棵 |
 | 1 | sound far | 椒 | 叔 | jiāo vs shū | 椒 |
 | 1 | sound far | 楷 | 皆 | kǎi vs jiē | 楷 |
@@ -439,25 +477,26 @@ Gaps: 882.
 | 1 | sound far | 槛 | 监 | kǎn vs jiān | 槛 |
 | 1 | sound far | 樁 | 舂 | zhuāng vs chōng | 樁 |
 | 1 | sound far | 橇 | 毳 | qiāo vs cuì | 橇 |
+| 1 | sound far | 橢 | 隋 | tuǒ vs suí | 橢 |
 | 1 | sound far | 檻 | 監 | kǎn vs jiān | 檻 |
 | 1 | sound far | 欧 | 区 | ōu vs qū | 欧 |
+| 1 | sound far | 欸 | 矣 | āi vs yǐ | 欸 |
 | 1 | sound far | 歐 | 區 | ōu vs qū | 歐 |
 | 1 | sound far | 残 | 戋 | cán vs jiān | 残 |
 | 1 | sound far | 殘 | 戔 | cán vs jiān | 殘 |
 | 1 | sound far | 殴 | 区 | ōu vs qū | 殴 |
+| 1 | sound far | 殽 | 肴 | xiáo vs yáo | 殽 |
 | 1 | sound far | 毆 | 區 | ōu vs qū | 毆 |
-| 1 | sound far | 江 | 工 | jiāng vs gōng | 江 |
 | 1 | sound far | 池 | 也 | chí vs yě | 池 |
 | 1 | sound far | 污 | 亏 | wū vs kuī | 污 |
 | 1 | sound far | 決 | 夬 | jué vs guài | 決 |
 | 1 | sound far | 沃 | 夭 | wò vs yāo | 沃 |
+| 1 | sound far | 沈 | 冘 | chén vs yín | 沈 |
 | 1 | sound far | 沛 | 巿 | pèi vs fú | 沛 |
 | 1 | sound far | 沮 | 且 | jǔ vs qiě | 沮 |
 | 1 | sound far | 治 | 台 | zhì vs tái | 治 |
 | 1 | sound far | 況 | 兄 | kuàng vs xiōng | 況 |
 | 1 | sound far | 泄 | 世 | xiè vs shì | 泄 |
-| 1 | sound far | 泊 | 白 | pō vs bái | 泊 |
-| 1 | sound far | 泰 | 大 | tài vs dà | 泰 |
 | 1 | sound far | 泼 | 发 | pō vs fā | 泼 |
 | 1 | sound far | 泽 | 𠬤 | zé vs yì | 泽 |
 | 1 | sound far | 洒 | 西 | sǎ vs xī | 洒 |
@@ -466,9 +505,11 @@ Gaps: 882.
 | 1 | sound far | 浇 | 尧 | jiāo vs yáo | 浇 |
 | 1 | sound far | 浣 | 完 | huàn vs wán | 浣 |
 | 1 | sound far | 涅 | 日 | niè vs rì | 涅 |
+| 1 | sound far | 涎 | 延 | xián vs yán | 涎 |
 | 1 | sound far | 涛 | 寿 | tāo vs shòu | 涛 |
 | 1 | sound far | 涡 | 呙 | wō vs guō | 涡 |
 | 1 | sound far | 涤 | 条 | dí vs tiáo | 涤 |
+| 1 | sound far | 涸 | 固 | hé vs gù | 涸 |
 | 1 | sound far | 涼 | 京 | liáng vs jīng | 涼 |
 | 1 | sound far | 淆 | 肴 | xiáo vs yáo | 淆 |
 | 1 | sound far | 淨 | 爭 | jìng vs zhēng | 淨 |
@@ -477,6 +518,7 @@ Gaps: 882.
 | 1 | sound far | 渗 | 参 | shèn vs cān | 渗 |
 | 1 | sound far | 渦 | 咼 | wō vs guō | 渦 |
 | 1 | sound far | 港 | 巷 | gǎng vs xiàng | 港 |
+| 1 | sound far | 湛 | 甚 | zhàn vs shén | 湛 |
 | 1 | sound far | 湿 | 显 | shī vs xiǎn | 湿 |
 | 1 | sound far | 溉 | 既 | gài vs jì | 溉 |
 | 1 | sound far | 溯 | 朔 | sù vs shuò | 溯 |
@@ -503,11 +545,13 @@ Gaps: 882.
 | 1 | sound far | 烁 | 乐 | shuò vs lè | 烁 |
 | 1 | sound far | 烕 | 戌 | miè vs xū | 滅 |
 | 1 | sound far | 烙 | 各 | lào vs gè | 烙 |
+| 1 | sound far | 焙 | 咅 | bèi vs pǒu | 焙 |
 | 1 | sound far | 焰 | 臽 | yàn vs xiàn | 焰 |
 | 1 | sound far | 熨 | 尉 | yùn vs wèi | 熨 |
 | 1 | sound far | 熱 | 埶 | rè vs yì | 熱 |
 | 1 | sound far | 爍 | 樂 | shuò vs lè | 爍 |
 | 1 | sound far | 牌 | 卑 | pái vs bēi | 牌 |
+| 1 | sound far | 牒 | 枼 | dié vs yè | 牒 |
 | 1 | sound far | 牚 | 尚 | chēng vs shàng | 撐 |
 | 1 | sound far | 特 | 寺 | tè vs sì | 特 |
 | 1 | sound far | 牽 | 玄 | qiān vs xuán | 牽 |
@@ -532,13 +576,18 @@ Gaps: 882.
 | 1 | sound far | 瑟 | 必 | sè vs bì | 瑟 |
 | 1 | sound far | 環 | 睘 | huán vs qióng | 環 |
 | 1 | sound far | 璽 | 爾 | xǐ vs ěr | 璽 |
+| 1 | sound far | 瓮 | 公 | wèng vs gōng | 瓮 |
+| 1 | sound far | 甄 | 垔 | zhēn vs yīn | 甄 |
+| 1 | sound far | 甕 | 雍 | wèng vs yōng | 甕 |
 | 1 | sound far | 甭 | 用 | béng vs yòng | 甭 |
 | 1 | sound far | 略 | 各 | lüè vs gè | 略 |
+| 1 | sound far | 畧 | 各 | lüè vs gè | 撂 |
 | 1 | sound far | 疙 | 乞 | gē vs qǐ | 疙 |
 | 1 | sound far | 疮 | 仓 | chuāng vs cāng | 疮 |
 | 1 | sound far | 疼 | 冬 | téng vs dōng | 疼 |
 | 1 | sound far | 疽 | 且 | jū vs qiě | 疽 |
 | 1 | sound far | 痞 | 否 | pǐ vs fǒu | 痞 |
+| 1 | sound far | 瘁 | 卒 | cuì vs zú | 瘁 |
 | 1 | sound far | 瘡 | 倉 | chuāng vs cāng | 瘡 |
 | 1 | sound far | 瘸 | 加 | qué vs jiā | 瘸 |
 | 1 | sound far | 癌 | 嵒 | ái vs yán | 癌 |
@@ -548,13 +597,16 @@ Gaps: 882.
 | 1 | sound far | 盏 | 戋 | zhǎn vs jiān | 盏 |
 | 1 | sound far | 盞 | 戔 | zhǎn vs jiān | 盞 |
 | 1 | sound far | 盼 | 分 | pàn vs fēn | 盼 |
+| 1 | sound far | 眈 | 冘 | dān vs yín | 眈 |
 | 1 | sound far | 眼 | 艮 | yǎn vs gěn | 眼 |
 | 1 | sound far | 睹 | 者 | dǔ vs zhě | 睹 |
 | 1 | sound far | 瞅 | 秋 | chǒu vs qiū | 瞅 |
 | 1 | sound far | 瞎 | 害 | xiā vs hài | 瞎 |
+| 1 | sound far | 瞥 | 敝 | piē vs bì | 瞥 |
 | 1 | sound far | 矮 | 委 | ǎi vs wěi | 矮 |
 | 1 | sound far | 砍 | 欠 | kǎn vs qiàn | 砍 |
 | 1 | sound far | 硬 | 更 | yìng vs gèng | 硬 |
+| 1 | sound far | 碉 | 周 | diāo vs zhōu | 碉 |
 | 1 | sound far | 碎 | 卒 | suì vs zú | 碎 |
 | 1 | sound far | 碰 | 並 | pèng vs bìng | 碰 |
 | 1 | sound far | 確 | 隺 | què vs hú | 確 |
@@ -575,6 +627,7 @@ Gaps: 882.
 | 1 | sound far | 積 | 責 | jī vs zé | 積 |
 | 1 | sound far | 穩 | 㥯 | wěn vs yǐn | 穩 |
 | 1 | sound far | 穵 | 乙 | wā vs yǐ | 挖 |
+| 1 | sound far | 窕 | 兆 | tiǎo vs zhào | 窕 |
 | 1 | sound far | 窖 | 告 | jiào vs gào | 窖 |
 | 1 | sound far | 窝 | 呙 | wō vs guō | 窝 |
 | 1 | sound far | 窩 | 咼 | wō vs guō | 窩 |
@@ -584,11 +637,12 @@ Gaps: 882.
 | 1 | sound far | 笛 | 由 | dí vs yóu | 笛 |
 | 1 | sound far | 筆 | 聿 | bǐ vs yù | 筆 |
 | 1 | sound far | 等 | 寺 | děng vs sì | 等 |
-| 1 | sound far | 答 | 合 | dá vs hé | 答 |
 | 1 | sound far | 箍 | 㧜 | gū vs liè | 箍 |
 | 1 | sound far | 箫 | 肃 | xiāo vs sù | 箫 |
+| 1 | sound far | 箴 | 咸 | zhēn vs xián | 箴 |
 | 1 | sound far | 篮 | 监 | lán vs jiān | 篮 |
 | 1 | sound far | 簫 | 肅 | xiāo vs sù | 簫 |
+| 1 | sound far | 簸 | 皮 | bǒ vs pí | 簸 |
 | 1 | sound far | 籃 | 監 | lán vs jiān | 籃 |
 | 1 | sound far | 粗 | 且 | cū vs qiě | 粗 |
 | 1 | sound far | 粹 | 卒 | cuì vs zú | 粹 |
@@ -622,6 +676,7 @@ Gaps: 882.
 | 1 | sound far | 缪 | 翏 | móu vs liù | 缪 |
 | 1 | sound far | 缺 | 夬 | quē vs guài | 缺 |
 | 1 | sound far | 羞 | 丑 | xiū vs chǒu | 羞 |
+| 1 | sound far | 羯 | 曷 | jié vs hé | 羯 |
 | 1 | sound far | 翘 | 尧 | qiào vs yáo | 翘 |
 | 1 | sound far | 翠 | 卒 | cuì vs zú | 翠 |
 | 1 | sound far | 翹 | 堯 | qiào vs yáo | 翹 |
@@ -631,6 +686,7 @@ Gaps: 882.
 | 1 | sound far | 耽 | 冘 | dān vs yín | 耽 |
 | 1 | sound far | 聊 | 卯 | liáo vs mǎo | 聊 |
 | 1 | sound far | 聲 | 殸 | shēng vs qìng | 聲 |
+| 1 | sound far | 肓 | 亡 | huāng vs wáng | 肓 |
 | 1 | sound far | 肘 | 寸 | zhǒu vs cùn | 肘 |
 | 1 | sound far | 胖 | 半 | pàng vs bàn | 胖 |
 | 1 | sound far | 胥 | 疋 | xū vs pǐ | 婿 |
@@ -656,23 +712,34 @@ Gaps: 882.
 | 1 | sound far | 茂 | 戊 | mào vs wù | 茂 |
 | 1 | sound far | 茜 | 西 | qiàn vs xī | 茜 |
 | 1 | sound far | 茬 | 在 | chá vs zài | 茬 |
+| 1 | sound far | 莴 | 呙 | wō vs guō | 莴 |
 | 1 | sound far | 萃 | 卒 | cuì vs zú | 萃 |
 | 1 | sound far | 萑 | 隹 | huán vs zhuī | 舊 |
 | 1 | sound far | 蓋 | 盍 | gài vs hé | 蓋 |
 | 1 | sound far | 蓝 | 监 | lán vs jiān | 蓝 |
 | 1 | sound far | 蔔 | 匐 | bó vs fú | 蔔 |
+| 1 | sound far | 蔗 | 庶 | zhè vs shù | 蔗 |
 | 1 | sound far | 蔡 | 祭 | cài vs jì | 蔡 |
+| 1 | sound far | 蔷 | 啬 | qiáng vs sè | 蔷 |
+| 1 | sound far | 蕊 | 惢 | ruǐ vs suǒ | 蕊 |
 | 1 | sound far | 薄 | 溥 | báo vs pǔ | 薄 |
+| 1 | sound far | 薔 | 嗇 | qiáng vs sè | 薔 |
 | 1 | sound far | 藍 | 監 | lán vs jiān | 藍 |
 | 1 | sound far | 藥 | 樂 | yào vs lè | 藥 |
 | 1 | sound far | 虧 | 雐 | kuī vs hū | 虧 |
+| 1 | sound far | 蚌 | 丰 | bàng vs fēng | 蚌 |
+| 1 | sound far | 蚕 | 天 | cán vs tiān | 蚕 |
 | 1 | sound far | 蛇 | 它 | shé vs tā | 蛇 |
 | 1 | sound far | 蛙 | 圭 | wā vs guī | 蛙 |
+| 1 | sound far | 蛾 | 我 | é vs wǒ | 蛾 |
+| 1 | sound far | 蜗 | 呙 | wō vs guō | 蜗 |
 | 1 | sound far | 蜡 | 昔 | là vs xī | 蜡 |
 | 1 | sound far | 蝇 | 黾 | yíng vs miǎn | 蝇 |
 | 1 | sound far | 蝎 | 曷 | xiē vs hé | 蝎 |
 | 1 | sound far | 蝨 | 卂 | shī vs xùn | 蝨 |
 | 1 | sound far | 蝶 | 枼 | dié vs yè | 蝶 |
+| 1 | sound far | 蝸 | 咼 | wō vs guō | 蝸 |
+| 1 | sound far | 蟀 | 率 | shuài vs lǜ | 蟀 |
 | 1 | sound far | 蠅 | 黽 | yíng vs miǎn | 蠅 |
 | 1 | sound far | 蠻 | 䜌 | mán vs luán | 蠻 |
 | 1 | sound far | 衔 | 钅 | xián vs jīn | 衔 |
@@ -698,6 +765,7 @@ Gaps: 882.
 | 1 | sound far | 誒 | 矣 | éi vs yǐ | 誒 |
 | 1 | sound far | 誓 | 折 | shì vs zhé | 誓 |
 | 1 | sound far | 誘 | 秀 | yòu vs xiù | 誘 |
+| 1 | sound far | 誨 | 每 | huì vs měi | 誨 |
 | 1 | sound far | 說 | 兌 | shuō vs duì | 說 |
 | 1 | sound far | 課 | 果 | kè vs guǒ | 課 |
 | 1 | sound far | 調 | 周 | diào vs zhōu | 調 |
@@ -719,6 +787,7 @@ Gaps: 882.
 | 1 | sound far | 详 | 羊 | xiáng vs yáng | 详 |
 | 1 | sound far | 诧 | 宅 | chà vs zhái | 诧 |
 | 1 | sound far | 诱 | 秀 | yòu vs xiù | 诱 |
+| 1 | sound far | 诲 | 每 | huì vs měi | 诲 |
 | 1 | sound far | 说 | 兑 | shuō vs duì | 说 |
 | 1 | sound far | 诶 | 矣 | éi vs yǐ | 诶 |
 | 1 | sound far | 课 | 果 | kè vs guǒ | 课 |
@@ -755,6 +824,7 @@ Gaps: 882.
 | 1 | sound far | 赴 | 卜 | fù vs bo | 赴 |
 | 1 | sound far | 趙 | 肖 | zhào vs xiào | 趙 |
 | 1 | sound far | 跌 | 失 | diē vs shī | 跌 |
+| 1 | sound far | 跛 | 皮 | bǒ vs pí | 跛 |
 | 1 | sound far | 跪 | 危 | guì vs wēi | 跪 |
 | 1 | sound far | 跳 | 兆 | tiào vs zhào | 跳 |
 | 1 | sound far | 踝 | 果 | huái vs guǒ | 踝 |
@@ -763,11 +833,16 @@ Gaps: 882.
 | 1 | sound far | 蹺 | 堯 | qiāo vs yáo | 蹺 |
 | 1 | sound far | 躍 | 翟 | yuè vs dí | 躍 |
 | 1 | sound far | 軌 | 九 | guǐ vs jiǔ | 軌 |
+| 1 | sound far | 軒 | 干 | xuān vs gàn | 軒 |
 | 1 | sound far | 輝 | 軍 | huī vs jūn | 輝 |
+| 1 | sound far | 輾 | 展 | niǎn vs zhǎn | 輾 |
 | 1 | sound far | 轄 | 害 | xiá vs hài | 轄 |
+| 1 | sound far | 轧 | 乚 | yà vs gōu | 轧 |
 | 1 | sound far | 轨 | 九 | guǐ vs jiǔ | 轨 |
+| 1 | sound far | 轩 | 干 | xuān vs gàn | 轩 |
 | 1 | sound far | 辉 | 军 | huī vs jūn | 辉 |
 | 1 | sound far | 辖 | 害 | xiá vs hài | 辖 |
+| 1 | sound far | 辗 | 展 | niǎn vs zhǎn | 辗 |
 | 1 | sound far | 辣 | 束 | là vs shù | 辣 |
 | 1 | sound far | 辫 | 辛 | biàn vs xīn | 辫 |
 | 1 | sound far | 辮 | 辛 | biàn vs xīn | 辮 |
@@ -807,6 +882,7 @@ Gaps: 882.
 | 1 | sound far | 鏽 | 肅 | xiù vs sù | 鏽 |
 | 1 | sound far | 鐲 | 蜀 | zhuó vs shǔ | 鐲 |
 | 1 | sound far | 鑄 | 壽 | zhù vs shòu | 鑄 |
+| 1 | sound far | 鑣 | 麃 | biāo vs páo | 鑣 |
 | 1 | sound far | 针 | 十 | zhēn vs shí | 针 |
 | 1 | sound far | 钓 | 勺 | diào vs sháo | 钓 |
 | 1 | sound far | 钮 | 丑 | niǔ vs chǒu | 钮 |
@@ -817,12 +893,12 @@ Gaps: 882.
 | 1 | sound far | 铸 | 寿 | zhù vs shòu | 铸 |
 | 1 | sound far | 错 | 昔 | cuò vs xī | 错 |
 | 1 | sound far | 镯 | 蜀 | zhuó vs shǔ | 镯 |
-| 1 | sound far | 閔 | 文 | mǐn vs wén | 憫 |
+| 1 | sound far | 镳 | 麃 | biāo vs páo | 镳 |
 | 1 | sound far | 閘 | 甲 | zhá vs jiǎ | 閘 |
 | 1 | sound far | 閱 | 兌 | yuè vs duì | 閱 |
+| 1 | sound far | 閵 | 門 | lìn vs mén | 躪 |
 | 1 | sound far | 閻 | 臽 | yán vs xiàn | 閻 |
 | 1 | sound far | 闆 | 品 | bǎn vs pǐn | 闆 |
-| 1 | sound far | 闵 | 文 | mǐn vs wén | 悯 |
 | 1 | sound far | 闸 | 甲 | zhá vs jiǎ | 闸 |
 | 1 | sound far | 阅 | 兑 | yuè vs duì | 阅 |
 | 1 | sound far | 阎 | 臽 | yán vs xiàn | 阎 |
@@ -836,7 +912,8 @@ Gaps: 882.
 | 1 | sound far | 隸 | 柰 | lì vs nài | 隸 |
 | 1 | sound far | 雄 | 厷 | xióng vs gōng | 雄 |
 | 1 | sound far | 雕 | 周 | diāo vs zhōu | 雕 |
-| 1 | sound far | 霜 | 相 | shuāng vs xiāng | 霜 |
+| 1 | sound far | 霓 | 兒 | ní vs ér | 霓 |
+| 1 | sound far | 霾 | 貍 | mái vs lí | 霾 |
 | 1 | sound far | 静 | 争 | jìng vs zhēng | 静 |
 | 1 | sound far | 靜 | 爭 | jìng vs zhēng | 靜 |
 | 1 | sound far | 靴 | 化 | xuē vs huà | 靴 |
@@ -862,6 +939,7 @@ Gaps: 882.
 | 1 | sound far | 馴 | 川 | xún vs chuān | 馴 |
 | 1 | sound far | 駁 | 爻 | bó vs yáo | 駁 |
 | 1 | sound far | 駱 | 各 | luò vs gè | 駱 |
+| 1 | sound far | 騰 | 朕 | téng vs zhèn | 騰 |
 | 1 | sound far | 驗 | 僉 | yàn vs qiān | 驗 |
 | 1 | sound far | 驟 | 聚 | zhòu vs jù | 驟 |
 | 1 | sound far | 驮 | 大 | tuó vs dà | 驮 |
@@ -874,16 +952,27 @@ Gaps: 882.
 | 1 | sound far | 鬳 | 虍 | yàn vs hū | 獻 |
 | 1 | sound far | 魄 | 白 | pò vs bái | 魄 |
 | 1 | sound far | 魏 | 鬼 | wèi vs guǐ | 魏 |
+| 1 | sound far | 鰥 | 眔 | guān vs dà | 鰥 |
+| 1 | sound far | 鳏 | 眔 | guān vs dà | 鳏 |
 | 1 | sound far | 鴈 | 厂 | yàn vs chǎng | 贗 |
 | 1 | sound far | 鴨 | 甲 | yā vs jiǎ | 鴨 |
+| 1 | sound far | 鴻 | 江 | hóng vs jiāng | 鴻 |
 | 1 | sound far | 鵝 | 我 | é vs wǒ | 鵝 |
+| 1 | sound far | 鵲 | 昔 | què vs xī | 鵲 |
+| 1 | sound far | 鶉 | 享 | chún vs xiǎng | 鶉 |
 | 1 | sound far | 鷗 | 區 | ōu vs qū | 鷗 |
 | 1 | sound far | 鸥 | 区 | ōu vs qū | 鸥 |
 | 1 | sound far | 鸭 | 甲 | yā vs jiǎ | 鸭 |
+| 1 | sound far | 鸿 | 江 | hóng vs jiāng | 鸿 |
 | 1 | sound far | 鹅 | 我 | é vs wǒ | 鹅 |
+| 1 | sound far | 鹊 | 昔 | què vs xī | 鹊 |
+| 1 | sound far | 鹑 | 享 | chún vs xiǎng | 鹑 |
 | 1 | sound far | 黏 | 占 | nián vs zhàn | 黏 |
 | 1 | sound far | 默 | 黑 | mò vs hēi | 默 |
 | 1 | sound far | 點 | 占 | diǎn vs zhàn | 點 |
+| 1 | sound far | 黯 | 音 | àn vs yīn | 黯 |
+| 1 | sound far | 齋 | 齊 | zhāi vs qí | 齋 |
+| 1 | sound far | 齧 | 㓞 | niè vs qià | 齧 |
 | 1 | sound far | 齪 | 足 | chuò vs zú | 齪 |
 | 1 | sound far | 龊 | 足 | chuò vs zú | 龊 |
 | 1 | sound far | 龐 | 龍 | páng vs lóng | 龐 |
@@ -895,6 +984,7 @@ Gaps: 882.
 | 1 | simplification | 旷 |  | Simplified from 曠 (elimination of 黃). | 旷 |
 | 1 | simplification | 汉 |  | Simplified from 漢 (elimination of right component to 又 (yòu)) in the 1956 Chinese Character Simplification Scheme by the People's Republic of China. Not known to have existed prior to that. | 汉 |
 | 1 | simplification | 灭 |  | Simplified from 滅 (elimination of 氵 and 戊) | 灭 |
+| 1 | simplification | 疟 |  | Simplified from 瘧 (elimination of 虍) | 疟 |
 | 1 | simplification | 盘 |  | Simplified from 盤 (elimination of 殳) | 盘 |
 | 1 | simplification | 粪 |  | Simplified from 糞 (elimination of 田). First appears in the 1956 Chinese Character Simplification Scheme. | 粪 |
 | 1 | simplification | 雾 |  | Simplified from 霧 (elimination of 矛) | 雾 |
