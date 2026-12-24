@@ -313,6 +313,8 @@ async function main() {
     fs.writeFileSync(FILE, JSON.stringify({ ...file, sections: API }, null, 1) + '\n');
     await new Promise((r) => setTimeout(r, 3000));
   }
+  // Also with nothing to read: fetch-glyph-origins.js drops `sections`.
+  fs.writeFileSync(FILE, JSON.stringify({ ...file, sections: API }, null, 1) + '\n');
   console.log(`Done: ${found} entries took their Glyph origin section`);
 }
 

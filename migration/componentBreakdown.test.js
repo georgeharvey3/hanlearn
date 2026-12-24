@@ -804,7 +804,7 @@ describe('the committed files', () => {
   /** The trees of a few characters, with the stroke lines and `stories` in place of the committed stories. */
   const withStories = (stories) =>
     buildBreakdowns({
-      chars: [...'局命勝稽勢朕令句尸口腻姜'],
+      chars: [...'局命勝稽勢陸朕令句尸口腻姜'],
       ...sources,
       medians: readJson(SOURCE, 'stroke-medians.json').medians,
       labels: committedLabels,
@@ -903,9 +903,19 @@ describe('the committed files', () => {
     };
     for (const file of [...Object.values(drawn.files), ...Object.values(result.files)]) visit(file.c, file.p);
     expect(open).toEqual([]);
-    // 坴 in 勢 is a sapling: the sound part 圥 "mushroom" of 坴 is no part of it.
-    const [sapling] = treeOf('勢')[0].p;
-    expect(sapling).toEqual({ c: '坴', s: range(0, 7), l: null, r: 'shape' });
+  });
+
+  it('open a part into the older forms that its origin names, in that origin only', () => {
+    const planting = treeOf('勢')[0];
+    // 圥 is a corrupted 木 here, not the "mushroom" that gives 坴 its sound.
+    expect(planting.p.map((p) => [p.c, p.w, p.l, p.r, p.s])).toEqual([
+      ['圥', '木', 'sapling', 'meaning', range(0, 4)],
+      ['土', undefined, 'earth', 'meaning', range(5, 7)],
+      ['丸', '丮', 'kneeling person', 'meaning', range(8, 10)],
+    ]);
+    expect(planting.p.every((p) => !p.y || p.c === '土')).toBe(true);
+    const sound = treeOf('陸').find((p) => p.c === '坴');
+    expect([sound.r, sound.p.map((p) => p.c)]).toEqual(['sound', ['圥', '土']]);
   });
 
   it('list a node that says no source settles it, though Wiktionary gives its origin', () => {
