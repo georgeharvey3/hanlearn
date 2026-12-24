@@ -543,6 +543,13 @@ function strokeDirection(flat) {
   return (Math.atan2(end[1] - p[0][1], end[0] - p[0][0]) * 180) / Math.PI;
 }
 
+/** The turn of each stroke of `strokes` in `top` from the same stroke of `c`, in degrees. */
+const turnsOf = (top, strokes, c, medians) =>
+  strokes.map((s, k) => {
+    const x = Math.abs(strokeDirection(medians[top][s]) - strokeDirection(medians[c][k])) % 360;
+    return x > 180 ? 360 - x : x;
+  });
+
 /**
  * Marks each part that its parent draws with other strokes than the
  * character alone: 才 in 在 is 一 丿 丨, not 一 亅 丿. A squashed part keeps
@@ -552,14 +559,22 @@ function strokeDirection(flat) {
 function markChanged(node, top, medians) {
   for (const p of node.parts ?? []) {
     if (p.c && p.role !== 'shape' && medians[top] && medians[p.c]?.length === p.s.length) {
-      const turns = p.s.map((s, k) => {
-        const x = Math.abs(strokeDirection(medians[top][s]) - strokeDirection(medians[p.c][k])) % 360;
-        return x > 180 ? 360 - x : x;
-      });
+      const turns = turnsOf(top, p.s, p.c, medians);
       if (turns.filter((x) => x > 25).length >= 2 || turns.some((x) => x > 60)) p.changed = true;
     }
     markChanged(p, top, medians);
   }
+}
+
+/**
+ * Whether the strokes `strokes` of `top` draw the character `c`: as many
+ * strokes, in the same order, each in about the same direction. The count
+ * alone is a coincidence (稽: 禾 and 尤 have the 9 strokes of 頁).
+ */
+function drawnAs(top, strokes, c, medians) {
+  if (!medians[top] || medians[c]?.length !== strokes.length) return false;
+  const turns = turnsOf(top, strokes, c, medians);
+  return turns.filter((x) => x > 25).length < 2 && turns.every((x) => x <= 60);
 }
 
 /** The node under `node` whose strokes are exactly `strokes`, nearest the top. */
@@ -612,7 +627,14 @@ function piecesOf(node, strokes) {
  */
 function shownPinyin(char, y, role, src) {
   if (UNNAMED_ROLES.has(role)) return undefined;
-  if (role === 'sound') return y ?? (char ? src.pinyinOf(char)[0] : undefined);
+  if (role === 'sound') {
+    // A side form gives the sound of its full form (𦍌 of 羊: yáng). Make Me a
+    // Hanzi has a stray reading for some side forms. 𠂆 has a reading of its
+    // own (yì), and only some of its uses are 厂.
+    const full = char && formOf(char);
+    if (full && full !== char && char !== '𠂆' && src.pinyinOf(full).length) return src.pinyinOf(full)[0];
+    return y ?? (char ? src.pinyinOf(char)[0] : undefined);
+  }
   if (!src.words) return y;
   return char && src.words.has(char) ? y : undefined;
 }
@@ -730,6 +752,13 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     gaps: origin.storyMissing && !story ? [{ type: 'no story', part: origin.storyMissing, detail: '' }] : [],
   };
   if (path.includes(char)) return node;
+  // A shape is there by its form. The origin of the character that draws it
+  // (坴 = 圥 + 土) is no part of this tree (埶: a sapling, now 坴), so a shape
+  // never opens, and the story of a compound, which names those parts, goes.
+  if (role === 'shape') {
+    if (origin.kind === 'compound') Object.assign(node, { kind: 'shape', story: undefined, simplified: undefined, phonetic: undefined, gaps: [] });
+    return node;
+  }
   if (origin.kind === 'picture') {
     const parts = pictureParts(char, index, src);
     if (parts) {
@@ -748,7 +777,7 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
   // A part can be drawn as a variant form of it (閒 as 間 in 簡), or as the
   // simplified form of that variant (间 in 简).
   const namesOf = (p) =>
-    [p.c, ...(p.alts ?? []), p.alt, ...(src.variantForms?.[p.c] ?? []).flatMap((v) => [v, src.simpOf[v]])].filter(
+    [p.c, ...(p.c === '肉' ? ['⺼'] : []), ...(p.alts ?? []), p.alt, ...(src.variantForms?.[p.c] ?? []).flatMap((v) => [v, src.simpOf[v]])].filter(
       Boolean,
     );
   /** A drawn group under the name `c`: the stroke index gave it no name, or a look-alike's. */
@@ -803,6 +832,8 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     }
     const child = meaningTreeOf(found.c, found, src, p.role, [...path, char]);
     if (p.c !== found.c) child.named = p.c;
+    // The flesh ⺼ is 肉 as a part: 月 in 腻 is the 肉 that the origin names.
+    if (p.c === '肉' && found.c !== '肉') child.named = '⺼';
     applyForm(child, char, src, index.s);
     if (p.role === 'sound') {
       const cp = src.pinyinOf(char);
@@ -843,6 +874,11 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
     // In a simplified form, the strokes left can be in no one group (颖: 顷
     // drawn around 禾).
     let drawn = nodeWithStrokes(index, rest) ?? (origin.simplifiedFrom && rest.length > 1 ? { c: null, s: rest, l: null } : null);
+    // The strokes left are in no one group, but they draw the missing part
+    // stroke by stroke: they are that part (命: 口 sits inside 叩, and the 5
+    // strokes left are 令).
+    if (!origin.simplifiedFrom && !drawn && rest.length > 1 && drawnAs(path[0] ?? char, rest, p.c, src.medians))
+      drawn = { ...renamed({ s: rest }, p.c), p: src.partsAt(p.c, rest) ?? piecesOf(index, rest) };
     // A group that the stroke index leaves with no name, and that holds the
     // strokes of the missing part, is that part (腾: 朕; 颖: 頃 as 顷) (#700).
     const own = drawn && !drawn.c && [p.c, p.alt].find((n) => n && src.formStrokes(n) === drawn.s.length);
@@ -901,7 +937,13 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
       node.gaps.push({ type: 'no strokes', part: missing.map((p) => p.c).join(' '), detail: reading.map((p) => p.c).join(' + ') });
     node.kind = 'fused';
     node.fusedFrom = origin.kind;
-    return withShapes(node, index, src, [...path, char]);
+    withShapes(node, index, src, [...path, char]);
+    // One missing part does not take away the roles of the others: a shape
+    // that is a part of the origin keeps its role (局: 尸 is the meaning, and
+    // only 句 is not found). Two or more missing parts prove nothing (疑).
+    if (missing.length === 1)
+      node.parts = node.parts?.map((shape) => parts.find((p) => p.c && p.c === shape.c && p.s.join() === shape.s.join()) ?? shape);
+    return node;
   }
   const named =parts.filter((p) => p.role !== 'empty').flatMap((p) => p.s).length;
   if (named === 0 || (rest.length > named && !origin.simplifiedFrom)) {
@@ -1228,6 +1270,12 @@ function sourcesOf({
       }
       return sum;
     },
+    /** The parts of `c` in the stroke index, drawn with `strokes` of a character that holds it. */
+    partsAt: (c, strokes) => {
+      const file = Object.values(index).find((f) => f.c === c);
+      const at = (ps) => ps?.map((p) => ({ ...p, s: p.s.map((s) => strokes[s]), ...(p.p ? { p: at(p.p) } : {}) }));
+      return at(file?.p) ?? null;
+    },
     // The labels file first: the label of a form that is drawn as another
     // form (丂 drawn as 丁) is in no stroke index.
     labelOf: (c) => {
@@ -1315,6 +1363,26 @@ function buildMeaningTrees(raw) {
   return { files, trees, gaps, unusedStories, unusedInOrigin, unusedForms, readLabels: src.readLabels };
 }
 
+/** The line of a node that no source settles (REVIEW.md, "The final gate"). */
+const UNSOLVED_STORY = 'Not explained: our sources do not settle how this was formed.';
+
+/**
+ * The nodes with the line of an unsolved node, though Wiktionary gives their
+ * origin: a compound, as "c: parts" (局: 尸 + 句), or a picture or a sign, as
+ * "c: picture" (眔). The line is false there: only a stroke match, a label or
+ * a reading is missing. A line with `disputed`, a quote of the doubt that the
+ * source itself gives, is true.
+ */
+function falselyUnsolved(raw, chars) {
+  const src = { ...sourcesOf(raw), quiet: true };
+  return chars
+    .filter((c) => raw.stories?.[c] === UNSOLVED_STORY && !raw.disputed?.has(c))
+    .map((c) => [c, originOf(c, src)])
+    .filter(([, o]) => /^wiktionary/.test(o.source ?? '') && ['compound', 'picture', 'indicative'].includes(o.kind))
+    .map(([c, o]) => `${c}: ${o.parts.map((p) => p.c).join(' + ') || o.kind}`)
+    .sort();
+}
+
 /** What each gap type means, for the head of origin-gaps.md. */
 const GAP_MEANINGS = {
   'no strokes': 'A part of the origin matches no strokes. The character is an atom.',
@@ -1354,7 +1422,9 @@ function originGapsReport(gaps) {
 
 module.exports = {
   GAP_TYPES,
+  UNSOLVED_STORY,
   buildMeaningTrees,
+  falselyUnsolved,
   originGapsReport,
   meaningTreeOf,
   originOf,

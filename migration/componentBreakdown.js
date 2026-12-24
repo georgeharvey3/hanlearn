@@ -37,7 +37,7 @@
  *   buildBreakdowns.
  */
 
-const { buildMeaningTrees } = require('./meaningTree');
+const { buildMeaningTrees, falselyUnsolved } = require('./meaningTree');
 const { isTypelessShape, nodesOf, reviewCounts, unmappedNodes } = require('./meaningReview');
 
 /**
@@ -830,6 +830,8 @@ const breakdownFileName = (char) => char.codePointAt(0).toString(16);
  *   drawn and leaves a shape unmapped (unmappedShapes in meaningReview.js)
  * - `storyless`: after the final gate (`finalGate`), the nodes with no line
  *   in the stories file. Empty before it
+ * - `falselyUnsolved`: the nodes that say "our sources do not settle", though
+ *   Wiktionary names their parts (falselyUnsolved in meaningTree.js)
  *
  * The meaning trees read `glyphs` (the Wiktionary glyph origins), `loans`,
  * `stories` and `medians` too: see sourcesOf in meaningTree.js. They also
@@ -909,7 +911,7 @@ function buildBreakdowns({
     collect(breakdown.p, [char]);
     index[breakdownFileName(char)] = breakdown;
   }
-  const trees = buildMeaningTrees({
+  const treeInputs = {
     index,
     tradForms,
     cedictTrad,
@@ -929,7 +931,10 @@ function buildBreakdowns({
     labels: textsOf(labels?.labels ?? {}, 'label'),
     words,
     finalGate,
-  });
+    // The unsolved lines whose doubt is the doubt of the source itself.
+    disputed: new Set(Object.entries(stories ?? {}).filter(([, line]) => line?.disputed).map(([c]) => c)),
+  };
+  const trees = buildMeaningTrees(treeInputs);
   // The nodes of the review pass (#618), and the nodes with no story line,
   // which fail the build after the final gate.
   const nodes = nodesOf(trees.files);
@@ -959,6 +964,7 @@ function buildBreakdowns({
     unusedStories: trees.unusedStories,
     nodes,
     storyless,
+    falselyUnsolved: falselyUnsolved(treeInputs, nodes.map((n) => n.c)),
     unmapped: unmappedNodes(nodes, record),
     reviews: reviewCounts(nodes, record),
     missing,

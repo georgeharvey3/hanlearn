@@ -1,6 +1,6 @@
 {
  "source": "https://kaikki.org/dictionary/Chinese/meaning/<char>/<char>/<char>.jsonl",
- "fetched": "2026-12-18",
+ "fetched": "2026-12-24",
  "glyphs": {
   "⺀": null,
   "⺄": null,
@@ -136,6 +136,22 @@
    "loan": false,
    "text": ""
   },
+  "㕚": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "爪"
+   ]
+  },
+  "㕞": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "刷"
+   ]
+  },
   "㕣": {
    "liushu": [
     "p"
@@ -146,10 +162,25 @@
     "公"
    ]
   },
+  "㕯": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
+  },
   "㗊": {
    "liushu": [],
    "loan": false,
    "text": "Quadruplication of 口.\n;“clamour”"
+  },
+  "㚔": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形), handcuffs. See also 報, 執 and 睪.",
+   "redirects": [
+    "幸"
+   ]
   },
   "㚘": {
    "liushu": [
@@ -182,6 +213,25 @@
    "text": "",
    "redirects": [
     "礙"
+   ]
+  },
+  "㞑": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "尾",
+    "屁"
+   ]
+  },
+  "㞷": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "According to oracle scripts and bronze inscriptions, a phono-semantic compound (形聲 /形声): semantic 止 (“foot”) + phonetic 王 (OC *ɢʷaŋ, *ɢʷaŋs). This is the original form of 往.\nAccording to small seal scripts, a phono-semantic compound (形聲 /形声): semantic 屮 (“sprout”) + phonetic 王 (OC *ɢʷaŋ, *ɢʷaŋs). Xu Shen misinterpreted it as a compound of 𡳿／㞢 (“to go”) (now 之) + 土 (“earth, soil”), influenced by 封.\nSee also similar but unrelated 𡴀 (now 丰) and 𤯓 (now 生).",
+   "redirects": [
+    "往"
    ]
   },
   "㠯": {
@@ -246,6 +296,16 @@
    "loan": false,
    "text": ""
   },
+  "㫃": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) – a flag on a pole with a decoration on top. Today, the flag (unrelated to 人) is detached from the pole with decoration, stylized as 方. Related to 倝 but both are unrelated to 朝.\nThe character today appears as 𭤨 when next to another component (e.g., 旅 and 游); the top component, despite its appearance, is unrelated to 伤, 乞, and 每.",
+   "redirects": [
+    "偃"
+   ]
+  },
   "㫗": {
    "liushu": [],
    "loan": false,
@@ -257,6 +317,17 @@
    ],
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 日 (“sun”) + 絲 (“silk”)."
+  },
+  "㱿": {
+   "liushu": [
+    "ic",
+    "psc"
+   ],
+   "loan": false,
+   "text": "Originally ideogrammic compound (會意 /会意): a hand with a weapon-like object (殳) - presumably a mallet - preparing to strike a hanging percussion instrument. The instrument part is corrupted into 𡉉 and the current character can be interpreted as phono-semantic compound (形聲 /形声): phonetic 𡉉 + semantic 殳. See also 殸. See also its variant 𣪊.",
+   "redirects": [
+    "嗀"
+   ]
   },
   "㲋": {
    "liushu": [],
@@ -683,6 +754,18 @@
    ],
    "loan": false,
    "text": "Pictogram (象形) – a flagpole, as depicted in its original form 𠁩. Based on archaeological evidence, the middle box has been interpreted as a drum (建鼓). This flagpole with a drum was placed in the center of a field to gather people and to detect the direction of the wind. In addition, the pronunciation of 中 (OC *tuŋ, *tuŋs) is reminiscent of the beating of a drum.\nShuowen interprets the character as a vertical stroke 丨 passing through the center of 口, indicating the center.\nIt has also been interpreted as an arrow in the center of a target.\n“Middle; centre” (Pronunciation 1) > “to hit the centre; to attain” (Pronunciation 2).\nFrom Proto-Sino-Tibetan *t/duŋ. Cognate with Tibetan གཞུང (gzhung, "
+  },
+  "丯": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) of something carved/engraved, the original form of 㓞.\nAccording to, Pictogram (象形) of growing weed, the original form of 芥.\nSimilar but unrelated to 丰. The character was also used as a variant of 王, later written as 玉.",
+   "redirects": [
+    "㓞",
+    "芥"
+   ],
+   "section": true
   },
   "丰": {
    "liushu": [],
@@ -3172,6 +3255,13 @@
    "loan": false,
    "text": "Pictogram (象形) and/or Ideogram (指事)- with the '凵' component representing a hole in the ground and with the '㐅' component (if an ideogram) indicating the existence of a hole and/or (if a pictogram) representing rock, mud, stone or bamboo in the hole. Alternately, could be derived from the upper component of '㚇'."
   },
+  "凷": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 土 (“earth”) + 凵 (“pit”) – a clod of dirt."
+  },
   "凸": {
    "liushu": [
     "p"
@@ -3924,6 +4014,12 @@
     "丐",
     "匈"
    ]
+  },
+  "匄": {
+   "liushu": [],
+   "loan": false,
+   "text": "Original form of 丐 and 匃. It represents the tip of a blade 亡 inside the character that represents a knife 刀. Its original meaning is not fully clear; perhaps it was \"damage\".",
+   "section": true
   },
   "包": {
    "liushu": [
@@ -5703,6 +5799,11 @@
     "嘯"
    ]
   },
+  "啻": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
+  },
   "喂": {
    "liushu": [
     "psc"
@@ -6076,6 +6177,14 @@
     "口"
    ],
    "section": true
+  },
+  "囘": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "回"
+   ]
   },
   "囚": {
    "liushu": [
@@ -6951,6 +7060,13 @@
    "loan": false,
    "text": "Simplified from 俻 (elimination of 亻), a variant of 備. Officially adopted as the simplified form of 備 in the Chinese Character Simplification Scheme (《漢字簡化方案》) in 1956."
   },
+  "夊": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) – footprint (pointing down), variant of 夂. Compare 止, which has similar form in oracle script, but has leg pointing up, and 𡕒 (as in right side of 舛, roughly ヰ), which also has leg pointing down, but toe pointing left, hence different evolutions."
+  },
   "夋": {
    "liushu": [
     "p"
@@ -6982,6 +7098,13 @@
    ],
    "loan": false,
    "text": "Some scholars identify an oracle bone character ideogrammic compound (會意 /会意): 日 (“sun”) + 頁 (“head; man”) as this character – a man under the scorching sun; summer. However, it only appears as a diviner's name, making the identification uncertain.\nIn Spring and Autumn period bronze inscriptions, various variants appeared. 止 (“foot”) was often added below the man, and in some forms 日 was removed while 𦥑 (“two hands”) was added. The seal script inherits from the latter form, with 止 replaced by the related 夊.\nWarring States period forms also varied. The bamboo and silk script above shows a common form: 日 + 止 + 頁. The \"ancient script\" (古文) in Shuowen (labelled as large seal script) has deviate"
+  },
+  "夒": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形)."
   },
   "夕": {
    "liushu": [
@@ -7056,6 +7179,13 @@
    ],
    "loan": false,
    "text": "Pictogram (象形): a standing person facing forward. Compare 人, which represents the profile of a person.\nOften explained as an ideogram of a person with outstretched arms; however, the ancient scripts do not show stretching.\nCompare with 尢, which is a man with bent legs. Compare also 立, similar to 大, and 交, in which the legs are crossed. Compare also 文, which is a man with arms outstretched and a crest or tattoo on his chest, and to 夭, which is a man with arms outstretched and leaning to side (running or marching vigorously).\nSee the top component of 泰 in the original version (𡙌), the top component of 赤 and the bottom component of 奐 (well visible in some fonts). Related to 太.\nUnrelated to 买, "
+  },
+  "夨": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) - a man tilting his head."
   },
   "天": {
    "liushu": [
@@ -7348,6 +7478,13 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *nja, *njas): phonetic 女 (OC *naʔ, *nas, “woman”) + semantic 口 (“mouth”).\nSino-Tibetan; compare Mru [script needed] (na, “to be so”), Mizo na nâ nâ (“it being so; since”) (Schuessler, 2007). Also compare Old Mon [script needed] (ñaṅ, “resembling; like”) (ibid.).\nDerivations include 若 (OC *nja, *njaʔ, *njaɡ, “as if”) (by the distributive suffix *-k), 諾 (OC *naːɡ, “to agree; to say yes”), and 然 (OC *njen, “so; thus; like this”) (by a demonstrative suffix *-n) (Schuessler, 2007)."
+  },
+  "妃": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 女 (“woman”) + 卩 (“a kneeling man”).\nProbably related to 配 (OC *pʰɯːds, “to match”) (Wang, 1982)."
   },
   "妄": {
    "liushu": [
@@ -13940,6 +14077,12 @@
    "loan": false,
    "text": "Its original form is 𫻺 and can be seen on oracle bone script; ideogrammic compound (會意 /会意): 虎 (“tiger”) + 戈 (“weapon”) – violence. The character also means \"to expose to the sun\", but its most archaic form does not convey this particular meaning.\nHowever, by the time of bamboo slip script, usage of 𫻺 had been replaced entirely by phonetically borrowing 㬥. This new character originates from the proto-form 𮲡, an ideogrammic compound (會意 /会意): 日 (“sun”) + 共 (“hands lifting an object”); in this precise case, the hands are lifting a plant graphically similar to 丰 or 出. 米 (“rice”) was later added to emphasize the meaning of drying things out in the sun since rice and similar plants can be drie"
   },
+  "暵": {
+   "liushu": [],
+   "loan": false,
+   "text": "Compound - the radical of the sun 日 and 堇 as a phonetic component; however, the phonetic component is linked to fire and heat since it represents a man burned alive.",
+   "section": true
+  },
   "曆": {
    "liushu": [
     "psc"
@@ -14107,6 +14250,11 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *sŋraːɡ): phonetic 屰 (OC *ŋraɡ) + semantic 月 (“moon”)\nFrom 逆 (OC *ŋraɡ) plus s-prefix. Schuessler (2007) interprets it as literally \"turn again toward to meet\"; while Baxter & Sagart (2014) interprets it as \"when the moon changes from waning to waxing\", with s- being a circumstantial prefix for place, time, & instrument."
   },
+  "朕": {
+   "liushu": [],
+   "loan": false,
+   "text": "Simplified from 𦩎 (舟 → 月)\nOracle-bone forms depict a 舟 (zhōu) (“boat”) beside two hands holding a rod-like object. In 合集 (héjí) 20610, a variant shows one hand holding the object, which overlaps with the prow of the boat. The graph may be transcribed as ⿰舟尹, and has been identified with 朕 (OC *lrəŋh). The graph may be interpreted as an ideograph for 乘 (OC *mləŋ) (“to mount; to ascend; to board”).\nIn Western Zhou bronze inscriptions, 朕 (OC *lrəŋh) is used as a first-person genitive pronoun of deference, commonly before terms for ancestors, parents, or rulers; it is also used as a loan for 媵 (OC *ləŋh) in the sense “to send; to escort; to accompany; to transfer”.\nThe traditional sense “sign; "
+  },
   "朗": {
    "liushu": [
     "psc"
@@ -14195,6 +14343,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲): semantic 木 (“wood”) + phonetic 乙. It represents a thinly shaved wooden tag and, by extension, a tag or document on which characters are written.\n; “to die prematurely; pestilence; to die from pestilence”\n: Sagart (2008) doubts this etymology, pointing out that this word has been attested in classical texts that are not necessarily connected to Yue or the South. He instead proposes that this word may be a Chinese loan in Yue or the regular word for “to die” in the variety of Chinese spoken in the Yue region.",
    "section": true
+  },
+  "朮": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) – a hand holding or gathering grain. It is the original character of 秫 (OC *ɦljud)."
   },
   "术": {
    "liushu": [],
@@ -15005,6 +15160,14 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *kɯːds): semantic 木 (“wood”) + phonetic 既 (OC *kɯds) – strickle."
   },
+  "榘": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "矩"
+   ]
+  },
   "榜": {
    "liushu": [
     "psc"
@@ -15589,6 +15752,13 @@
     "燬",
     "毀"
    ]
+  },
+  "毄": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 軎 (“axle tip”) + 殳 (“weapon”) - things which hit each other."
   },
   "毅": {
    "liushu": [
@@ -17483,6 +17653,14 @@
    "loan": false,
    "text": "For pronunciation and definitions of 炖 – see 燉 (“to stew”).\n(This character is the simplified and variant traditional form of 燉).\n Notes:\nSimplified Chinese is mainly used in Mainland China, Malaysia, and Singapore.\nTraditional Chinese is mainly used in Hong Kong, Macau, and Taiwan."
   },
+  "炗": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "光"
+   ]
+  },
   "炫": {
    "liushu": [
     "psc"
@@ -19278,6 +19456,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *praːɡ): semantic 一 + phonetic 白 (OC *braːɡ).\nFrom Proto-Sino-Tibetan *pV-rja(k).\n皕 (bì, “two hundred”) is derived from 百 (bǎi), perhaps by abbreviation of an ancient pronunciation of 二百 Sagart (2023c)."
   },
+  "皀": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) - a bowl of rice on a stand. The pictogram is part of the radical 食. Unrelated to 良 and 旨."
+  },
   "皂": {
    "liushu": [],
    "loan": false,
@@ -19567,6 +19752,13 @@
    "redirects": [
     "縣"
    ]
+  },
+  "眔": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形): an eye (目) with teardrops (now written similar to 水).\n眔 *m-rˤəp is etymologically connected with 淚 *[r][ə]p-s (tears) and 泣 *k-r̥əp (weep)."
   },
   "真": {
    "liushu": [
@@ -23091,6 +23283,13 @@
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): abbreviated 冎 (“bone”) + 肉 (“meat”) – meat attached to the bone. Originally 肎 or 𦘫; the top component was later corrupted to 止."
   },
+  "肰": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): semantic 肉 (“meat”) + semantic 犬 (“dog”)."
+  },
   "育": {
    "liushu": [],
    "loan": false,
@@ -24475,6 +24674,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *taʔ, *tas, *da, *taɡ, *daɡ): semantic 艸 (“grass; plant”) + phonetic 者 (OC *tjaːʔ).\nFrom Proto-Sino-Tibetan *s-ta-t (“to put; to place”). Cognate with Tibetan སྟད (stad, “to put on; to lay on”), སྟ་གོན (sta gon, “preparation; arrangement”), Burmese ထား (hta:, “to put; to place”). See also 署 (OC *djas, “to put, place”) (STEDT)."
   },
+  "葛": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *kaːd): semantic 艹 + phonetic 曷 (OC *ɡaːd)."
+  },
   "葡": {
    "liushu": [
     "psc"
@@ -24495,6 +24701,16 @@
    ],
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 茻 (“grass”) + 死 (“dead person”) – bury the dead 死 in the grass 茻. Top is now grass radical (艹), while bottom is simplified to 廾, hence graphically 艹 + 死 + 廾.\nFrom Proto-Sino-Tibetan *tsaŋ (“to conceal”). Cognate to Tibetan གསང (gsang)."
+  },
+  "葯": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *qlewɢ, *qreːwɢ): semantic 艸 (“plant”) + phonetic 約 (OC *ʔlewɢs, *ʔlewɢ).",
+   "redirects": [
+    "藥"
+   ]
   },
   "葱": {
    "liushu": [
@@ -25057,6 +25273,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *roːl): semantic 虫 + phonetic 累 (OC *ruːls, *rolʔ, *rols).\nFrom Proto-Sino-Tibetan *kroj (“shellfish, shell”). From the same root derives 蝸 (OC *kroːl, *kʷroːl, “terrestrial snail”)."
   },
+  "螾": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *lin, *linʔ): semantic 虫 (“insect; worm”) + phonetic 寅 (OC *lil, *lin).\nSee 蚓 (OC *linʔ)."
+  },
   "蟲": {
    "liushu": [
     "ic"
@@ -25070,6 +25293,13 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *b·lɯŋ): semantic 虫 (“insect”) + phonetic 黽 (OC *mlenʔ, *mliŋʔ, *mreːŋʔ).\nFrom Proto-Sino-Tibetan *mrəŋ (“fly; bee”). Compare 虻 (OC mˁraŋ, “horsefly”), Tibetan སྦྲང་བུ (sbrang bu, “bee”), Japhug ɣʑo (“bee”) (STEDT; Coblin, 1986; Benedict, 1972; Zhang, Jacques, and Lai, 2019).\nSchuessler (2007) reconstructs \"minimal\" Old Chinese *ləŋ or *jəŋ:\n**ləŋ can result from the sound law *l- < *ml- < *m-r- proposed by Baxter & Sagart (2014) and is compatible with the fact that this word is in the 黽 /黾 phonetic series, as well as with the Min reflexes.\n**jəŋ instead is potentially comparable to Burmese ယင် (yang, “fly”), Chepang याङ् (“insect; fly”), yet this reconstr"
+  },
+  "蠆": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *m̥ʰraːds): phonetic 萬 (OC *mlans) + semantic 虫 (“creature”). This character represents the original meaning of 萬.\nFrom 厲 (OC *m·rads, “sharp”) with a nominalizing devoicing, a realization of a Sino-Tibetan prefix *s-, probably the one used in words for animals (Schuessler, 2007). Baxter and Sagart (2014) reconstruct it with an additional animal prefix *m-. It may also be connected to 蜇 (OC *ʔl'ed, “to sting”) (Schuessler, 2007)."
   },
   "蠟": {
    "liushu": [
@@ -25726,6 +25956,13 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *tos, *tjos): semantic 言 + phonetic 主 (OC *tjoʔ)."
+  },
+  "詈": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 网 (“net”) + 言 (“speech; word”). The net is perhaps a reference to the act of punishing somebody after a verbal abuse when such an abuse is considered an offence. The original version is 𧧧."
   },
   "詐": {
    "liushu": [
@@ -28145,6 +28382,13 @@
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 林 (“vegetation”) + 辰 (“hoe”) — to remove weeds.\nIn the bronze inscriptions, a semantic 田 was added.\nThe 林 later corrupted into 𦥑 and the 田 into 囟 and in the clerical script they finally combined into 曲.\nProbably Sino-Tibetan. Cognate with 耨 (OC *noːɡs, *nuːɡ, “hoe, rake; to weed”), possibly derived from it with the terminative suffix *-ŋ for action with a goal, i.e. \"to get a field hoed\" > \"cultivated\"; compare 亡 (OC *maŋ, “to disappear”) from 無 (OC *ma, “(there is) no”) (Schuessler, 2007).\nHuang (2000), Norman (1983) and Zhou (1986) hypothesised that this is the same etymon as 儂 (OC *nuːŋ, “person, I, me”). See there for more."
   },
+  "辵": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 彳 (“walk”) + 止 (“foot” or “to stop”). A more conservative and obsolete version is 𣥆. The bottom part is now stylized as 龰."
+  },
   "辶": {
    "liushu": [],
    "loan": false,
@@ -29816,6 +30060,17 @@
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 門 (“gate”) + 王 (“king”). The original meaning “intercalary” is derived from kings' ancient practice of remaining within the palace gates on a leap day (which was in excess of the lunar calendar's 364 days, whence the meanings “remainder” and “surplus”), not engaging in their usual governing functions."
   },
+  "閑": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意): 門 (“door”) + 木 (“wood”) – a fence.\nProbably cognate with 介 (OC *kreːds, “to increase; to become great”) and perhaps derived from 嘏 (OC *kraːʔ, “large; great”) (Schuessler, 2007).",
+   "redirects": [
+    "閒"
+   ],
+   "section": true
+  },
   "閒": {
    "liushu": [
     "ic"
@@ -30461,6 +30716,12 @@
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 隹 (“short-tailed bird”) + 又 (“hand”).\nTo hold one bird is 隻; to hold two birds is 雙.\nFrom Proto-Sino-Tibetan *kV-tek (“one”)."
   },
+  "隼": {
+   "liushu": [],
+   "loan": false,
+   "text": "The upper component is a reference to a bird with a short tail, in this case a falcon, and is used both as a semantic and phonetic component. Originally, it was written as 鵻. Then it became 隼 and eventually 鶽.",
+   "section": true
+  },
   "隽": {
    "liushu": [],
    "loan": false,
@@ -30762,6 +31023,13 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *kʰuːɡs): phonetic 告 (OC *kuːɡs, *kuːɡ) + semantic 非.\nCompare perhaps Burmese ခု (hku., “to prop up, be filling”)."
+  },
+  "靡": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *mralʔ): phonetic 麻 (OC *mraːl) + semantic 非 - to scatter."
   },
   "面": {
    "liushu": [
@@ -32703,6 +32971,11 @@
    "loan": false,
    "text": "Quadruplication of 人."
   },
+  "𠑹": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
+  },
   "𠓜": null,
   "𠔉": {
    "liushu": [],
@@ -32736,6 +33009,17 @@
    ]
   },
   "𠙽": null,
+  "𠛧": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Possibly an Ideogrammic compound (會意): 肉 (“meat”) + 刀 (“knife”).",
+   "redirects": [
+    "剝"
+   ],
+   "section": true
+  },
   "𠠵": {
    "liushu": [],
    "loan": false,
@@ -32808,6 +33092,7 @@
    "loan": false,
    "text": "Simplified from 𠬸 (囘 → 刀) — from seal script to clerical script."
   },
+  "𠬜": null,
   "𠬝": {
    "liushu": [
     "ic"
@@ -32859,17 +33144,34 @@
     "吉"
    ]
   },
+  "𠯑": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
+  },
   "𠱠": {
    "liushu": [],
    "loan": false,
    "text": ""
   },
   "𠳋": null,
+  "𡈼": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Related to 挺 (OC *l'eːŋ, *l'eːŋʔ, “to stick out, straighten up; straight, stiff; quite”); see there for more (STEDT).\nPictogram (象形): A human (亻) standing on soil (土).",
+   "redirects": [
+    "莛",
+    "徵"
+   ]
+  },
   "𡉀": {
    "liushu": [],
    "loan": false,
    "text": ""
   },
+  "𡐦": null,
   "𡗗": null,
   "𡗜": {
    "liushu": [],
@@ -32897,6 +33199,14 @@
    "section": true
   },
   "𡩜": null,
+  "𡩠": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "寢"
+   ]
+  },
   "𡩧": {
    "liushu": [],
    "loan": false,
@@ -32932,6 +33242,11 @@
     "屌"
    ]
   },
+  "𡱂": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
+  },
   "𡱒": {
    "liushu": [],
    "loan": false,
@@ -32957,12 +33272,30 @@
     "美"
    ]
   },
+  "𡿧": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形): a flood. One of the original forms of 災 (OC *ʔslɯː).",
+   "redirects": [
+    "災"
+   ]
+  },
   "𡿨": {
    "liushu": [],
    "loan": false,
    "text": "",
    "redirects": [
     "畎"
+   ]
+  },
+  "𡿪": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "𡿩"
    ]
   },
   "𡿺": {
@@ -32977,6 +33310,13 @@
    "loan": false,
    "text": "One of the 54 simplified radical components listed in the 1956 Chinese Character Simplification Scheme by the People's Republic of China.\nOne of the 54 simplified radical components listed in the 1956 Chinese Character Simplification Scheme by the People's Republic of China.",
    "section": true
+  },
+  "𢀜": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声): phonetic 工 (OC *koːŋ) + semantic 丮."
   },
   "𢆉": {
    "liushu": [],
@@ -33000,6 +33340,15 @@
     "絲"
    ]
   },
+  "𢇅": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "𢇇",
+    "關"
+   ]
+  },
   "𢇇": {
    "liushu": [
     "psc"
@@ -33007,8 +33356,37 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声): abbreviated semantic 絲 (“silk”) + phonetic 卝 (OC *ɡ·roːlʔ, *ɡ·roːnʔ)."
   },
+  "𢇍": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "絕"
+   ]
+  },
+  "𢍏": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声): phonetic 釆 (biàn) + semantic 廾."
+  },
+  "𢎘": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形)."
+  },
   "𢎥": null,
   "𢎨": null,
+  "𢑓": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) – a pig with penis, meaning \"male pig\". Shuowen considered this character \"pig with foot\" (从彑，下象其足), which is incorrect.\nSee also 家 (jiā). Compare 豖, in which the male pig is castrated since the penis is detached from his body.\nSee 豭 (jiā)."
+  },
   "𢖻": {
    "liushu": [],
    "loan": false,
@@ -33041,6 +33419,11 @@
     "𢧤"
    ]
   },
+  "𢧤": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
+  },
   "𢼄": {
    "liushu": [],
    "loan": false,
@@ -33053,6 +33436,14 @@
   },
   "𢾰": null,
   "𣂑": null,
+  "𣆪": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "厚"
+   ]
+  },
   "𣌢": {
    "liushu": [],
    "loan": false,
@@ -33125,6 +33516,16 @@
    "text": "Corruption of 𤰈.\nCorruption of 𤰈.",
    "section": true
   },
+  "𤰈": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) – one or two arrows in a quiver. An ancient form of 箙, see there for more.",
+   "redirects": [
+    "箙"
+   ]
+  },
   "𤰔": null,
   "𤴓": {
    "liushu": [],
@@ -33143,6 +33544,7 @@
     "疋"
    ]
   },
+  "𤼽": null,
   "𥁕": {
    "liushu": [
     "i",
@@ -33173,6 +33575,7 @@
     "眔"
    ]
   },
+  "𥏻": null,
   "𥝢": {
    "liushu": [],
    "loan": false,
@@ -33181,6 +33584,11 @@
     "利",
     "初"
    ]
+  },
+  "𥥍": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
   },
   "𥫗": {
    "liushu": [],
@@ -33221,6 +33629,16 @@
     "羍"
    ]
   },
+  "𦎧": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "敦",
+    "燉"
+   ]
+  },
+  "𦎫": null,
   "𦐇": {
    "liushu": [],
    "loan": false,
@@ -33233,6 +33651,13 @@
    "redirects": [
     "樁"
    ]
+  },
+  "𦝠": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) – a kind of dragon, either a Panlong/aquatic dragon (蟠龍) or a Chi/dragon without horns (螭); both of these kinds of dragon were a decorative motive in ancient Chinese art. Compare 龍.\nWritten as 𦟀 in the small seal script."
   },
   "𦣞": {
    "liushu": [
@@ -33248,6 +33673,14 @@
    "redirects": [
     "首",
     "百"
+   ]
+  },
+  "𦤶": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "致"
    ]
   },
   "𦥑": {
@@ -33302,6 +33735,13 @@
    ]
   },
   "𧘇": null,
+  "𧮫": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Shuowen: ⿱𠆢𠆢 + 口 (“mouth”). Pictogram (象形) according to Zhang Binglin (章炳麟)."
+  },
   "𧰨": {
    "liushu": [],
    "loan": false,
@@ -33337,6 +33777,16 @@
    ]
   },
   "𨥫": null,
+  "𨸏": {
+   "liushu": [
+    "p"
+   ],
+   "loan": false,
+   "text": "Pictogram (象形) of a row of steps on a hill. Found in the Shuowen Jiezi《說文解字 (Shuōwén Jiězì)》etymological dictionary.",
+   "redirects": [
+    "阜"
+   ]
+  },
   "𨾴": {
    "liushu": [],
    "loan": false,

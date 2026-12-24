@@ -295,6 +295,12 @@ const REVIEWS_PATH = path.join(COMPONENTS_DIR, 'reviews.json');
 const FINAL_GATE = true;
 
 /**
+ * Whether a false "Not explained" line fails the build (falselyUnsolved in
+ * meaningTree.js). On since the review of the 107 false lines (#629).
+ */
+const UNSOLVED_GATE = true;
+
+/**
  * The tranches of the breakdowns beyond HSK 3.0, in SUBTLEX-CH order (#685).
  * `node migration/next-tranche.js` adds the next one.
  */
@@ -415,6 +421,14 @@ function buildComponentBreakdowns(words, catalogue, outputDir) {
       'After the final gate, every node needs a line in migration/components/stories.json. ' +
         'These nodes have none: ' + result.storyless.join(' '),
     );
+  }
+  if (result.falselyUnsolved.length) {
+    const text =
+      'These nodes say "our sources do not settle", but Wiktionary gives their origin. Give each ' +
+      'one a real story, or quote the doubt of the source in "disputed" (REVIEW.md, "The final gate"): ' +
+      result.falselyUnsolved.join(', ');
+    if (UNSOLVED_GATE) throw new Error(text);
+    console.log(result.falselyUnsolved.length + ' nodes to review. ' + text);
   }
   if (result.unmapped.length) {
     throw new Error(

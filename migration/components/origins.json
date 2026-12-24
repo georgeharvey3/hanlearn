@@ -1,5 +1,34 @@
 {
   "origins": {
+    "歌": {"type": "pictophonetic", "semantic": "欠", "phonetic": "哥", "reason": "Wiktionary tags 歌 as phono-semantic and names no parts. Make Me a Hanzi: 欠 + 哥."},
+    "净": {"type": "pictophonetic", "semantic": "冫", "phonetic": "争", "reason": "Simplified from 淨. Make Me a Hanzi: pictophonetic, 冫 + 争."},
+    "虏": {"type": "pictophonetic", "semantic": "力", "phonetic": "虍", "reason": "Wiktionary: simplified from 虜 (男 → 力). Make Me a Hanzi: pictophonetic, 力 + 虍."},
+    "林": {"type": "ideographic", "parts": ["木", "木"], "reason": "Wiktionary, 林: duplication of 木 (“tree”) to give the idea of multiple trees."},
+    "夾": {"type": "ideographic", "parts": ["大", "从"], "reason": "Wiktionary, 夾: one person (大) and two people (人). The two people are drawn as 从."},
+    "縕": {"type": "pictophonetic", "semantic": "糹", "phonetic": "昷", "reason": "Make Me a Hanzi: pictophonetic, but it names only 皿 as the sound. AnimCJK draws the right side of 縕 as one part, 𥁕, the older form of 昷. Our reading: 昷 (wēn) is the sound part."},
+    "醞": {"type": "pictophonetic", "semantic": "酉", "phonetic": "昷", "reason": "Make Me a Hanzi: pictophonetic, but it names only 皿 as the sound. AnimCJK draws the right side of 縕 as one part, 𥁕, the older form of 昷. Our reading: 昷 (wēn) is the sound part."},
+    "窃": {"type": "pictophonetic", "semantic": "穴", "phonetic": "切", "reason": "Simplified from 竊. Make Me a Hanzi: pictophonetic, 穴 + 切."},
+    "萧": {"type": "none", "reason": "Make Me a Hanzi gives the sound to 艹 and the meaning to 肃, the wrong way round for a plant. Wiktionary has no text."},
+    "蕭": {"type": "none", "reason": "Make Me a Hanzi gives the sound to 艹 and the meaning to 肅, the wrong way round for a plant. Wiktionary has no text."},
+    "丢": {"type": "ideographic", "parts": ["丿", "去"], "reason": "Wiktionary, 丟: \"一 (“one (once)”) + 去\". Our reading of the strokes: 丿 is 一."},
+    "凱": {"type": "contested", "reason": "Wiktionary: \"Two possibilities\": 豈 the meaning and 几 the sound, or the reverse."},
+    "匠": {"type": "contested", "reason": "Wiktionary: \"Traditionally thought to be an ideogrammic compound … an alternative glyph origin has been proposed\"."},
+    "念": {"type": "contested", "reason": "Wiktionary: Zhang (2021) reads 亼 + 心, and Shuowen reads 今 as the sound."},
+    "虔": {"type": "contested", "reason": "Wiktionary: Shuowen gives the sound to 文, and Li Xueqin (2012) to 虍."},
+    "肥": {"type": "contested", "reason": "Wiktionary: Shuowen reads 肉 + 卪, and Ji Xusheng (2004) reads 肉 + abbreviated phonetic 妃."},
+    "对": {"type": "ideographic", "parts": ["寸"], "reason": "Wiktionary, 對: \"In the seal script, 又 has become the related 寸\". The 又 of 对 replaces the left side of 對."},
+    "履": {"type": "ideographic", "parts": ["尸", "彳", "夂"], "reason": "Wiktionary, the Shuowen reading: \"尸 + 彳 (“road”) + 夊 (“foot”) + 舟\". Our reading of the strokes: the strokes left are 舟."},
+    "疾": {"type": "ideographic", "parts": ["疒", "矢"], "reason": "Wiktionary: \"an arrow flying towards a person … The illness sense preserves the original meaning of 疒\"."},
+    "瘾": {"type": "pictophonetic", "semantic": "疒", "phonetic": "隐", "reason": "Simplified from 癮. Wiktionary, 癮: \"semantic 疒 + phonetic 隱\"."},
+    "腻": {"type": "pictophonetic", "semantic": "肉", "phonetic": "贰", "reason": "Simplified from 膩. Wiktionary, 膩: \"semantic 肉 + phonetic 貳\"."},
+    "药": {"type": "pictophonetic", "semantic": "艹", "phonetic": "约", "reason": "Simplified from 葯, which replaced 藥. Wiktionary, 葯: \"semantic 艸 + phonetic 約\"."},
+    "贼": {"type": "ideographic", "parts": ["贝", "戎"], "reason": "Simplified from 賊. Wiktionary, 賊: \"later reinterpreted as a compound of 貝 (“money”) and 戎 (“weapon”)\"."},
+    "闲": {"type": "ideographic", "parts": ["门", "木"], "reason": "Simplified from 閑. Wiktionary, 閑: \"門 (“door”) + 木 (“wood”) – a fence\"."},
+    "间": {"type": "ideographic", "parts": ["门", "日"], "reason": "Simplified from 間. Wiktionary, 間: \"Variant form of 閒 with 月 replaced by 日\"."},
+    "陨": {"type": "pictophonetic", "semantic": "阝", "phonetic": "员", "reason": "Simplified from 隕. Wiktionary, 隕: \"semantic 𨸏 + phonetic 員\"."},
+    "鹤": {"type": "pictophonetic", "semantic": "鸟", "phonetic": "隺", "reason": "Simplified from 鶴. Wiktionary, 鶴: \"phonetic 寉 + semantic 鳥\". 隺 is the drawn form of 寉."},
+    "鲁": {"type": "ideographic", "parts": ["鱼", "日"], "reason": "Simplified from 魯. Wiktionary, 魯: \"魚 (“fish”) + 口 (“mouth”). The 口 component later merged with the fish tail\"."},
+    "帘": {"type": "ideographic", "parts": ["穴", "巾"], "reason": "The tree took the origin of 簾, whose parts 帘 does not draw. Make Me a Hanzi: 穴 + 巾."},
     "𣶒": {"type": "pictographic", "hint": "A basin with water", "reason": "Wiktionary for 淵: \"Originally 𣶒 in oracle bone script; Pictogram (象形) of a basin with water\" (#701)."},
     "了": { "type": "pictographic", "hint": "A child swaddled in blankets; compare 子" },
     "举": { "type": "ideographic", "hint": "Simplified form of 舉" },
@@ -97,6 +126,7 @@
     "備": { "type": "pictophonetic", "semantic": "亻", "phonetic": "𤰈", "reason": "Wiktionary: \"Phono-semantic and ideogrammic compound: a person (亻) carrying a quiver (𤰈 OC *bɯɡ) – \\\"ready; prepared\\\"\". The parser reads no parts from a line that names them in prose, so the node had no parts (#700)." },
     "奚": { "type": "ideographic", "parts": ["爪", "幺", "大"], "reason": "Wiktionary: \"Ideogrammic compound: a hand (爪) grabbing a person (大) by their braids (幺) – “servant; slave”\". The parser reads no parts from a line that names them in prose, so the three parts showed as shapes (#700)." },
     "遀": { "type": "none", "reason": "Wiktionary has no text for 遀 and redirects it to 隋 and 隨, which are built from it. The build gave 遀 the origin of 隋, \"隓 + 肉\", which does not fit 遀. No source gives an origin of its own (#700)." },
-    "昷": { "type": "none", "reason": "Wiktionary has no text for 昷 and redirects it to 溫, which is built from it (\"Originally written as 𥁕, later … with 氵 added\"). The build gave 昷 the story of 溫. No source gives an origin of its own (#700)." }
+    "昷": { "type": "none", "reason": "Wiktionary has no text for 昷 and redirects it to 溫, which is built from it (\"Originally written as 𥁕, later … with 氵 added\"). The build gave 昷 the story of 溫. No source gives an origin of its own (#700)." },
+    "隼": { "type": "pictophonetic", "semantic": "隹", "reason": "Wiktionary: \"The upper component is a reference to a bird with a short tail … used both as a semantic and phonetic component\". Make Me a Hanzi gave the sound to 十." }
   }
 }
