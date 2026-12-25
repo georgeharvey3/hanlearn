@@ -270,7 +270,7 @@ The build stops when a named part of 2 or more strokes has no definition. The me
 
 ### Labels
 
-`labels` in the labels file gives the label of a part. `names` gives a label and pinyin to a part that has no entry of its own (㐫 in 脑). An empty file is legal.
+`labels` in the labels file gives the label of a part. `names` gives a label and pinyin to a part that has no entry of its own (㐫 in 脑). The tree also reads it for a form that a part is written for (𦎫 in 孰). An empty file is legal.
 
 `shapes` in the labels file lists the parts that a source names only for their shape. Such a part shows its label and no pinyin. AnimCJK uses 丅 only for the shape of the top of 敢, 斤 and 華, so 丅 is "T shape", not "below", xià. A part in `shapes` has no meaning in any character, so do not add a part that has its meaning in other characters (扌, 厂).
 
@@ -280,7 +280,9 @@ The labels file holds the learner label of the most frequent parts in HSK 1–7 
 
 `byForm` in the labels file gives a label for each form of a part with two origins: `"月": { "月": "moon", "⺼": "flesh", "肉": "flesh" }`. When the origin of the parent names one of these forms (semantic ⺼ in 肝), the part takes its label and its story, and `w` names the form. A shape part, or a part that no origin names, keeps its label from `labels` ("moon or flesh"). The build stops when a form of `byForm` is in no tree.
 
-A part drawn as another form is the form that the origin names: 可 names 丂, and its strokes draw 丁. The part takes the label, the story and the type of 丂, `w` names it, and it shows no parts of 丁. Only a sound part shows pinyin, the sound of 丂. The part is a level of the review node of 丂. The build finds such a part only when it is the one part that is missing. When more parts changed, a line of `origins.json` names each drawn form: `{ "c": "木", "as": "圥" }` in 埶.
+A part drawn as another form is the form that the origin names: 可 names 丂, and its strokes draw 丁. The part takes the label, the story and the type of 丂, `w` names it, and it shows no parts of 丁. Only a sound part shows pinyin, the sound of 丂. The part is a level of the review node of 丂. The build finds such a part only when it is the one part that is missing. When more parts changed, a line of `origins.json` names each drawn form: `{ "c": "木", "as": "圥" }` in 埶, or `"phonetic": { "c": "𦎫", "as": "享" }` in 孰.
+
+A sound part can lose strokes: 余 has 6 of its 7 strokes in 茶. A text of the definitions file then groups the strokes that are left under the name of the part: `茶⿱艹3余⿱𠆢2朩4`. The part has the role sound, and `x` marks it. If the group splits only into shapes, it shows no parts. Name the group only when a source gives the sound part and each stroke of the group belongs to it. If the strokes are mixed with another part (尚), keep the shapes.
 
 `inOrigin` in the labels file gives the label of a part in the origin of one parent: `"月": { "明": "moon", "肝": "flesh" }`. It comes before `labels`.
 
@@ -321,7 +323,7 @@ The build writes these files to `web-client/public/breakdowns/`. They are build 
 | `LICENSE.txt` | The licence of the files: LGPL 3.0, with the Unihan notice |
 | `GPL.txt` | The GPL 3.0, which the LGPL adds to |
 
-Each file is `{ c, p, k?, t? }`: the character, its parts, the type of its origin and its story. `p` is `null` for an atom. Each part is `{ c, s, l, y?, r?, k?, t?, w?, x?, p? }`. `c` is the character (`null` for a piece with no name), `s` the stroke indices in the top character, and `l` the label. `y` is the pinyin, `r` the role in the parent, `k` and `t` the type and the story of the part itself, and `p` the parts of the part. `w` names the older form that the part is written for (巳 for 己 in 改), and `x` marks a part that its parent draws with other strokes (才 in 在). Two parts can share a stroke.
+Each file is `{ c, p, k?, t? }`: the character, its parts, the type of its origin and its story. `p` is `null` for an atom. Each part is `{ c, s, l, y?, r?, k?, t?, w?, x?, p? }`. `c` is the character (`null` for a piece with no name), `s` the stroke indices in the top character, and `l` the label. `y` is the pinyin, `r` the role in the parent, `k` and `t` the type and the story of the part itself, and `p` the parts of the part. `w` names the older form that the part is written for (巳 for 己 in 改), and `x` marks a part that its parent draws with other strokes (才 in 在), or a sound part that lost strokes (余 in 茶). Two parts can share a stroke.
 
 `k` is one of `pictographic`, `ideographic`, `pictophonetic`, `loan`, `contested` and `unclear`. The app shows each character of a story that is a part in the ink of that part.
 

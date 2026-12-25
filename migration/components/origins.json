@@ -188,6 +188,13 @@
     "湼": {"type": "none", "reason": "Wiktionary redirects 湼 to 涅: 氵 + 土 + phonetic 日. The form draws 臼 and 工 for 日 and 土."},
     "咎": {"type": "ideographic", "parts": ["夂", "人", "口"], "reason": "Wiktionary: \"夊 (“foot”) + 人 (“person”). Later 口 was added\"; the modern form is 各 + 人."},
     "寇": {"type": "ideographic", "parts": ["宀", "元", "攴"], "reason": "Wiktionary: \"a person who holds a stick (卜) with his hand (又), about to beat the head (元) of another person, under the other persons own roof (宀)\"; 卜 and 又 merged into 攴."},
-    "螢": {"type": "pictophonetic", "semantic": "虫", "reason": "Wiktionary: \"From 虫, 熒 “fluorescent” sound\". 熒 is not drawn whole."}
+    "螢": {"type": "pictophonetic", "semantic": "虫", "reason": "Wiktionary: \"From 虫, 熒 “fluorescent” sound\". 熒 is not drawn whole."},
+    "法": {"type": "pictophonetic", "semantic": "氵", "phonetic": {"c": "盍", "as": "去"}, "reason": "Wiktionary: \"semantic 氵 (“water”) + semantic 廌 … + abbreviated phonetic 盍 … Later, 廌 (zhì) was omitted.\""},
+    "營": {"type": "pictophonetic", "semantic": {"c": "宮", "as": "吕"}, "phonetic": {"c": "熒", "as": "𤇾"}, "reason": "Wiktionary: \"abbreviated phonetic 熒 + abbreviated semantic 宮 (“palace”)\". Our reading of the strokes: 𤇾 is left of 熒, and 吕 of 宮."},
+    "孰": {"type": "pictophonetic", "semantic": {"c": "丮", "as": "丸"}, "phonetic": {"c": "𦎫", "as": "享"}, "reason": "Wiktionary: \"phonetic 𦎫 + semantic 丮. In modern script 𦎫 and 丮 have corrupted into 享 and 丸 respectively.\""},
+    "勻": {"type": "pictophonetic", "semantic": {"c": "呂", "as": "二"}, "phonetic": {"c": "螾", "as": "勹"}, "reason": "Wiktionary: \"phonetic 螾 + semantic 呂 … The phonetic component is an ancient form of 螾, now written 勹. The component 呂 has corrupted into 二.\""},
+    "愛": {"type": "pictophonetic", "semantic": ["心", {"c": "夊", "as": "夂"}], "phonetic": "旡", "reason": "Wiktionary: \"phonetic 旡 + semantic 心 … a redundant component 夊 (“foot”) was added to the bottom\". The Shuowen counts 夊 as the meaning part."},
+    "徽": {"type": "pictophonetic", "semantic": {"c": "糸", "as": "系"}, "phonetic": "微", "reason": "Wiktionary: \"abbreviated phonetic 微 + semantic 糸 (“cloth”)\". Our reading of the strokes: 系 is 糸 with one stroke more."},
+    "畝": {"type": "pictophonetic", "semantic": {"c": "田", "as": "亩"}, "phonetic": "久", "reason": "Wiktionary: \"semantic 田 (“field”) … 每 was later replaced with 又, now written as the new phonetic component 久 … 十 was added above 田 … later corrupted into 亠\"."}
   }
 }
