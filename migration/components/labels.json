@@ -1,5 +1,13 @@
 {
   "labels": {
+    "歨": {"label": "to step", "reason": "Wiktionary redirects 歨 to 步, \"to walk\"."},
+    "邕": {"label": "city moat", "reason": "Shuowen (https://www.shuowen.org/view/7449): 四方有水，自邕城池者."},
+    "麃": {"label": "kind of deer", "reason": "Shuowen (https://www.shuowen.org/view/6246): 麠屬."},
+    "魝": {"label": "to gut fish", "reason": "Shuowen (https://www.shuowen.org/view/2792): 楚人謂治魚也."},
+    "牟": {"label": "to moo", "reason": "Wiktionary: \"An ox with a symbol to represent its lowing\"."},
+    "臬": {"label": "target", "reason": "Wiktionary: \"Originally used to mean “target”\"."},
+    "弁": {"label": "cap", "reason": "Wiktionary: \"cap; to wear a cap\"."},
+    "閵": {"label": "kind of bird", "reason": "Shuowen (https://www.shuowen.org/view/2274): 从隹."},
     "㲃": {"label": "to bend", "reason": "Shuowen (https://www.shuowen.org/view/1965): “揉屈也。”"},
     "㸒": {"label": "to seek", "reason": "Shuowen (https://www.shuowen.org/view/5219): “近求也。”"},
     "𡈼": {"label": "person on soil", "reason": "Wiktionary: \"A human (亻) standing on soil (土)\"."},
