@@ -189,7 +189,11 @@ function originFrom(char, src, seen, asPart) {
   if (tradBase && !deadEnd) {
     const base = tradBase;
     const replaced = simp?.replaced ?? {};
-    const simplify = (list) => list.map((p) => {
+    const simplify = (list) => list.map((part) => {
+      // The form that the traditional character draws can be this character
+      // itself (畝: 田 as 亩): the part is then drawn as itself.
+      const { as, ...plain } = part;
+      const p = as === char ? plain : part;
       const to = replaced[p.c];
       if (to === undefined) return { ...p, alt: src.simpOf[p.c] };
       if (to === '' || to === null) return { ...p, dropped: true };
@@ -340,16 +344,22 @@ const hasOverride = (char, src) =>
   Object.prototype.hasOwnProperty.call(src.origins, char) &&
   (!src.glyphs[char]?.liushu?.length || !!src.reviewedOrigins?.has(char));
 
+/** A part of an origins.json entry: `"木"`, or `{ c, as }` for a part drawn as another form. */
+const overridePart = (p, role) => (typeof p === 'string' ? { c: p, role } : { c: p.c, as: p.as, role });
+
 function overrideOrigin(char, o) {
   if (!o) return { kind: 'unknown', source: 'ours', parts: [] };
   if (o.type === 'pictographic') return { kind: 'picture', source: 'ours', parts: [], story: o.hint };
   // Two or more readings that the sources leave open (#618): no split.
   if (o.type === 'contested') return { kind: 'contested', source: 'ours', parts: [], story: o.hint };
   if (o.type === 'pictophonetic') {
-    const parts = [];
-    if (o.semantic) parts.push({ c: o.semantic, role: 'meaning' });
-    // Two sound parts and no meaning part (幹: 倝 + 干) (#700).
-    for (const c of [].concat(o.phonetic ?? [])) parts.push({ c, role: 'sound' });
+    // Each side is one part or a list: two meaning parts (愛: 心 + 夊), or two
+    // sound parts and no meaning part (幹: 倝 + 干) (#700). A part can be drawn
+    // as another form (孰: 𦎫, now 享).
+    const parts = [
+      ...[].concat(o.semantic ?? []).map((p) => overridePart(p, 'meaning')),
+      ...[].concat(o.phonetic ?? []).map((p) => overridePart(p, 'sound')),
+    ];
     return { kind: 'compound', source: 'ours', parts };
   }
   // `parts` names the meaning parts in order, a part as many times as it is
@@ -357,7 +367,7 @@ function overrideOrigin(char, o) {
   // source names (埶: 木, now 圥). Else each Han character of the hint names one part.
   const named = o.parts ?? [...new Set(Array.from(o.hint ?? '').filter((c) => c !== char && HAN.test(c)))];
   if (named.length === 0) return { kind: 'unknown', source: 'ours', parts: [], story: o.hint };
-  return { kind: 'compound', source: 'ours', parts: named.map((p) => ({ ...(typeof p === 'string' ? { c: p } : { c: p.c, as: p.as }), role: 'meaning' })), story: o.hint };
+  return { kind: 'compound', source: 'ours', parts: named.map((p) => overridePart(p, 'meaning')), story: o.hint };
 }
 
 /**
@@ -559,6 +569,15 @@ const turnsOf = (top, strokes, c, medians) =>
  */
 function markChanged(node, top, medians) {
   for (const p of node.parts ?? []) {
+    // A sound part that lost strokes is a changed form (余 in 茶 has 6 of its
+    // 7). A split of it that names only shapes is a coincidence of that form,
+    // so it goes: 楞 in 愣 is not 罒 and 方. A part with more strokes than its
+    // character is no news: 艹 has 4 strokes in a traditional 苗.
+    const full = medians[p.c]?.length;
+    if (full > p.s.length && p.role === 'sound') {
+      if (!p.writtenFor && !p.named) p.changed = true;
+      if (p.parts?.every((q) => q.role === 'shape')) delete p.parts;
+    }
     if (p.c && p.role !== 'shape' && medians[top] && medians[p.c]?.length === p.s.length) {
       const turns = turnsOf(top, p.s, p.c, medians);
       if (turns.filter((x) => x > 25).length >= 2 || turns.some((x) => x > 60)) p.changed = true;
@@ -1184,6 +1203,7 @@ function sourcesOf({
   byForm = {},
   reviewedOrigins = new Set(),
   labels = {},
+  names = {},
   words,
   finalGate = false,
 }) {
@@ -1250,7 +1270,9 @@ function sourcesOf({
     medians,
     pinyinOf: (c) => {
       const own = entries.get(c)?.pinyin ?? [];
-      return own.length ? own : partPinyin[c] ? [partPinyin[c]] : [];
+      if (own.length) return own;
+      const other = names[c]?.y ?? partPinyin[c];
+      return other ? [other] : [];
     },
     strokeCount: (c) => strokeCounts[c] ?? medians[c]?.length ?? null,
     /**
@@ -1282,7 +1304,7 @@ function sourcesOf({
     // The labels file first: the label of a form that is drawn as another
     // form (丂 drawn as 丁) is in no stroke index.
     labelOf: (c) => {
-      if (labels[c] === undefined) return partLabel[c] ?? firstSense(c);
+      if (labels[c] === undefined) return partLabel[c] ?? names[c]?.l ?? firstSense(c);
       src.readLabels.add(c);
       return labels[c];
     },

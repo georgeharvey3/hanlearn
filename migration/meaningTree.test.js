@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { originGapsReport, originOf, parseCompound, parseSimplified, soundFar, sourcesOf } from './meaningTree';
+import { buildMeaningTrees, originGapsReport, originOf, parseCompound, parseSimplified, soundFar, sourcesOf } from './meaningTree';
 
 // The texts are recorded entries of wiktionary-glyphs.json.
 
@@ -229,6 +229,27 @@ describe('originOf', () => {
       { c: '干', role: 'sound' },
     ]);
   });
+
+  it('gives an override two meaning parts, and a part drawn as another form', () => {
+    const origins = {
+      愛: { type: 'pictophonetic', semantic: ['心', { c: '夊', as: '夂' }], phonetic: '旡', reason: 'Wiktionary.' },
+    };
+    const own = sourcesOf({ index: {}, glyphs: {}, entries, strokeCounts: {}, origins });
+    expect(originOf('愛', own).parts).toEqual([
+      { c: '心', role: 'meaning' },
+      { c: '夊', as: '夂', role: 'meaning' },
+      { c: '旡', role: 'sound' },
+    ]);
+  });
+
+  it('draws a part as itself when its other form is the simplified character (亩 of 畝)', () => {
+    const origins = {
+      畝: { type: 'pictophonetic', semantic: { c: '田', as: '亩' }, phonetic: '久', reason: 'Wiktionary.' },
+    };
+    const glyphs = { 亩: { liushu: [], loan: false, text: 'Simplified from 畝 (elimination of 久)' } };
+    const own = sourcesOf({ index: {}, glyphs, entries, strokeCounts: {}, origins });
+    expect(originOf('亩', own).parts[0]).toEqual({ c: '田', role: 'meaning' });
+  });
 });
 
 describe('originOf of a simplified form with no Wiktionary text (#699)', () => {
@@ -296,3 +317,30 @@ describe('originOf of a simplified form with no Wiktionary text (#699)', () => {
   });
 });
 
+
+describe('a sound part that lost strokes', () => {
+  // 茶 draws 6 of the 7 strokes of 余.
+  const part = (c, s, p) => ({ c, s, l: null, ...(p ? { p } : {}) });
+  const yu = part('余', [3, 4, 5, 6, 7, 8], [part('𠆢', [3, 4]), part('朩', [5, 6, 7, 8])]);
+  const line = (n) => Array.from({ length: n }, () => [0, 0, 10, 0]);
+  const treeOf = (count) =>
+    buildMeaningTrees({
+      index: { '8336.json': { c: '茶', p: [part('艹', [0, 1, 2]), yu] } },
+      glyphs: {
+        茶: { liushu: ['psc'], loan: false, text: 'Phono-semantic compound (形聲 /形声): semantic 艹 + phonetic 余.' },
+        余: { liushu: [], loan: false, text: 'Unclear.' },
+      },
+      entries: new Map([['余', { pinyin: ['yú'] }]]),
+      strokeCounts: { 茶: 9 },
+      medians: { 茶: line(9), 余: line(count) },
+    }).files['8336.json'].p[1];
+
+  it('is one sound part, marked as a changed form, with no shapes inside', () => {
+    expect(treeOf(7)).toMatchObject({ c: '余', r: 'sound', y: 'yú', x: true, s: [3, 4, 5, 6, 7, 8] });
+    expect(treeOf(7)).not.toHaveProperty('p');
+  });
+
+  it('has no mark when the part draws all its strokes', () => {
+    expect(treeOf(6)).not.toHaveProperty('x');
+  });
+});

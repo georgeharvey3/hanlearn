@@ -212,6 +212,7 @@ shapes:
 | `labels.json` `inOrigin` | `"月": { "肝": { "label": "flesh", "reason": "…" } }` |
 | `origins.json` | `"了": { "type": "pictographic", "hint": "…", "reason": "…" }`. For no origin: `{ "type": "none", "reason": "…" }` |
 | `origins.json`, a part drawn as another form | `"埶": { "type": "ideographic", "parts": [{ "c": "木", "as": "圥" }, "土", { "c": "丮", "as": "丸" }], "reason": "…" }` |
+| `origins.json`, a meaning or sound part drawn as another form | `"孰": { "type": "pictophonetic", "semantic": { "c": "丮", "as": "丸" }, "phonetic": { "c": "𦎫", "as": "享" }, "reason": "…" }` |
 | `definitions.json` | `{ "text": "酉⿻兀:1日:2兀:2日:2", "reason": "…" }` |
 | `definitions.json`, no group names | `{ "text": "前⿱䒑3⿰月4刂2", "groups": false, "reason": "…" }`. The build then names no group of the line: ⿰月刂 stays 月 and 刂, not 刖 |
 

@@ -929,6 +929,7 @@ function buildBreakdowns({
     inOrigin,
     byForm,
     labels: textsOf(labels?.labels ?? {}, 'label'),
+    names: labels?.names,
     words,
     finalGate,
     // The unsolved lines whose doubt is the doubt of the source itself.

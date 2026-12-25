@@ -1,5 +1,7 @@
 {
   "labels": {
+    "楞": {"label": "edge", "reason": "Wiktionary: \"“four corners, edge”\"."},
+    "辥": {"label": "crime", "reason": "Shuowen (https://www.shuowen.org/view/9710): “辠也。” Wiktionary: \"Sin\"."},
     "歨": {"label": "to step", "reason": "Wiktionary redirects 歨 to 步, \"to walk\"."},
     "邕": {"label": "city moat", "reason": "Shuowen (https://www.shuowen.org/view/7449): 四方有水，自邕城池者."},
     "麃": {"label": "kind of deer", "reason": "Shuowen (https://www.shuowen.org/view/6246): 麠屬."},
@@ -502,7 +504,6 @@
     "具": "tool",
     "每": "every",
     "殸": "stone chimes",
-    "卌": "forty",
     "到": "arrive",
     "失": "lose",
     "董": "direct",
@@ -686,7 +687,6 @@
     "𠃌": "turning hook",
     "𠃍": "turning stroke",
     "𠃊": "corner stroke",
-    "㇏": "right-falling stroke",
     "㇇": "turn and slant",
     "㇡": "zigzag hook",
     "𠂉": "lying person",
@@ -790,6 +790,7 @@
     }
   },
   "inOrigin": {
+    "二": {"勻": {"label": "two gold plates", "reason": "Wiktionary, 勻: \"semantic 呂 (“two gold plates”) … corrupted into 二\"."}},
     "𦣻": {
       "戛": {"label": "head", "reason": "Wiktionary for 戛: \"𦣻 (“head”)\"."}
     },
@@ -798,7 +799,7 @@
       "负": {"label": "person", "reason": "Wiktionary for 負: \"Ideogrammic compound: ⺈ (“person”) + 貝 (“cowry”)\". The part showed \"knife top\" (#701)."}
     },
     "圥": {"埶": {"label": "sapling", "reason": "Wiktionary, 埶: \"木 (“sapling”)\", now 圥."}},
-    "丸": {"埶": {"label": "kneeling person", "reason": "Wiktionary, 埶: \"丮 (“kneeling person; to hold”)\", now 丸."}},
+    "丸": {"孰": {"label": "kneeling person", "reason": "Wiktionary, 埶: \"丮 (“kneeling person; to hold”)\"; 孰: 丮 has corrupted into 丸."}, "埶": {"label": "kneeling person", "reason": "Wiktionary, 埶: \"丮 (“kneeling person; to hold”)\", now 丸."}},
     "业": {
       "虚": {"label": "hill", "reason": "Wiktionary for 虛: \"phonetic 虍 + semantic 丘 (“hill”). The lower component retains the shape of 丠\". The part showed \"business\" (#701)."}
     },
@@ -990,6 +991,16 @@
     "⿱廿⿻口夫": "𦰩"
   },
   "names": {
+    "笵": {"l": "law", "y": "fàn", "reason": "Shuowen (https://www.shuowen.org/view/2885): “法也。” Wiktionary redirects it to 範."},
+    "𡴎": {"l": "steep", "y": "niè", "reason": "Shuowen (https://www.shuowen.org/view/9568): “危高也。” Wiktionary, 辥: \"phonetic 𡴎 (niè)\"."},
+    "肁": {"l": "to begin", "y": "zhào", "reason": "Shuowen (https://www.shuowen.org/view/7688): “始開也。”"},
+    "𡧍": {"l": "to meet in the dark", "y": "miàn", "reason": "Shuowen (https://www.shuowen.org/view/4583): “冥合也。”"},
+    "𡍬": {"l": "on good terms (old form)", "y": "mù", "reason": "Wiktionary: an ancient form of 睦. Shuowen (https://www.shuowen.org/view/2148) gives the same."},
+    "𥽿": {"l": "to polish grain", "y": "zuò", "reason": "Wiktionary: a variant of 糳. Shuowen (https://www.shuowen.org/view/4498), 糳: “䊪米一斛舂爲九斗曰糳。”"},
+    "頪": {"l": "kind", "y": "lèi", "reason": "Wiktionary: \"class, group, kind, category\", lèi."},
+    "隓": {"l": "to ruin a city wall", "y": "huī", "reason": "Shuowen (https://www.shuowen.org/view/9604): “敗城𨸏曰隓。”"},
+    "𦎫": {"l": "cooked", "y": "chún", "reason": "Shuowen (https://www.shuowen.org/view/3317): “孰也。从亯从羊。讀若純。”"},
+    "螾": {"l": "earthworm", "y": "yǐn", "reason": "Shuowen (https://www.shuowen.org/view/8746), with 蚓 as a form of it. CC-CEDICT: yin3."},
     "夐": {
       "l": "remote",
       "y": "xiòng"

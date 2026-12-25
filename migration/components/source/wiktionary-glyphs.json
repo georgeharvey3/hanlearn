@@ -1,6 +1,6 @@
 {
  "source": "https://kaikki.org/dictionary/Chinese/meaning/<char>/<char>/<char>.jsonl",
- "fetched": "2026-12-24",
+ "fetched": "2026-12-25",
  "glyphs": {
   "⺀": null,
   "⺄": null,
@@ -12050,6 +12050,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *ɡeːŋ): phonetic 井 (OC *skeŋʔ) + semantic 彡.\nOriginally written as 刑 in ancient texts. Based on the corrupted form of 井, Shuowen mistakes 幵 to be the phonetic component. The variant form 𢒈, which preserves the original phonetic component, is found in tombstones from the Han and Wei times."
   },
+  "彣": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *mɯn): phonetic 文 (OC *mɯn) + semantic 彡 (“decorative lines, ornament”). The character can be split in two to coin 彥."
+  },
   "彥": {
    "liushu": [
     "psc"
@@ -17849,6 +17856,13 @@
    ],
    "loan": false,
    "text": "Originally, a compound formed by 林 (forest), 囗 (an enclosure), and 止 (a footprint pointing up) – according to Shuowen Jiezi, \"a group of trees\". Perhaps the whole character points to a location on space with a group of trees or a small forest. As seen on some versions on bronzes, the two bottom component were fused and stylized as 足, thus getting the old variant 䠂.\nEventually, the whole character was further stylized as Phono-semantic compound (形聲 /形声, OC *sŋ̊ʰraʔ, *sŋ̊ʰras): semantic 林 (“forest; grove; woods”) + phonetic 疋 (OC *ŋraːʔ, *sŋra, *sŋraʔ). However, the phonetic component preserves part of the original drawing.\nSchuessler (2007) proposes an Austroasiatic origin; compare Proto-Aust"
+  },
+  "楞": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 四 (“four”) + 方 (“square”) + 木 (“wood”), or 四方 (“square”) + 木 (“wood”) – “four corners, edge”. A relatively late-appearing character, first recorded in the clerical script."
   },
   "楠": {
    "liushu": [
@@ -24437,6 +24451,14 @@
    "loan": false,
    "text": "Originally the same character as 智, used interchangeably. In oracle bone inscriptions, ideogrammic compound (會意 /会意): 大 (“adult”) + 口 (“mouth”) + 子 (“child”) – to transmit knowledge. In the Warring States period, 大 corrupted into 矢 (OC *hliʔ) and became a sound component. In Western Han script the component 子 started being dropped, arriving at the modern form.\nThe two pronunciations are cognate. The word is possibly of Sino-Tibetan origin, compare Mizo hria, hriat (“to know”), Jingpho chye (“to know”), Tibetan རིག (rig, “to know”) (Schuessler, 2007). Cognate with 智 (OC *ʔl'es)."
   },
+  "矦": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "侯"
+   ]
+  },
   "矩": {
    "liushu": [
     "p"
@@ -25812,6 +25834,16 @@
    ],
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *diːls): semantic 𥫗 (“bamboo”) + phonetic 弟 (OC *diːlʔ, *diːls). 竹 here refers to the bamboo strips used for writing (e.g. accounting, classification) in ancient times. See also 等.\nAlternatively, may have originally been written 弟.\nKarlgren (1956: 14) connects this word with → tī 梯 ‘ladder’."
+  },
+  "笵": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *bomʔ): semantic 竹 + phonetic 氾 (OC *pʰoms, *bom).",
+   "redirects": [
+    "範"
+   ]
   },
   "笺": {
    "liushu": [],
@@ -28340,6 +28372,15 @@
    "text": "Pictogram (象形) or\nideogrammic compound (會意 /会意): hand (又) holding a brush (𰀁). Originally referred to 筆 (OC *prud, “writing brush”); later jiajie (假借) for 聿 (OC *b·lud, “thereupon”).\nUnrelated to 建, in which the hand is holding a pole."
   },
   "肀": null,
+  "肁": {
+   "liushu": [],
+   "loan": false,
+   "text": "Unclear, see 肇 for more.",
+   "redirects": [
+    "肇"
+   ],
+   "section": true
+  },
   "肃": {
    "liushu": [],
    "loan": false,
@@ -29282,6 +29323,13 @@
    ],
    "loan": false,
    "text": "Ideogrammic compound (會意 /会意): 爪 (“hand”) + 臼 (“mortar, vessel”).\nRelated to 揄 (OC *l'oː, *l'oːʔ, *lu, *lo, “to scoop out”) (Schuessler, 2007). Compare Mizo lâwk, lawh (“to scoop up; to shovel up”), Mon ဂၠံက် (“to scoop up; to scoop out”) (Schuessler, 2007)."
+  },
+  "舁": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 𦥑 (“a pair of hands”) + 廾 (“a pair of hands”). Many modern forms corrupt the top component into the unrelated 臼 (“mortar”)."
   },
   "舂": {
    "liushu": [
@@ -35309,6 +35357,13 @@
    "loan": false,
    "text": "Phono-semantic compound (形聲 /形声, OC *raːd): semantic 辛 + abbreviated phonetic 束 (OC *raːd).\nPossibly cognate with 厲 (OC *m·rads), 烈 (OC *red)."
   },
+  "辥": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲 /形声, OC *sŋed): semantic 辛 (“chisel-like knife (crime)”) + phonetic 𡴎 (niè) – Sin."
+  },
   "辦": {
    "liushu": [
     "psc"
@@ -38389,6 +38444,17 @@
     "隱"
    ]
   },
+  "隓": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意): 阜 (“mound”) + 又 (“hand”) + 土 (“soil”).",
+   "redirects": [
+    "墮"
+   ],
+   "section": true
+  },
   "隔": {
    "liushu": [
     "psc"
@@ -39225,6 +39291,13 @@
    ],
    "loan": false,
    "text": "May have originally been written 𦣞, a pictogram (象形) of a chin, in which case the modern form is an ideogrammic compound (會意 /会意) and phono-semantic compound (形聲 /形声, OC *lɯ): phonetic 𦣞 (yí, “chin”) + semantic 頁 (“head”)."
+  },
+  "頪": {
+   "liushu": [
+    "ic"
+   ],
+   "loan": false,
+   "text": "Ideogrammic compound (會意 /会意): 米 + 頁. Perhaps, according to an interpretation in the Shuowen Jiezi by Xu Shen, the first component is a contraction of 粉, which means that 頁 is the Kangxi radical."
   },
   "頭": {
    "liushu": [
@@ -42011,6 +42084,17 @@
    "loan": false,
    "text": ""
   },
+  "𡍬": {
+   "liushu": [
+    "psc"
+   ],
+   "loan": false,
+   "text": "Phono-semantic compound (形聲): phonetic 圥 + semantic 目 (“eye”).",
+   "redirects": [
+    "睦"
+   ],
+   "section": true
+  },
   "𡐦": null,
   "𡗗": null,
   "𡗜": {
@@ -42025,6 +42109,14 @@
    "liushu": [],
    "loan": false,
    "text": ""
+  },
+  "𡧍": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "賓"
+   ]
   },
   "𡨄": {
    "liushu": [
@@ -42103,6 +42195,11 @@
    "redirects": [
     "𠄑"
    ]
+  },
+  "𡴎": {
+   "liushu": [],
+   "loan": false,
+   "text": ""
   },
   "𡵂": {
    "liushu": [],
@@ -42434,6 +42531,14 @@
    "liushu": [],
    "loan": false,
    "text": ""
+  },
+  "𥽿": {
+   "liushu": [],
+   "loan": false,
+   "text": "",
+   "redirects": [
+    "糳"
+   ]
   },
   "𦈢": {
    "liushu": [],
