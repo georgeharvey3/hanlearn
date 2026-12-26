@@ -723,7 +723,6 @@
     "𤴓": "foot",
     "𠮷": "lucky",
     "𣥂": "foot",
-    "龱": "skull top",
     "⺶": "sheep",
     "𭤨": "flag",
     "夰": "tall",
@@ -792,6 +791,8 @@
     }
   },
   "inOrigin": {
+    "冖": {"隺": {"label": "far border", "reason": "Shuowen, 冂 (https://www.shuowen.org/view/3307): “林外謂之冂。象遠界也。” The part is drawn as 冖 and showed \"down box\"."}},
+    "冏": {"巂": {"label": "slow speech", "reason": "Shuowen, 㕯 (https://www.shuowen.org/view/1447): “言之訥也。” The part is drawn as 冏 and showed \"window\"."}, "矞": {"label": "slow speech", "reason": "Shuowen, 㕯 (https://www.shuowen.org/view/1447): “言之訥也。” The part is drawn as 冏 and showed \"window\"."}},
     "爻": {"棥": {"label": "crossed sticks", "reason": "Shuowen, 爻 (https://www.shuowen.org/view/2079): “交也。” Wiktionary, 樊: \"a fence (resembling 网 or later 爻)\"."}},
     "釆": {"釉": {"label": "color", "reason": "Wiktionary, 釉: \"semantic 采 (“color”)\", drawn 釆."}},
     "𠦝": {"戟": {"label": "branch", "reason": "Wiktionary, 戟: \"榦 (“branch”) … reduced to 倝\", now 𠦝."}},

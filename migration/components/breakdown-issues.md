@@ -193,6 +193,19 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 ## Entries
 
+### Shuowen origins (#685)
+
+The nodes with the line "Not explained", checked again against the Shuowen. The Shuowen gives a formation for 45 of the 98, and each one now has a story, with the link of its entry in `stories.json`. The flags of these characters below are closed:
+
+棥 𠬜 (both in 樊, the tree that showed the problem), 㕯 㣎 㥯 㦰 丰 亢 什 兀 兇 卉 咠 售 囷 妟 巂 巤 巿 廛 斯 棘 歁 歎 熯 琡 眇 眨 矞 祘 肙 臤 茲 萧 蕭 虒 迪 邁 醮 釁 隺 𠩺 𡭴 𡱂 𣦼.
+
+Still not explained, although the Shuowen has an entry:
+
+- **些:** The Shuowen gives 此 + 二 and says "其義未詳" (the meaning is not known).
+- **蘸:** The Shuowen says "从艸未详" (the reason for 艸 is not known).
+- **㒼:** The Shuowen reads 廿 as a number of the five elements, which is not an origin of the form.
+- **𡿪:** The Shuowen gives 川 + abbreviated 列, but 列 is itself built from 𡿪, and Xu Xuan calls it an error.
+
 ### Final gate flags (#701)
 
 The 433 nodes that #699 and #700 made stale, reviewed again before the final gate: 354 changed and 79 flagged. Each flagged node below takes the line of an unsolved node in `stories.json` (REVIEW.md, "The final gate"), except a shape with no origin type. A "Proposed" note gives a change to `origins.json`, `labels.json` or `definitions.json` that the reviewer thought needed; none is applied.
