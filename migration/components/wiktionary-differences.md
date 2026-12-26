@@ -144,6 +144,7 @@ The breakdown splits the part into other parts than Wiktionary.
 | 汆 | 𠆢 氺 | ⿱入水 | 漆 膝 黏 |
 | 𧶠 | 𡍬 貝 | ⿳士四貝 | 犢 竇 贖 |
 | 𡍬 | 士 四 | ⿱圥囧 | 犢 竇 贖 |
+| 𤔌 | 爫 工 ⺕ | ⿴𪺍工 | 癮 穩 隱 |
 | 麥 | 來 夂 | ⿱來夊 | 麥 麩 麵 |
 | 冒 | 冃 目 | ⿱日目(J) or ⿱⺜目(GTKV) | 冒 帽 |
 | 畫 | 聿 田 一 | ⿱𦘒𱰥 | 劃 畫 |

@@ -12,7 +12,7 @@ characters come first. No gap fails the build. The gap types:
 - **no story**: Wiktionary and Make Me a Hanzi do not agree on the type, and stories.json has no line. Add one.
 - **simplification**: The "Simplified from" note of Wiktionary does not parse. Its replaced parts show as "Not explained".
 
-Gaps: 1085.
+Gaps: 1094.
 
 | HSK characters | Gap | Character | Part | Detail | Characters |
 | --- | --- | --- | --- | --- | --- |
@@ -48,6 +48,7 @@ Gaps: 1085.
 | 6 | sound far | 㒸 | 豕 | suì vs shǐ | 墜 燧 遂 邃 隊 隧 |
 | 6 | sound far | 代 | 弋 | dài vs yì | 代 岱 袋 貸 贷 黛 |
 | 6 | sound far | 皇 | 王 | huáng vs wáng | 凰 徨 惶 煌 皇 蝗 |
+| 6 | sound far | 肙 | 口 | yuàn vs kǒu | 娟 捐 絹 绢 鵑 鹃 |
 | 5 | too few strokes | 累 |  | 0/11 strokes | 摞 累 螺 騾 骡 |
 | 5 | no parts | 冓 |  | Ideogrammic compound (會意 /会意) – two fish (魚) with their mouths facing each other | 構 溝 篝 講 購 |
 | 5 | no parts | 敢 |  | ideogrammic compound (會意 /会意): a hand (又) using a capturing tool (𰅱) to hunt a  | 嚴 憨 敢 橄 瞰 |
@@ -95,6 +96,7 @@ Gaps: 1085.
 | 3 | sound far | 朔 | 屰 | shuò vs nì | 塑 朔 溯 |
 | 3 | sound far | 條 | 攸 | tiáo vs yōu | 條 滌 縧 |
 | 3 | sound far | 江 | 工 | jiāng vs gōng | 江 鴻 鸿 |
+| 3 | sound far | 眇 | 少 | miǎo vs shǎo | 渺 緲 缈 |
 | 3 | sound far | 约 | 勺 | yuē vs sháo | 哟 约 药 |
 | 3 | sound far | 署 | 者 | shǔ vs zhě | 曙 署 薯 |
 | 3 | sound far | 臧 | 戕 | zāng vs qiāng | 臟 藏 贓 |
@@ -145,6 +147,8 @@ Gaps: 1085.
 | 2 | sound far | 耦 | 禺 | ǒu vs yú | 耦 藕 |
 | 2 | sound far | 舜 | 舛 | shùn vs chuǎn | 瞬 舜 |
 | 2 | sound far | 茶 | 余 | chá vs yú | 搽 茶 |
+| 2 | sound far | 萧 | 肃 | xiāo vs sù | 潇 萧 |
+| 2 | sound far | 蕭 | 肅 | xiāo vs sù | 瀟 蕭 |
 | 2 | sound far | 貇 | 艮 | kūn vs gěn | 墾 懇 |
 | 2 | sound far | 賈 | 覀 | jiǎ vs xī | 價 賈 |
 | 2 | sound far | 贲 | 卉 | bì vs huì | 喷 愤 |
@@ -170,7 +174,6 @@ Gaps: 1085.
 | 1 | too few strokes | 䙴 |  | 2/11 strokes | 遷 |
 | 1 | too few strokes | 叠 |  | 0/13 strokes | 叠 |
 | 1 | too few strokes | 堃 |  | 3/11 strokes | 堃 |
-| 1 | too few strokes | 廛 |  | 3/15 strokes | 纏 |
 | 1 | too few strokes | 怱 |  | 4/9 strokes | 葱 |
 | 1 | too few strokes | 惱 |  | 3/12 strokes | 惱 |
 | 1 | too few strokes | 枣 |  | 0/8 strokes | 枣 |
@@ -278,6 +281,7 @@ Gaps: 1085.
 | 1 | sound far | 哨 | 肖 | shào vs xiào | 哨 |
 | 1 | sound far | 唆 | 夋 | suō vs qūn | 唆 |
 | 1 | sound far | 唉 | 矣 | āi vs yǐ | 唉 |
+| 1 | sound far | 售 | 隹 | shòu vs zhuī | 售 |
 | 1 | sound far | 唾 | 垂 | tuò vs chuí | 唾 |
 | 1 | sound far | 啄 | 豖 | zhuó vs chù | 啄 |
 | 1 | sound far | 啐 | 卒 | cuì vs zú | 啐 |
@@ -356,6 +360,7 @@ Gaps: 1085.
 | 1 | sound far | 崛 | 屈 | jué vs qū | 崛 |
 | 1 | sound far | 崽 | 思 | zǎi vs sī | 崽 |
 | 1 | sound far | 嵒 | 品 | yán vs pǐn | 癌 |
+| 1 | sound far | 巂 | 冏 | guī vs jiǒng | 攜 |
 | 1 | sound far | 巡 | 巛 | xún vs chuān | 巡 |
 | 1 | sound far | 巧 | 丂 | qiǎo vs kǎo | 巧 |
 | 1 | sound far | 帖 | 占 | tiē vs zhàn | 帖 |
@@ -938,8 +943,10 @@ Gaps: 1085.
 | 1 | sound far | 辣 | 束 | là vs shù | 辣 |
 | 1 | sound far | 辫 | 辛 | biàn vs xīn | 辫 |
 | 1 | sound far | 辮 | 辛 | biàn vs xīn | 辮 |
+| 1 | sound far | 迈 | 万 | mài vs wàn | 迈 |
 | 1 | sound far | 迎 | 卬 | yíng vs áng | 迎 |
 | 1 | sound far | 迢 | 召 | tiáo vs zhào | 迢 |
+| 1 | sound far | 迪 | 由 | dí vs yóu | 迪 |
 | 1 | sound far | 迫 | 白 | pò vs bái | 迫 |
 | 1 | sound far | 迭 | 失 | dié vs shī | 迭 |
 | 1 | sound far | 透 | 秀 | tòu vs xiù | 透 |
@@ -951,6 +958,7 @@ Gaps: 1085.
 | 1 | sound far | 遮 | 庶 | zhē vs shù | 遮 |
 | 1 | sound far | 遺 | 貴 | yí vs guì | 遺 |
 | 1 | sound far | 邀 | 敫 | yāo vs jiǎo | 邀 |
+| 1 | sound far | 邁 | 萬 | mài vs wàn | 邁 |
 | 1 | sound far | 還 | 睘 | hái vs qióng | 還 |
 | 1 | sound far | 邢 | 开 | xíng vs kāi | 邢 |
 | 1 | sound far | 邪 | 牙 | xié vs yá | 邪 |
@@ -1087,6 +1095,7 @@ Gaps: 1085.
 | 1 | sound far | 龐 | 龍 | páng vs lóng | 龐 |
 | 1 | sound far | 龕 | 合 | kān vs hé | 龕 |
 | 1 | sound far | 龛 | 合 | kān vs hé | 龛 |
+| 1 | sound far | 𠩺 | 未 | xī vs wèi | 釐 |
 | 1 | simplification | 堕 |  | Simplified from 墮 (elimination of 工). | 堕 |
 | 1 | simplification | 壳 |  | Simplified from 殻 (elimination of 殳). | 壳 |
 | 1 | simplification | 奋 |  | Simplified from 奮 (elimination of 隹). Compare 夺. This was traced back to a blockprint of 《嶺南逸史》 from 1862-92. | 奋 |
