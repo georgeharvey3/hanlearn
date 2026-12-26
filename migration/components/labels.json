@@ -1,5 +1,7 @@
 {
   "labels": {
+    "匛": {"label": "coffin", "reason": "CC-CEDICT, 柩: \"bier\". Shuowen, 柩 (https://www.shuowen.org/view/8399): “棺也。从匚从木，久聲。”"},
+    "耴": {"label": "drooping ear", "reason": "Wiktionary: \"possibly drooping ears or an earlobe\"."},
     "楞": {"label": "edge", "reason": "Wiktionary: \"“four corners, edge”\"."},
     "辥": {"label": "crime", "reason": "Shuowen (https://www.shuowen.org/view/9710): “辠也。” Wiktionary: \"Sin\"."},
     "歨": {"label": "to step", "reason": "Wiktionary redirects 歨 to 步, \"to walk\"."},
@@ -790,6 +792,9 @@
     }
   },
   "inOrigin": {
+    "爻": {"棥": {"label": "crossed sticks", "reason": "Shuowen, 爻 (https://www.shuowen.org/view/2079): “交也。” Wiktionary, 樊: \"a fence (resembling 网 or later 爻)\"."}},
+    "釆": {"釉": {"label": "color", "reason": "Wiktionary, 釉: \"semantic 采 (“color”)\", drawn 釆."}},
+    "𠦝": {"戟": {"label": "branch", "reason": "Wiktionary, 戟: \"榦 (“branch”) … reduced to 倝\", now 𠦝."}},
     "二": {"勻": {"label": "two gold plates", "reason": "Wiktionary, 勻: \"semantic 呂 (“two gold plates”) … corrupted into 二\"."}},
     "𦣻": {
       "戛": {"label": "head", "reason": "Wiktionary for 戛: \"𦣻 (“head”)\"."}
@@ -809,6 +814,7 @@
       "胥": {"label": "flesh", "reason": "Wiktionary for 胥: \"phonetic 疋 + semantic 月 (“flesh”)\". The part showed \"moon\", because the origin names 月 and not ⺼."}
     },
     "阝": {
+      "隅": {"label": "mound", "reason": "Wiktionary for 隅: \"semantic 𨸏 (“mound”) + phonetic 禺\"."},
       "隔": {"label": "wall", "reason": "Wiktionary for 隔: \"semantic 阝 (“wall”) + phonetic 鬲 – to separate with a wall\". The part showed \"mound or town\" (#698)."},
       "限": {"label": "mound", "reason": "Wiktionary for 限: \"semantic ⻖ (“mound”) + phonetic 艮\". The part showed \"mound or town\", because the origin names the side form ⻖."}
     },
@@ -839,6 +845,7 @@
       "奚": {"label": "braids", "reason": "Wiktionary: for 奚: \"a hand (爪) grabbing a person (大) by their braids (幺)\". The part showed \"thread\" (#700)."}
     },
     "大": {
+      "樊": {"label": "two hands", "reason": "Wiktionary for 樊: \"semantic 𠬜 (“two hands”)\". The part is drawn as 大 and showed \"big\"."},
       "因": {"label": "person", "reason": "Wiktionary for 因: \"囗 (“sheet”) + 大 (“person”)\". The part shows \"big\"."},
       "奚": {"label": "person", "reason": "Wiktionary: for 奚: \"a hand (爪) grabbing a person (大)\"."},
       "夷": {"label": "arrow", "reason": "Wiktionary for 夷: \"矢 (“arrow”) + 弓 (“rope”)\". The arrow is drawn as 大."}
