@@ -1,5 +1,6 @@
 {
   "origins": {
+    "棥": {"type":"ideographic","parts":["林","爻"],"reason":"Shuowen (https://www.shuowen.org/view/2080): “藩也。从爻从林。” Wiktionary, 樊: \"棥 may have depicted a fence … between two trees (林)\"."},
     "孨": {"type":"ideographic","parts":["子","子","子"],"reason":"Wiktionary: \"Triplication of 子\". Shuowen (https://www.shuowen.org/view/9735): “謹也。从三子。”"},
     "孱": {"type":"ideographic","parts":["尸","孨"],"reason":"Shuowen (https://www.shuowen.org/view/9736): “迮也。一曰呻吟也。从孨在尸下。” Wiktionary has no text."},
     "宕": {"type":"pictophonetic","semantic":"宀","phonetic":{"c":"碭","as":"石"},"reason":"Shuowen (https://www.shuowen.org/view/4599): “過也。一曰洞屋。从宀，碭省聲。” Wiktionary has no text. Of the sound part 碭, only 石 is drawn."},

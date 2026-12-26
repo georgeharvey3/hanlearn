@@ -792,6 +792,7 @@
     }
   },
   "inOrigin": {
+    "爻": {"棥": {"label": "crossed sticks", "reason": "Shuowen, 爻 (https://www.shuowen.org/view/2079): “交也。” Wiktionary, 樊: \"a fence (resembling 网 or later 爻)\"."}},
     "釆": {"釉": {"label": "color", "reason": "Wiktionary, 釉: \"semantic 采 (“color”)\", drawn 釆."}},
     "𠦝": {"戟": {"label": "branch", "reason": "Wiktionary, 戟: \"榦 (“branch”) … reduced to 倝\", now 𠦝."}},
     "二": {"勻": {"label": "two gold plates", "reason": "Wiktionary, 勻: \"semantic 呂 (“two gold plates”) … corrupted into 二\"."}},
@@ -844,6 +845,7 @@
       "奚": {"label": "braids", "reason": "Wiktionary: for 奚: \"a hand (爪) grabbing a person (大) by their braids (幺)\". The part showed \"thread\" (#700)."}
     },
     "大": {
+      "樊": {"label": "two hands", "reason": "Wiktionary for 樊: \"semantic 𠬜 (“two hands”)\". The part is drawn as 大 and showed \"big\"."},
       "因": {"label": "person", "reason": "Wiktionary for 因: \"囗 (“sheet”) + 大 (“person”)\". The part shows \"big\"."},
       "奚": {"label": "person", "reason": "Wiktionary: for 奚: \"a hand (爪) grabbing a person (大)\"."},
       "夷": {"label": "arrow", "reason": "Wiktionary for 夷: \"矢 (“arrow”) + 弓 (“rope”)\". The arrow is drawn as 大."}
