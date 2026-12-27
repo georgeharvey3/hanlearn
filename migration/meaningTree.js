@@ -652,7 +652,10 @@ function shownPinyin(char, y, role, src) {
     // Hanzi has a stray reading for some side forms. 𠂆 has a reading of its
     // own (yì), and only some of its uses are 厂.
     const full = char && formOf(char);
-    if (full && full !== char && char !== '𠂆' && src.pinyinOf(full).length) return src.pinyinOf(full)[0];
+    // A character that is a word reads as itself, though it looks like another
+    // form (曰 in 汩 is yuē, not the rì of 日).
+    const ownWord = src.words?.has(char);
+    if (full && full !== char && char !== '𠂆' && !ownWord && src.pinyinOf(full).length) return src.pinyinOf(full)[0];
     return y ?? (char ? src.pinyinOf(char)[0] : undefined);
   }
   if (!src.words) return y;

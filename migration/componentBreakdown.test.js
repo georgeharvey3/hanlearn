@@ -802,9 +802,9 @@ describe('the committed files', () => {
   });
 
   /** The trees of a few characters, with the stroke lines and `stories` in place of the committed stories. */
-  const withStories = (stories) =>
+  const withStories = (stories, options = {}) =>
     buildBreakdowns({
-      chars: [...'局命勝稽勢陸朕令句尸口腻姜'],
+      chars: [...'局命勝稽勢陸朕令句尸口腻姜汩'],
       ...sources,
       medians: readJson(SOURCE, 'stroke-medians.json').medians,
       labels: committedLabels,
@@ -812,6 +812,7 @@ describe('the committed files', () => {
       glyphs: readJson(SOURCE, 'wiktionary-glyphs.json').glyphs,
       loans: readJson(COMPONENTS, 'loans.json'),
       stories,
+      ...options,
     });
   const drawn = withStories(readJson(COMPONENTS, 'stories.json').stories);
   const treeOf = (char) => drawn.files[breakdownFileName(char)].p;
@@ -939,6 +940,12 @@ describe('the committed files', () => {
   it('give a sound part that is a side form the pinyin of its full form', () => {
     // Make Me a Hanzi reads 𦍌 as rèn.
     expect(treeOf('姜')[0]).toMatchObject({ c: '𦍌', r: 'sound', y: 'yáng' });
+  });
+
+  it('give a sound part that is a word its own pinyin, not that of a look-alike', () => {
+    // 曰 looks like 日, and 汩 took the rì of 日 (#685).
+    const { files } = withStories(readJson(COMPONENTS, 'stories.json').stories, { words: new Set(['曰']) });
+    expect(files[breakdownFileName('汩')].p[1]).toMatchObject({ c: '曰', r: 'sound', y: 'yuē' });
   });
 
   it('give 凶 and 丷 a learner label, not the dictionary sense', () => {
