@@ -193,6 +193,16 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 ## Entries
 
+### Tranche 4 flags (#685)
+
+The nodes of tranche 4 that no source explains. Each one has the line "Not explained" in `stories.json`.
+
+- **乜:** Wiktionary gives only the history of the word (from 物). Make Me a Hanzi has no type.
+- **旮, 旯:** No Wiktionary text. Make Me a Hanzi gives 九 and 日 with no type.
+- **甴:** Wiktionary redirects to 由 and gives no origin. Make Me a Hanzi has no type.
+- **畚:** No Wiktionary text, and no Shuowen entry under this form. The Shuowen has 𤲙 (https://www.shuowen.org/view/8406), a rush basket, but no source here says that 畚 is the same character.
+- **肄:** No Wiktionary text, and no Shuowen entry under this form. The Shuowen has 𢄥 (https://www.shuowen.org/view/1930) with the same meaning, but no source here says that 肄 is the same character.
+
 ### Shuowen origins (#685)
 
 The nodes with the line "Not explained", checked again against the Shuowen. The Shuowen gives a formation for 45 of the 98, and each one now has a story, with the link of its entry in `stories.json`. The flags of these characters below are closed:
