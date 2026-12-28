@@ -791,6 +791,15 @@
     }
   },
   "inOrigin": {
+    "𠬝": {
+      "赧": {"label": "soft leather", "reason": "Wiktionary for 赧: \"phonetic 𡰫\", drawn 𠬝; Shuowen for 𡰫 (https://www.shuowen.org/view/5389): “柔皮也。” The part showed \"submit\"."}
+    },
+    "㚒": {
+      "陝": {"label": "to hide things", "reason": "Wiktionary for 㚒: \"objects (represented as two 入) under 亦 (“underarm”)\". The part showed the full CC-CEDICT sense."}
+    },
+    "乙": {
+      "氹": {"label": "hollow", "reason": "Make Me a Hanzi for 氹: \"A furrow 乙 filled with water 水\". The part showed \"second\"."}
+    },
     "冖": {"隺": {"label": "far border", "reason": "Shuowen, 冂 (https://www.shuowen.org/view/3307): “林外謂之冂。象遠界也。” The part is drawn as 冖 and showed \"down box\"."}},
     "冏": {"巂": {"label": "slow speech", "reason": "Shuowen, 㕯 (https://www.shuowen.org/view/1447): “言之訥也。” The part is drawn as 冏 and showed \"window\"."}, "矞": {"label": "slow speech", "reason": "Shuowen, 㕯 (https://www.shuowen.org/view/1447): “言之訥也。” The part is drawn as 冏 and showed \"window\"."}},
     "爻": {"棥": {"label": "crossed sticks", "reason": "Shuowen, 爻 (https://www.shuowen.org/view/2079): “交也。” Wiktionary, 樊: \"a fence (resembling 网 or later 爻)\"."}},
@@ -947,6 +956,7 @@
       "間": {"label": "sun", "reason": "Wiktionary for 間: \"*月 (“moon”) replaced by *日 (“day”)\". The part is 日, not 月."}
     },
     "匕": {
+      "牝": {"label": "female", "reason": "Wiktionary for 牝: \"牛 (“cattle”) + 匕 (“female genital”)\". The part showed \"spoon or person\"."},
       "尼": {"label": "person", "reason": "Wiktionary: for 尼: \"another man (匕)\". The part showed \"spoon or person\"."}
     },
     "尸": {
