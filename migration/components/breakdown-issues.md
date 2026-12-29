@@ -193,6 +193,12 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 ## Entries
 
+### Tranche 5 flags (#685)
+
+The one node of tranche 5 that no source explains. It has the line "Not explained" in `stories.json`.
+
+- **𡰫** (the sound part of 赧, drawn 𠬝): Wiktionary has no entry. The Shuowen (https://www.shuowen.org/view/5389) gives the meaning, soft leather, but its note says that the text of the formation is defective.
+
 ### Tranche 4 flags (#685)
 
 The nodes of tranche 4 that no source explains. Each one has the line "Not explained" in `stories.json`.
