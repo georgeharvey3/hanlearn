@@ -237,7 +237,7 @@ These rules give the origin of a character:
 - A part of the origin that matches no strokes makes the character an atom. Its visible parts show with the role "shape".
 - Strokes that the origin does not name form one **unexplained part**.
 
-Each part has a **role** in its parent: `meaning`, `sound`, `shape`, `disputed`, `empty` or `unexplained`. A disputed part shows no label and no pinyin.
+Each part has a **role** in its parent: `meaning`, `sound`, `shape`, `disputed`, `empty` or `unexplained`. A disputed part shows no label and no pinyin. A part with no label carries its ordinary label as `h`, the hint name. Only the gloss hint of a handwriting question reads it.
 
 The files hold no Wiktionary text. The story of a character comes from `components/stories.json`, for every type of origin. With no line there, it comes from Make Me a Hanzi when its type agrees with Wiktionary. A meaning-and-sound character shows a story only from `stories.json`. A Claude Code session writes each line of `stories.json` in its own words from the Wiktionary glyph origin, as for `loans.json`. The build stops when a line of `stories.json` is in no meaning tree.
 

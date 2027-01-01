@@ -32,6 +32,12 @@ export interface BreakdownPart {
   s: number[];
   /** The label of the part; null when no source has one. */
   l: string | null;
+  /**
+   * The name of the part in the gloss hint; null when it has none. It is a cue
+   * for the strokes, and can be no part of the origin (九 "nine" in 抛), so the
+   * breakdown does not show it. Absent when it is the label.
+   */
+  h?: string | null;
   /** The pinyin. */
   y?: string;
   /** The parts of the part. An atom has none. */
@@ -82,6 +88,7 @@ interface FilePart {
   c: string | null;
   s: number[];
   l: string | null;
+  h?: string;
   y?: string;
   r?: PartRole;
   k?: OriginType;
@@ -165,10 +172,13 @@ const ROLE_LABELS: Partial<Record<PartRole, string>> = {
 
 const toPart = (part: FilePart): BreakdownPart => {
   const origin = originOf(part);
+  const label = (part.r && ROLE_LABELS[part.r]) ?? part.l ?? null;
+  const hintName = part.l ?? part.h ?? null;
   return {
     c: part.c,
     s: part.s,
-    l: (part.r && ROLE_LABELS[part.r]) ?? part.l ?? null,
+    l: label,
+    ...(hintName !== label ? { h: hintName } : {}),
     ...(part.y ? { y: part.y } : {}),
     ...(part.p?.length ? { p: part.p.map(toPart) } : {}),
     ...(origin ? { o: origin } : {}),

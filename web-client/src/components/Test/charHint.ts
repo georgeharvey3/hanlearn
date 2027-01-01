@@ -5,7 +5,7 @@ import { Breakdown, BreakdownPart } from '../../services/breakdownService';
  * The aids of one character of a drawn answer (`CM`). See
  * docs/adr/0022-the-character-outline-is-a-reveal.md.
  *
- * `glosses` is the gloss hint: the labels of the bottom parts. `outline` is
+ * `glosses` is the gloss hint: the names of the bottom parts. `outline` is
  * the outline that the learner asked for, which is a reveal. `strokes` holds
  * the strokes on which the stroke highlight of Hanzi Writer fired. The
  * learner did not ask for the highlight, so it is not a hint.
@@ -39,29 +39,38 @@ const SEVERITY: Record<DirectionResult, number> = { pass: 0, lapse: 1, fail: 2 }
 export const worseGrade = (a: DirectionResult, b: DirectionResult): DirectionResult =>
   SEVERITY[b] > SEVERITY[a] ? b : a;
 
+/** What the hint shows for a part with no name, so that it never looks complete when it is not. */
+const NO_NAME = '?';
+
+/** A bottom part: its name in the hint, or null, and its first stroke. */
+interface BottomPart {
+  name: string | null;
+  first: number;
+}
+
 /**
- * The labelled bottom parts under `part`, each with its first stroke. A part
- * that splits gives the labels of its own parts, down to the atoms, so a part
- * with no label (𠩺 in 釐) still gives the parts the learner draws. A split
- * part with no label below it gives its own label.
+ * The bottom parts under `part`. A part that splits gives its own parts, down
+ * to the atoms, because those are the parts that the learner draws (𠩺 in 釐).
+ * When one of them has no name, a part with a name of its own gives that name
+ * in place of them.
  */
-const bottomLabels = (part: BreakdownPart): { label: string; first: number }[] => {
-  const below = (part.p ?? []).flatMap(bottomLabels);
-  if (below.length > 0) return below;
-  return part.l ? [{ label: part.l, first: Math.min(...part.s) }] : [];
+const bottomParts = (part: BreakdownPart): BottomPart[] => {
+  const name = part.h === undefined ? part.l : part.h;
+  const below = (part.p ?? []).flatMap(bottomParts);
+  if (below.length > 0 && (!name || below.every((p) => p.name))) return below;
+  return [{ name, first: Math.min(...part.s) }];
 };
 
 /**
- * The gloss hint of a character: the label of each bottom part, in stroke
- * order, joined with " + ". No part characters and no pinyin. Null when the
- * character has no labelled parts.
+ * The gloss hint of a character: the name of each bottom part, in stroke
+ * order, joined with " + ". It names every part that the learner draws, and
+ * shows "?" for a part with no name. No part characters and no pinyin. Null
+ * when the character has no named parts.
  */
 export const glossText = (breakdown: Breakdown): string | null => {
-  const labels = (breakdown.p ?? [])
-    .flatMap(bottomLabels)
-    .sort((a, b) => a.first - b.first)
-    .map((part) => part.label);
-  return labels.length > 0 ? labels.join(' + ') : null;
+  const parts = (breakdown.p ?? []).flatMap(bottomParts).sort((a, b) => a.first - b.first);
+  if (!parts.some((part) => part.name)) return null;
+  return parts.map((part) => part.name ?? NO_NAME).join(' + ');
 };
 
 /** The state the next press of the Hint button reads. */
