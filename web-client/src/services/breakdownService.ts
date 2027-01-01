@@ -12,7 +12,7 @@ import { copy } from '../copy';
  */
 
 /** The role of a part in the origin of its parent. */
-export type PartRole = 'meaning' | 'sound' | 'shape' | 'empty' | 'unexplained';
+export type PartRole = 'meaning' | 'sound' | 'shape' | 'disputed' | 'empty' | 'unexplained';
 
 /** The type of a character origin, which the type chip shows. */
 export type OriginType =

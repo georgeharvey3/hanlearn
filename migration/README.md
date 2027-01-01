@@ -232,12 +232,12 @@ These rules give the origin of a character:
 
 - Wiktionary decides the type of an origin and gives its parts, from `components/source/wiktionary-glyphs.json`. Make Me a Hanzi gives an origin only when Wiktionary has no entry.
 - A simplified form takes the origin of its traditional form. The note "Simplified from 鷄 (奚 → 又 and 鳥 → 鸟)" gives the replaced parts. A part that a mark replaced is an **empty part** (又 in 鸡).
-- When Wiktionary gives more than one type, the character is contested. It does not split.
+- When Wiktionary gives more than one type, the character is contested. It does not split, unless its line in `origins.json` names the parts: `semantic` for a part that gives the meaning in every reading, and `disputed` for a part whose role the readings do not agree on (拋).
 - A loan is an atom. Its story is its line in `components/loans.json`.
 - A part of the origin that matches no strokes makes the character an atom. Its visible parts show with the role "shape".
 - Strokes that the origin does not name form one **unexplained part**.
 
-Each part has a **role** in its parent: `meaning`, `sound`, `shape`, `empty` or `unexplained`.
+Each part has a **role** in its parent: `meaning`, `sound`, `shape`, `disputed`, `empty` or `unexplained`. A disputed part shows no label and no pinyin.
 
 The files hold no Wiktionary text. The story of a character comes from `components/stories.json`, for every type of origin. With no line there, it comes from Make Me a Hanzi when its type agrees with Wiktionary. A meaning-and-sound character shows a story only from `stories.json`. A Claude Code session writes each line of `stories.json` in its own words from the Wiktionary glyph origin, as for `loans.json`. The build stops when a line of `stories.json` is in no meaning tree.
 

@@ -193,6 +193,10 @@ Causes that more than one entry shares. Fill this in as entries repeat.
 
 ## Entries
 
+### Disputed origin flags
+
+- **𡯄:** No source: Wiktionary names it as the sound part of 拋, and gives no glyph origin for it.
+
 ### Tranche 5 flags (#685)
 
 The one node of tranche 5 that no source explains. It has the line "Not explained" in `stories.json`.

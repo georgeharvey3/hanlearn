@@ -350,8 +350,17 @@ const overridePart = (p, role) => (typeof p === 'string' ? { c: p, role } : { c:
 function overrideOrigin(char, o) {
   if (!o) return { kind: 'unknown', source: 'ours', parts: [] };
   if (o.type === 'pictographic') return { kind: 'picture', source: 'ours', parts: [], story: o.hint };
-  // Two or more readings that the sources leave open (#618): no split.
-  if (o.type === 'contested') return { kind: 'contested', source: 'ours', parts: [], story: o.hint };
+  // Two or more readings that the sources leave open (#618). With no parts
+  // named, no split. An entry can name the parts that every reading draws:
+  // `semantic` when all readings agree on the meaning part (扌 in 拋), and
+  // `disputed` for a part whose role the readings do not agree on.
+  if (o.type === 'contested') {
+    const parts = [
+      ...[].concat(o.semantic ?? []).map((p) => overridePart(p, 'meaning')),
+      ...[].concat(o.disputed ?? []).map((p) => overridePart(p, 'disputed')),
+    ];
+    return { kind: 'contested', source: 'ours', parts, story: o.hint };
+  }
   if (o.type === 'pictophonetic') {
     // Each side is one part or a list: two meaning parts (愛: 心 + 夊), or two
     // sound parts and no meaning part (幹: 倝 + 干) (#700). A part can be drawn
@@ -612,9 +621,10 @@ function nodeWithStrokes(node, strokes) {
 /**
  * The roles whose part shows no label and no pinyin (REVIEW.md rule 16,
  * #700): the part is there by its form, so the character that names its
- * strokes (丅 in 嚴, 友 in 爰) says nothing about it.
+ * strokes (丅 in 嚴, 友 in 爰) says nothing about it. The label of a disputed
+ * part would take the side of one reading.
  */
-const UNNAMED_ROLES = new Set(['shape', 'empty']);
+const UNNAMED_ROLES = new Set(['shape', 'empty', 'disputed']);
 
 /**
  * The groups of the stroke index that hold exactly `strokes`, as few as can
@@ -789,7 +799,9 @@ function meaningTreeOf(char, index, src, role = null, path = []) {
       return node;
     }
   }
-  if (origin.kind !== 'compound') return withShapes(node, index, src, [...path, char]);
+  // A disputed origin splits only when its override names the parts.
+  const splits = origin.kind === 'compound' || (origin.kind === 'contested' && origin.parts.length > 0);
+  if (!splits) return withShapes(node, index, src, [...path, char]);
   if (origin.unnamed) {
     node.gaps.push({ type: 'no parts', part: '', detail: (src.glyphs[char]?.text ?? '').split('\n')[0].slice(0, 80) });
     node.kind = 'fused';

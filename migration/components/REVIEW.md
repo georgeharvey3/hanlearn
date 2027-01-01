@@ -96,6 +96,11 @@ Do not change the other fields. Do not remove a line.
 4. If you have a doubt and no source, flag the node.
 5. If the origin is contested, keep "Not explained". The story names each
    theory in 15 words or fewer and takes no side (#610, #629).
+   When Wiktionary tags an entry as a meaning compound and a sound compound,
+   the build cannot see the dispute. Add a `contested` line to `origins.json`.
+   Its `semantic` names a part that gives the meaning in every reading, and its
+   `disputed` names each other part. Two stroke groups that only together give
+   the sound are one part (𡯄 in 拋), not two sounds.
 
 ### Changed forms
 
@@ -213,6 +218,7 @@ shapes:
 | `origins.json` | `"了": { "type": "pictographic", "hint": "…", "reason": "…" }`. For no origin: `{ "type": "none", "reason": "…" }` |
 | `origins.json`, a part drawn as another form | `"埶": { "type": "ideographic", "parts": [{ "c": "木", "as": "圥" }, "土", { "c": "丮", "as": "丸" }], "reason": "…" }` |
 | `origins.json`, a meaning or sound part drawn as another form | `"孰": { "type": "pictophonetic", "semantic": { "c": "丮", "as": "丸" }, "phonetic": { "c": "𦎫", "as": "享" }, "reason": "…" }` |
+| `origins.json`, a disputed origin | `"拋": { "type": "contested", "semantic": "扌", "disputed": "𡯄", "reason": "…" }` |
 | `definitions.json` | `{ "text": "酉⿻兀:1日:2兀:2日:2", "reason": "…" }` |
 | `definitions.json`, no group names | `{ "text": "前⿱䒑3⿰月4刂2", "groups": false, "reason": "…" }`. The build then names no group of the line: ⿰月刂 stays 月 and 刂, not 刖 |
 
