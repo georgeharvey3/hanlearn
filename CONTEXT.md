@@ -508,7 +508,10 @@ has one hint:
 
 A hint of pinyin or meaning has no second step. The hint of a character has two
 steps for each character of the word. The first step is the **gloss hint**: the
-labels of the bottom parts of the character, in stroke order. It caps the
+names of the bottom parts of the character, in stroke order. It names every part
+that the learner draws, and shows "?" for a part with no name. The **hint name**
+of a part with no label (九 "nine" in 抛) is a cue for its strokes, not a claim
+about the origin, so the component breakdown never shows it. The gloss hint caps the
 character at `lapse`. The second step flashes the stroke outline. The outline is
 the whole answer, so it is a reveal and grades the character `fail`. A
 character with no parts starts at the outline. See

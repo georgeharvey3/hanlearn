@@ -590,6 +590,9 @@ describe('the meaning tree of buildBreakdowns', () => {
       expect(tree.p[0].l).toBe('woman');
       expect(tree.p[1].l).toBeNull();
       expect(tree.p[1]).not.toHaveProperty('y');
+      // The gloss hint still names the part.
+      expect(tree.p[1].h).toBe('child');
+      expect(tree.p[0]).not.toHaveProperty('h');
     });
 
     it('names a part twice with parts', () => {

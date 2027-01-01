@@ -1153,8 +1153,10 @@ function typeOf(node) {
 
 /**
  * One node of a meaning tree in the shape of the breakdown file:
- * `{ c, s, l, y?, r?, k?, t?, w?, x?, p? }`. `r` is the role in the parent,
- * `k` the type of the node's own origin and `t` its story.
+ * `{ c, s, l, h?, y?, r?, k?, t?, w?, x?, p? }`. `r` is the role in the parent,
+ * `k` the type of the node's own origin and `t` its story. `h` is the hint
+ * name of a part with no label. Only the gloss hint reads it, as a cue for the
+ * strokes: it is no claim about the origin, so the breakdown never shows it.
  */
 function partOfFile(node) {
   const k = typeOf(node);
@@ -1162,6 +1164,7 @@ function partOfFile(node) {
     c: node.c,
     s: node.s,
     l: node.l ?? null,
+    ...(!node.l && node.hintName ? { h: node.hintName } : {}),
     ...(node.y ? { y: node.y } : {}),
     ...(node.role ? { r: node.role } : {}),
     ...(k ? { k } : {}),
@@ -1323,6 +1326,9 @@ function sourcesOf({
       src.readLabels.add(c);
       return labels[c];
     },
+    // The ordinary label of a part, for the gloss hint. It marks no label as
+    // read, so that the build still finds the labels that no tree shows.
+    hintNameOf: (c) => labels[c] ?? partLabel[c] ?? names[c]?.l ?? firstSense(c),
     firstSense,
     // A character that Wiktionary or Make Me a Hanzi calls a picture, in any of its types.
     isPicture: (c) =>
@@ -1372,6 +1378,7 @@ function buildMeaningTrees(raw) {
     src.simplificationGaps.length = 0;
     const tree = meaningTreeOf(char, top, src);
     const walk = (x) => {
+      if (x.c && !x.l) x.hintName = src.hintNameOf(x.c);
       for (const g of x.gaps) touch(g.type, x.c ?? '', g.part ?? '', g.detail ?? '', char);
       (x.parts ?? []).forEach(walk);
     };
