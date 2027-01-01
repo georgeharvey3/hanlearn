@@ -556,7 +556,11 @@ An **atom** is a part that the meaning tree does not split. A tap on an atom
 shows its own story, not its strokes.
 
 The **role** of a part is what the part does in its parent: meaning part, sound
-part, shape part, empty part or unexplained part.
+part, shape part, disputed part, empty part or unexplained part.
+
+A **disputed part** has a role that the sources do not agree on. In 拋, one
+reading gives 𡯄 the sound, and the other splits it into two meaning parts. A
+**shape part** is there by its form, and the app claims no role for it.
 
 An **empty part** has no meaning and no sound by design, for example a
 simplification mark (又 in 汉).

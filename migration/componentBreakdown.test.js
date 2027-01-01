@@ -582,6 +582,16 @@ describe('the meaning tree of buildBreakdowns', () => {
       expect(tree.p).toBeNull();
     });
 
+    it('splits a contested origin whose line names its parts, and a disputed part shows no label', () => {
+      const line = { type: 'contested', semantic: '女', disputed: '子', reason: '…' };
+      const tree = file(build(['好'], { origins: { 好: line }, labels: { labels: { 女: 'woman', 子: 'child' } } }), '好');
+      expect(tree.k).toBe('contested');
+      expect(shape(tree.p)).toBe('女(meaning) 子(disputed)');
+      expect(tree.p[0].l).toBe('woman');
+      expect(tree.p[1].l).toBeNull();
+      expect(tree.p[1]).not.toHaveProperty('y');
+    });
+
     it('names a part twice with parts', () => {
       const origins = { 林: { type: 'ideographic', parts: ['木', '木'], hint: 'Two trees', reason: '…' } };
       expect(file(build(['林'], { origins }), '林').p.map((p) => p.c)).toEqual(['木', '木']);

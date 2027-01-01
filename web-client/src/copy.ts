@@ -258,6 +258,7 @@ export const copy = {
     roleMeaning: 'meaning',
     roleSound: 'sound',
     roleShape: 'shape',
+    roleDisputed: 'disputed',
     roleEmpty: 'no role',
     writtenFor: (old: string) => `Written for ${old}`,
     changedForm: (part: string) => `A changed form of ${part}`,

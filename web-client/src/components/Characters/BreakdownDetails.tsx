@@ -293,6 +293,7 @@ const chipRole = (part: BreakdownPart): string | null => {
   if (part.r === 'meaning') return copy.test.roleMeaning;
   if (part.r === 'sound') return copy.test.roleSound;
   if (part.r === 'shape') return copy.test.roleShape;
+  if (part.r === 'disputed') return copy.test.roleDisputed;
   if (part.r === 'empty') return copy.test.roleEmpty;
   return null;
 };

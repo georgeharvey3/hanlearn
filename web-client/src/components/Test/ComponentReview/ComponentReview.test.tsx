@@ -254,6 +254,20 @@ describe('ComponentReview', () => {
     expect(chips[1]).toHaveTextContent(copy.test.roleSound);
   });
 
+  it('tags a part with a disputed role', async () => {
+    mockedBreakdownOf.mockResolvedValue({
+      c: '礙',
+      p: [
+        { ...AI.p![0], r: 'meaning' },
+        { ...AI.p![1], r: 'disputed' },
+      ],
+    });
+    renderWithProviders(<ComponentReview chars={['礙']} charSet="trad" open onToggle={vi.fn()} />);
+
+    const chips = await screen.findAllByTestId('part-chip');
+    expect(chips[1]).toHaveTextContent(copy.test.roleDisputed);
+  });
+
   it('shows the story of a tapped atom, and no parts under it', async () => {
     const stone = {
       c: '石',
